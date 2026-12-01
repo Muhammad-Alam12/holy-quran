@@ -47,24 +47,28 @@ class AlarmPlanner {
         final at = days[d][name];
         if (at == null) continue;
         if (at.isAfter(now)) {
-          out.add(PlannedNotification(
-            id: 1000 + d * 10 + i,
-            when: at,
-            title: title(name),
-            body: body(name),
-            channel: NotificationService.channelForSound(sound),
-          ));
+          out.add(
+            PlannedNotification(
+              id: 1000 + d * 10 + i,
+              when: at,
+              title: title(name),
+              body: body(name),
+              channel: NotificationService.channelForSound(sound),
+            ),
+          );
         }
         if (minutesBefore > 0) {
           final pre = at.subtract(Duration(minutes: minutesBefore));
           if (pre.isAfter(now)) {
-            out.add(PlannedNotification(
-              id: 3000 + d * 10 + i,
-              when: pre,
-              title: beforeTitle(name, minutesBefore),
-              body: body(name),
-              channel: NotificationService.chPrayerBefore,
-            ));
+            out.add(
+              PlannedNotification(
+                id: 3000 + d * 10 + i,
+                when: pre,
+                title: beforeTitle(name, minutesBefore),
+                body: body(name),
+                channel: NotificationService.chPrayerBefore,
+              ),
+            );
           }
         }
       }
@@ -125,8 +129,11 @@ class PrayerService extends GetxService with WidgetsBindingObserver {
     final raw = p.getString(_offsetsKey);
     if (raw != null) {
       try {
-        offsets.assignAll((jsonDecode(raw) as Map)
-            .map((k, v) => MapEntry(k as String, (v as num).toInt())));
+        offsets.assignAll(
+          (jsonDecode(raw) as Map).map(
+            (k, v) => MapEntry(k as String, (v as num).toInt()),
+          ),
+        );
       } catch (_) {}
     }
     alarmsEnabled.value = p.getBool(_alarmsKey) ?? true;
@@ -194,9 +201,8 @@ class PrayerService extends GetxService with WidgetsBindingObserver {
   void _tick() {
     final t = DateTime.now();
     now.value = t;
-    final dayChanged = t.day != _day.day ||
-        t.month != _day.month ||
-        t.year != _day.year;
+    final dayChanged =
+        t.day != _day.day || t.month != _day.month || t.year != _day.year;
     final tzChanged = t.timeZoneOffset != _offset;
     if (dayChanged || tzChanged) {
       _day = t;
@@ -211,8 +217,13 @@ class PrayerService extends GetxService with WidgetsBindingObserver {
   /// Times for a local calendar day with the chosen method and offsets.
   Map<String, DateTime?> timesFor(DateTime day) {
     if (!_loc.hasLocation) return const {};
-    return PrayerCalc.computeLocal(day, _loc.lat.value!, _loc.lng.value!,
-        method: method, offsets: offsets);
+    return PrayerCalc.computeLocal(
+      day,
+      _loc.lat.value!,
+      _loc.lng.value!,
+      method: method,
+      offsets: offsets,
+    );
   }
 
   void recompute() {
@@ -323,18 +334,22 @@ class PrayerService extends GetxService with WidgetsBindingObserver {
         for (var d = 0; d < daysAhead; d++)
           timesFor(DateTime(t.year, t.month, t.day + d)),
       ];
-      out.addAll(AlarmPlanner.prayers(
-        now: t,
-        days: days,
-        enabled: alarmPrayers.toSet(),
-        minutesBefore: minutesBefore.value,
-        sound: sound.value,
-        title: (p) => 'Time for @prayer prayer'.trParams({'prayer': p.tr}),
-        body: (p) => '@place • @prayer'
-            .trParams({'place': _loc.label.value, 'prayer': p.tr}),
-        beforeTitle: (p, m) => '@prayer in @min minutes'
-            .trParams({'prayer': p.tr, 'min': '$m'}),
-      ));
+      out.addAll(
+        AlarmPlanner.prayers(
+          now: t,
+          days: days,
+          enabled: alarmPrayers.toSet(),
+          minutesBefore: minutesBefore.value,
+          sound: sound.value,
+          title: (p) => 'Time for @prayer prayer'.trParams({'prayer': p.tr}),
+          body: (p) => '@place • @prayer'.trParams({
+            'place': _loc.label.value,
+            'prayer': p.tr,
+          }),
+          beforeTitle: (p, m) =>
+              '@prayer in @min minutes'.trParams({'prayer': p.tr, 'min': '$m'}),
+        ),
+      );
     }
     if (occasionReminders.value && Get.isRegistered<CalendarService>()) {
       out.addAll(_occasions(t));
@@ -352,8 +367,8 @@ class PrayerService extends GetxService with WidgetsBindingObserver {
     final out = <PlannedNotification>[];
     var id = 6000;
     for (final e in cal.events) {
-      final masumEvent = e.masum != null &&
-          (e.type == 'birth' || e.type == 'martyrdom');
+      final masumEvent =
+          e.masum != null && (e.type == 'birth' || e.type == 'martyrdom');
       if (!masumEvent && e.type != 'eid') continue;
       for (final y in [todayH.hYear, todayH.hYear + 1]) {
         DateTime g;
@@ -366,15 +381,17 @@ class PrayerService extends GetxService with WidgetsBindingObserver {
         }
         final at = DateTime(g.year, g.month, g.day, 8);
         if (!at.isAfter(t) || at.difference(t).inDays > 60) continue;
-        out.add(PlannedNotification(
-          id: id++,
-          when: at,
-          title: 'Today: @event'.trParams({'event': e.title}),
-          body: e.type == 'martyrdom'
-              ? 'A day of mourning. Open the calendar for its a\'maal.'.tr
-              : 'Open the calendar for details and recommended a\'maal.'.tr,
-          channel: NotificationService.chReminders,
-        ));
+        out.add(
+          PlannedNotification(
+            id: id++,
+            when: at,
+            title: 'Today: @event'.trParams({'event': e.title}),
+            body: e.type == 'martyrdom'
+                ? 'A day of mourning. Open the calendar for its a\'maal.'.tr
+                : 'Open the calendar for details and recommended a\'maal.'.tr,
+            channel: NotificationService.chReminders,
+          ),
+        );
       }
     }
     return out;
@@ -388,13 +405,18 @@ class PrayerService extends GetxService with WidgetsBindingObserver {
       if (!day.isAfter(t)) continue;
       final rec = DailyRecommendation.forDay(day, duas.all);
       if (rec.dua == null && rec.ziyarat == null) continue;
-      out.add(PlannedNotification(
-        id: 8000 + d,
-        when: day,
-        title: 'Today\'s dua & ziyarat'.tr,
-        body: [rec.dua?.name, rec.ziyarat?.name].whereType<String>().join(' • '),
-        channel: NotificationService.chReminders,
-      ));
+      out.add(
+        PlannedNotification(
+          id: 8000 + d,
+          when: day,
+          title: 'Today\'s dua & ziyarat'.tr,
+          body: [
+            rec.dua?.name,
+            rec.ziyarat?.name,
+          ].whereType<String>().join(' • '),
+          channel: NotificationService.chReminders,
+        ),
+      );
     }
     return out;
   }

@@ -32,9 +32,12 @@ class SectionTitle extends StatelessWidget {
             const SizedBox(width: 6),
           ],
           Expanded(
-            child: Text(text,
-                style: theme.textTheme.titleMedium
-                    ?.copyWith(fontWeight: FontWeight.w800)),
+            child: Text(
+              text,
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w800,
+              ),
+            ),
           ),
           ?trailing,
         ],
@@ -69,11 +72,14 @@ class InfoBadge extends StatelessWidget {
             const SizedBox(width: 4),
           ],
           Flexible(
-            child: Text(text,
-                style: TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w600,
-                    color: dark ? Colors.white : _darken(c))),
+            child: Text(
+              text,
+              style: TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w600,
+                color: dark ? Colors.white : _darken(c),
+              ),
+            ),
           ),
         ],
       ),
@@ -110,39 +116,44 @@ class ProgressRingPainter extends CustomPainter {
     final r = (math.min(size.width, size.height) - stroke) / 2;
     final rect = Rect.fromCircle(center: c, radius: r);
     canvas.drawArc(
-        rect,
-        0,
-        math.pi * 2,
-        false,
-        Paint()
-          ..color = track
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = stroke);
+      rect,
+      0,
+      math.pi * 2,
+      false,
+      Paint()
+        ..color = track
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = stroke,
+    );
     if (segments > 0 && segments <= 120) {
       final dot = Paint()..color = color.withValues(alpha: 0.25);
       for (var i = 0; i < segments; i++) {
         final a = -math.pi / 2 + i * 2 * math.pi / segments;
         canvas.drawCircle(
-            c + Offset(math.cos(a), math.sin(a)) * r, stroke * 0.12, dot);
+          c + Offset(math.cos(a), math.sin(a)) * r,
+          stroke * 0.12,
+          dot,
+        );
       }
     }
     final p = progress.clamp(0.0, 1.0);
     if (p > 0) {
       canvas.drawArc(
-          rect,
-          -math.pi / 2,
-          math.pi * 2 * p,
-          false,
-          Paint()
-            ..shader = SweepGradient(
-              startAngle: -math.pi / 2,
-              endAngle: 3 * math.pi / 2,
-              colors: [color.withValues(alpha: 0.7), color],
-              transform: const GradientRotation(-math.pi / 2),
-            ).createShader(rect)
-            ..style = PaintingStyle.stroke
-            ..strokeCap = StrokeCap.round
-            ..strokeWidth = stroke);
+        rect,
+        -math.pi / 2,
+        math.pi * 2 * p,
+        false,
+        Paint()
+          ..shader = SweepGradient(
+            startAngle: -math.pi / 2,
+            endAngle: 3 * math.pi / 2,
+            colors: [color.withValues(alpha: 0.7), color],
+            transform: const GradientRotation(-math.pi / 2),
+          ).createShader(rect)
+          ..style = PaintingStyle.stroke
+          ..strokeCap = StrokeCap.round
+          ..strokeWidth = stroke,
+      );
     }
   }
 
@@ -204,16 +215,20 @@ class FeatureTile extends StatelessWidget {
                 textAlign: TextAlign.center,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: theme.textTheme.labelMedium
-                    ?.copyWith(fontWeight: FontWeight.w600, height: 1.2),
+                style: theme.textTheme.labelMedium?.copyWith(
+                  fontWeight: FontWeight.w600,
+                  height: 1.2,
+                ),
               ),
               if (subtitle != null)
-                Text(subtitle!,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.labelSmall?.copyWith(
-                        color: theme.colorScheme.onSurface
-                            .withValues(alpha: 0.6))),
+                Text(
+                  subtitle!,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
+                  ),
+                ),
             ],
           ),
         ),

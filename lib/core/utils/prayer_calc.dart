@@ -29,24 +29,55 @@ class PrayerMethod {
 
   /// Shia Ithna-Ashari, Leva Institute (Qum): Fajr 16°, Maghrib 4° (the
   /// eastern redness has gone), Isha 14°.
-  static const jafari = PrayerMethod('jafari', 'Shia Ithna-Ashari (Jafari)',
-      fajrAngle: 16, ishaAngle: 14, maghribAngle: 4, jafariMidnight: true);
+  static const jafari = PrayerMethod(
+    'jafari',
+    'Shia Ithna-Ashari (Jafari)',
+    fajrAngle: 16,
+    ishaAngle: 14,
+    maghribAngle: 4,
+    jafariMidnight: true,
+  );
 
   /// Institute of Geophysics, University of Tehran.
-  static const tehran = PrayerMethod('tehran', 'Institute of Geophysics, Tehran',
-      fajrAngle: 17.7, ishaAngle: 14, maghribAngle: 4.5, jafariMidnight: true);
+  static const tehran = PrayerMethod(
+    'tehran',
+    'Institute of Geophysics, Tehran',
+    fajrAngle: 17.7,
+    ishaAngle: 14,
+    maghribAngle: 4.5,
+    jafariMidnight: true,
+  );
 
   static const karachi = PrayerMethod(
-      'karachi', 'University of Islamic Sciences, Karachi',
-      fajrAngle: 18, ishaAngle: 18);
-  static const mwl =
-      PrayerMethod('mwl', 'Muslim World League', fajrAngle: 18, ishaAngle: 17);
-  static const isna = PrayerMethod('isna', 'ISNA (North America)',
-      fajrAngle: 15, ishaAngle: 15);
-  static const egypt = PrayerMethod('egypt', 'Egyptian General Authority',
-      fajrAngle: 19.5, ishaAngle: 17.5);
-  static const makkah = PrayerMethod('makkah', 'Umm al-Qura, Makkah',
-      fajrAngle: 18.5, ishaMinutes: 90);
+    'karachi',
+    'University of Islamic Sciences, Karachi',
+    fajrAngle: 18,
+    ishaAngle: 18,
+  );
+  static const mwl = PrayerMethod(
+    'mwl',
+    'Muslim World League',
+    fajrAngle: 18,
+    ishaAngle: 17,
+  );
+  static const isna = PrayerMethod(
+    'isna',
+    'ISNA (North America)',
+    fajrAngle: 15,
+    ishaAngle: 15,
+  );
+  static const egypt = PrayerMethod(
+    'egypt',
+    'Egyptian General Authority',
+    fajrAngle: 19.5,
+    ishaAngle: 17.5,
+  );
+  static const makkah = PrayerMethod(
+    'makkah',
+    'Umm al-Qura, Makkah',
+    fajrAngle: 18.5,
+    ishaMinutes: 90,
+  );
 
   static const all = [jafari, tehran, karachi, mwl, isna, egypt, makkah];
 
@@ -74,7 +105,7 @@ class PrayerCalc {
     'Sunset',
     'Maghrib',
     'Isha',
-    'Midnight'
+    'Midnight',
   ];
   static const obligatory = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
 
@@ -107,10 +138,14 @@ class PrayerCalc {
     final g = _fix(357.529 + 0.98560028 * d, 360);
     final q = _fix(280.459 + 0.98564736 * d, 360);
     final l = _fix(
-        q + 1.915 * math.sin(_d2r(g)) + 0.020 * math.sin(_d2r(2 * g)), 360);
+      q + 1.915 * math.sin(_d2r(g)) + 0.020 * math.sin(_d2r(2 * g)),
+      360,
+    );
     final e = 23.439 - 0.00000036 * d;
-    final ra = _r2d(math.atan2(
-            math.cos(_d2r(e)) * math.sin(_d2r(l)), math.cos(_d2r(l)))) /
+    final ra =
+        _r2d(
+          math.atan2(math.cos(_d2r(e)) * math.sin(_d2r(l)), math.cos(_d2r(l))),
+        ) /
         15;
     var eqt = q / 15 - _fix(ra, 24);
     if (eqt > 12) eqt -= 24;
@@ -121,7 +156,11 @@ class PrayerCalc {
 
   /// Times as hours of local mean solar time at [lng] (null = never).
   static Map<String, double?> _hours(
-      DateTime date, double lat, double lng, PrayerMethod m) {
+    DateTime date,
+    double lat,
+    double lng,
+    PrayerMethod m,
+  ) {
     final jd = _julian(date.year, date.month, date.day) - lng / (15 * 24);
 
     double midDay(double t) => _fix(12 - _sun(jd + t).$2, 24);
@@ -129,7 +168,8 @@ class PrayerCalc {
     double? angleTime(double angle, double t, {required bool before}) {
       final decl = _sun(jd + t).$1;
       final noon = midDay(t);
-      final c = (-math.sin(_d2r(angle)) -
+      final c =
+          (-math.sin(_d2r(angle)) -
               math.sin(_d2r(decl)) * math.sin(_d2r(lat))) /
           (math.cos(_d2r(decl)) * math.cos(_d2r(lat)));
       if (c < -1 || c > 1) return null;
@@ -139,22 +179,49 @@ class PrayerCalc {
 
     double? asrTime(double t) {
       final decl = _sun(jd + t).$1;
-      final angle =
-          -_r2d(math.atan(1 / (1 + math.tan(_d2r((lat - decl).abs())))));
+      final angle = -_r2d(
+        math.atan(1 / (1 + math.tan(_d2r((lat - decl).abs())))),
+      );
       return angleTime(angle, t, before: false);
     }
 
-    final fajr = angleTime(m.fajrAngle, 5 / 24, before: true);
+    var fajr = angleTime(m.fajrAngle, 5 / 24, before: true);
     final sunrise = angleTime(0.833, 6 / 24, before: true);
     final dhuhr = midDay(12 / 24);
     final asr = asrTime(13 / 24);
     final sunset = angleTime(0.833, 18 / 24, before: false);
-    final maghrib = m.maghribAngle == null
+    var maghrib = m.maghribAngle == null
         ? (sunset == null ? null : sunset + m.maghribMinutes / 60)
         : angleTime(m.maghribAngle!, 18 / 24, before: false);
-    final isha = m.ishaMinutes != null
+    var isha = m.ishaMinutes != null
         ? (maghrib == null ? null : maghrib + m.ishaMinutes! / 60)
         : angleTime(m.ishaAngle ?? 17, 18 / 24, before: false);
+
+    // High latitudes (e.g. UK summer): when the sun never gets low enough,
+    // or the time falls too far into the night, use the angle-based rule
+    // (a portion of the night = angle / 60), as PrayTimes does.
+    if (sunrise != null && sunset != null) {
+      final night = 24 - (sunset - sunrise);
+      double? limit(double? t, double base, double angle, bool before) {
+        final portion = night * angle / 60;
+        if (t == null || t.isNaN) {
+          return before ? base - portion : base + portion;
+        }
+        final diff = before ? base - t : t - base;
+        if (diff > portion) return before ? base - portion : base + portion;
+        return t;
+      }
+
+      fajr = limit(fajr, sunrise, m.fajrAngle, true);
+      if (m.maghribAngle != null) {
+        maghrib = limit(maghrib, sunset, m.maghribAngle!, false);
+      }
+      if (m.ishaMinutes == null) {
+        isha = limit(isha, sunset, m.ishaAngle ?? 17, false);
+      } else if (maghrib != null) {
+        isha = maghrib + m.ishaMinutes! / 60;
+      }
+    }
     double? midnight;
     if (m.jafariMidnight) {
       if (sunset != null && fajr != null) {
@@ -192,9 +259,13 @@ class PrayerCalc {
       for (final e in h.entries)
         e.key: e.value == null || e.value!.isNaN
             ? null
-            : DateTime(date.year, date.month, date.day).add(Duration(
-                minutes:
-                    ((e.value! + adjust) * 60).round() + (offsets[e.key] ?? 0))),
+            : DateTime(date.year, date.month, date.day).add(
+                Duration(
+                  minutes:
+                      ((e.value! + adjust) * 60).round() +
+                      (offsets[e.key] ?? 0),
+                ),
+              ),
     };
   }
 
@@ -215,10 +286,14 @@ class PrayerCalc {
         e.key: e.value == null || e.value!.isNaN
             ? null
             : base
-                .add(Duration(
-                    minutes: ((e.value! - lng / 15) * 60).round() +
-                        (offsets[e.key] ?? 0)))
-                .toLocal(),
+                  .add(
+                    Duration(
+                      minutes:
+                          ((e.value! - lng / 15) * 60).round() +
+                          (offsets[e.key] ?? 0),
+                    ),
+                  )
+                  .toLocal(),
     };
   }
 
@@ -237,7 +312,8 @@ class PrayerCalc {
 
   static double distanceKm(double lat1, double lng1, double lat2, double lng2) {
     final dLat = _d2r(lat2 - lat1), dLng = _d2r(lng2 - lng1);
-    final a = math.pow(math.sin(dLat / 2), 2) +
+    final a =
+        math.pow(math.sin(dLat / 2), 2) +
         math.cos(_d2r(lat1)) *
             math.cos(_d2r(lat2)) *
             math.pow(math.sin(dLng / 2), 2);
@@ -248,7 +324,8 @@ class PrayerCalc {
   /// (azimuth in degrees from true north, altitude in degrees).
   static (double, double) sunPosition(DateTime utc, double lat, double lng) {
     final t = utc.toUtc();
-    final jd = _julian(t.year, t.month, t.day) +
+    final jd =
+        _julian(t.year, t.month, t.day) +
         (t.hour + t.minute / 60 + t.second / 3600) / 24;
     final (decl, eqt) = _sun(jd);
     final utcHours = t.hour + t.minute / 60 + t.second / 3600;
@@ -256,9 +333,12 @@ class PrayerCalc {
     final ha = _d2r((solar - 12) * 15);
     final phi = _d2r(lat), d = _d2r(decl);
     final alt = math.asin(
-        math.sin(phi) * math.sin(d) + math.cos(phi) * math.cos(d) * math.cos(ha));
-    final az = math.atan2(-math.sin(ha),
-        math.tan(d) * math.cos(phi) - math.sin(phi) * math.cos(ha));
+      math.sin(phi) * math.sin(d) + math.cos(phi) * math.cos(d) * math.cos(ha),
+    );
+    final az = math.atan2(
+      -math.sin(ha),
+      math.tan(d) * math.cos(phi) - math.sin(phi) * math.cos(ha),
+    );
     return (_fix(_r2d(az), 360), _r2d(alt));
   }
 }

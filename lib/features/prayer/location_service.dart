@@ -50,8 +50,12 @@ class LocationService extends GetxService {
     await _s.prefs.setBool(_autoKey, v);
   }
 
-  Future<void> save(double la, double lo, String name,
-      {String from = 'manual'}) async {
+  Future<void> save(
+    double la,
+    double lo,
+    String name, {
+    String from = 'manual',
+  }) async {
     lat.value = la;
     lng.value = lo;
     label.value = name;
@@ -71,8 +75,7 @@ class LocationService extends GetxService {
 
   static String labelFor(double la, double lo) {
     final c = Cities.nearest(la, lo);
-    return c?.name ??
-        '${la.toStringAsFixed(3)}, ${lo.toStringAsFixed(3)}';
+    return c?.name ?? '${la.toStringAsFixed(3)}, ${lo.toStringAsFixed(3)}';
   }
 
   /// Whether location permission is already granted (no prompt).
@@ -121,22 +124,31 @@ class LocationService extends GetxService {
       try {
         pos = await Geolocator.getCurrentPosition(
           locationSettings: const LocationSettings(
-              accuracy: LocationAccuracy.low,
-              timeLimit: Duration(seconds: 20)),
+            accuracy: LocationAccuracy.low,
+            timeLimit: Duration(seconds: 20),
+          ),
         );
       } catch (_) {
         pos = await Geolocator.getLastKnownPosition();
       }
       if (pos == null) return LocateResult.failed;
-      final moved = !hasLocation ||
+      final moved =
+          !hasLocation ||
           PrayerCalc.distanceKm(
-                  lat.value!, lng.value!, pos.latitude, pos.longitude) >
+                lat.value!,
+                lng.value!,
+                pos.latitude,
+                pos.longitude,
+              ) >
               1 ||
           source.value != 'gps';
       if (moved) {
-        await save(pos.latitude, pos.longitude,
-            labelFor(pos.latitude, pos.longitude),
-            from: 'gps');
+        await save(
+          pos.latitude,
+          pos.longitude,
+          labelFor(pos.latitude, pos.longitude),
+          from: 'gps',
+        );
       }
       await setAuto(true);
       return LocateResult.ok;
@@ -146,13 +158,14 @@ class LocationService extends GetxService {
   }
 
   static String messageFor(LocateResult r) => switch (r) {
-        LocateResult.ok => 'Location updated',
-        LocateResult.serviceOff => 'Location is turned off on this device.',
-        LocateResult.denied => 'Location permission was not granted.',
-        LocateResult.deniedForever =>
-          'Location permission is blocked. Allow it in system settings, or pick a city.',
-        LocateResult.failed => 'Could not get your location.',
-      };
+    LocateResult.ok => 'Location updated'.tr,
+    LocateResult.serviceOff => 'Location is turned off on this device.'.tr,
+    LocateResult.denied => 'Location permission was not granted.'.tr,
+    LocateResult.deniedForever =>
+      'Location permission is blocked. Allow it in system settings, or pick a city.'
+          .tr,
+    LocateResult.failed => 'Could not get your location.'.tr,
+  };
 
   Future<void> openSettings() async {
     try {

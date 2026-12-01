@@ -35,9 +35,9 @@ class _HomePageState extends State<HomePage> {
   final _built = <int>{0};
 
   void _go(int i) => setState(() {
-        index = i;
-        _built.add(i);
-      });
+    index = i;
+    _built.add(i);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -67,25 +67,30 @@ class _HomePageState extends State<HomePage> {
           labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
           destinations: [
             NavigationDestination(
-                icon: const Icon(Icons.home_outlined),
-                selectedIcon: const Icon(Icons.home_rounded),
-                label: 'Home'.tr),
+              icon: const Icon(Icons.home_outlined),
+              selectedIcon: const Icon(Icons.home_rounded),
+              label: 'Home'.tr,
+            ),
             NavigationDestination(
-                icon: const Icon(Icons.menu_book_outlined),
-                selectedIcon: const Icon(Icons.menu_book_rounded),
-                label: 'Quran'.tr),
+              icon: const Icon(Icons.menu_book_outlined),
+              selectedIcon: const Icon(Icons.menu_book_rounded),
+              label: 'Quran'.tr,
+            ),
             NavigationDestination(
-                icon: const Icon(Icons.volunteer_activism_outlined),
-                selectedIcon: const Icon(Icons.volunteer_activism_rounded),
-                label: 'Duas'.tr),
+              icon: const Icon(Icons.volunteer_activism_outlined),
+              selectedIcon: const Icon(Icons.volunteer_activism_rounded),
+              label: 'Duas'.tr,
+            ),
             NavigationDestination(
-                icon: const Icon(Icons.access_time_outlined),
-                selectedIcon: const Icon(Icons.access_time_filled_rounded),
-                label: 'Prayer'.tr),
+              icon: const Icon(Icons.access_time_outlined),
+              selectedIcon: const Icon(Icons.access_time_filled_rounded),
+              label: 'Prayer'.tr,
+            ),
             NavigationDestination(
-                icon: const Icon(Icons.radio_button_checked_outlined),
-                selectedIcon: const Icon(Icons.radio_button_checked_rounded),
-                label: 'Tasbeeh'.tr),
+              icon: const Icon(Icons.radio_button_checked_outlined),
+              selectedIcon: const Icon(Icons.radio_button_checked_rounded),
+              label: 'Tasbeeh'.tr,
+            ),
           ],
         ),
       ),
@@ -111,24 +116,30 @@ class HomeDashboard extends GetView<HomeController> {
       appBar: AppBar(
         title: Text('Shia Companion'.tr),
         actions: [
-          Obx(() => TextButton(
-                onPressed: () => settings
-                    .setLanguage(settings.isUrdu ? 'en' : 'ur'),
-                child: Text(settings.isUrdu ? 'English' : 'اردو',
-                    style: const TextStyle(fontWeight: FontWeight.w700)),
-              )),
+          Obx(
+            () => TextButton(
+              onPressed: () =>
+                  settings.setLanguage(settings.isUrdu ? 'en' : 'ur'),
+              child: Text(
+                settings.isUrdu ? 'English' : 'اردو',
+                style: const TextStyle(fontWeight: FontWeight.w700),
+              ),
+            ),
+          ),
           Obx(() {
-            final isDark = settings.themeMode.value == ThemeMode.dark ||
+            final isDark =
+                settings.themeMode.value == ThemeMode.dark ||
                 (settings.themeMode.value == ThemeMode.system &&
                     MediaQuery.platformBrightnessOf(context) ==
                         Brightness.dark);
             return IconButton(
               tooltip: isDark ? 'Light theme'.tr : 'Dark theme'.tr,
-              icon: Icon(isDark
-                  ? Icons.light_mode_rounded
-                  : Icons.dark_mode_rounded),
-              onPressed: () => settings
-                  .setThemeMode(isDark ? ThemeMode.light : ThemeMode.dark),
+              icon: Icon(
+                isDark ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
+              ),
+              onPressed: () => settings.setThemeMode(
+                isDark ? ThemeMode.light : ThemeMode.dark,
+              ),
             );
           }),
           IconButton(
@@ -154,69 +165,133 @@ class HomeDashboard extends GetView<HomeController> {
                 const SizedBox(height: 12),
                 const ContinueReadingCard(),
                 SectionTitle('Quran'.tr, icon: Icons.menu_book_rounded),
-                _Grid(items: [
-                  _Item('Holy Quran'.tr, Icons.menu_book_rounded,
+                _Grid(
+                  items: [
+                    _Item(
+                      'Holy Quran'.tr,
+                      Icons.menu_book_rounded,
                       () => onTab != null
                           ? onTab!(1)
-                          : Get.toNamed(AppRoutes.surahList)),
-                  _Item('Search ayahs'.tr, Icons.manage_search_rounded,
-                      () => Get.toNamed(AppRoutes.quranSearch)),
-                  _Item('Bookmarks'.tr, Icons.bookmarks_rounded,
-                      () => Get.toNamed(AppRoutes.quranBookmarks)),
-                ]),
-                SectionTitle('Duas & Ziyarat'.tr,
-                    icon: Icons.volunteer_activism_rounded),
-                Obx(() => _Grid(items: [
-                      _Item('Duas'.tr, Icons.volunteer_activism_rounded,
-                          () => onTab != null
-                              ? onTab!(2)
-                              : Get.toNamed(AppRoutes.duas)),
+                          : Get.toNamed(AppRoutes.surahList),
+                    ),
+                    _Item(
+                      'Search ayahs'.tr,
+                      Icons.manage_search_rounded,
+                      () => Get.toNamed(AppRoutes.quranSearch),
+                    ),
+                    _Item(
+                      'Bookmarks'.tr,
+                      Icons.bookmarks_rounded,
+                      () => Get.toNamed(AppRoutes.quranBookmarks),
+                    ),
+                  ],
+                ),
+                SectionTitle(
+                  'Duas & Ziyarat'.tr,
+                  icon: Icons.volunteer_activism_rounded,
+                ),
+                Obx(
+                  () => _Grid(
+                    items: [
+                      _Item(
+                        'Duas'.tr,
+                        Icons.volunteer_activism_rounded,
+                        () => onTab != null
+                            ? onTab!(2)
+                            : Get.toNamed(AppRoutes.duas),
+                      ),
                       for (final k in DuaSections.homeKeys)
                         if (duas.countIn(k) > 0)
-                          _Item(DuaCategory.byKey(k).title.tr,
-                              DuaSections.icon(k), () => category(k),
-                              sub: '${duas.countIn(k)}'),
-                      _Item('Favourites'.tr, Icons.star_rounded,
-                          () => Get.toNamed(AppRoutes.duaList,
-                              arguments: {'favourites': true})),
-                    ])),
-                SectionTitle('A\'maal by month'.tr,
-                    icon: Icons.nightlight_round),
-                Obx(() => _Grid(items: [
+                          _Item(
+                            DuaCategory.byKey(k).title.tr,
+                            DuaSections.icon(k),
+                            () => category(k),
+                            sub: '${duas.countIn(k)}',
+                          ),
+                      _Item(
+                        'Favourites'.tr,
+                        Icons.star_rounded,
+                        () => Get.toNamed(
+                          AppRoutes.duaList,
+                          arguments: {'favourites': true},
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                SectionTitle(
+                  'A\'maal by month'.tr,
+                  icon: Icons.nightlight_round,
+                ),
+                Obx(
+                  () => _Grid(
+                    items: [
                       for (final k in DuaSections.monthKeys)
                         if (duas.countIn(k) > 0)
-                          _Item(DuaCategory.byKey(k).title.tr,
-                              DuaSections.icon(k), () => category(k),
-                              sub: '${duas.countIn(k)}',
-                              color: AppColors.secondary),
-                    ])),
-                SectionTitle('Prayer & worship'.tr,
-                    icon: Icons.mosque_rounded),
-                _Grid(items: [
-                  _Item('Prayer Times'.tr, Icons.access_time_rounded,
+                          _Item(
+                            DuaCategory.byKey(k).title.tr,
+                            DuaSections.icon(k),
+                            () => category(k),
+                            sub: '${duas.countIn(k)}',
+                            color: AppColors.secondary,
+                          ),
+                    ],
+                  ),
+                ),
+                SectionTitle('Prayer & worship'.tr, icon: Icons.mosque_rounded),
+                _Grid(
+                  items: [
+                    _Item(
+                      'Prayer Times'.tr,
+                      Icons.access_time_rounded,
                       () => onTab != null
                           ? onTab!(3)
-                          : Get.toNamed(AppRoutes.prayerTimes)),
-                  _Item('Qibla'.tr, Icons.explore_rounded,
-                      () => Get.toNamed(AppRoutes.qibla)),
-                  _Item('Tasbeeh'.tr, Icons.radio_button_checked_rounded,
+                          : Get.toNamed(AppRoutes.prayerTimes),
+                    ),
+                    _Item(
+                      'Qibla'.tr,
+                      Icons.explore_rounded,
+                      () => Get.toNamed(AppRoutes.qibla),
+                    ),
+                    _Item(
+                      'Tasbeeh'.tr,
+                      Icons.radio_button_checked_rounded,
                       () => onTab != null
                           ? onTab!(4)
-                          : Get.toNamed(AppRoutes.tasbeeh)),
-                  _Item('Calendar'.tr, Icons.calendar_month_rounded,
-                      () => Get.toNamed(AppRoutes.calendar)),
-                ]),
+                          : Get.toNamed(AppRoutes.tasbeeh),
+                    ),
+                    _Item(
+                      'Calendar'.tr,
+                      Icons.calendar_month_rounded,
+                      () => Get.toNamed(AppRoutes.calendar),
+                    ),
+                  ],
+                ),
                 SectionTitle('Knowledge'.tr, icon: Icons.local_library_rounded),
-                _Grid(items: [
-                  _Item('14 Masumeen'.tr, Icons.star_rounded,
-                      () => Get.toNamed(AppRoutes.masumeen)),
-                  _Item('Library'.tr, Icons.local_library_rounded,
-                      () => Get.toNamed(AppRoutes.library)),
-                  _Item('Nahj al-Balagha'.tr, Icons.auto_stories_rounded,
-                      () => Get.toNamed(AppRoutes.nahj)),
-                  _Item('Saved'.tr, Icons.bookmark_rounded,
-                      () => Get.toNamed(AppRoutes.librarySaved)),
-                ]),
+                _Grid(
+                  items: [
+                    _Item(
+                      '14 Masumeen'.tr,
+                      Icons.star_rounded,
+                      () => Get.toNamed(AppRoutes.masumeen),
+                    ),
+                    _Item(
+                      'Library'.tr,
+                      Icons.local_library_rounded,
+                      () => Get.toNamed(AppRoutes.library),
+                    ),
+                    _Item(
+                      'Nahj al-Balagha'.tr,
+                      Icons.auto_stories_rounded,
+                      () => Get.toNamed(AppRoutes.nahj),
+                    ),
+                    _Item(
+                      'Saved'.tr,
+                      Icons.bookmark_rounded,
+                      () => Get.toNamed(AppRoutes.librarySaved),
+                    ),
+                  ],
+                ),
                 const SizedBox(height: 16),
                 const UpcomingOccasionsCard(),
                 const SizedBox(height: 12),
@@ -245,26 +320,29 @@ class _Grid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(builder: (context, constraints) {
-      final columns = constraints.maxWidth > 520 ? 5 : 4;
-      return GridView.count(
-        crossAxisCount: columns,
-        shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
-        mainAxisSpacing: 10,
-        crossAxisSpacing: 10,
-        childAspectRatio: 0.78,
-        children: [
-          for (final i in items)
-            FeatureTile(
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final columns = constraints.maxWidth > 520 ? 5 : 4;
+        return GridView.count(
+          crossAxisCount: columns,
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          mainAxisSpacing: 10,
+          crossAxisSpacing: 10,
+          childAspectRatio: 0.78,
+          children: [
+            for (final i in items)
+              FeatureTile(
                 label: i.label,
                 icon: i.icon,
                 onTap: i.onTap,
                 subtitle: i.sub,
-                color: i.color),
-        ],
-      );
-    });
+                color: i.color,
+              ),
+          ],
+        );
+      },
+    );
   }
 }
 
@@ -304,31 +382,37 @@ class PrayerDashboardCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(children: [
-                  Icon(Icons.access_time_filled_rounded,
-                      color: theme.colorScheme.primary),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      next == null
-                          ? 'Prayer times'.tr
-                          : 'Next: @prayer at @time'.trParams({
-                              'prayer': next.name.tr,
-                              'time': fmtTime(next.at)
-                            }),
-                      style: theme.textTheme.titleMedium
-                          ?.copyWith(fontWeight: FontWeight.w800),
+                Row(
+                  children: [
+                    Icon(
+                      Icons.access_time_filled_rounded,
+                      color: theme.colorScheme.primary,
                     ),
-                  ),
-                  if (next != null)
-                    Text(fmtCountdown(next.left(now)),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        next == null
+                            ? 'Prayer times'.tr
+                            : 'Next: @prayer at @time'.trParams({
+                                'prayer': next.name.tr,
+                                'time': fmtTime(next.at),
+                              }),
                         style: theme.textTheme.titleMedium?.copyWith(
-                            color: AppColors.accent,
-                            fontWeight: FontWeight.w800,
-                            fontFeatures: const [
-                              FontFeature.tabularFigures()
-                            ])),
-                ]),
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ),
+                    if (next != null)
+                      Text(
+                        fmtCountdown(next.left(now)),
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          color: AppColors.accent,
+                          fontWeight: FontWeight.w800,
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                        ),
+                      ),
+                  ],
+                ),
                 const SizedBox(height: 4),
                 Text(loc.label.value, style: theme.textTheme.bodySmall),
                 const SizedBox(height: 10),
@@ -342,25 +426,30 @@ class PrayerDashboardCard extends StatelessWidget {
                           decoration: BoxDecoration(
                             color: next?.name == k
                                 ? theme.colorScheme.primary
-                                : theme.colorScheme.primary
-                                    .withValues(alpha: 0.07),
+                                : theme.colorScheme.primary.withValues(
+                                    alpha: 0.07,
+                                  ),
                             borderRadius: BorderRadius.circular(12),
                           ),
-                          child: Column(children: [
-                            Text(k.tr,
+                          child: Column(
+                            children: [
+                              Text(
+                                k.tr,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: theme.textTheme.labelSmall?.copyWith(
-                                    color: next?.name == k
-                                        ? Colors.white
-                                        : null)),
-                            Text(fmtTimeShort(t[k]),
+                                  color: next?.name == k ? Colors.white : null,
+                                ),
+                              ),
+                              Text(
+                                fmtTimeShort(t[k]),
                                 style: theme.textTheme.labelMedium?.copyWith(
-                                    fontWeight: FontWeight.w700,
-                                    color: next?.name == k
-                                        ? Colors.white
-                                        : null)),
-                          ]),
+                                  fontWeight: FontWeight.w700,
+                                  color: next?.name == k ? Colors.white : null,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                   ],
@@ -387,47 +476,61 @@ class TodayCard extends StatelessWidget {
     return Obx(() {
       if (duas.isLoading.value) return const SizedBox.shrink();
       final rec = DailyRecommendation.forDay(DateTime.now(), duas.all);
-      final h = HijriUtils.fromGregorian(DateTime.now(),
-          adjustment: settings.hijriAdjustment.value);
+      final h = HijriUtils.fromGregorian(
+        DateTime.now(),
+        adjustment: settings.hijriAdjustment.value,
+      );
       final events = cal.on(h.hMonth, h.hDay);
       if (rec.dua == null && rec.ziyarat == null && events.isEmpty) {
         return const SizedBox.shrink();
       }
       Widget link(IconData icon, String label, DuaInfo d) => ListTile(
-            dense: true,
-            contentPadding: EdgeInsets.zero,
-            leading: Icon(icon, color: theme.colorScheme.primary),
-            title: Text(d.name,
-                style: const TextStyle(fontWeight: FontWeight.w600)),
-            subtitle: Text(label),
-            trailing: const Icon(Icons.chevron_right_rounded),
-            onTap: () =>
-                Get.toNamed(AppRoutes.duaReader, arguments: {'id': d.id}),
-          );
+        dense: true,
+        contentPadding: EdgeInsets.zero,
+        leading: Icon(icon, color: theme.colorScheme.primary),
+        title: Text(
+          d.name,
+          style: const TextStyle(fontWeight: FontWeight.w600),
+        ),
+        subtitle: Text(label),
+        trailing: const Icon(Icons.chevron_right_rounded),
+        onTap: () => Get.toNamed(AppRoutes.duaReader, arguments: {'id': d.id}),
+      );
       return Card(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(16, 12, 12, 6),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Recommended today'.tr,
-                  style: theme.textTheme.titleSmall
-                      ?.copyWith(fontWeight: FontWeight.w800)),
+              Text(
+                'Recommended today'.tr,
+                style: theme.textTheme.titleSmall?.copyWith(
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
               for (final e in events)
                 Padding(
                   padding: const EdgeInsets.only(top: 6),
-                  child: Row(children: [
-                    Icon(e.icon, color: e.color, size: 20),
-                    const SizedBox(width: 8),
-                    Expanded(child: Text(e.title)),
-                  ]),
+                  child: Row(
+                    children: [
+                      Icon(e.icon, color: e.color, size: 20),
+                      const SizedBox(width: 8),
+                      Expanded(child: Text(e.title)),
+                    ],
+                  ),
                 ),
               if (rec.dua != null)
-                link(Icons.volunteer_activism_rounded, 'Dua of the day'.tr,
-                    rec.dua!),
+                link(
+                  Icons.volunteer_activism_rounded,
+                  'Dua of the day'.tr,
+                  rec.dua!,
+                ),
               if (rec.ziyarat != null)
-                link(Icons.mosque_rounded, 'Ziyarat of the day'.tr,
-                    rec.ziyarat!),
+                link(
+                  Icons.mosque_rounded,
+                  'Ziyarat of the day'.tr,
+                  rec.ziyarat!,
+                ),
             ],
           ),
         ),
@@ -458,26 +561,32 @@ class UpcomingOccasionsCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Upcoming occasions'.tr,
-                    style: theme.textTheme.titleSmall
-                        ?.copyWith(fontWeight: FontWeight.w800)),
+                Text(
+                  'Upcoming occasions'.tr,
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
                 const SizedBox(height: 8),
                 for (final (e, days) in next)
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 5),
-                    child: Row(children: [
-                      Icon(e.icon, size: 20, color: e.color),
-                      const SizedBox(width: 10),
-                      Expanded(child: Text(e.title)),
-                      const SizedBox(width: 8),
-                      Text(
+                    child: Row(
+                      children: [
+                        Icon(e.icon, size: 20, color: e.color),
+                        const SizedBox(width: 10),
+                        Expanded(child: Text(e.title)),
+                        const SizedBox(width: 8),
+                        Text(
                           days <= 0
                               ? 'Today'.tr
                               : days == 1
-                                  ? 'Tomorrow'.tr
-                                  : 'in @n days'.trParams({'n': '$days'}),
-                          style: theme.textTheme.labelSmall),
-                    ]),
+                              ? 'Tomorrow'.tr
+                              : 'in @n days'.trParams({'n': '$days'}),
+                          style: theme.textTheme.labelSmall,
+                        ),
+                      ],
+                    ),
                   ),
               ],
             ),

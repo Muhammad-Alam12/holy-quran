@@ -8,7 +8,7 @@ import 'urdu_strings.dart';
 class AppTranslations extends Translations {
   @override
   Map<String, Map<String, String>> get keys => {
-        'en_US': const {},
-        'ur_PK': urduStrings,
-      };
+    'en_US': const {},
+    'ur_PK': urduStrings,
+  };
 }

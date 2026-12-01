@@ -14,7 +14,7 @@ class DailyRecommendation {
     'Thursday',
     'Friday',
     'Saturday',
-    'Sunday'
+    'Sunday',
   ];
 
   static DailyRecommendation forDay(DateTime day, List<DuaInfo> all) {
@@ -34,14 +34,16 @@ class DailyRecommendation {
       final n = d.name.toLowerCase();
       return n.contains('ziarat for $name') || n.contains('ziyarat for $name');
     });
-    if (dua != null || ziyarat != null) return DailyRecommendation(dua, ziyarat);
+    if (dua != null || ziyarat != null) {
+      return DailyRecommendation(dua, ziyarat);
+    }
 
     // Fallback when the weekday texts are absent: rotate through famous
     // duas and ziyarat by day number.
     final famous = all.where((d) => d.category == 'famous').toList();
     final ziy = all.where((d) => d.category == 'ziyarat').toList();
-    final n = DateTime.utc(day.year, day.month, day.day)
-            .millisecondsSinceEpoch ~/
+    final n =
+        DateTime.utc(day.year, day.month, day.day).millisecondsSinceEpoch ~/
         Duration.millisecondsPerDay;
     return DailyRecommendation(
       famous.isEmpty ? null : famous[n % famous.length],

@@ -31,7 +31,7 @@ class PlannedNotification {
 /// platform) never throws to the caller.
 class NotificationService extends GetxService {
   NotificationService({FlutterLocalNotificationsPlugin? plugin})
-      : _plugin = plugin ?? FlutterLocalNotificationsPlugin();
+    : _plugin = plugin ?? FlutterLocalNotificationsPlugin();
 
   final FlutterLocalNotificationsPlugin _plugin;
 
@@ -46,10 +46,10 @@ class NotificationService extends GetxService {
   static const sounds = ['default', 'alarm', 'silent'];
 
   static String channelForSound(String sound) => switch (sound) {
-        'alarm' => chPrayerAlarm,
-        'silent' => chPrayerSilent,
-        _ => chPrayerDefault,
-      };
+    'alarm' => chPrayerAlarm,
+    'silent' => chPrayerSilent,
+    _ => chPrayerDefault,
+  };
 
   final RxBool ready = false.obs;
   final RxBool notificationsAllowed = false.obs;
@@ -57,9 +57,10 @@ class NotificationService extends GetxService {
   final RxInt scheduledCount = 0.obs;
   final RxnString lastError = RxnString();
 
-  AndroidFlutterLocalNotificationsPlugin? get _android =>
-      _plugin.resolvePlatformSpecificImplementation<
-          AndroidFlutterLocalNotificationsPlugin>();
+  AndroidFlutterLocalNotificationsPlugin? get _android => _plugin
+      .resolvePlatformSpecificImplementation<
+        AndroidFlutterLocalNotificationsPlugin
+      >();
 
   bool get _isAndroid =>
       !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
@@ -72,7 +73,7 @@ class NotificationService extends GetxService {
       tz.setLocalLocation(tz.UTC);
       final ok = await _plugin.initialize(
         settings: const InitializationSettings(
-          android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+          android: AndroidInitializationSettings('@drawable/ic_stat_notify'),
           iOS: DarwinInitializationSettings(
             requestAlertPermission: false,
             requestBadgePermission: false,
@@ -116,7 +117,8 @@ class NotificationService extends GetxService {
       } else {
         await _plugin
             .resolvePlatformSpecificImplementation<
-                IOSFlutterLocalNotificationsPlugin>()
+              IOSFlutterLocalNotificationsPlugin
+            >()
             ?.requestPermissions(alert: true, sound: true, badge: true);
       }
     } catch (e) {
@@ -141,74 +143,97 @@ class NotificationService extends GetxService {
   Future<void> _ensureChannels() async {
     final a = _android;
     if (a == null) return;
-    await a.createNotificationChannel(AndroidNotificationChannel(
-      chPrayerDefault,
-      'Prayer time (notification sound)'.tr,
-      description: 'Alerts at each prayer time'.tr,
-      importance: Importance.max,
-    ));
-    await a.createNotificationChannel(AndroidNotificationChannel(
-      chPrayerAlarm,
-      'Prayer time (alarm sound)'.tr,
-      description: 'Alerts at each prayer time'.tr,
-      importance: Importance.max,
-      sound: const UriAndroidNotificationSound(
-          'content://settings/system/alarm_alert'),
-      audioAttributesUsage: AudioAttributesUsage.alarm,
-    ));
-    await a.createNotificationChannel(AndroidNotificationChannel(
-      chPrayerSilent,
-      'Prayer time (vibrate only)'.tr,
-      description: 'Alerts at each prayer time'.tr,
-      importance: Importance.high,
-      playSound: false,
-    ));
-    await a.createNotificationChannel(AndroidNotificationChannel(
-      chPrayerBefore,
-      'Before prayer reminder'.tr,
-      importance: Importance.high,
-    ));
-    await a.createNotificationChannel(AndroidNotificationChannel(
-      chReminders,
-      'Occasions and daily dua'.tr,
-      importance: Importance.defaultImportance,
-    ));
+    await a.createNotificationChannel(
+      AndroidNotificationChannel(
+        chPrayerDefault,
+        'Prayer time (notification sound)'.tr,
+        description: 'Alerts at each prayer time'.tr,
+        importance: Importance.max,
+      ),
+    );
+    await a.createNotificationChannel(
+      AndroidNotificationChannel(
+        chPrayerAlarm,
+        'Prayer time (alarm sound)'.tr,
+        description: 'Alerts at each prayer time'.tr,
+        importance: Importance.max,
+        sound: const UriAndroidNotificationSound(
+          'content://settings/system/alarm_alert',
+        ),
+        audioAttributesUsage: AudioAttributesUsage.alarm,
+      ),
+    );
+    await a.createNotificationChannel(
+      AndroidNotificationChannel(
+        chPrayerSilent,
+        'Prayer time (vibrate only)'.tr,
+        description: 'Alerts at each prayer time'.tr,
+        importance: Importance.high,
+        playSound: false,
+      ),
+    );
+    await a.createNotificationChannel(
+      AndroidNotificationChannel(
+        chPrayerBefore,
+        'Before prayer reminder'.tr,
+        importance: Importance.high,
+      ),
+    );
+    await a.createNotificationChannel(
+      AndroidNotificationChannel(
+        chReminders,
+        'Occasions and daily dua'.tr,
+        importance: Importance.defaultImportance,
+      ),
+    );
   }
 
   NotificationDetails _details(String channel) {
     final android = switch (channel) {
       chPrayerAlarm => AndroidNotificationDetails(
-          chPrayerAlarm, 'Prayer time (alarm sound)'.tr,
-          importance: Importance.max,
-          priority: Priority.max,
-          category: AndroidNotificationCategory.alarm,
-          sound: const UriAndroidNotificationSound(
-              'content://settings/system/alarm_alert'),
-          audioAttributesUsage: AudioAttributesUsage.alarm,
-          visibility: NotificationVisibility.public),
+        chPrayerAlarm,
+        'Prayer time (alarm sound)'.tr,
+        importance: Importance.max,
+        priority: Priority.max,
+        category: AndroidNotificationCategory.alarm,
+        sound: const UriAndroidNotificationSound(
+          'content://settings/system/alarm_alert',
+        ),
+        audioAttributesUsage: AudioAttributesUsage.alarm,
+        visibility: NotificationVisibility.public,
+      ),
       chPrayerSilent => AndroidNotificationDetails(
-          chPrayerSilent, 'Prayer time (vibrate only)'.tr,
-          importance: Importance.high,
-          priority: Priority.high,
-          playSound: false,
-          visibility: NotificationVisibility.public),
+        chPrayerSilent,
+        'Prayer time (vibrate only)'.tr,
+        importance: Importance.high,
+        priority: Priority.high,
+        playSound: false,
+        visibility: NotificationVisibility.public,
+      ),
       chPrayerBefore => AndroidNotificationDetails(
-          chPrayerBefore, 'Before prayer reminder'.tr,
-          importance: Importance.high, priority: Priority.high),
+        chPrayerBefore,
+        'Before prayer reminder'.tr,
+        importance: Importance.high,
+        priority: Priority.high,
+      ),
       chReminders => AndroidNotificationDetails(
-          chReminders, 'Occasions and daily dua'.tr,
-          styleInformation: const BigTextStyleInformation('')),
+        chReminders,
+        'Occasions and daily dua'.tr,
+        styleInformation: const BigTextStyleInformation(''),
+      ),
       _ => AndroidNotificationDetails(
-          chPrayerDefault, 'Prayer time (notification sound)'.tr,
-          importance: Importance.max,
-          priority: Priority.max,
-          category: AndroidNotificationCategory.reminder,
-          visibility: NotificationVisibility.public),
+        chPrayerDefault,
+        'Prayer time (notification sound)'.tr,
+        importance: Importance.max,
+        priority: Priority.max,
+        category: AndroidNotificationCategory.reminder,
+        visibility: NotificationVisibility.public,
+      ),
     };
     return NotificationDetails(
-        android: android,
-        iOS: DarwinNotificationDetails(
-            presentSound: channel != chPrayerSilent));
+      android: android,
+      iOS: DarwinNotificationDetails(presentSound: channel != chPrayerSilent),
+    );
   }
 
   /// Replaces every pending notification with [items]. Returns how many
@@ -257,10 +282,11 @@ class NotificationService extends GetxService {
     try {
       await _ensureChannels();
       await _plugin.show(
-          id: 999999,
-          title: title,
-          body: body,
-          notificationDetails: _details(channel));
+        id: 999999,
+        title: title,
+        body: body,
+        notificationDetails: _details(channel),
+      );
     } catch (e) {
       lastError.value = '$e';
     }

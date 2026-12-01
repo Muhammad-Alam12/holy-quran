@@ -66,14 +66,16 @@ class SurahReaderController extends GetxController {
       if (bismillah.value.isEmpty) {
         bismillah.value = await _repo.getBismillah();
       }
-      final loaded =
-          await _repo.getSurah(surahId, lang: settings.translationLang.value);
+      final loaded = await _repo.getSurah(
+        surahId,
+        lang: settings.translationLang.value,
+      );
       surah.value = loaded;
       currentAyah.value = ayahId ?? 1;
       highlightedAyah.value = ayahId ?? 0;
       _pendingJumpAyah = ayahId;
     } catch (e) {
-      error.value = 'Could not open this surah: $e';
+      error.value = '${'Could not open this surah.'.tr} $e';
     } finally {
       isLoading.value = false;
     }
@@ -113,8 +115,9 @@ class SurahReaderController extends GetxController {
   void _onPositionsChanged() {
     final s = surah.value;
     if (s == null) return;
-    final visible = positionsListener.itemPositions.value
-        .where((p) => p.itemTrailingEdge > 0.15 && p.index > 0);
+    final visible = positionsListener.itemPositions.value.where(
+      (p) => p.itemTrailingEdge > 0.15 && p.index > 0,
+    );
     if (visible.isEmpty) return;
     final top = visible
         .reduce((a, b) => a.itemLeadingEdge < b.itemLeadingEdge ? a : b)
@@ -159,15 +162,19 @@ class SurahReaderController extends GetxController {
     buffer
       ..writeln()
       ..write(
-          '— Surah ${s.info.transliteration} (${s.info.id}:${ayah.number})');
+        '— Surah ${s.info.transliteration} (${s.info.id}:${ayah.number})',
+      );
     return buffer.toString();
   }
 
   Future<void> copyAyah(Ayah ayah) async {
     await Clipboard.setData(ClipboardData(text: _formatAyah(ayah)));
-    Get.snackbar('Copied', 'Ayah ${ayah.key} copied to clipboard',
-        snackPosition: SnackPosition.BOTTOM,
-        duration: const Duration(seconds: 2));
+    Get.snackbar(
+      'Copied'.tr,
+      'Ayah @key copied to clipboard'.trParams({'key': ayah.key}),
+      snackPosition: SnackPosition.BOTTOM,
+      duration: const Duration(seconds: 2),
+    );
   }
 
   Future<void> shareAyah(Ayah ayah) async {
@@ -177,8 +184,8 @@ class SurahReaderController extends GetxController {
   Future<void> toggleBookmark(Ayah ayah) async {
     final added = await quran.toggleBookmark(ayah.surahId, ayah.number);
     Get.snackbar(
-      added ? 'Bookmarked' : 'Bookmark removed',
-      'Ayah ${ayah.key}',
+      added ? 'Bookmarked'.tr : 'Bookmark removed'.tr,
+      'Ayah @key'.trParams({'key': ayah.key}),
       snackPosition: SnackPosition.BOTTOM,
       duration: const Duration(seconds: 2),
     );

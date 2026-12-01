@@ -12,15 +12,15 @@ class SurahListPage extends GetView<QuranController> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Holy Quran'),
+        title: Text('Holy Quran'.tr),
         actions: [
           IconButton(
-            tooltip: 'Search ayahs',
+            tooltip: 'Search ayahs'.tr,
             icon: const Icon(Icons.manage_search_rounded),
             onPressed: () => Get.toNamed(AppRoutes.quranSearch),
           ),
           IconButton(
-            tooltip: 'Bookmarks',
+            tooltip: 'Bookmarks'.tr,
             icon: const Icon(Icons.bookmarks_outlined),
             onPressed: () => Get.toNamed(AppRoutes.quranBookmarks),
           ),
@@ -33,8 +33,8 @@ class SurahListPage extends GetView<QuranController> {
             child: TextField(
               onChanged: (v) => controller.surahQuery.value = v,
               textInputAction: TextInputAction.search,
-              decoration: const InputDecoration(
-                hintText: 'Search surah by name or number',
+              decoration: InputDecoration(
+                hintText: 'Search surah by name or number'.tr,
                 prefixIcon: Icon(Icons.search_rounded),
               ),
             ),
@@ -49,7 +49,7 @@ class SurahListPage extends GetView<QuranController> {
               }
               final list = controller.filteredSurahs;
               if (list.isEmpty) {
-                return const Center(child: Text('No surah matches your search.'));
+                return Center(child: Text('No surah matches your search.'.tr));
               }
               final lastId = controller.lastRead.value?.surahId;
               return ListView.separated(

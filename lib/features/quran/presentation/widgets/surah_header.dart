@@ -1,3 +1,4 @@
+import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_fonts.dart';
@@ -41,15 +42,18 @@ class SurahHeader extends StatelessWidget {
                 Text(
                   info.transliteration,
                   style: theme.textTheme.titleLarge?.copyWith(
-                      color: Colors.white, fontWeight: FontWeight.w700),
+                    color: Colors.white,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
                 if (info.translatedName != null)
                   Padding(
                     padding: const EdgeInsets.only(top: 2),
                     child: Text(
                       info.translatedName!,
-                      style: theme.textTheme.bodyMedium
-                          ?.copyWith(color: Colors.white70),
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: Colors.white70,
+                      ),
                     ),
                   ),
                 const SizedBox(height: 12),
@@ -60,9 +64,14 @@ class SurahHeader extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  'Surah ${info.id}  •  ${info.revelationLabel}  •  ${info.totalVerses} ayahs',
-                  style: theme.textTheme.labelLarge
-                      ?.copyWith(color: Colors.white),
+                  'Surah @n  •  @type  •  @count ayahs'.trParams({
+                    'n': '${info.id}',
+                    'type': info.revelationLabel,
+                    'count': '${info.totalVerses}',
+                  }),
+                  style: theme.textTheme.labelLarge?.copyWith(
+                    color: Colors.white,
+                  ),
                 ),
               ],
             ),

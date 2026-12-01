@@ -9,8 +9,13 @@ import '../../core/services/settings_service.dart';
 
 /// One phrase of dhikr with its target count.
 class Dhikr {
-  const Dhikr(this.arabic, this.transliteration, this.english, this.urdu,
-      this.target);
+  const Dhikr(
+    this.arabic,
+    this.transliteration,
+    this.english,
+    this.urdu,
+    this.target,
+  );
   final String arabic;
   final String transliteration;
   final String english;
@@ -22,26 +27,31 @@ class Dhikr {
   Dhikr withTarget(int t) => Dhikr(arabic, transliteration, english, urdu, t);
 
   Map<String, dynamic> toJson() => {
-        'a': arabic,
-        't': transliteration,
-        'e': english,
-        'u': urdu,
-        'n': target,
-      };
+    'a': arabic,
+    't': transliteration,
+    'e': english,
+    'u': urdu,
+    'n': target,
+  };
 
   factory Dhikr.fromJson(Map<String, dynamic> j) => Dhikr(
-        (j['a'] as String?) ?? '',
-        (j['t'] as String?) ?? '',
-        (j['e'] as String?) ?? '',
-        (j['u'] as String?) ?? '',
-        (j['n'] as num?)?.toInt() ?? 0,
-      );
+    (j['a'] as String?) ?? '',
+    (j['t'] as String?) ?? '',
+    (j['e'] as String?) ?? '',
+    (j['u'] as String?) ?? '',
+    (j['n'] as num?)?.toInt() ?? 0,
+  );
 }
 
 /// A tasbeeh: one or more dhikr recited in order.
 class TasbeehPreset {
-  const TasbeehPreset(this.id, this.name, this.steps,
-      {this.note, this.custom = false});
+  const TasbeehPreset(
+    this.id,
+    this.name,
+    this.steps, {
+    this.note,
+    this.custom = false,
+  });
   final String id;
 
   /// English name (a translation key for built-ins; free text for custom).
@@ -54,73 +64,115 @@ class TasbeehPreset {
   int get total => steps.fold(0, (a, s) => a + s.target);
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'name': name,
-        'steps': [for (final s in steps) s.toJson()],
-      };
+    'id': id,
+    'name': name,
+    'steps': [for (final s in steps) s.toJson()],
+  };
 
-  factory TasbeehPreset.fromJson(Map<String, dynamic> j) => TasbeehPreset(
-        j['id'] as String,
-        j['name'] as String,
-        [
-          for (final s in (j['steps'] as List))
-            Dhikr.fromJson(s as Map<String, dynamic>)
-        ],
-        custom: true,
-      );
+  factory TasbeehPreset.fromJson(Map<String, dynamic> j) =>
+      TasbeehPreset(j['id'] as String, j['name'] as String, [
+        for (final s in (j['steps'] as List))
+          Dhikr.fromJson(s as Map<String, dynamic>),
+      ], custom: true);
 }
 
 /// Built-in dhikr commonly recited by Shia Muslims.
 class TasbeehPresets {
   TasbeehPresets._();
 
-  static const fatima = TasbeehPreset('fatima', 'Tasbih of Fatima al-Zahra (a)', [
-    Dhikr('اللّٰهُ أَكْبَرُ', 'Allahu Akbar', 'Allah is the Greatest',
-        'اللہ سب سے بڑا ہے', 34),
-    Dhikr('الْحَمْدُ لِلّٰهِ', 'Alhamdu lillah', 'All praise is for Allah',
-        'تمام تعریفیں اللہ کے لیے ہیں', 33),
-    Dhikr('سُبْحَانَ اللّٰهِ', 'Subhan Allah', 'Glory be to Allah',
-        'اللہ پاک ہے', 33),
-  ], note: 'After every obligatory prayer and before sleeping');
+  static const fatima = TasbeehPreset(
+    'fatima',
+    'Tasbih of Fatima al-Zahra (a)',
+    [
+      Dhikr(
+        'اللّٰهُ أَكْبَرُ',
+        'Allahu Akbar',
+        'Allah is the Greatest',
+        'اللہ سب سے بڑا ہے',
+        34,
+      ),
+      Dhikr(
+        'الْحَمْدُ لِلّٰهِ',
+        'Alhamdu lillah',
+        'All praise is for Allah',
+        'تمام تعریفیں اللہ کے لیے ہیں',
+        33,
+      ),
+      Dhikr(
+        'سُبْحَانَ اللّٰهِ',
+        'Subhan Allah',
+        'Glory be to Allah',
+        'اللہ پاک ہے',
+        33,
+      ),
+    ],
+    note: 'After every obligatory prayer and before sleeping',
+  );
 
   static const builtIn = <TasbeehPreset>[
     fatima,
     TasbeehPreset('salawat', 'Salawat', [
-      Dhikr('اللّٰهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَآلِ مُحَمَّدٍ',
-          'Allahumma salli \'ala Muhammadin wa ali Muhammad',
-          'O Allah, bless Muhammad and the family of Muhammad',
-          'اے اللہ! محمد اور آلِ محمد پر رحمت نازل فرما', 100),
+      Dhikr(
+        'اللّٰهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَآلِ مُحَمَّدٍ',
+        'Allahumma salli \'ala Muhammadin wa ali Muhammad',
+        'O Allah, bless Muhammad and the family of Muhammad',
+        'اے اللہ! محمد اور آلِ محمد پر رحمت نازل فرما',
+        100,
+      ),
     ]),
     TasbeehPreset('istighfar', 'Istighfar', [
-      Dhikr('أَسْتَغْفِرُ اللّٰهَ رَبِّي وَأَتُوبُ إِلَيْهِ',
-          'Astaghfirullaha rabbi wa atubu ilayh',
-          'I seek forgiveness from Allah, my Lord, and turn to Him',
-          'میں اپنے رب اللہ سے مغفرت چاہتا ہوں اور اسی کی طرف رجوع کرتا ہوں',
-          70),
+      Dhikr(
+        'أَسْتَغْفِرُ اللّٰهَ رَبِّي وَأَتُوبُ إِلَيْهِ',
+        'Astaghfirullaha rabbi wa atubu ilayh',
+        'I seek forgiveness from Allah, my Lord, and turn to Him',
+        'میں اپنے رب اللہ سے مغفرت چاہتا ہوں اور اسی کی طرف رجوع کرتا ہوں',
+        70,
+      ),
     ], note: '70 times, e.g. after Asr'),
     TasbeehPreset('tahlil', 'Tahlil', [
-      Dhikr('لَا إِلٰهَ إِلَّا اللّٰهُ', 'La ilaha illallah',
-          'There is no god but Allah', 'اللہ کے سوا کوئی معبود نہیں', 100),
+      Dhikr(
+        'لَا إِلٰهَ إِلَّا اللّٰهُ',
+        'La ilaha illallah',
+        'There is no god but Allah',
+        'اللہ کے سوا کوئی معبود نہیں',
+        100,
+      ),
     ]),
     TasbeehPreset('hawqala', 'Hawqala', [
-      Dhikr('لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ',
-          'La hawla wa la quwwata illa billah',
-          'There is no power and no strength except with Allah',
-          'اللہ کے سوا نہ کوئی طاقت ہے نہ قوت', 100),
+      Dhikr(
+        'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ',
+        'La hawla wa la quwwata illa billah',
+        'There is no power and no strength except with Allah',
+        'اللہ کے سوا نہ کوئی طاقت ہے نہ قوت',
+        100,
+      ),
     ]),
     TasbeehPreset('tasbih', 'Subhan Allah wa bihamdihi', [
-      Dhikr('سُبْحَانَ اللّٰهِ وَبِحَمْدِهِ', 'Subhan Allahi wa bihamdihi',
-          'Glory be to Allah and praise be to Him',
-          'اللہ پاک ہے اور اسی کی حمد ہے', 100),
+      Dhikr(
+        'سُبْحَانَ اللّٰهِ وَبِحَمْدِهِ',
+        'Subhan Allahi wa bihamdihi',
+        'Glory be to Allah and praise be to Him',
+        'اللہ پاک ہے اور اسی کی حمد ہے',
+        100,
+      ),
     ]),
     TasbeehPreset('afw', 'Al-\'Afw (Salat al-Layl)', [
-      Dhikr('الْعَفْوَ', 'Al-\'Afw', '(I ask) pardon', 'معافی (چاہتا ہوں)', 300),
+      Dhikr(
+        'الْعَفْوَ',
+        'Al-\'Afw',
+        '(I ask) pardon',
+        'معافی (چاہتا ہوں)',
+        300,
+      ),
     ], note: '300 times in the Witr of the night prayer'),
     TasbeehPreset('faraj', 'Dua for the Faraj', [
-      Dhikr('اللّٰهُمَّ عَجِّلْ لِوَلِيِّكَ الْفَرَجَ',
-          'Allahumma \'ajjil li-waliyyika al-faraj',
-          'O Allah, hasten the relief of Your guardian',
-          'اے اللہ! اپنے ولی کے ظہور میں جلدی فرما', 100),
+      Dhikr(
+        'اللّٰهُمَّ عَجِّلْ لِوَلِيِّكَ الْفَرَجَ',
+        'Allahumma \'ajjil li-waliyyika al-faraj',
+        'O Allah, hasten the relief of Your guardian',
+        'اے اللہ! اپنے ولی کے ظہور میں جلدی فرما',
+        100,
+      ),
     ]),
     TasbeehPreset('free', 'Free count', [Dhikr('', '', '', '', 0)]),
   ];
@@ -134,7 +186,7 @@ class TasbeehPresets {
 /// lost when the app is closed and never counted twice.
 class TasbeehController extends GetxController {
   TasbeehController({SharedPreferences? prefs, this.hapticsEnabled = true})
-      : _prefsOverride = prefs;
+    : _prefsOverride = prefs;
 
   final SharedPreferences? _prefsOverride;
   late final SharedPreferences _prefs;
@@ -184,7 +236,7 @@ class TasbeehController extends GetxController {
       if (raw != null) {
         custom.assignAll([
           for (final e in jsonDecode(raw) as List)
-            TasbeehPreset.fromJson(e as Map<String, dynamic>)
+            TasbeehPreset.fromJson(e as Map<String, dynamic>),
         ]);
       }
     } catch (_) {}
@@ -204,8 +256,9 @@ class TasbeehController extends GetxController {
     try {
       final raw = _prefs.getString(key);
       if (raw == null) return {};
-      return (jsonDecode(raw) as Map)
-          .map((k, v) => MapEntry(k as String, (v as num).toInt()));
+      return (jsonDecode(raw) as Map).map(
+        (k, v) => MapEntry(k as String, (v as num).toInt()),
+      );
     } catch (_) {
       return {};
     }
@@ -213,9 +266,10 @@ class TasbeehController extends GetxController {
 
   List<TasbeehPreset> get presets => [...TasbeehPresets.builtIn, ...custom];
 
-  TasbeehPreset get preset =>
-      presets.firstWhere((p) => p.id == presetId.value,
-          orElse: () => TasbeehPresets.fatima);
+  TasbeehPreset get preset => presets.firstWhere(
+    (p) => p.id == presetId.value,
+    orElse: () => TasbeehPresets.fatima,
+  );
 
   Dhikr get dhikr {
     final p = preset;
@@ -349,7 +403,11 @@ class TasbeehController extends GetxController {
     _prefs.setBool(_hapticsKey, v);
   }
 
-  Future<TasbeehPreset> addCustom(String name, String arabic, int target) async {
+  Future<TasbeehPreset> addCustom(
+    String name,
+    String arabic,
+    int target,
+  ) async {
     final p = TasbeehPreset(
       'custom_${DateTime.now().millisecondsSinceEpoch}',
       name.trim().isEmpty ? 'My tasbeeh' : name.trim(),
@@ -358,7 +416,9 @@ class TasbeehController extends GetxController {
     );
     custom.add(p);
     await _prefs.setString(
-        _customKey, jsonEncode([for (final c in custom) c.toJson()]));
+      _customKey,
+      jsonEncode([for (final c in custom) c.toJson()]),
+    );
     select(p.id);
     return p;
   }
@@ -366,7 +426,9 @@ class TasbeehController extends GetxController {
   Future<void> deleteCustom(String id) async {
     custom.removeWhere((c) => c.id == id);
     await _prefs.setString(
-        _customKey, jsonEncode([for (final c in custom) c.toJson()]));
+      _customKey,
+      jsonEncode([for (final c in custom) c.toJson()]),
+    );
     if (presetId.value == id) select('fatima');
   }
 

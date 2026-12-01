@@ -36,8 +36,8 @@ class TasbeehPage extends StatelessWidget {
           IconButton(
             tooltip: 'Focus mode'.tr,
             icon: const Icon(Icons.fullscreen_rounded),
-            onPressed: () => Get.to(() => const TasbeehFocusPage(),
-                fullscreenDialog: true),
+            onPressed: () =>
+                Get.to(() => const TasbeehFocusPage(), fullscreenDialog: true),
           ),
           PopupMenuButton<String>(
             onSelected: (v) {
@@ -52,12 +52,16 @@ class TasbeehPage extends StatelessWidget {
             },
             itemBuilder: (_) => [
               PopupMenuItem(
-                  value: 'custom', child: Text('Create custom tasbeeh'.tr)),
+                value: 'custom',
+                child: Text('Create custom tasbeeh'.tr),
+              ),
               PopupMenuItem(
                 value: 'haptics',
-                child: Text(c.haptics.value
-                    ? 'Turn vibration off'.tr
-                    : 'Turn vibration on'.tr),
+                child: Text(
+                  c.haptics.value
+                      ? 'Turn vibration off'.tr
+                      : 'Turn vibration on'.tr,
+                ),
               ),
               PopupMenuItem(value: 'reset', child: Text('Reset'.tr)),
             ],
@@ -102,50 +106,68 @@ class TasbeehPage extends StatelessWidget {
                 child: Column(
                   children: [
                     if (d.arabic.isNotEmpty)
-                      Text(d.arabic,
-                          textAlign: TextAlign.center,
-                          textDirection: TextDirection.rtl,
-                          style: const TextStyle(
-                              fontFamily: AppFonts.arabic,
-                              fontSize: 30,
-                              height: 1.6,
-                              color: Colors.white))
+                      Text(
+                        d.arabic,
+                        textAlign: TextAlign.center,
+                        textDirection: TextDirection.rtl,
+                        style: const TextStyle(
+                          fontFamily: AppFonts.arabic,
+                          fontSize: 30,
+                          height: 1.6,
+                          color: Colors.white,
+                        ),
+                      )
                     else
-                      Text(p.custom ? p.name : 'Free count'.tr,
-                          style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 22,
-                              fontWeight: FontWeight.w700)),
+                      Text(
+                        p.custom ? p.name : 'Free count'.tr,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 22,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
                     if (d.transliteration.isNotEmpty &&
                         d.transliteration != p.name)
-                      Text(d.transliteration,
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(
-                              color: AppColors.accent,
-                              fontWeight: FontWeight.w600)),
+                      Text(
+                        d.transliteration,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          color: AppColors.accent,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
                     if (d.urdu.isNotEmpty)
                       Padding(
                         padding: const EdgeInsets.only(top: 6),
-                        child: Text(d.urdu,
-                            textAlign: TextAlign.center,
-                            textDirection: TextDirection.rtl,
-                            style: const TextStyle(
-                                fontFamily: AppFonts.urdu,
-                                fontSize: 16,
-                                height: 1.7,
-                                color: Colors.white)),
+                        child: Text(
+                          d.urdu,
+                          textAlign: TextAlign.center,
+                          textDirection: TextDirection.rtl,
+                          style: const TextStyle(
+                            fontFamily: AppFonts.urdu,
+                            fontSize: 16,
+                            height: 1.7,
+                            color: Colors.white,
+                          ),
+                        ),
                       ),
                     if (!urdu && d.english.isNotEmpty)
-                      Text(d.english,
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(color: Colors.white70)),
+                      Text(
+                        d.english,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(color: Colors.white70),
+                      ),
                     if (p.note != null)
                       Padding(
                         padding: const EdgeInsets.only(top: 8),
-                        child: Text(p.note!.tr,
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(
-                                color: Colors.white60, fontSize: 12)),
+                        child: Text(
+                          p.note!.tr,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            color: Colors.white60,
+                            fontSize: 12,
+                          ),
+                        ),
                       ),
                   ],
                 ),
@@ -197,18 +219,18 @@ class TasbeehPage extends StatelessWidget {
                 children: [
                   _Stat(label: 'Today'.tr, value: '${c.todayCount}'),
                   const SizedBox(width: 10),
-                  _Stat(
-                      label: 'Rounds today'.tr, value: '${c.todayRounds}'),
+                  _Stat(label: 'Rounds today'.tr, value: '${c.todayRounds}'),
                   const SizedBox(width: 10),
-                  _Stat(
-                      label: 'Lifetime count'.tr, value: '${c.total.value}'),
+                  _Stat(label: 'Lifetime count'.tr, value: '${c.total.value}'),
                 ],
               ),
             ),
             const SizedBox(height: 8),
-            Text('Tip: long-press a custom tasbeeh to delete it.'.tr,
-                textAlign: TextAlign.center,
-                style: theme.textTheme.bodySmall),
+            Text(
+              'Tip: long-press a custom tasbeeh to delete it.'.tr,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodySmall,
+            ),
           ],
         );
       }),
@@ -217,85 +239,102 @@ class TasbeehPage extends StatelessWidget {
 
   static void _confirmReset(TasbeehController c) {
     if (c.count.value == 0 && c.step.value == 0) return;
-    Get.dialog(AlertDialog(
-      title: Text('Reset counter?'.tr),
-      content: Text('The counter goes back to zero. You can undo this.'.tr),
-      actions: [
-        TextButton(onPressed: Get.back, child: Text('Cancel'.tr)),
-        FilledButton(
-          onPressed: () {
-            c.reset();
-            Get.back();
-          },
-          child: Text('Reset'.tr),
-        ),
-      ],
-    ));
+    Get.dialog(
+      AlertDialog(
+        title: Text('Reset counter?'.tr),
+        content: Text('The counter goes back to zero. You can undo this.'.tr),
+        actions: [
+          TextButton(onPressed: Get.back, child: Text('Cancel'.tr)),
+          FilledButton(
+            onPressed: () {
+              c.reset();
+              Get.back();
+            },
+            child: Text('Reset'.tr),
+          ),
+        ],
+      ),
+    );
   }
 
   static void _confirmDelete(TasbeehController c, TasbeehPreset p) {
-    Get.dialog(AlertDialog(
-      title: Text('Delete "@name"?'.trParams({'name': p.name})),
-      actions: [
-        TextButton(onPressed: Get.back, child: Text('Cancel'.tr)),
-        FilledButton(
-          onPressed: () {
-            c.deleteCustom(p.id);
-            Get.back();
-          },
-          child: Text('Delete'.tr),
-        ),
-      ],
-    ));
+    Get.dialog(
+      AlertDialog(
+        title: Text('Delete "@name"?'.trParams({'name': p.name})),
+        actions: [
+          TextButton(onPressed: Get.back, child: Text('Cancel'.tr)),
+          FilledButton(
+            onPressed: () {
+              c.deleteCustom(p.id);
+              Get.back();
+            },
+            child: Text('Delete'.tr),
+          ),
+        ],
+      ),
+    );
   }
 
   static void _showCustomDialog(TasbeehController c) {
     final name = TextEditingController();
     final arabic = TextEditingController();
     final target = 100.obs;
-    Get.dialog(AlertDialog(
-      title: Text('Create custom tasbeeh'.tr),
-      content: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            TextField(
+    Get.dialog(
+      AlertDialog(
+        title: Text('Create custom tasbeeh'.tr),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextField(
                 controller: name,
-                decoration: InputDecoration(labelText: 'Name'.tr)),
-            const SizedBox(height: 8),
-            TextField(
+                decoration: InputDecoration(labelText: 'Name'.tr),
+              ),
+              const SizedBox(height: 8),
+              TextField(
                 controller: arabic,
                 textDirection: TextDirection.rtl,
                 decoration: InputDecoration(
-                    labelText: 'Arabic text (optional)'.tr)),
-            const SizedBox(height: 12),
-            Text('Target'.tr),
-            Obx(() => Wrap(spacing: 6, children: [
-                  for (final t in TasbeehPresets.targets)
-                    ChoiceChip(
-                      label: Text(_targetLabel(t)),
-                      selected: target.value == t,
-                      onSelected: (_) => target.value = t,
-                    ),
-                ])),
-          ],
+                  labelText: 'Arabic text (optional)'.tr,
+                ),
+              ),
+              const SizedBox(height: 12),
+              Text('Target'.tr),
+              Obx(
+                () => Wrap(
+                  spacing: 6,
+                  children: [
+                    for (final t in TasbeehPresets.targets)
+                      ChoiceChip(
+                        label: Text(_targetLabel(t)),
+                        selected: target.value == t,
+                        onSelected: (_) => target.value = t,
+                      ),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
+        actions: [
+          TextButton(onPressed: Get.back, child: Text('Cancel'.tr)),
+          FilledButton(
+            onPressed: () {
+              if (name.text.trim().isEmpty && arabic.text.trim().isEmpty) {
+                return;
+              }
+              c.addCustom(
+                name.text.trim().isEmpty ? arabic.text : name.text,
+                arabic.text,
+                target.value,
+              );
+              Get.back();
+            },
+            child: Text('Save'.tr),
+          ),
+        ],
       ),
-      actions: [
-        TextButton(onPressed: Get.back, child: Text('Cancel'.tr)),
-        FilledButton(
-          onPressed: () {
-            if (name.text.trim().isEmpty && arabic.text.trim().isEmpty) {
-              return;
-            }
-            c.addCustom(name.text.trim().isEmpty ? arabic.text : name.text,
-                arabic.text, target.value);
-            Get.back();
-          },
-          child: Text('Save'.tr),
-        ),
-      ],
-    ));
+    );
   }
 
   static void _showHistory(BuildContext context, TasbeehController c) {
@@ -318,13 +357,15 @@ class TasbeehPage extends StatelessWidget {
             children: [
               Text('Dhikr history'.tr, style: theme.textTheme.titleLarge),
               const SizedBox(height: 12),
-              Row(children: [
-                _Stat(label: 'Today'.tr, value: '${c.todayCount}'),
-                const SizedBox(width: 10),
-                _Stat(label: 'Last 7 days'.tr, value: '$week'),
-                const SizedBox(width: 10),
-                _Stat(label: 'Lifetime count'.tr, value: '${c.total.value}'),
-              ]),
+              Row(
+                children: [
+                  _Stat(label: 'Today'.tr, value: '${c.todayCount}'),
+                  const SizedBox(width: 10),
+                  _Stat(label: 'Last 7 days'.tr, value: '$week'),
+                  const SizedBox(width: 10),
+                  _Stat(label: 'Lifetime count'.tr, value: '${c.total.value}'),
+                ],
+              ),
               const SizedBox(height: 18),
               SizedBox(
                 height: 120,
@@ -337,13 +378,15 @@ class TasbeehPage extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.end,
                           children: [
                             if (v > 0)
-                              Text('$v',
-                                  style: theme.textTheme.labelSmall
-                                      ?.copyWith(fontSize: 9)),
+                              Text(
+                                '$v',
+                                style: theme.textTheme.labelSmall?.copyWith(
+                                  fontSize: 9,
+                                ),
+                              ),
                             Container(
                               height: 80 * v / maxV + 2,
-                              margin:
-                                  const EdgeInsets.symmetric(horizontal: 3),
+                              margin: const EdgeInsets.symmetric(horizontal: 3),
                               decoration: BoxDecoration(
                                 color: v > 0
                                     ? theme.colorScheme.primary
@@ -352,9 +395,12 @@ class TasbeehPage extends StatelessWidget {
                               ),
                             ),
                             const SizedBox(height: 4),
-                            Text('${d.day}',
-                                style: theme.textTheme.labelSmall
-                                    ?.copyWith(fontSize: 10)),
+                            Text(
+                              '${d.day}',
+                              style: theme.textTheme.labelSmall?.copyWith(
+                                fontSize: 10,
+                              ),
+                            ),
                           ],
                         ),
                       ),
@@ -393,24 +439,29 @@ class _Steps extends StatelessWidget {
                       : Colors.transparent,
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(
-                      color: i < c.step.value || c.completed.value
-                          ? AppColors.accent
-                          : theme.dividerColor),
+                    color: i < c.step.value || c.completed.value
+                        ? AppColors.accent
+                        : theme.dividerColor,
+                  ),
                 ),
                 child: Column(
                   children: [
-                    Text(p.steps[i].arabic,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        textDirection: TextDirection.rtl,
-                        style: const TextStyle(
-                            fontFamily: AppFonts.arabic, fontSize: 15)),
+                    Text(
+                      p.steps[i].arabic,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      textDirection: TextDirection.rtl,
+                      style: const TextStyle(
+                        fontFamily: AppFonts.arabic,
+                        fontSize: 15,
+                      ),
+                    ),
                     Text(
                       i < c.step.value || c.completed.value
                           ? '✓ ${p.steps[i].target}'
                           : i == c.step.value
-                              ? '${c.count.value}/${p.steps[i].target}'
-                              : '${p.steps[i].target}',
+                          ? '${c.count.value}/${p.steps[i].target}'
+                          : '${p.steps[i].target}',
                       style: theme.textTheme.labelMedium,
                     ),
                   ],
@@ -441,14 +492,19 @@ class _Stat extends StatelessWidget {
         ),
         child: Column(
           children: [
-            Text(value,
-                style: theme.textTheme.titleLarge
-                    ?.copyWith(fontWeight: FontWeight.w800)),
-            Text(label,
-                textAlign: TextAlign.center,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: theme.textTheme.labelSmall),
+            Text(
+              value,
+              style: theme.textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+            Text(
+              label,
+              textAlign: TextAlign.center,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: theme.textTheme.labelSmall,
+            ),
           ],
         ),
       ),
@@ -469,7 +525,9 @@ class TasbeehCounter extends StatefulWidget {
 class _TasbeehCounterState extends State<TasbeehCounter>
     with SingleTickerProviderStateMixin {
   late final AnimationController _press = AnimationController(
-      vsync: this, duration: const Duration(milliseconds: 90));
+    vsync: this,
+    duration: const Duration(milliseconds: 90),
+  );
 
   @override
   void dispose() {
@@ -495,8 +553,8 @@ class _TasbeehCounterState extends State<TasbeehCounter>
       final progress = done
           ? 1.0
           : t > 0
-              ? c.count.value / t
-              : (c.count.value % 100) / 100;
+          ? c.count.value / t
+          : (c.count.value % 100) / 100;
       return Semantics(
         button: true,
         label: 'Tap to count'.tr,
@@ -525,8 +583,7 @@ class _TasbeehCounterState extends State<TasbeehCounter>
                         progress: v,
                         track: widget.dark
                             ? Colors.white12
-                            : theme.colorScheme.primary
-                                .withValues(alpha: 0.10),
+                            : theme.colorScheme.primary.withValues(alpha: 0.10),
                         color: done ? AppColors.accent : AppColors.accent,
                         stroke: s * 0.055,
                         segments: t > 0 && t <= 100 ? t : 0,
@@ -541,9 +598,10 @@ class _TasbeehCounterState extends State<TasbeehCounter>
                       gradient: AppColors.headerGradient,
                       boxShadow: [
                         BoxShadow(
-                            color: AppColors.primary.withValues(alpha: 0.35),
-                            blurRadius: 26,
-                            offset: const Offset(0, 10)),
+                          color: AppColors.primary.withValues(alpha: 0.35),
+                          blurRadius: 26,
+                          offset: const Offset(0, 10),
+                        ),
                       ],
                     ),
                     child: Column(
@@ -553,29 +611,35 @@ class _TasbeehCounterState extends State<TasbeehCounter>
                           duration: const Duration(milliseconds: 140),
                           transitionBuilder: (w, a) =>
                               ScaleTransition(scale: a, child: w),
-                          child: Text('${c.count.value}',
-                              key: ValueKey(
-                                  '${c.step.value}-${c.count.value}'),
-                              style: TextStyle(
-                                  color: Colors.white,
-                                  fontSize: s * 0.24,
-                                  fontWeight: FontWeight.w800,
-                                  fontFeatures: const [
-                                    FontFeature.tabularFigures()
-                                  ])),
+                          child: Text(
+                            '${c.count.value}',
+                            key: ValueKey('${c.step.value}-${c.count.value}'),
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: s * 0.24,
+                              fontWeight: FontWeight.w800,
+                              fontFeatures: const [
+                                FontFeature.tabularFigures(),
+                              ],
+                            ),
+                          ),
                         ),
                         Text(
-                            t > 0
-                                ? 'of @n'.trParams({'n': '$t'})
-                                : 'Tap to count'.tr,
-                            style: const TextStyle(color: Colors.white70)),
+                          t > 0
+                              ? 'of @n'.trParams({'n': '$t'})
+                              : 'Tap to count'.tr,
+                          style: const TextStyle(color: Colors.white70),
+                        ),
                         if (done)
                           Padding(
                             padding: const EdgeInsets.only(top: 4),
-                            child: Text('Completed ✓'.tr,
-                                style: const TextStyle(
-                                    color: AppColors.accent,
-                                    fontWeight: FontWeight.w800)),
+                            child: Text(
+                              'Completed ✓'.tr,
+                              style: const TextStyle(
+                                color: AppColors.accent,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
                           ),
                       ],
                     ),
@@ -632,22 +696,29 @@ class _TasbeehFocusPageState extends State<TasbeehFocusPage> {
                       if (d.arabic.isNotEmpty)
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 24),
-                          child: Text(d.arabic,
-                              textAlign: TextAlign.center,
-                              textDirection: TextDirection.rtl,
-                              style: const TextStyle(
-                                  fontFamily: AppFonts.arabic,
-                                  fontSize: 28,
-                                  color: Colors.white70)),
+                          child: Text(
+                            d.arabic,
+                            textAlign: TextAlign.center,
+                            textDirection: TextDirection.rtl,
+                            style: const TextStyle(
+                              fontFamily: AppFonts.arabic,
+                              fontSize: 28,
+                              color: Colors.white70,
+                            ),
+                          ),
                         ),
                       const SizedBox(height: 24),
                       IgnorePointer(
                         child: TasbeehCounter(
-                            size: size.shortestSide * 0.72, dark: true),
+                          size: size.shortestSide * 0.72,
+                          dark: true,
+                        ),
                       ),
                       const SizedBox(height: 24),
-                      Text('Tap anywhere to count'.tr,
-                          style: const TextStyle(color: Colors.white38)),
+                      Text(
+                        'Tap anywhere to count'.tr,
+                        style: const TextStyle(color: Colors.white38),
+                      ),
                     ],
                   );
                 }),
@@ -665,12 +736,14 @@ class _TasbeehFocusPageState extends State<TasbeehFocusPage> {
               PositionedDirectional(
                 top: 4,
                 end: 4,
-                child: Obx(() => IconButton(
-                      tooltip: 'Undo'.tr,
-                      color: Colors.white54,
-                      icon: const Icon(Icons.undo_rounded),
-                      onPressed: c.canUndo.value ? c.undo : null,
-                    )),
+                child: Obx(
+                  () => IconButton(
+                    tooltip: 'Undo'.tr,
+                    color: Colors.white54,
+                    icon: const Icon(Icons.undo_rounded),
+                    onPressed: c.canUndo.value ? c.undo : null,
+                  ),
+                ),
               ),
             ],
           ),

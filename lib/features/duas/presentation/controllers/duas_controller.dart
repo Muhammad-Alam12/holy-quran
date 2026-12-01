@@ -31,7 +31,7 @@ class DuasController extends GetxController {
       all.assignAll(await repo.loadIndex());
       error.value = null;
     } catch (e) {
-      error.value = 'Could not load the dua library.';
+      error.value = 'Could not load the dua library.'.tr;
     } finally {
       isLoading.value = false;
     }
@@ -56,9 +56,8 @@ class DuasController extends GetxController {
       all.where((d) => favourites.contains(d.id)).toList();
 
   List<DuaInfo> get recentItems => [
-        for (final id in recent)
-          ...all.where((d) => d.id == id),
-      ];
+    for (final id in recent) ...all.where((d) => d.id == id),
+  ];
 
   DuaInfo? byId(int id) => all.firstWhereOrNull((d) => d.id == id);
 
@@ -70,10 +69,12 @@ class DuasController extends GetxController {
       final key = ArabicUtils.searchKey(s);
       // Arabic script: opening line, Arabic title or Urdu title.
       return all
-          .where((d) =>
-              ArabicUtils.searchKey(d.opening).contains(key) ||
-              ArabicUtils.searchKey(d.nameArabic ?? '').contains(key) ||
-              (d.nameUrdu ?? '').contains(s))
+          .where(
+            (d) =>
+                ArabicUtils.searchKey(d.opening).contains(key) ||
+                ArabicUtils.searchKey(d.nameArabic ?? '').contains(key) ||
+                (d.nameUrdu ?? '').contains(s),
+          )
           .toList();
     }
     final words = s.split(RegExp(r'\s+'));

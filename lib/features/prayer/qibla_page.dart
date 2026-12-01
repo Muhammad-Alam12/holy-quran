@@ -46,8 +46,10 @@ class _QiblaPageState extends State<QiblaPage> {
     final loc = Get.find<LocationService>();
     if (!loc.hasLocation) return;
     try {
-      final d = await _geomag.invokeMethod<double>(
-          'declination', {'lat': loc.lat.value, 'lng': loc.lng.value});
+      final d = await _geomag.invokeMethod<double>('declination', {
+        'lat': loc.lat.value,
+        'lng': loc.lng.value,
+      });
       if (d != null && mounted) {
         setState(() {
           _declination = d;
@@ -173,33 +175,43 @@ class _QiblaPageState extends State<QiblaPage> {
             Row(
               children: [
                 _Metric(
-                    label: 'Qibla'.tr,
-                    value: '${q.toStringAsFixed(1)}°',
-                    sub: 'from true north'.tr),
+                  label: 'Qibla'.tr,
+                  value: '${q.toStringAsFixed(1)}°',
+                  sub: 'from true north'.tr,
+                ),
                 const SizedBox(width: 10),
                 _Metric(
-                    label: 'Heading'.tr,
-                    value: h == null ? '—' : '${h.toStringAsFixed(0)}°',
-                    sub: _declinationKnown
-                        ? 'true north'.tr
-                        : 'magnetic north'.tr),
+                  label: 'Heading'.tr,
+                  value: h == null ? '—' : '${h.toStringAsFixed(0)}°',
+                  sub: _declinationKnown
+                      ? 'true north'.tr
+                      : 'magnetic north'.tr,
+                ),
                 const SizedBox(width: 10),
                 _Metric(
-                    label: 'Distance'.tr,
-                    value: '${dist.toStringAsFixed(0)} km',
-                    sub: 'to the Kaaba'.tr),
+                  label: 'Distance'.tr,
+                  value: '${dist.toStringAsFixed(0)} km',
+                  sub: 'to the Kaaba'.tr,
+                ),
               ],
             ),
             const SizedBox(height: 6),
-            Text(loc.label.value,
-                textAlign: TextAlign.center, style: theme.textTheme.bodySmall),
+            Text(
+              loc.label.value,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodySmall,
+            ),
             const SizedBox(height: 18),
             Center(
               child: SizedBox(
                 width: 300,
                 height: 300,
                 child: _Compass(
-                    heading: h ?? 0, qibla: q, aligned: aligned, live: h != null),
+                  heading: h ?? 0,
+                  qibla: q,
+                  aligned: aligned,
+                  live: h != null,
+                ),
               ),
             ),
             const SizedBox(height: 18),
@@ -212,23 +224,27 @@ class _QiblaPageState extends State<QiblaPage> {
                     : theme.cardTheme.color,
                 borderRadius: BorderRadius.circular(18),
                 border: Border.all(
-                    color: aligned ? Colors.green : theme.dividerColor),
+                  color: aligned ? Colors.green : theme.dividerColor,
+                ),
               ),
               child: Text(
                 _noSensor
                     ? 'No compass sensor found on this phone.'.tr
                     : h == null
-                        ? 'Waiting for compass…'.tr
-                        : aligned
-                            ? 'You are facing the Qibla.'.tr
-                            : off > 0
-                                ? 'Turn right @deg°'
-                                    .trParams({'deg': off.toStringAsFixed(0)})
-                                : 'Turn left @deg°'.trParams(
-                                    {'deg': (-off).toStringAsFixed(0)}),
+                    ? 'Waiting for compass…'.tr
+                    : aligned
+                    ? 'You are facing the Qibla.'.tr
+                    : off > 0
+                    ? 'Turn right @deg°'.trParams({
+                        'deg': off.toStringAsFixed(0),
+                      })
+                    : 'Turn left @deg°'.trParams({
+                        'deg': (-off).toStringAsFixed(0),
+                      }),
                 textAlign: TextAlign.center,
-                style: theme.textTheme.titleMedium
-                    ?.copyWith(fontWeight: FontWeight.w700),
+                style: theme.textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
               ),
             ),
             if (_lowAccuracy && !_noSensor) ...[
@@ -237,9 +253,8 @@ class _QiblaPageState extends State<QiblaPage> {
                 icon: Icons.screen_rotation_alt_rounded,
                 color: AppColors.accent,
                 title: 'Compass needs calibration'.tr,
-                body:
-                    'Move the phone in a figure-8 a few times, away from metal, magnets and other electronics.'
-                        .tr,
+                body: 'Move the phone in a figure-8 a few times, away from metal, magnets and other electronics.'
+                    .tr,
               ),
             ],
             const SizedBox(height: 12),
@@ -258,32 +273,35 @@ class _QiblaPageState extends State<QiblaPage> {
   }
 
   Widget _noLocation(BuildContext context, LocationService loc) => Center(
-        child: Padding(
-          padding: const EdgeInsets.all(32),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(Icons.explore_off_outlined, size: 56),
-              const SizedBox(height: 12),
-              Text('Set your location to find the Qibla.'.tr,
-                  textAlign: TextAlign.center),
-              const SizedBox(height: 16),
-              FilledButton.icon(
-                icon: const Icon(Icons.my_location_rounded),
-                label: Text('Use my current location'.tr),
-                onPressed: () async {
-                  showLocateResult(await loc.detect());
-                  _loadDeclination();
-                },
-              ),
-              const SizedBox(height: 8),
-              OutlinedButton(
-                  onPressed: showLocationDialog,
-                  child: Text('Choose city'.tr)),
-            ],
+    child: Padding(
+      padding: const EdgeInsets.all(32),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Icon(Icons.explore_off_outlined, size: 56),
+          const SizedBox(height: 12),
+          Text(
+            'Set your location to find the Qibla.'.tr,
+            textAlign: TextAlign.center,
           ),
-        ),
-      );
+          const SizedBox(height: 16),
+          FilledButton.icon(
+            icon: const Icon(Icons.my_location_rounded),
+            label: Text('Use my current location'.tr),
+            onPressed: () async {
+              showLocateResult(await loc.detect());
+              _loadDeclination();
+            },
+          ),
+          const SizedBox(height: 8),
+          OutlinedButton(
+            onPressed: showLocationDialog,
+            child: Text('Choose city'.tr),
+          ),
+        ],
+      ),
+    ),
+  );
 }
 
 class _Metric extends StatelessWidget {
@@ -303,27 +321,35 @@ class _Metric extends StatelessWidget {
           borderRadius: BorderRadius.circular(16),
           border: Border.all(color: theme.dividerColor),
         ),
-        child: Column(children: [
-          Text(label, style: theme.textTheme.labelSmall),
-          Text(value,
-              style: theme.textTheme.titleLarge
-                  ?.copyWith(fontWeight: FontWeight.w800)),
-          Text(sub,
+        child: Column(
+          children: [
+            Text(label, style: theme.textTheme.labelSmall),
+            Text(
+              value,
+              style: theme.textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+            Text(
+              sub,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: theme.textTheme.labelSmall?.copyWith(fontSize: 10)),
-        ]),
+              style: theme.textTheme.labelSmall?.copyWith(fontSize: 10),
+            ),
+          ],
+        ),
       ),
     );
   }
 }
 
 class _InfoCard extends StatelessWidget {
-  const _InfoCard(
-      {required this.icon,
-      required this.color,
-      required this.title,
-      required this.body});
+  const _InfoCard({
+    required this.icon,
+    required this.color,
+    required this.title,
+    required this.body,
+  });
   final IconData icon;
   final Color color;
   final String title;
@@ -346,8 +372,10 @@ class _InfoCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title,
-                    style: const TextStyle(fontWeight: FontWeight.w700)),
+                Text(
+                  title,
+                  style: const TextStyle(fontWeight: FontWeight.w700),
+                ),
                 const SizedBox(height: 2),
                 Text(body),
               ],
@@ -361,11 +389,12 @@ class _InfoCard extends StatelessWidget {
 
 /// Fallback without a compass: where the Qibla is relative to the sun.
 class _SunGuide extends StatelessWidget {
-  const _SunGuide(
-      {required this.lat,
-      required this.lng,
-      required this.qibla,
-      required this.emphasise});
+  const _SunGuide({
+    required this.lat,
+    required this.lng,
+    required this.qibla,
+    required this.emphasise,
+  });
   final double lat;
   final double lng;
   final double qibla;
@@ -384,11 +413,14 @@ class _SunGuide extends StatelessWidget {
       d = d.abs();
       body = d < 5
           ? 'Face the sun: the Qibla is in the direction of the sun right now.'
-              .tr
-          : (side == 'right'
-                  ? 'Face the sun, then turn @deg° to the right.'
-                  : 'Face the sun, then turn @deg° to the left.')
-              .trParams({'deg': d.toStringAsFixed(0)});
+                .tr
+          : side == 'right'
+          ? 'Face the sun, then turn @deg° to the right.'.trParams({
+              'deg': d.toStringAsFixed(0),
+            })
+          : 'Face the sun, then turn @deg° to the left.'.trParams({
+              'deg': d.toStringAsFixed(0),
+            });
     }
     return _InfoCard(
       icon: Icons.wb_sunny_rounded,
@@ -400,11 +432,12 @@ class _SunGuide extends StatelessWidget {
 }
 
 class _Compass extends StatelessWidget {
-  const _Compass(
-      {required this.heading,
-      required this.qibla,
-      required this.aligned,
-      required this.live});
+  const _Compass({
+    required this.heading,
+    required this.qibla,
+    required this.aligned,
+    required this.live,
+  });
   final double heading;
   final double qibla;
   final bool aligned;
@@ -423,8 +456,9 @@ class _Compass extends StatelessWidget {
             shape: BoxShape.circle,
             boxShadow: [
               BoxShadow(
-                color: (aligned ? Colors.green : AppColors.primary)
-                    .withValues(alpha: aligned ? 0.45 : 0.18),
+                color: (aligned ? Colors.green : AppColors.primary).withValues(
+                  alpha: aligned ? 0.45 : 0.18,
+                ),
                 blurRadius: aligned ? 40 : 24,
                 spreadRadius: aligned ? 4 : 0,
               ),
@@ -451,9 +485,11 @@ class _Compass extends StatelessWidget {
         // Fixed pointer at the top (the direction the phone faces).
         Positioned(
           top: 2,
-          child: Icon(Icons.arrow_drop_down_rounded,
-              size: 40,
-              color: aligned ? Colors.green : theme.colorScheme.onSurface),
+          child: Icon(
+            Icons.arrow_drop_down_rounded,
+            size: 40,
+            color: aligned ? Colors.green : theme.colorScheme.onSurface,
+          ),
         ),
         // Centre medallion.
         Container(
@@ -463,13 +499,15 @@ class _Compass extends StatelessWidget {
             shape: BoxShape.circle,
             gradient: aligned
                 ? const LinearGradient(
-                    colors: [Color(0xFF16A34A), Color(0xFF14532D)])
+                    colors: [Color(0xFF16A34A), Color(0xFF14532D)],
+                  )
                 : AppColors.headerGradient,
           ),
           alignment: Alignment.center,
-          child: Text(aligned ? '✓' : '🕋',
-              style: TextStyle(
-                  fontSize: aligned ? 40 : 38, color: Colors.white)),
+          child: Text(
+            aligned ? '✓' : '🕋',
+            style: TextStyle(fontSize: aligned ? 40 : 38, color: Colors.white),
+          ),
         ),
       ],
     );
@@ -491,11 +529,12 @@ class _AngleTween extends Tween<double> {
 }
 
 class _DialPainter extends CustomPainter {
-  _DialPainter(
-      {required this.qibla,
-      required this.ink,
-      required this.face,
-      required this.ring});
+  _DialPainter({
+    required this.qibla,
+    required this.ink,
+    required this.face,
+    required this.ring,
+  });
   final double qibla;
   final Color ink;
   final Color face;
@@ -507,12 +546,13 @@ class _DialPainter extends CustomPainter {
     final r = size.width / 2 - 6;
     canvas.drawCircle(c, r, Paint()..color = face);
     canvas.drawCircle(
-        c,
-        r,
-        Paint()
-          ..color = ring
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 3);
+      c,
+      r,
+      Paint()
+        ..color = ring
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 3,
+    );
     for (var d = 0; d < 360; d += 5) {
       final a = (d - 90) * math.pi / 180;
       final major = d % 30 == 0;
@@ -520,19 +560,24 @@ class _DialPainter extends CustomPainter {
       final p1 = c + Offset(math.cos(a), math.sin(a)) * (r - 4);
       final p2 = c + Offset(math.cos(a), math.sin(a)) * (r - 4 - len);
       canvas.drawLine(
-          p1,
-          p2,
-          Paint()
-            ..color = ink.withValues(alpha: major ? 0.7 : 0.3)
-            ..strokeWidth = major ? 2 : 1);
+        p1,
+        p2,
+        Paint()
+          ..color = ink.withValues(alpha: major ? 0.7 : 0.3)
+          ..strokeWidth = major ? 2 : 1,
+      );
     }
     void label(String t, double deg, Color color, double size) {
       final a = (deg - 90) * math.pi / 180;
       final tp = TextPainter(
         text: TextSpan(
-            text: t,
-            style: TextStyle(
-                color: color, fontSize: size, fontWeight: FontWeight.w800)),
+          text: t,
+          style: TextStyle(
+            color: color,
+            fontSize: size,
+            fontWeight: FontWeight.w800,
+          ),
+        ),
         textDirection: TextDirection.ltr,
       )..layout();
       final p = c + Offset(math.cos(a), math.sin(a)) * (r - 34);
@@ -555,12 +600,13 @@ class _DialPainter extends CustomPainter {
     final dir = Offset(math.cos(qa), math.sin(qa));
     final tip = c + dir * (r - 18);
     canvas.drawLine(
-        c,
-        tip,
-        Paint()
-          ..color = AppColors.accent
-          ..strokeWidth = 5
-          ..strokeCap = StrokeCap.round);
+      c,
+      tip,
+      Paint()
+        ..color = AppColors.accent
+        ..strokeWidth = 5
+        ..strokeCap = StrokeCap.round,
+    );
     canvas.drawCircle(tip, 13, Paint()..color = AppColors.accent);
     final tp = TextPainter(
       text: const TextSpan(text: '🕋', style: TextStyle(fontSize: 14)),

@@ -20,4 +20,5 @@ class StorageKeys {
   static const String tasbeehTotal = 'tasbeeh_total';
   static const String tasbeehDhikr = 'tasbeeh_dhikr';
   static const String language = 'app_language';
+  static const String showArabic = 'show_arabic';
 }

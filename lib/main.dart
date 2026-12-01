@@ -23,16 +23,24 @@ Future<void> main() async {
     DeviceOrientation.portraitDown,
   ]);
 
-  await Get.putAsync<SettingsService>(() => SettingsService().init(),
-      permanent: true);
-  await Get.putAsync<DatabaseService>(() => DatabaseService().init(),
-      permanent: true);
-  await Get.putAsync<CalendarService>(() => CalendarService().init(),
-      permanent: true);
+  await Get.putAsync<SettingsService>(
+    () => SettingsService().init(),
+    permanent: true,
+  );
+  await Get.putAsync<DatabaseService>(
+    () => DatabaseService().init(),
+    permanent: true,
+  );
+  await Get.putAsync<CalendarService>(
+    () => CalendarService().init(),
+    permanent: true,
+  );
   Get.put<LocationService>(LocationService().init(), permanent: true);
   Get.put<LibraryService>(LibraryService().init(), permanent: true);
-  await Get.putAsync<NotificationService>(() => NotificationService().init(),
-      permanent: true);
+  await Get.putAsync<NotificationService>(
+    () => NotificationService().init(),
+    permanent: true,
+  );
   Get.put<PrayerService>(PrayerService().init(), permanent: true);
 
   runApp(const ShiaCompanionApp());
@@ -40,8 +48,10 @@ Future<void> main() async {
   // Location, permissions and alarm scheduling run after the first frame
   // so the app opens immediately.
   WidgetsBinding.instance.addPostFrameCallback((_) {
-    Future<void>.delayed(const Duration(milliseconds: 600),
-        () => Get.find<PrayerService>().start());
+    Future<void>.delayed(
+      const Duration(milliseconds: 600),
+      () => Get.find<PrayerService>().start(),
+    );
   });
 }
 
