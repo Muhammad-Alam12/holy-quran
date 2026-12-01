@@ -24,7 +24,13 @@ class NahjPara {
     this.urdu,
     this.url, {
     this.urduIsAi = true,
+    this.englishBy,
+    this.urduBy,
   });
+
+  /// Translator names when the data gives them ('et' / 'ut').
+  final String? englishBy;
+  final String? urduBy;
   final String arabic;
   final String? english;
   final bool englishIsAi;
@@ -130,6 +136,8 @@ class LibraryService extends GetxService {
                 para['u'] as String?,
                 para['url'] as String?,
                 urduIsAi: para['us'] != 'h',
+                englishBy: para['et'] is String ? para['et'] as String : null,
+                urduBy: para['ut'] is String ? para['ut'] as String : null,
               ),
           ]),
       ];
@@ -205,7 +213,9 @@ class _TranslationBlock extends StatelessWidget {
     this.englishIsAi = false,
     this.urdu,
     this.urduIsAi = true,
+    this.urduBy,
   });
+  final String? urduBy;
   final String? english;
   final String? englishNote;
   final bool englishIsAi;
@@ -269,7 +279,9 @@ class _TranslationBlock extends StatelessWidget {
                       icon: Icons.smart_toy_outlined,
                     )
                   : InfoBadge(
-                      'Urdu: human translation'.tr,
+                      urduBy == null
+                          ? 'Urdu: human translation'.tr
+                          : '${'Urdu: human translation'.tr} · $urduBy',
                       color: AppColors.primary,
                       icon: Icons.verified_outlined,
                     ),
@@ -497,7 +509,9 @@ class NahjItemPage extends StatelessWidget {
           if (s.showUrduTr) p.urdu,
         ].whereType<String>().join('\n'),
       [
-        'Source: @src'.trParams({'src': item.paras.first.url ?? 'thaqalayn.net'}),
+        'Source: @src'.trParams({
+          'src': item.paras.first.url ?? 'thaqalayn.net',
+        }),
         if (s.showUrduTr && item.paras.any((p) => p.urdu != null && p.urduIsAi))
           'Urdu: machine translation, needs review'.tr,
       ].join('\n'),
@@ -552,9 +566,10 @@ class NahjItemPage extends StatelessWidget {
                     _TranslationBlock(
                       english: p.english,
                       englishIsAi: p.englishIsAi,
-                      englishNote: 'Tr. Sayed Ali Raza',
+                      englishNote: 'Tr. ${p.englishBy ?? 'Sayed Ali Raza'}',
                       urdu: p.urdu,
                       urduIsAi: p.urduIsAi,
+                      urduBy: p.urduBy,
                     ),
                   ],
                 ),
@@ -562,7 +577,9 @@ class NahjItemPage extends StatelessWidget {
             ),
           const SizedBox(height: 8),
           Text(
-            'Source: @src'.trParams({'src': item.paras.first.url ?? 'thaqalayn.net'}),
+            'Source: @src'.trParams({
+              'src': item.paras.first.url ?? 'thaqalayn.net',
+            }),
             style: theme.textTheme.bodySmall,
           ),
         ],
@@ -602,7 +619,8 @@ class KafiPage extends StatelessWidget {
                   subtitle: Text(
                     '@c chapters • @h hadith'.trParams({
                       'c': '${chapters.length}',
-                      'h': '${chapters.fold<int>(0, (a, c) => a + c.hadith.length)}',
+                      'h':
+                          '${chapters.fold<int>(0, (a, c) => a + c.hadith.length)}',
                     }),
                   ),
                   children: [
