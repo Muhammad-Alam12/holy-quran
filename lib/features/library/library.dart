@@ -16,12 +16,22 @@ import '../duas/presentation/widgets/dua_settings_sheet.dart';
 // ---------------------------------------------------------------- models --
 
 class NahjPara {
-  NahjPara(this.arabic, this.english, this.englishIsAi, this.urdu, this.url);
+  NahjPara(this.arabic, this.english, this.englishIsAi, this.urdu, this.url,
+      {this.englishTranslator, this.urduIsAi = true, this.urduTranslator});
   final String arabic;
   final String? english;
   final bool englishIsAi;
   final String? urdu;
   final String? url;
+
+  /// Translator of a human English paragraph (`et` in nahj.json).
+  final String? englishTranslator;
+
+  /// `us` in nahj.json: 'h' = published human translation, 'ai' = machine.
+  final bool urduIsAi;
+
+  /// Translator of a human Urdu paragraph (`ut` in nahj.json).
+  final String? urduTranslator;
 }
 
 class NahjItem {
@@ -105,6 +115,9 @@ class LibraryService extends GetxService {
                 para['es'] == 'ai',
                 para['u'] as String?,
                 para['url'] as String?,
+                englishTranslator: para['et'] as String?,
+                urduIsAi: para['us'] != 'h',
+                urduTranslator: para['ut'] as String?,
               ),
           ]),
       ];
@@ -285,7 +298,9 @@ class LibraryHomePage extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             'Texts are bundled and work offline. Nahj al-Balagha and Al-Kafi '
-            'come from ThaqalaynData (CC0, from thaqalayn.net). Machine '
+            'come from ThaqalaynData (CC0, from thaqalayn.net); Nahj al-Balagha '
+            'translations are matched from nahjulbalagha.app (Sayed Ali Reza; '
+            'Mufti Jafar Husain / Zeeshan Haider Jawadi). Machine '
             'translations are labelled.',
             style: theme.textTheme.bodySmall,
           ),
@@ -430,9 +445,11 @@ class NahjItemPage extends StatelessWidget {
                       english: p.english,
                       englishNote: p.englishIsAi
                           ? 'Machine translation, unreviewed'
-                          : 'Tr. Sayed Ali Raza',
+                          : 'Tr. ${p.englishTranslator ?? 'Sayed Ali Raza'}',
                       urdu: p.urdu,
-                      urduNote: 'مشینی ترجمہ — Machine translation, unreviewed',
+                      urduNote: p.urduIsAi
+                          ? 'مشینی ترجمہ — Machine translation, unreviewed'
+                          : 'ترجمہ: ${p.urduTranslator ?? ''}',
                     ),
                   ],
                 ),

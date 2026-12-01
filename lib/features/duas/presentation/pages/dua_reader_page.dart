@@ -151,11 +151,8 @@ class _AboutCard extends StatelessWidget {
           row(Icons.link_rounded, 'Reference', m.sourceUrl),
           if (m.note != null) row(Icons.info_outline, 'Note', m.note),
           row(Icons.dataset_outlined, 'Text', i.sourceLabel),
-          if (i.hasUrdu)
-            row(Icons.translate_rounded, 'Urdu',
-                'Taken from duas.pro as published; it reads as a '
-                'machine-assisted translation and has not been reviewed by '
-                'a scholar.'),
+          if (i.urduNote != null)
+            row(Icons.translate_rounded, 'Urdu', i.urduNote),
           if (m.isEmpty)
             row(Icons.help_outline, 'Status',
                 'Attribution and source book not yet verified for this text.'),
