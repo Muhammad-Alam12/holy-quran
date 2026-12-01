@@ -54,3 +54,10 @@ j['source']=('ThaqalaynData (CC0-1.0), from thaqalayn.net: Arabic text and part 
 json.dump(j,open(P,'w'),ensure_ascii=False,separators=(',',':'))
 print('before',dict(before)); print('after',dict(after))
 ut=collections.Counter(p.get('ut') for part in j['parts'] for it in part['items'] for p in it['p'] if p.get('us')=='h'); print(ut)
+# post-fix: label untouched paragraphs too
+for part in j['parts']:
+    for it in part['items']:
+        for p in it['p']:
+            if p.get('es')=='h' and not p.get('et'): p['et']='Sayed Ali Raza (via ThaqalaynData)'
+            if p.get('u') and p.get('us') not in ('h','ai'): p['us']='ai'
+json.dump(j,open(P,'w'),ensure_ascii=False,separators=(',',':'))
