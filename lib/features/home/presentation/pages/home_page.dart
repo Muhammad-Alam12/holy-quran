@@ -158,6 +158,7 @@ class HomeDashboard extends GetView<HomeController> {
               padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
               children: [
                 const DateHeader(),
+                const SetupCard(),
                 const SizedBox(height: 12),
                 PrayerDashboardCard(onOpen: () => onTab?.call(3)),
                 const SizedBox(height: 12),
@@ -343,6 +344,92 @@ class _Grid extends StatelessWidget {
         );
       },
     );
+  }
+}
+
+/// One-tap setup for automatic prayer times and azan alerts. Shown until
+/// the user has run it, or while location or notifications are missing.
+class SetupCard extends StatelessWidget {
+  const SetupCard({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final svc = prayerService();
+    final loc = Get.find<LocationService>();
+    final n = notificationService();
+    return Obx(() {
+      final missingLoc = !loc.hasLocation;
+      final missingNotif =
+          svc.alarmsEnabled.value &&
+          n != null &&
+          n.ready.value &&
+          !n.notificationsAllowed.value;
+      if (svc.setupDone.value && !missingLoc) return const SizedBox.shrink();
+      if (!missingLoc && !missingNotif) return const SizedBox.shrink();
+      return Padding(
+        padding: const EdgeInsets.only(top: 12),
+        child: Card(
+          color: AppColors.accent.withValues(alpha: 0.14),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    const Icon(Icons.mosque_rounded),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        'Automatic prayer times & azan'.tr,
+                        style: Theme.of(context).textTheme.titleMedium
+                            ?.copyWith(fontWeight: FontWeight.w800),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  'Allow location and notifications once: prayer times then follow where you are and the azan alert comes at every prayer.'
+                      .tr,
+                ),
+                const SizedBox(height: 10),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    Obx(
+                      () => FilledButton.icon(
+                        icon: loc.detecting.value
+                            ? const SizedBox(
+                                width: 16,
+                                height: 16,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  color: Colors.white,
+                                ),
+                              )
+                            : const Icon(Icons.check_rounded),
+                        label: Text('Set up now'.tr),
+                        onPressed: loc.detecting.value
+                            ? null
+                            : () async =>
+                                  showLocateResult(await svc.runSetup()),
+                      ),
+                    ),
+                    OutlinedButton.icon(
+                      icon: const Icon(Icons.location_city_rounded),
+                      label: Text('Choose city'.tr),
+                      onPressed: showLocationDialog,
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    });
   }
 }
 

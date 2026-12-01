@@ -233,7 +233,8 @@ class _NoLocation extends StatelessWidget {
                 label: Text('Use my current location'.tr),
                 onPressed: loc.detecting.value
                     ? null
-                    : () async => showLocateResult(await loc.detect()),
+                    : () async =>
+                          showLocateResult(await prayerService().runSetup()),
               ),
             ),
             const SizedBox(height: 8),

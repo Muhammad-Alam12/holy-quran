@@ -184,18 +184,31 @@ class PrayerService extends GetxService with WidgetsBindingObserver {
     }
   }
 
+  /// Whether the one-tap setup (location + notification permission) has
+  /// been run. Until then Home shows a setup card; the app never opens a
+  /// system permission dialog without the user asking for it.
+  final RxBool setupDone = false.obs;
+
   Future<void> _firstRunOrRefresh() async {
-    final p = _s.prefs;
-    if (!(p.getBool(_setupKey) ?? false)) {
-      await p.setBool(_setupKey, true);
-      // First launch: find the location and enable azan alerts.
-      if (_loc.auto.value) await _loc.detect(prompt: true);
-      if (alarmsEnabled.value) await _n?.requestNotificationPermission();
-    } else if (_loc.auto.value) {
+    setupDone.value = _s.prefs.getBool(_setupKey) ?? false;
+    // Follow the device location silently when permission already exists.
+    if (_loc.auto.value && await _loc.hasPermission()) {
       await _loc.detect(prompt: false);
     }
     recompute();
     await reschedule();
+  }
+
+  /// One tap: ask for location and notification permission, find the
+  /// location and schedule the azan alerts.
+  Future<LocateResult> runSetup() async {
+    await _s.prefs.setBool(_setupKey, true);
+    setupDone.value = true;
+    final r = await _loc.detect(prompt: true);
+    if (alarmsEnabled.value) await _n?.requestNotificationPermission();
+    recompute();
+    await reschedule();
+    return r;
   }
 
   void _tick() {

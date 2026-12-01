@@ -472,4 +472,7 @@ const Map<String, String> urduStrings = {
   'Australia': 'آسٹریلیا',
   'Malaysia': 'ملائیشیا',
   'Reading history': 'پڑھنے کا ریکارڈ',
+  'Automatic prayer times & azan': 'خودکار اوقاتِ نماز اور اذان',
+  'Allow location and notifications once: prayer times then follow where you are and the azan alert comes at every prayer.': 'ایک بار لوکیشن اور نوٹیفکیشن کی اجازت دیں: پھر اوقاتِ نماز آپ کے مقام کے مطابق خود بدلیں گے اور ہر نماز پر اذان کی اطلاع آئے گی۔',
+  'Set up now': 'ابھی سیٹ اپ کریں',
 };
