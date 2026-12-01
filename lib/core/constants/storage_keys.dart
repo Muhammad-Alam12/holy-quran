@@ -19,4 +19,5 @@ class StorageKeys {
   static const String tasbeehCount = 'tasbeeh_count';
   static const String tasbeehTotal = 'tasbeeh_total';
   static const String tasbeehDhikr = 'tasbeeh_dhikr';
+  static const String language = 'app_language';
 }

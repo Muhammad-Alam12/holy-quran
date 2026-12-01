@@ -24,6 +24,9 @@ class SettingsService extends GetxService {
   /// Dua translation shown under the Arabic: 'en', 'ur' or 'both'.
   final RxString duaTranslation = 'both'.obs;
 
+  /// App interface language: 'en' or 'ur'.
+  final RxString language = 'en'.obs;
+
   /// Days added to the calculated Hijri date (-2..+2) for local moon sighting.
   final RxInt hijriAdjustment = 0.obs;
 
@@ -44,10 +47,22 @@ class SettingsService extends GetxService {
     hijriAdjustment.value = _prefs.getInt(StorageKeys.hijriAdjustment) ?? 0;
     duaTranslation.value =
         _prefs.getString(StorageKeys.duaTranslation) ?? 'both';
+    language.value = _prefs.getString(StorageKeys.language) ?? 'en';
     return this;
   }
 
   SharedPreferences get prefs => _prefs;
+
+  bool get isUrdu => language.value == 'ur';
+
+  Locale get locale =>
+      isUrdu ? const Locale('ur', 'PK') : const Locale('en', 'US');
+
+  Future<void> setLanguage(String code) async {
+    language.value = code == 'ur' ? 'ur' : 'en';
+    await _prefs.setString(StorageKeys.language, language.value);
+    await Get.updateLocale(locale);
+  }
 
   Future<void> setThemeMode(ThemeMode mode) async {
     themeMode.value = mode;

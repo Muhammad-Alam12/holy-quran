@@ -1,3 +1,64 @@
+import 'package:flutter/material.dart';
+
+/// How the library's categories are grouped into clear sections. Category
+/// keys come from the data; any unknown key goes to "More".
+class DuaSections {
+  DuaSections._();
+
+  static const duaKeys = ['famous', 'daily', 'week'];
+  static const ziyaratKeys = ['ziyarat'];
+  static const sahifaKeys = ['sahifa'];
+  static const salaatKeys = ['salaat'];
+  static const monthKeys = [
+    'muharram_eid',
+    'rajab',
+    'shaban',
+    'ramadhan',
+    'dhulhijjah'
+  ];
+
+  /// Shown on Home under "Duas & Ziyarat".
+  static const homeKeys = [
+    'famous',
+    'ziyarat',
+    'sahifa',
+    'salaat',
+    'daily',
+    'week'
+  ];
+
+  /// (English title, category keys) in display order.
+  static const groups = [
+    ('Duas', duaKeys),
+    ('Ziyarat', ziyaratKeys),
+    ('Sahifa Sajjadiya', sahifaKeys),
+    ('Salaat & Ta\'qibaat', salaatKeys),
+    ('A\'maal by month', monthKeys),
+  ];
+
+  static const known = [
+    ...duaKeys,
+    ...ziyaratKeys,
+    ...sahifaKeys,
+    ...salaatKeys,
+    ...monthKeys
+  ];
+
+  static IconData icon(String key) => switch (key) {
+        'famous' => Icons.auto_awesome_rounded,
+        'ziyarat' => Icons.mosque_rounded,
+        'sahifa' => Icons.import_contacts_rounded,
+        'salaat' => Icons.self_improvement_rounded,
+        'daily' => Icons.wb_sunny_outlined,
+        'week' => Icons.view_week_rounded,
+        'ramadhan' => Icons.nightlight_round,
+        'rajab' || 'shaban' => Icons.brightness_3_rounded,
+        'dhulhijjah' => Icons.landscape_rounded,
+        'muharram_eid' => Icons.water_drop_rounded,
+        _ => Icons.menu_book_rounded,
+      };
+}
+
 /// Category of the bundled dua library (keys match assets/duas/index.json).
 class DuaCategory {
   const DuaCategory(this.key, this.title, this.subtitle, this.arabic);
@@ -29,8 +90,17 @@ class DuaCategory {
         'أدعية يومية'),
   ];
 
-  static DuaCategory byKey(String key) =>
-      all.firstWhere((c) => c.key == key, orElse: () => all.first);
+  /// Known category, or a generic one titled from the key for categories
+  /// added to the data later.
+  static DuaCategory byKey(String key) => all.firstWhere((c) => c.key == key,
+      orElse: () => DuaCategory(
+          key,
+          key
+              .split('_')
+              .map((w) => w.isEmpty ? w : w[0].toUpperCase() + w.substring(1))
+              .join(' '),
+          '',
+          ''));
 }
 
 /// One entry of the library index.
@@ -45,7 +115,20 @@ class DuaInfo {
     this.nameUrdu,
     this.src = 'abt',
     this.meta = const DuaMeta(),
+    this.urStatus,
   });
+
+  /// Review status of the Urdu translation, when the data provides it:
+  /// 'verified', 'partial' or 'needs_review'.
+  final String? urStatus;
+
+  /// Badge text for the Urdu translation, or null when verified.
+  String? get urduBadge => switch (urStatus) {
+        'verified' => null,
+        'partial' => 'Urdu: partly reviewed',
+        'needs_review' => 'Urdu: machine translation, needs review',
+        _ => hasUrdu ? 'Urdu: machine translation, needs review' : null,
+      };
 
   final int id;
   final String name;
@@ -77,6 +160,7 @@ class DuaInfo {
         meta: j['meta'] is Map<String, dynamic>
             ? DuaMeta.fromJson(j['meta'] as Map<String, dynamic>)
             : const DuaMeta(),
+        urStatus: j['ur_status'] is String ? j['ur_status'] as String : null,
       );
 }
 

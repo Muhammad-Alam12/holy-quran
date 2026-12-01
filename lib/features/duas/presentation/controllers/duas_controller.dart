@@ -37,6 +37,15 @@ class DuasController extends GetxController {
     }
   }
 
+  /// Category keys in the order they first appear in the data.
+  List<String> get categories {
+    final seen = <String>[];
+    for (final d in all) {
+      if (!seen.contains(d.category)) seen.add(d.category);
+    }
+    return seen;
+  }
+
   int countIn(String category) =>
       all.where((d) => d.category == category).length;
 
@@ -59,14 +68,22 @@ class DuasController extends GetxController {
     if (s.isEmpty) return const [];
     if (ArabicUtils.containsArabic(s)) {
       final key = ArabicUtils.searchKey(s);
+      // Arabic script: opening line, Arabic title or Urdu title.
       return all
-          .where((d) => ArabicUtils.searchKey(d.opening).contains(key))
+          .where((d) =>
+              ArabicUtils.searchKey(d.opening).contains(key) ||
+              ArabicUtils.searchKey(d.nameArabic ?? '').contains(key) ||
+              (d.nameUrdu ?? '').contains(s))
           .toList();
     }
     final words = s.split(RegExp(r'\s+'));
     return all.where((d) {
-      final n = d.name.toLowerCase();
-      return words.every(n.contains);
+      final n = '${d.name} ${DuaCategory.byKey(d.category).title}'
+          .toLowerCase()
+          .replaceAll('ziyarat', 'ziarat');
+      return words
+          .map((w) => w.replaceAll('ziyarat', 'ziarat'))
+          .every(n.contains);
     }).toList();
   }
 

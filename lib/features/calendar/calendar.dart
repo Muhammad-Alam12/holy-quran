@@ -87,7 +87,8 @@ class CalendarService extends GetxService {
         ..sort((a, b) => a.day.compareTo(b.day));
 
   /// Next events from today (Hijri), up to [count].
-  List<(ShiaEvent, int)> upcoming(HijriCalendar today, {int count = 3}) {
+  List<(ShiaEvent, int)> upcoming(HijriCalendar today,
+      {int count = 3, int adjustment = 0}) {
     final out = <(ShiaEvent, int)>[];
     final todayKey = today.hMonth * 100 + today.hDay;
     final sorted = [...events]
@@ -99,7 +100,9 @@ class CalendarService extends GetxService {
       final year = (e.month * 100 + e.day >= todayKey)
           ? today.hYear
           : today.hYear + 1;
-      final g = HijriCalendar().hijriToGregorian(year, e.month, e.day);
+      final g = HijriCalendar()
+          .hijriToGregorian(year, e.month, e.day)
+          .subtract(Duration(days: adjustment));
       final now = DateTime.now();
       final days = DateTime(g.year, g.month, g.day)
           .difference(DateTime(now.year, now.month, now.day))
