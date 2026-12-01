@@ -1,0 +1,84 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../constants/quran_languages.dart';
+import '../constants/storage_keys.dart';
+
+/// Simple, reactive user settings backed by SharedPreferences.
+class SettingsService extends GetxService {
+  late final SharedPreferences _prefs;
+
+  static const double minArabicSize = 20;
+  static const double maxArabicSize = 44;
+  static const double minTranslationSize = 12;
+  static const double maxTranslationSize = 26;
+
+  final Rx<ThemeMode> themeMode = ThemeMode.system.obs;
+  final RxDouble arabicFontSize = 28.0.obs;
+  final RxDouble translationFontSize = 16.0.obs;
+  final RxString translationLang = QuranLanguages.primaryCode.obs;
+  final RxBool showTranslation = true.obs;
+  final RxBool showTransliteration = false.obs;
+
+  /// Days added to the calculated Hijri date (-2..+2) for local moon sighting.
+  final RxInt hijriAdjustment = 0.obs;
+
+  Future<SettingsService> init() async {
+    _prefs = await SharedPreferences.getInstance();
+    themeMode.value =
+        ThemeMode.values[_prefs.getInt(StorageKeys.themeMode) ?? 0];
+    arabicFontSize.value =
+        _prefs.getDouble(StorageKeys.arabicFontSize) ?? 28.0;
+    translationFontSize.value =
+        _prefs.getDouble(StorageKeys.translationFontSize) ?? 16.0;
+    translationLang.value = _prefs.getString(StorageKeys.translationLang) ??
+        QuranLanguages.primaryCode;
+    showTranslation.value =
+        _prefs.getBool(StorageKeys.showTranslation) ?? true;
+    showTransliteration.value =
+        _prefs.getBool(StorageKeys.showTransliteration) ?? false;
+    hijriAdjustment.value = _prefs.getInt(StorageKeys.hijriAdjustment) ?? 0;
+    return this;
+  }
+
+  SharedPreferences get prefs => _prefs;
+
+  Future<void> setThemeMode(ThemeMode mode) async {
+    themeMode.value = mode;
+    Get.changeThemeMode(mode);
+    await _prefs.setInt(StorageKeys.themeMode, mode.index);
+  }
+
+  Future<void> setArabicFontSize(double size) async {
+    arabicFontSize.value = size.clamp(minArabicSize, maxArabicSize);
+    await _prefs.setDouble(StorageKeys.arabicFontSize, arabicFontSize.value);
+  }
+
+  Future<void> setTranslationFontSize(double size) async {
+    translationFontSize.value =
+        size.clamp(minTranslationSize, maxTranslationSize);
+    await _prefs.setDouble(
+        StorageKeys.translationFontSize, translationFontSize.value);
+  }
+
+  Future<void> setTranslationLang(String code) async {
+    translationLang.value = code;
+    await _prefs.setString(StorageKeys.translationLang, code);
+  }
+
+  Future<void> setShowTranslation(bool value) async {
+    showTranslation.value = value;
+    await _prefs.setBool(StorageKeys.showTranslation, value);
+  }
+
+  Future<void> setShowTransliteration(bool value) async {
+    showTransliteration.value = value;
+    await _prefs.setBool(StorageKeys.showTransliteration, value);
+  }
+
+  Future<void> setHijriAdjustment(int days) async {
+    hijriAdjustment.value = days.clamp(-2, 2);
+    await _prefs.setInt(StorageKeys.hijriAdjustment, hijriAdjustment.value);
+  }
+}
