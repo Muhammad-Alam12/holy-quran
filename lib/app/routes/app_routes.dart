@@ -7,4 +7,13 @@ abstract class AppRoutes {
   static const String quranSearch = '/quran/search';
   static const String quranBookmarks = '/quran/bookmarks';
   static const String comingSoon = '/coming-soon';
+  static const String duas = '/duas';
+  static const String duaList = '/duas/list';
+  static const String duaReader = '/duas/reader';
+  static const String masumeen = '/masumeen';
+  static const String masumDetail = '/masumeen/detail';
+  static const String calendar = '/calendar';
+  static const String prayerTimes = '/prayer';
+  static const String tasbeeh = '/tasbeeh';
+  static const String qibla = '/qibla';
 }

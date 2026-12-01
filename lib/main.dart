@@ -8,6 +8,8 @@ import 'app/routes/app_routes.dart';
 import 'core/services/database_service.dart';
 import 'core/services/settings_service.dart';
 import 'core/theme/app_theme.dart';
+import 'features/calendar/calendar.dart';
+import 'features/prayer/location_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -20,6 +22,9 @@ Future<void> main() async {
       permanent: true);
   await Get.putAsync<DatabaseService>(() => DatabaseService().init(),
       permanent: true);
+  await Get.putAsync<CalendarService>(() => CalendarService().init(),
+      permanent: true);
+  Get.put<LocationService>(LocationService().init(), permanent: true);
 
   runApp(const ShiaCompanionApp());
 }

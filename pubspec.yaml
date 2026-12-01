@@ -40,6 +40,8 @@ dependencies:
   hijri: ^3.0.1
   share_plus: ^13.3.1
   scrollable_positioned_list: ^0.3.8
+  geolocator: ^14.1.2
+  sensors_plus: ^7.1.1
 
 dev_dependencies:
   flutter_test:
@@ -64,6 +66,9 @@ flutter:
     - assets/quran/chapters/
     - assets/quran/chapters/en/
     - assets/quran/chapters/ur/
+    - assets/duas/
+    - assets/duas/texts/
+    - assets/data/
 
   fonts:
     - family: AmiriQuran

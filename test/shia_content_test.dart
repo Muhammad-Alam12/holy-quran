@@ -1,0 +1,112 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shia_companion/core/utils/prayer_calc.dart';
+import 'package:shia_companion/features/duas/data/dua_models.dart';
+
+/// Integrity checks for the bundled Shia content and calculations.
+void main() {
+  group('Dua library', () {
+    final index = (jsonDecode(File('assets/duas/index.json').readAsStringSync())
+            as Map<String, dynamic>)['items'] as List;
+    final infos =
+        index.map((e) => DuaInfo.fromJson(e as Map<String, dynamic>)).toList();
+
+    test('index has every text and every text parses', () {
+      expect(infos.length, greaterThanOrEqualTo(390));
+      final keys = DuaCategory.all.map((c) => c.key).toSet();
+      for (final d in infos) {
+        expect(keys.contains(d.category), isTrue, reason: d.name);
+        final f = File('assets/duas/texts/${d.id}.json');
+        expect(f.existsSync(), isTrue, reason: 'missing ${d.id}');
+        final t = DuaText.fromJson(jsonDecode(f.readAsStringSync()));
+        expect(t.id, d.id);
+        expect(t.lines.length, d.lines);
+        expect(t.lines.where((l) => l.isRecited), isNotEmpty,
+            reason: 'no Arabic in ${d.name}');
+      }
+    });
+
+    test('key texts are present', () {
+      final names = infos.map((d) => d.name.toLowerCase()).toList();
+      for (final n in [
+        'dua kumayl',
+        'dua tawassul',
+        'dua nudba',
+        'ziarat ashura',
+        'ziarat waritha',
+        'ziarat ameenullah',
+        'ziarat arbaeen',
+        'ziarat ale yasin',
+        'dua jawshan kabeer',
+        'dua abu hamza thumali',
+        'dua makarimul akhlaq',
+      ]) {
+        expect(names.any((x) => x.contains(n)), isTrue, reason: n);
+      }
+    });
+
+    test('Dua Kumayl opens with its known first line', () {
+      final id = infos.firstWhere((d) => d.name == 'Dua Kumayl').id;
+      final t = DuaText.fromJson(jsonDecode(
+          File('assets/duas/texts/$id.json').readAsStringSync()));
+      final firstMain = t.lines.firstWhere((l) => l.number == '1');
+      expect(firstMain.arabic, contains('بِرَحْمَتِكَ'));
+      expect(t.lines.length, greaterThan(200));
+    });
+  });
+
+  group('Masumeen and calendar data', () {
+    test('14 Masumeen in order with sources', () {
+      final list = jsonDecode(
+          File('assets/data/masumeen.json').readAsStringSync()) as List;
+      expect(list.length, 14);
+      for (var i = 0; i < 14; i++) {
+        final m = list[i] as Map<String, dynamic>;
+        expect(m['order'], i + 1);
+        expect((m['source_url'] as String).startsWith('http'), isTrue);
+      }
+    });
+
+    test('events have valid Hijri dates and core occasions', () {
+      final list = jsonDecode(
+          File('assets/data/shia_events.json').readAsStringSync()) as List;
+      for (final e in list.cast<Map<String, dynamic>>()) {
+        expect(e['month'], inInclusiveRange(1, 12));
+        expect(e['day'], inInclusiveRange(1, 30));
+        expect(['birth', 'martyrdom', 'eid', 'occasion', 'night'],
+            contains(e['type']));
+      }
+      bool has(int m, int d) =>
+          list.any((e) => e['month'] == m && e['day'] == d);
+      expect(has(1, 10), isTrue); // Ashura
+      expect(has(2, 20), isTrue); // Arbaeen
+      expect(has(12, 18), isTrue); // Ghadir
+      expect(has(7, 13), isTrue); // Imam Ali birth
+      expect(has(8, 15), isTrue); // 15 Sha'ban
+    });
+  });
+
+  group('Prayer calculation (Jafari)', () {
+    test('times are in order for Chicago', () {
+      final t = PrayerCalc.compute(DateTime(2026, 6, 21), 41.88, -87.63, -5);
+      final order = ['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Sunset', 'Maghrib',
+          'Isha'];
+      for (var i = 1; i < order.length; i++) {
+        expect(t[order[i]]!.isAfter(t[order[i - 1]]!), isTrue,
+            reason: order[i]);
+      }
+      // Solar noon in Chicago (CDT) on the solstice is about 12:52.
+      final dhuhr = t['Dhuhr']!;
+      expect(dhuhr.hour * 60 + dhuhr.minute, inInclusiveRange(770, 776));
+      // Sunrise about 5:15 CDT.
+      final sr = t['Sunrise']!;
+      expect(sr.hour * 60 + sr.minute, inInclusiveRange(311, 319));
+    });
+
+    test('Qibla bearing from Chicago is about 48.6 degrees', () {
+      expect(PrayerCalc.qiblaBearing(41.88, -87.63), closeTo(48.6, 0.6));
+    });
+  });
+}

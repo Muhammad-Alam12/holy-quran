@@ -1,0 +1,520 @@
+[
+  {
+    "month": 1,
+    "day": 1,
+    "title_en": "1st of Muharram – Islamic New Year, start of the month of mourning",
+    "type": "occasion",
+    "source_url": "https://en.wikishia.net/view/Muharram"
+  },
+  {
+    "month": 1,
+    "day": 9,
+    "title_en": "Tasu'a – day dedicated to mourning al-Abbas ibn Ali",
+    "type": "occasion",
+    "source_url": "https://en.wikishia.net/view/Al-'Abbas_(a)"
+  },
+  {
+    "month": 1,
+    "day": 10,
+    "title_en": "Ashura – Martyrdom of Imam al-Husayn (61 AH)",
+    "type": "martyrdom",
+    "source_url": "https://www.duas.org/Calendar.html"
+  },
+  {
+    "month": 1,
+    "day": 10,
+    "title_en": "Martyrdom of al-Abbas ibn Ali at Karbala (61 AH)",
+    "type": "martyrdom",
+    "source_url": "https://en.wikishia.net/view/Al-'Abbas_(a)"
+  },
+  {
+    "month": 1,
+    "day": 10,
+    "title_en": "Martyrdom of Ali al-Akbar ibn al-Husayn at Karbala (61 AH)",
+    "type": "martyrdom",
+    "source_url": "https://en.wikishia.net/view/'Ali_al-Akbar_(a)"
+  },
+  {
+    "month": 1,
+    "day": 25,
+    "title_en": "Martyrdom of Imam Ali Zayn al-Abidin (al-Sajjad) (95 AH)",
+    "type": "martyrdom",
+    "source_url": "https://www.duas.org/Calendar.html"
+  },
+  {
+    "month": 2,
+    "day": 7,
+    "title_en": "Martyrdom of Imam al-Hasan al-Mujtaba (one narration; 50 AH)",
+    "type": "martyrdom",
+    "source_url": "https://www.duas.org/Calendar.html"
+  },
+  {
+    "month": 2,
+    "day": 7,
+    "title_en": "Birth of Imam Musa al-Kazim (128 AH)",
+    "type": "birth",
+    "source_url": "https://www.duas.org/Calendar.html"
+  },
+  {
+    "month": 2,
+    "day": 17,
+    "title_en": "Martyrdom of Imam Ali al-Rida (one narration; 203 AH)",
+    "type": "martyrdom",
+    "source_url": "https://www.duas.org/Calendar.html"
+  },
+  {
+    "month": 2,
+    "day": 20,
+    "title_en": "Arbaeen – 40th day after Ashura",
+    "type": "occasion",
+    "source_url": "https://en.wikishia.net/view/Arba'in_(disambiguation)"
+  },
+  {
+    "month": 2,
+    "day": 28,
+    "title_en": "Demise of the Holy Prophet Muhammad (11 AH)",
+    "type": "martyrdom",
+    "source_url": "https://www.duas.org/Calendar.html"
+  },
+  {
+    "month": 2,
+    "day": 28,
+    "title_en": "Martyrdom of Imam al-Hasan al-Mujtaba (50 AH)",
+    "type": "martyrdom",
+    "source_url": "https://www.duas.org/Calendar.html"
+  },
+  {
+    "month": 2,
+    "day": 29,
+    "title_en": "Martyrdom of Imam Ali al-Rida – end of Safar (29th or 30th; 203 AH)",
+    "type": "martyrdom",
+    "source_url": "https://en.wikishia.net/view/Imam_Ali_b._Musa_al-Rida_(a)"
+  },
+  {
+    "month": 3,
+    "day": 1,
+    "title_en": "Night of the Hijra; Laylat al-Mabit (Imam Ali sleeps in the Prophet's bed)",
+    "type": "night",
+    "source_url": "https://www.duas.org/Calendar.html"
+  },
+  {
+    "month": 3,
+    "day": 8,
+    "title_en": "Martyrdom of Imam al-Hasan al-Askari (260 AH)",
+    "type": "martyrdom",
+    "source_url": "https://www.duas.org/Calendar.html"
+  },
+  {
+    "month": 3,
+    "day": 17,
+    "title_en": "Birth of the Holy Prophet Muhammad",
+    "type": "birth",
+    "source_url": "https://www.duas.org/Calendar.html"
+  },
+  {
+    "month": 3,
+    "day": 17,
+    "title_en": "Birth of Imam Ja'far al-Sadiq (83 AH)",
+    "type": "birth",
+    "source_url": "https://www.duas.org/Calendar.html"
+  },
+  {
+    "month": 4,
+    "day": 8,
+    "title_en": "Birth of Imam al-Hasan al-Askari (232 AH)",
+    "type": "birth",
+    "source_url": "https://www.duas.org/Calendar.html"
+  },
+  {
+    "month": 4,
+    "day": 10,
+    "title_en": "Death of Lady Fatima al-Ma'suma of Qom (201 AH)",
+    "type": "martyrdom",
+    "source_url": "https://en.wikishia.net/view/Fatima_al-Ma'suma_(a)"
+  },
+  {
+    "month": 5,
+    "day": 5,
+    "title_en": "Birth of Lady Zaynab bint Ali (5 AH)",
+    "type": "birth",
+    "source_url": "https://www.duas.org/Calendar.html"
+  },
+  {
+    "month": 5,
+    "day": 13,
+    "title_en": "Martyrdom of Lady Fatima al-Zahra (75-day narration)",
+    "type": "martyrdom",
+    "source_url": "https://www.duas.org/Calendar.html"
+  },
+  {
+    "month": 6,
+    "day": 3,
+    "title_en": "Martyrdom of Lady Fatima al-Zahra (95-day narration; 11 AH)",
+    "type": "martyrdom",
+    "source_url": "https://en.wikishia.net/view/Lady_Fatimah_al-Zahra'_(a)"
+  },
+  {
+    "month": 6,
+    "day": 13,
+    "title_en": "Death of Lady Umm al-Banin, mother of al-Abbas (64 AH)",
+    "type": "martyrdom",
+    "source_url": "https://www.duas.org/Calendar.html"
+  },
+  {
+    "month": 6,
+    "day": 20,
+    "title_en": "Birth of Lady Fatima al-Zahra",
+    "type": "birth",
+    "source_url": "https://www.duas.org/Calendar.html"
+  },
+  {
+    "month": 7,
+    "day": 1,
+    "title_en": "1st of Rajab – start of the sacred month of Rajab",
+    "type": "occasion",
+    "source_url": "https://www.duas.org/Calendar.html"
+  },
+  {
+    "month": 7,
+    "day": 1,
+    "title_en": "Birth of Imam Muhammad al-Baqir (57 AH)",
+    "type": "birth",
+    "source_url": "https://www.duas.org/Calendar.html"
+  },
+  {
+    "month": 7,
+    "day": 3,
+    "title_en": "Martyrdom of Imam Ali al-Hadi (254 AH)",
+    "type": "martyrdom",
+    "source_url": "https://www.duas.org/Calendar.html"
+  },
+  {
+    "month": 7,
+    "day": 9,
+    "title_en": "Birth of Ali al-Asghar ibn al-Husayn",
+    "type": "birth",
+    "source_url": "https://www.duas.org/Calendar.html"
+  },
+  {
+    "month": 7,
+    "day": 10,
+    "title_en": "Birth of Imam Muhammad al-Jawad (195 AH)",
+    "type": "birth",
+    "source_url": "https://www.duas.org/Calendar.html"
+  },
+  {
+    "month": 7,
+    "day": 13,
+    "title_en": "Birth of Imam Ali ibn Abi Talib (23 BH)",
+    "type": "birth",
+    "source_url": "https://www.duas.org/Calendar.html"
+  },
+  {
+    "month": 7,
+    "day": 13,
+    "title_en": "Ayyam al-Bid (White Days) of Rajab",
+    "type": "occasion",
+    "source_url": "https://en.wikishia.net/view/Ayyam_al-Bid"
+  },
+  {
+    "month": 7,
+    "day": 14,
+    "title_en": "Ayyam al-Bid (White Days) of Rajab",
+    "type": "occasion",
+    "source_url": "https://en.wikishia.net/view/Ayyam_al-Bid"
+  },
+  {
+    "month": 7,
+    "day": 15,
+    "title_en": "Ayyam al-Bid (White Days) of Rajab",
+    "type": "occasion",
+    "source_url": "https://en.wikishia.net/view/Ayyam_al-Bid"
+  },
+  {
+    "month": 7,
+    "day": 15,
+    "title_en": "Death of Lady Zaynab bint Ali (62 AH)",
+    "type": "martyrdom",
+    "source_url": "https://en.wikishia.net/view/Al-Sayyida_Zaynab_(a)"
+  },
+  {
+    "month": 7,
+    "day": 25,
+    "title_en": "Martyrdom of Imam Musa al-Kazim (183 AH)",
+    "type": "martyrdom",
+    "source_url": "https://www.duas.org/Calendar.html"
+  },
+  {
+    "month": 7,
+    "day": 26,
+    "title_en": "Death of Abu Talib, father of Imam Ali (4 BH)",
+    "type": "martyrdom",
+    "source_url": "https://en.wikishia.net/view/Abu_Talib"
+  },
+  {
+    "month": 7,
+    "day": 27,
+    "title_en": "Eid al-Mab'ath – beginning of the Prophet's mission (Bi'tha)",
+    "type": "eid",
+    "source_url": "https://en.wikishia.net/view/Bi'tha"
+  },
+  {
+    "month": 8,
+    "day": 1,
+    "title_en": "1st of Sha'ban – start of the month of Sha'ban",
+    "type": "occasion",
+    "source_url": "https://www.duas.org/Calendar.html"
+  },
+  {
+    "month": 8,
+    "day": 3,
+    "title_en": "Birth of Imam al-Husayn (4 AH)",
+    "type": "birth",
+    "source_url": "https://www.duas.org/Calendar.html"
+  },
+  {
+    "month": 8,
+    "day": 4,
+    "title_en": "Birth of al-Abbas ibn Ali (26 AH)",
+    "type": "birth",
+    "source_url": "https://en.wikishia.net/view/Al-'Abbas_(a)"
+  },
+  {
+    "month": 8,
+    "day": 5,
+    "title_en": "Birth of Imam Ali Zayn al-Abidin (al-Sajjad) (38 AH)",
+    "type": "birth",
+    "source_url": "https://www.duas.org/Calendar.html"
+  },
+  {
+    "month": 8,
+    "day": 11,
+    "title_en": "Birth of Ali al-Akbar ibn al-Husayn (33 AH)",
+    "type": "birth",
+    "source_url": "https://en.wikishia.net/view/'Ali_al-Akbar_(a)"
+  },
+  {
+    "month": 8,
+    "day": 13,
+    "title_en": "Ayyam al-Bid (White Days) of Sha'ban",
+    "type": "occasion",
+    "source_url": "https://en.wikishia.net/view/Ayyam_al-Bid"
+  },
+  {
+    "month": 8,
+    "day": 14,
+    "title_en": "Ayyam al-Bid (White Days) of Sha'ban",
+    "type": "occasion",
+    "source_url": "https://en.wikishia.net/view/Ayyam_al-Bid"
+  },
+  {
+    "month": 8,
+    "day": 15,
+    "title_en": "Ayyam al-Bid (White Days) of Sha'ban",
+    "type": "occasion",
+    "source_url": "https://en.wikishia.net/view/Ayyam_al-Bid"
+  },
+  {
+    "month": 8,
+    "day": 15,
+    "title_en": "Night of 15th Sha'ban (mid-Sha'ban) – recommended A'mal",
+    "type": "night",
+    "source_url": "https://www.duas.org/Calendar.html"
+  },
+  {
+    "month": 8,
+    "day": 15,
+    "title_en": "Birth of Imam Muhammad al-Mahdi (255 AH)",
+    "type": "birth",
+    "source_url": "https://www.duas.org/Calendar.html"
+  },
+  {
+    "month": 9,
+    "day": 1,
+    "title_en": "1st of Ramadan – start of the month of fasting",
+    "type": "occasion",
+    "source_url": "https://www.duas.org/Calendar.html"
+  },
+  {
+    "month": 9,
+    "day": 10,
+    "title_en": "Death of Lady Khadija bint Khuwaylid",
+    "type": "martyrdom",
+    "source_url": "https://www.duas.org/Calendar.html"
+  },
+  {
+    "month": 9,
+    "day": 13,
+    "title_en": "Ayyam al-Bid (White Days) of Ramadan",
+    "type": "occasion",
+    "source_url": "https://en.wikishia.net/view/Ayyam_al-Bid"
+  },
+  {
+    "month": 9,
+    "day": 14,
+    "title_en": "Ayyam al-Bid (White Days) of Ramadan",
+    "type": "occasion",
+    "source_url": "https://en.wikishia.net/view/Ayyam_al-Bid"
+  },
+  {
+    "month": 9,
+    "day": 15,
+    "title_en": "Ayyam al-Bid (White Days) of Ramadan",
+    "type": "occasion",
+    "source_url": "https://en.wikishia.net/view/Ayyam_al-Bid"
+  },
+  {
+    "month": 9,
+    "day": 15,
+    "title_en": "Birth of Imam al-Hasan al-Mujtaba (3 AH)",
+    "type": "birth",
+    "source_url": "https://www.duas.org/Calendar.html"
+  },
+  {
+    "month": 9,
+    "day": 19,
+    "title_en": "Laylat al-Qadr – 19th night of Ramadan",
+    "type": "night",
+    "source_url": "https://en.wikishia.net/view/Laylat_al-Qadr"
+  },
+  {
+    "month": 9,
+    "day": 19,
+    "title_en": "Imam Ali struck by the sword in the Mosque of Kufa during morning prayer (40 AH)",
+    "type": "occasion",
+    "source_url": "https://www.shiavault.com/books/brief-history-of-fourteen-infallibles/chapters/8-the-third-infallible-the-first-imam-ali-ibn-abi-talib-amir-al-mu-minin-peace-be-on-him/"
+  },
+  {
+    "month": 9,
+    "day": 21,
+    "title_en": "Laylat al-Qadr – 21st night of Ramadan",
+    "type": "night",
+    "source_url": "https://en.wikishia.net/view/Laylat_al-Qadr"
+  },
+  {
+    "month": 9,
+    "day": 21,
+    "title_en": "Martyrdom of Imam Ali ibn Abi Talib (40 AH)",
+    "type": "martyrdom",
+    "source_url": "https://www.duas.org/Calendar.html"
+  },
+  {
+    "month": 9,
+    "day": 23,
+    "title_en": "Laylat al-Qadr – 23rd night of Ramadan",
+    "type": "night",
+    "source_url": "https://en.wikishia.net/view/Laylat_al-Qadr"
+  },
+  {
+    "month": 10,
+    "day": 1,
+    "title_en": "Eid al-Fitr",
+    "type": "eid",
+    "source_url": "https://en.wikishia.net/view/Eid_al-Fitr"
+  },
+  {
+    "month": 10,
+    "day": 25,
+    "title_en": "Martyrdom of Imam Ja'far al-Sadiq (148 AH)",
+    "type": "martyrdom",
+    "source_url": "https://www.duas.org/Calendar.html"
+  },
+  {
+    "month": 10,
+    "day": 29,
+    "title_en": "Birth of Abu Talib, father of Imam Ali",
+    "type": "birth",
+    "source_url": "https://www.duas.org/Calendar.html"
+  },
+  {
+    "month": 11,
+    "day": 1,
+    "title_en": "Birth of Lady Fatima al-Ma'suma of Qom (173 AH)",
+    "type": "birth",
+    "source_url": "https://en.wikishia.net/view/Fatima_al-Ma'suma_(a)"
+  },
+  {
+    "month": 11,
+    "day": 11,
+    "title_en": "Birth of Imam Ali al-Rida (148 AH)",
+    "type": "birth",
+    "source_url": "https://www.duas.org/Calendar.html"
+  },
+  {
+    "month": 11,
+    "day": 23,
+    "title_en": "Martyrdom of Imam Ali al-Rida (one narration; 203 AH)",
+    "type": "martyrdom",
+    "source_url": "https://www.duas.org/Calendar.html"
+  },
+  {
+    "month": 11,
+    "day": 25,
+    "title_en": "Night of Dahw al-Ard",
+    "type": "night",
+    "source_url": "https://www.duas.org/Calendar.html"
+  },
+  {
+    "month": 11,
+    "day": 29,
+    "title_en": "Martyrdom of Imam Muhammad al-Jawad (220 AH)",
+    "type": "martyrdom",
+    "source_url": "https://www.duas.org/Calendar.html"
+  },
+  {
+    "month": 12,
+    "day": 1,
+    "title_en": "Marriage of Imam Ali and Lady Fatima al-Zahra (2 AH)",
+    "type": "occasion",
+    "source_url": "https://www.duas.org/Calendar.html"
+  },
+  {
+    "month": 12,
+    "day": 7,
+    "title_en": "Martyrdom of Imam Muhammad al-Baqir (114 AH)",
+    "type": "martyrdom",
+    "source_url": "https://www.duas.org/Calendar.html"
+  },
+  {
+    "month": 12,
+    "day": 9,
+    "title_en": "Day of Arafah",
+    "type": "occasion",
+    "source_url": "https://www.duas.org/Calendar.html"
+  },
+  {
+    "month": 12,
+    "day": 9,
+    "title_en": "Martyrdom of Muslim ibn Aqil",
+    "type": "martyrdom",
+    "source_url": "https://www.duas.org/Calendar.html"
+  },
+  {
+    "month": 12,
+    "day": 10,
+    "title_en": "Eid al-Adha",
+    "type": "eid",
+    "source_url": "https://en.wikishia.net/view/Eid_al-Adha"
+  },
+  {
+    "month": 12,
+    "day": 15,
+    "title_en": "Birth of Imam Ali al-Hadi (212 AH)",
+    "type": "birth",
+    "source_url": "https://www.duas.org/Calendar.html"
+  },
+  {
+    "month": 12,
+    "day": 18,
+    "title_en": "Eid al-Ghadir – the Prophet appoints Imam Ali at Ghadir Khumm (10 AH)",
+    "type": "eid",
+    "source_url": "https://en.wikishia.net/view/Eid_al-Ghadir"
+  },
+  {
+    "month": 12,
+    "day": 24,
+    "title_en": "Eid al-Mubahala (9 AH)",
+    "type": "eid",
+    "source_url": "https://en.wikishia.net/view/Event_of_Mubahala"
+  }
+]

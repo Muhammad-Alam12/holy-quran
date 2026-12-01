@@ -5,11 +5,13 @@ import '../../../../app/routes/app_routes.dart';
 import '../../../../core/theme/app_colors.dart';
 
 class _QuickItem {
-  const _QuickItem(this.label, this.icon, this.route, {this.phase});
+  const _QuickItem(this.label, this.icon, this.route,
+      {this.args});
   final String label;
+  final Map<String, dynamic>? args;
   final IconData icon;
   final String route;
-  final int? phase; // null = available now
+  int? get phase => null; // every section is available now
 }
 
 class QuickAccessGrid extends StatelessWidget {
@@ -18,23 +20,16 @@ class QuickAccessGrid extends StatelessWidget {
   static const _items = [
     _QuickItem('Quran', Icons.menu_book_rounded, AppRoutes.surahList),
     _QuickItem('Bookmarks', Icons.bookmarks_rounded, AppRoutes.quranBookmarks),
-    _QuickItem('Duas', Icons.volunteer_activism_rounded, AppRoutes.comingSoon,
-        phase: 2),
-    _QuickItem('Mafatih', Icons.import_contacts_rounded, AppRoutes.comingSoon,
-        phase: 2),
-    _QuickItem('Ziyarat', Icons.mosque_rounded, AppRoutes.comingSoon,
-        phase: 2),
-    _QuickItem('14 Masumeen', Icons.star_rounded, AppRoutes.comingSoon,
-        phase: 3),
-    _QuickItem('Calendar', Icons.calendar_month_rounded, AppRoutes.comingSoon,
-        phase: 3),
-    _QuickItem('Prayer', Icons.access_time_rounded, AppRoutes.comingSoon,
-        phase: 4),
+    _QuickItem('Duas', Icons.volunteer_activism_rounded, AppRoutes.duas),
+    _QuickItem('Mafatih', Icons.import_contacts_rounded, AppRoutes.duas),
+    _QuickItem('Ziyarat', Icons.mosque_rounded, AppRoutes.duaList,
+        args: {'category': 'ziyarat'}),
+    _QuickItem('14 Masumeen', Icons.star_rounded, AppRoutes.masumeen),
+    _QuickItem('Calendar', Icons.calendar_month_rounded, AppRoutes.calendar),
+    _QuickItem('Prayer', Icons.access_time_rounded, AppRoutes.prayerTimes),
     _QuickItem('Tasbeeh', Icons.radio_button_checked_rounded,
-        AppRoutes.comingSoon,
-        phase: 4),
-    _QuickItem('Qibla', Icons.explore_rounded, AppRoutes.comingSoon,
-        phase: 4),
+        AppRoutes.tasbeeh),
+    _QuickItem('Qibla', Icons.explore_rounded, AppRoutes.qibla),
   ];
 
   @override
@@ -60,7 +55,7 @@ class QuickAccessGrid extends StatelessWidget {
             onTap: () => Get.toNamed(
               item.route,
               arguments: enabled
-                  ? null
+                  ? item.args
                   : {'title': item.label, 'phase': item.phase},
             ),
             child: Ink(

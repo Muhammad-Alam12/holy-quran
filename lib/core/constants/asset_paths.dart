@@ -18,4 +18,16 @@ class AssetPaths {
   /// Index with translated surah names, e.g. chapters/en/index.json.
   static String translatedIndex(String lang) =>
       '$quranRoot/chapters/$lang/index.json';
+
+  static const String duaRoot = 'assets/duas';
+
+  /// Dua library index: id, name, category, lines, opening.
+  static const String duaIndex = '$duaRoot/index.json';
+
+  /// One dua / ziyarat text.
+  static String duaText(int id) => '$duaRoot/texts/$id.json';
+
+  static const String dataRoot = 'assets/data';
+  static const String masumeen = '$dataRoot/masumeen.json';
+  static const String shiaEvents = '$dataRoot/shia_events.json';
 }

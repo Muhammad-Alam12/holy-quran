@@ -11,4 +11,12 @@ class StorageKeys {
   static const String lastReadSurah = 'last_read_surah';
   static const String lastReadAyah = 'last_read_ayah';
   static const String lastReadAt = 'last_read_at';
+  static const String duaTranslation = 'dua_translation';
+  static const String prayerCity = 'prayer_city';
+  static const String prayerLat = 'prayer_lat';
+  static const String prayerLng = 'prayer_lng';
+  static const String prayerTz = 'prayer_tz';
+  static const String tasbeehCount = 'tasbeeh_count';
+  static const String tasbeehTotal = 'tasbeeh_total';
+  static const String tasbeehDhikr = 'tasbeeh_dhikr';
 }

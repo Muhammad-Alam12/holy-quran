@@ -21,6 +21,9 @@ class SettingsService extends GetxService {
   final RxBool showTranslation = true.obs;
   final RxBool showTransliteration = false.obs;
 
+  /// Dua translation shown under the Arabic: 'en', 'ur' or 'both'.
+  final RxString duaTranslation = 'both'.obs;
+
   /// Days added to the calculated Hijri date (-2..+2) for local moon sighting.
   final RxInt hijriAdjustment = 0.obs;
 
@@ -39,6 +42,8 @@ class SettingsService extends GetxService {
     showTransliteration.value =
         _prefs.getBool(StorageKeys.showTransliteration) ?? false;
     hijriAdjustment.value = _prefs.getInt(StorageKeys.hijriAdjustment) ?? 0;
+    duaTranslation.value =
+        _prefs.getString(StorageKeys.duaTranslation) ?? 'both';
     return this;
   }
 
@@ -80,5 +85,10 @@ class SettingsService extends GetxService {
   Future<void> setHijriAdjustment(int days) async {
     hijriAdjustment.value = days.clamp(-2, 2);
     await _prefs.setInt(StorageKeys.hijriAdjustment, hijriAdjustment.value);
+  }
+
+  Future<void> setDuaTranslation(String mode) async {
+    duaTranslation.value = mode;
+    await _prefs.setString(StorageKeys.duaTranslation, mode);
   }
 }

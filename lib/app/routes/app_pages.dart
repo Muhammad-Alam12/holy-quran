@@ -8,6 +8,14 @@ import '../../features/quran/presentation/pages/bookmarks_page.dart';
 import '../../features/quran/presentation/pages/quran_search_page.dart';
 import '../../features/quran/presentation/pages/surah_list_page.dart';
 import '../../features/quran/presentation/pages/surah_reader_page.dart';
+import '../../features/duas/presentation/bindings.dart';
+import '../../features/duas/presentation/pages/dua_list_page.dart';
+import '../../features/duas/presentation/pages/dua_reader_page.dart';
+import '../../features/duas/presentation/pages/duas_home_page.dart';
+import '../../features/calendar/calendar.dart';
+import '../../features/masumeen/masumeen.dart';
+import '../../features/prayer/prayer_pages.dart';
+import '../../features/tasbeeh/tasbeeh_page.dart';
 import 'app_routes.dart';
 
 class AppPages {
@@ -38,6 +46,19 @@ class AppPages {
       page: () => const BookmarksPage(),
       binding: BookmarksBinding(),
     ),
+    GetPage(name: AppRoutes.duas, page: () => const DuasHomePage()),
+    GetPage(name: AppRoutes.duaList, page: () => const DuaListPage()),
+    GetPage(
+      name: AppRoutes.duaReader,
+      page: () => const DuaReaderPage(),
+      binding: DuaReaderBinding(),
+    ),
+    GetPage(name: AppRoutes.masumeen, page: () => const MasumeenPage()),
+    GetPage(name: AppRoutes.masumDetail, page: () => const MasumDetailPage()),
+    GetPage(name: AppRoutes.calendar, page: () => const CalendarPage()),
+    GetPage(name: AppRoutes.prayerTimes, page: () => const PrayerTimesPage()),
+    GetPage(name: AppRoutes.qibla, page: () => const QiblaPage()),
+    GetPage(name: AppRoutes.tasbeeh, page: () => const TasbeehPage()),
     GetPage(
       name: AppRoutes.comingSoon,
       page: () => const ComingSoonPage(),

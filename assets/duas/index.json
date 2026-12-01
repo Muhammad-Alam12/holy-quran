@@ -1,0 +1,2770 @@
+{
+"source": "Ahlul Bayt Treasures v1.0.1 (MIT) - github.com/KazTronics/AhlulBayt_Treasures",
+"items": [
+{
+"id": 1,
+"name": "Ramadhan Daily Dua 1",
+"category": "ramadhan",
+"lines": 20,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 2,
+"name": "Ramadhan Daily Dua 2",
+"category": "ramadhan",
+"lines": 16,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 3,
+"name": "Ramadhan Daily Dua 3",
+"category": "ramadhan",
+"lines": 11,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 4,
+"name": "Dua Iftetah",
+"category": "ramadhan",
+"lines": 238,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 5,
+"name": "Ramadhan Daily Dua 5",
+"category": "ramadhan",
+"lines": 25,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 6,
+"name": "Ramadhan Daily Dua 6",
+"category": "ramadhan",
+"lines": 15,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 7,
+"name": "Ramadhan Daily Dua 7",
+"category": "ramadhan",
+"lines": 4,
+"opening": "أَعُوذُ بِجَلالِ وَجْهِكَ الْكَرِيمِ"
+},
+{
+"id": 8,
+"name": "Dua Kumayl",
+"category": "famous",
+"lines": 250,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 9,
+"name": "Dua Tawassul",
+"category": "famous",
+"lines": 175,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 10,
+"name": "Dua Ahad",
+"category": "famous",
+"lines": 84,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 11,
+"name": "Dua Sabah",
+"category": "famous",
+"lines": 107,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 12,
+"name": "12th Imam Ziarat",
+"category": "ziyarat",
+"lines": 34,
+"opening": "اَللّٰهُمَّ بَلِّغْ مَوْلَايَ صَاحِبَ الزَّمَانِ"
+},
+{
+"id": 13,
+"name": "Dua Simaat",
+"category": "famous",
+"lines": 175,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 14,
+"name": "Dua Nudba",
+"category": "famous",
+"lines": 365,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 15,
+"name": "Ziarat Waritha",
+"category": "ziyarat",
+"lines": 94,
+"opening": "اَلسَّلاَمُ عَلَيْكَ يَا وَارِثَ آدَمَ صِفْوَةِ اللَّهِ"
+},
+{
+"id": 16,
+"name": "Hadith e Kisa",
+"category": "famous",
+"lines": 116,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 17,
+"name": "Dua Faraj",
+"category": "famous",
+"lines": 19,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 18,
+"name": "Dua Mashlool",
+"category": "famous",
+"lines": 261,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 19,
+"name": "Dua Adeelah",
+"category": "famous",
+"lines": 126,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 20,
+"name": "Dua Yastashir",
+"category": "famous",
+"lines": 138,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 21,
+"name": "Ziarat Jamia Kabeera",
+"category": "ziyarat",
+"lines": 413,
+"opening": "اَلسَّلَامُ عَلَيْكُمْ يَا أَهْلَ بَيْتِ النُّبُوَّةِ"
+},
+{
+"id": 22,
+"name": "Ziarat Ale Yasin",
+"category": "ziyarat",
+"lines": 152,
+"opening": "سَلامٌ عَلٰى آلِ يس"
+},
+{
+"id": 23,
+"name": "Ziarat Ashura",
+"category": "ziyarat",
+"lines": 141,
+"opening": "اَلسَّلَامُ عَلَيْكَ يَا أَبَا عَبْدِاللَّهِ"
+},
+{
+"id": 24,
+"name": "Ziarat Jamia Sagheera",
+"category": "ziyarat",
+"lines": 24,
+"opening": "اَلسَّلامُ عَلٰى أَوْلِيَاءِ اللَّهِ وَأَصْفِيَائِهِ"
+},
+{
+"id": 25,
+"name": "Dua Aaliya Madhaameen",
+"category": "famous",
+"lines": 214,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 26,
+"name": "Dua on sighting new Muharram Moon",
+"category": "muharram_eid",
+"lines": 15,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 27,
+"name": "Dua on first day of Muharram",
+"category": "muharram_eid",
+"lines": 34,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 28,
+"name": "Takbir Eid",
+"category": "muharram_eid",
+"lines": 8,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 29,
+"name": "Eid Night Dua 1",
+"category": "muharram_eid",
+"lines": 12,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 30,
+"name": "Eid Night Dua 2",
+"category": "muharram_eid",
+"lines": 10,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 31,
+"name": "Eid Night Salaat",
+"category": "muharram_eid",
+"lines": 11,
+"opening": "أَتُوْبُ إِلَى اللَّهِ"
+},
+{
+"id": 32,
+"name": "Eid Night Dua 3",
+"category": "muharram_eid",
+"lines": 146,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 33,
+"name": "Ziarat for the night of Eid",
+"category": "ziyarat",
+"lines": 86,
+"opening": "اَلسَّلامُ عَلَيْكَ يَا وَارِثَ آدَمَ صَفْوَةِ اللَّهِ"
+},
+{
+"id": 34,
+"name": "Ziarat for the day of Eid",
+"category": "ziyarat",
+"lines": 52,
+"opening": "اَلسَّلاَمُ عَلَيْكَ يَا بْنَ رَسُولِ اللَّهِ"
+},
+{
+"id": 35,
+"name": "Eid Salat Qunut",
+"category": "muharram_eid",
+"lines": 12,
+"opening": "اَللَّهُمَّ أَهْلَ الْكِبْرِيَاءِ وَالْعَظَمَةِ"
+},
+{
+"id": 41,
+"name": "Ziarat Taziya",
+"category": "ziyarat",
+"lines": 74,
+"opening": "اَلسَّلَامُ عَلَيْكَ يَا وَارِثَ آدَمَ صَفْوَةِ اللَّهِ"
+},
+{
+"id": 42,
+"name": "Ziarat Nahiya",
+"category": "ziyarat",
+"lines": 452,
+"opening": "اَلسَّلَامُ عَلَى آدَمَ صَفْوَةِ اللَّهِ مِنْ خَلِيقَتِهِ"
+},
+{
+"id": 43,
+"name": "4th Imam Ziarat 1",
+"category": "ziyarat",
+"lines": 11,
+"opening": "اَلسَّلاَمُ عَلَيْكَ يَا سَيَّدَ السَّاجِدِيْنَ"
+},
+{
+"id": 44,
+"name": "4th Imam Ziarat 2",
+"category": "ziyarat",
+"lines": 37,
+"opening": "اَلسَّلامُ عَلَيْكَ يَا زَيْنَ العَابِدِيْنَ"
+},
+{
+"id": 45,
+"name": "Safar Daily Dua",
+"category": "muharram_eid",
+"lines": 16,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 46,
+"name": "2nd Imam Ziarat",
+"category": "ziyarat",
+"lines": 22,
+"opening": "اَلسَّلاَمُ عَلَيْكَ يَا بْنَ رَسُولِ رَبِّ لْعَالَمِيْنَ"
+},
+{
+"id": 47,
+"name": "7th and 9th Imam Ziarat",
+"category": "ziyarat",
+"lines": 9,
+"opening": "اَلسَّلاَمُ عَلَيْكَ يَا وَلِيَّ اللَّهِ"
+},
+{
+"id": 48,
+"name": "Rajab Daily Dua 1",
+"category": "rajab",
+"lines": 19,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 49,
+"name": "9th Imam Ziarat 1",
+"category": "ziyarat",
+"lines": 20,
+"opening": "اَلسَّلامُ عَلَيْكَ يَا وَلِيَّ اللَّهِ"
+},
+{
+"id": 50,
+"name": "9th Imam Ziarat 2",
+"category": "ziyarat",
+"lines": 34,
+"opening": "اَلسَّلامُ عَلَيْكَ يَا أَبَا جَعْفَرٍ"
+},
+{
+"id": 51,
+"name": "9th Imam Ziarat 3",
+"category": "ziyarat",
+"lines": 21,
+"opening": "اَللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدِ ابْنِ عَلِيٍّ"
+},
+{
+"id": 52,
+"name": "9th Imam Ziarat 4",
+"category": "ziyarat",
+"lines": 22,
+"opening": "اَلسَّلاَمُ عَلَى الْبَابِ الْاَقْصَدِ"
+},
+{
+"id": 53,
+"name": "Dua Mujeer",
+"category": "famous",
+"lines": 275,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 54,
+"name": "Dua for last 10 nights",
+"category": "ramadhan",
+"lines": 50,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 55,
+"name": "Dua on sighting new Ramadhan Moon",
+"category": "ramadhan",
+"lines": 9,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 56,
+"name": "Dua Sahar",
+"category": "ramadhan",
+"lines": 18,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 57,
+"name": "Ramadhan Dua Day 1",
+"category": "ramadhan",
+"lines": 7,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 58,
+"name": "Ramadhan Dua Day 2",
+"category": "ramadhan",
+"lines": 6,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 59,
+"name": "Ramadhan Dua Day 3",
+"category": "ramadhan",
+"lines": 6,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 60,
+"name": "Ramadhan Dua Day 4",
+"category": "ramadhan",
+"lines": 7,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 61,
+"name": "Ramadhan Dua Day 5",
+"category": "ramadhan",
+"lines": 6,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 62,
+"name": "Ramadhan Dua Day 6",
+"category": "ramadhan",
+"lines": 6,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 63,
+"name": "Ramadhan Dua Day 7",
+"category": "ramadhan",
+"lines": 6,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 64,
+"name": "Ramadhan Dua Day 8",
+"category": "ramadhan",
+"lines": 7,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 65,
+"name": "Ramadhan Dua Day 9",
+"category": "ramadhan",
+"lines": 6,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 66,
+"name": "Ramadhan Dua Day 10",
+"category": "ramadhan",
+"lines": 6,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 67,
+"name": "Ramadhan Dua Day 11",
+"category": "ramadhan",
+"lines": 6,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 68,
+"name": "Ramadhan Dua Day 12",
+"category": "ramadhan",
+"lines": 7,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 69,
+"name": "Ramadhan Dua Day 13",
+"category": "ramadhan",
+"lines": 6,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 70,
+"name": "Ramadhan Dua Day 14",
+"category": "ramadhan",
+"lines": 6,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 71,
+"name": "Ramadhan Dua Day 15",
+"category": "ramadhan",
+"lines": 5,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 72,
+"name": "Ramadhan Dua Day 16",
+"category": "ramadhan",
+"lines": 6,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 73,
+"name": "Ramadhan Dua Day 17",
+"category": "ramadhan",
+"lines": 7,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 74,
+"name": "Ramadhan Dua Day 18",
+"category": "ramadhan",
+"lines": 6,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 75,
+"name": "Ramadhan Dua Day 19",
+"category": "ramadhan",
+"lines": 6,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 76,
+"name": "Ramadhan Dua Day 20",
+"category": "ramadhan",
+"lines": 6,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 77,
+"name": "Ramadhan Dua Day 21",
+"category": "ramadhan",
+"lines": 6,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 78,
+"name": "Ramadhan Dua Day 22",
+"category": "ramadhan",
+"lines": 7,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 79,
+"name": "Ramadhan Dua Day 23",
+"category": "ramadhan",
+"lines": 6,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 80,
+"name": "Ramadhan Dua Day 24",
+"category": "ramadhan",
+"lines": 6,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 81,
+"name": "Ramadhan Dua Day 25",
+"category": "ramadhan",
+"lines": 6,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 82,
+"name": "Ramadhan Dua Day 26",
+"category": "ramadhan",
+"lines": 7,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 83,
+"name": "Ramadhan Dua Day 27",
+"category": "ramadhan",
+"lines": 7,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 84,
+"name": "Ramadhan Dua Day 28",
+"category": "ramadhan",
+"lines": 6,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 85,
+"name": "Ramadhan Dua Day 29",
+"category": "ramadhan",
+"lines": 6,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 86,
+"name": "Ramadhan Dua Day 30",
+"category": "ramadhan",
+"lines": 6,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 87,
+"name": "Ramadhan Dua for Night 21",
+"category": "ramadhan",
+"lines": 26,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 88,
+"name": "Ramadhan Dua for Night 22",
+"category": "ramadhan",
+"lines": 28,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 89,
+"name": "Ramadhan Dua for Night 23",
+"category": "ramadhan",
+"lines": 30,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 90,
+"name": "Ramadhan Dua for Night 24",
+"category": "ramadhan",
+"lines": 30,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 91,
+"name": "Ramadhan Dua for Night 25",
+"category": "ramadhan",
+"lines": 28,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 92,
+"name": "Ramadhan Dua for Night 26",
+"category": "ramadhan",
+"lines": 26,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 93,
+"name": "Ramadhan Dua for Night 27",
+"category": "ramadhan",
+"lines": 34,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 94,
+"name": "Ramadhan Dua for Night 28",
+"category": "ramadhan",
+"lines": 27,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 95,
+"name": "Ramadhan Dua for Night 29",
+"category": "ramadhan",
+"lines": 26,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 96,
+"name": "Ramadhan Dua for Night 30",
+"category": "ramadhan",
+"lines": 30,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 97,
+"name": "Dua Wida",
+"category": "ramadhan",
+"lines": 99,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 98,
+"name": "Ziarat of Bibi Khadija",
+"category": "ziyarat",
+"lines": 16,
+"opening": "اَلسَّلاَمُ عَلَيْكِ يَا اُمَّ الْاَئِمَّةِ الطَّاهِرِيْنَ"
+},
+{
+"id": 101,
+"name": "Dua 2 on the night of Qadr",
+"category": "ramadhan",
+"lines": 22,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 102,
+"name": "Dua 3 on the night of Qadr",
+"category": "ramadhan",
+"lines": 11,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 103,
+"name": "Dua 4 on the night of Qadr",
+"category": "ramadhan",
+"lines": 16,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 104,
+"name": "Qur'an Amaal Dua 1",
+"category": "famous",
+"lines": 8,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 105,
+"name": "Qur'an Amaal",
+"category": "famous",
+"lines": 53,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 107,
+"name": "Munajat of Imam Ali",
+"category": "famous",
+"lines": 97,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 108,
+"name": "Ziarat Ameenullah",
+"category": "ziyarat",
+"lines": 64,
+"opening": "اَلسَّلامُ عَلَيْكَ يَا أَمِيْنَ اللَّهِ فِيْ أَرْضِهِ"
+},
+{
+"id": 109,
+"name": "Dua at-Tawbah",
+"category": "famous",
+"lines": 135,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 110,
+"name": "Dua Makarimul Akhlaq",
+"category": "famous",
+"lines": 224,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 111,
+"name": "Dua Abu Hamza Thumali",
+"category": "famous",
+"lines": 674,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 112,
+"name": "Dua Jawshan Kabeer",
+"category": "famous",
+"lines": 1411,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 113,
+"name": "Ziarat Arbaeen",
+"category": "ziyarat",
+"lines": 78,
+"opening": "اَلسَّلامُ عَلٰى وَلِيِّ اللَّهِ وَحَبِيبِهِ"
+},
+{
+"id": 114,
+"name": "Ziarat 1 Holy Prophet",
+"category": "ziyarat",
+"lines": 54,
+"opening": "اَلسَّلاَمُ عَلَيْكَ يَا رَسُولَ اللَّهِ"
+},
+{
+"id": 115,
+"name": "Ziarat 2 Holy Prophet",
+"category": "ziyarat",
+"lines": 312,
+"opening": "اَشْهَدُ اَنْ لَا إِلٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ"
+},
+{
+"id": 116,
+"name": "6th Imam Ziarat",
+"category": "ziyarat",
+"lines": 27,
+"opening": "اَلسَّلامُ عَلَیْكَ أَیُّهَا الْاِمَامُ الصَّادِقُ"
+},
+{
+"id": 117,
+"name": "8th Imam Ziarat",
+"category": "ziyarat",
+"lines": 32,
+"opening": "اَلسَّلاَمُ عَلَيْكَ يَا وَلِيَّ اللَّهِ"
+},
+{
+"id": 118,
+"name": "Ziarat Masoomah Qom",
+"category": "ziyarat",
+"lines": 76,
+"opening": "اَلسَّلَامُ عَلٰى آدَمَ صِفْوَةِ اللَّهِ"
+},
+{
+"id": 119,
+"name": "11th Imam Ziarat",
+"category": "ziyarat",
+"lines": 50,
+"opening": "اَلسَّلَامُ عَلَيْكَ يَا مَوْلَايَ"
+},
+{
+"id": 120,
+"name": "Ziarat Bibi Zainab",
+"category": "ziyarat",
+"lines": 153,
+"opening": "اَلسَّلاَمُ عَلَيْكِ يَا بِنْتَ سَيِّدِ الْاَنْبِيَاءِ"
+},
+{
+"id": 121,
+"name": "Ziarat Bibi Fatema",
+"category": "ziyarat",
+"lines": 61,
+"opening": "يَا مُمْتَحَنَةُ"
+},
+{
+"id": 122,
+"name": "Ziarat Bibi Fatema",
+"category": "ziyarat",
+"lines": 91,
+"opening": "اَلسَّلاَمُ عَلَيْكِ يَا بِنْتَ رَسُولِ اللَّهِ"
+},
+{
+"id": 123,
+"name": "5th Imam Ziarat",
+"category": "ziyarat",
+"lines": 35,
+"opening": "اَلسَّلامُ عَلَيْكَ أَيُّهَا البَاقِرُ لِعِلْمِ اللَّهِ"
+},
+{
+"id": 124,
+"name": "Ziarat Abu Talib",
+"category": "ziyarat",
+"lines": 19,
+"opening": "اَلسَّلاَمُ عَلَيْكَ يَا سَيِّدَ الْبَطْحَاءِ وَابْنَ رَئِيْسِهَا"
+},
+{
+"id": 125,
+"name": "Dua 20 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 224,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 126,
+"name": "Zilhajj Salaat",
+"category": "dhulhijjah",
+"lines": 6,
+"opening": "وَوَاعَدْنَا مُوْسَى ثَلَاثِيْنَ لَيْلَةً"
+},
+{
+"id": 127,
+"name": "Ziarat Muslim bin Aqeel",
+"category": "ziyarat",
+"lines": 66,
+"opening": "اَلْحَمْدُ لِلّٰهِ الْمَلِكِ الْحَقِّ الْمُبِينِ"
+},
+{
+"id": 128,
+"name": "Ziarat Imam Hussain Day of Arafah",
+"category": "ziyarat",
+"lines": 166,
+"opening": "اَللّٰهُ أَكْبَرُ كَبِيرًا"
+},
+{
+"id": 129,
+"name": "Dua Arafah - Imam Hussain",
+"category": "dhulhijjah",
+"lines": 840,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 130,
+"name": "Dua 47 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 419,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 131,
+"name": "Dua Alqama",
+"category": "famous",
+"lines": 193,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 132,
+"name": "Salawaat",
+"category": "famous",
+"lines": 1,
+"opening": "اَللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَ آلِ مُحَمَّدٍ"
+},
+{
+"id": 134,
+"name": "Rajab General Dua",
+"category": "rajab",
+"lines": 4,
+"opening": "سُبْحَانَ الْاِلٰهِ الْجَلِيلِ"
+},
+{
+"id": 135,
+"name": "Rajab General Tasbih",
+"category": "rajab",
+"lines": 1,
+"opening": "لَا إِلٰهَ إِلَّا اللَّهُ"
+},
+{
+"id": 136,
+"name": "Rajab General Tasbih",
+"category": "rajab",
+"lines": 2,
+"opening": "اَسْتَغْفِرُ اللَّهَ ذَا الْجَلاَلِ وَالْاِكْرَامِ"
+},
+{
+"id": 137,
+"name": "Ayat ul-Kursi",
+"category": "salaat",
+"lines": 3,
+"opening": "اَللَّهُ لَآ إِلَـٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُۥ سِنَةٌ"
+},
+{
+"id": 138,
+"name": "Rajab General Dua",
+"category": "rajab",
+"lines": 5,
+"opening": "سُبْحَانَ اللَّهِ"
+},
+{
+"id": 139,
+"name": "Rajab General Dua",
+"category": "rajab",
+"lines": 1,
+"opening": "اَللَّهُمَّ اغْفِرْ لِلْمُؤْمِنِيْنَ وَالْمُؤْمِنَاتِ"
+},
+{
+"id": 140,
+"name": "Rajab Daily Dua 2",
+"category": "rajab",
+"lines": 12,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 141,
+"name": "Rajab Daily Dua 3",
+"category": "rajab",
+"lines": 18,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 142,
+"name": "Rajab Daily Dua 4",
+"category": "rajab",
+"lines": 18,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 143,
+"name": "Rajab General Tasbih",
+"category": "rajab",
+"lines": 2,
+"opening": "اَسْتَغْفِرُ اللَّهَ الَّذِيْ لَا إِلٰهَ إِلَّا هُوَ"
+},
+{
+"id": 144,
+"name": "Rajab Sighting of Moon",
+"category": "rajab",
+"lines": 5,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 145,
+"name": "Rajab Sighting of Moon",
+"category": "rajab",
+"lines": 8,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 146,
+"name": "Ziarat of Imam Hussain for Rajab and Shabaan",
+"category": "ziyarat",
+"lines": 58,
+"opening": "اَلسَّلامُ عَلَيْكَ يَا ابْنَ رَسُولِ اللَّهِ"
+},
+{
+"id": 147,
+"name": "Rajab 1st Night Tasbih",
+"category": "rajab",
+"lines": 1,
+"opening": "لَا إِلٰهَ إِلَّا اللَّهُ"
+},
+{
+"id": 148,
+"name": "Rajab 1st Night Dua",
+"category": "rajab",
+"lines": 15,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 149,
+"name": "Dua Umm Dawood",
+"category": "rajab",
+"lines": 290,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 150,
+"name": "Amaal for 15th night of Rajab",
+"category": "rajab",
+"lines": 3,
+"opening": "اَللَّهُ اَللَّهُ رَبِّي"
+},
+{
+"id": 151,
+"name": "Dua for 15th day of Rajab",
+"category": "rajab",
+"lines": 22,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 152,
+"name": "10th Imam Ziarat",
+"category": "ziyarat",
+"lines": 67,
+"opening": "اَلسَّلامُ عَلَيْكَ يَا أَبَا الْحَسَنِ"
+},
+{
+"id": 153,
+"name": "Dua for night of Mab'ath",
+"category": "rajab",
+"lines": 14,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 154,
+"name": "Ziarat of Imam Ali for Mab'ath",
+"category": "ziyarat",
+"lines": 272,
+"opening": "اَلسَّلامُ عَلَيْكَ يَا وَارِثَ آدَمَ خَلِيفَةِ اللَّهِ"
+},
+{
+"id": 155,
+"name": "Dua for day of Mab'ath",
+"category": "rajab",
+"lines": 28,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 156,
+"name": "Daily amaal Shabaan",
+"category": "shaban",
+"lines": 2,
+"opening": "اَسْتَغْفِرُ اللَّهَ الَّذِيْ لَا إِلٰهَ إِلَّا هُوَ الرَّحْمٰنُ الرَّحِيمُ"
+},
+{
+"id": 157,
+"name": "Daily salawaat Shabaan",
+"category": "shaban",
+"lines": 50,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 158,
+"name": "Monthly amaal Shabaan",
+"category": "shaban",
+"lines": 3,
+"opening": "لَا إِلٰهَ إِلَّا اللَّهُ  وَلَا نَعْبُدُ إِلَّا إِيَّاهُ"
+},
+{
+"id": 159,
+"name": "Dua of Imam Hussain",
+"category": "famous",
+"lines": 44,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 160,
+"name": "Dua of Imam Hussain",
+"category": "famous",
+"lines": 35,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 161,
+"name": "Munajat Shabaniya",
+"category": "shaban",
+"lines": 135,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 162,
+"name": "Dua 1 - 15th Shabaan",
+"category": "shaban",
+"lines": 15,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 163,
+"name": "Tasbihat Arba",
+"category": "famous",
+"lines": 2,
+"opening": "سُبْحَانَ اللَّهِ وَ الْحَمْدُ لِلَّهِ"
+},
+{
+"id": 164,
+"name": "Dua 2 - 15th Shabaan",
+"category": "shaban",
+"lines": 11,
+"opening": "اَللَّهُمَّ اِنَّكَ عَظِيْمٌ ذُوْ اَنَاةٍ"
+},
+{
+"id": 165,
+"name": "Dua 3 - 15th Shabaan",
+"category": "shaban",
+"lines": 46,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 166,
+"name": "Dua 4 - 15th Shabaan",
+"category": "shaban",
+"lines": 35,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 167,
+"name": "Dua 5 - 15th Shabaan",
+"category": "shaban",
+"lines": 14,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 168,
+"name": "Dua 6 - 15th Shabaan",
+"category": "shaban",
+"lines": 24,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 169,
+"name": "Sajda Dua 1 - 15th Shabaan",
+"category": "shaban",
+"lines": 6,
+"opening": "سَجَدَ لَكَ سَوَادِيْ وَخَيَالِي"
+},
+{
+"id": 170,
+"name": "Sajda Dua 2 - 15th Shabaan",
+"category": "shaban",
+"lines": 9,
+"opening": "أَعُوذُ بِنُوْرِ وَجْهِكَ الَّذِيْ أَضَاءَتْ لَهُ السَّمَاوَاتُ وَالْأَرَضُونَ"
+},
+{
+"id": 171,
+"name": "Sajda Dua 3 - 15th Shabaan",
+"category": "shaban",
+"lines": 2,
+"opening": "عَفَّرْتُ وَجْهِيْ فِيْ التُّرَابِ"
+},
+{
+"id": 172,
+"name": "Last night of Shabaan",
+"category": "shaban",
+"lines": 79,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 173,
+"name": "Dua",
+"category": "famous",
+"lines": 1,
+"opening": "لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ الْعَليِّ الْعَظِيمِ"
+},
+{
+"id": 174,
+"name": "Dua 2 - Dahwul Arz",
+"category": "dhulhijjah",
+"lines": 7,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 175,
+"name": "Dua 3 - Dahwul Arz",
+"category": "dhulhijjah",
+"lines": 85,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 176,
+"name": "Dua 3 - Zilqad Sundays",
+"category": "dhulhijjah",
+"lines": 6,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 177,
+"name": "Dua 1 - Zilhajj",
+"category": "dhulhijjah",
+"lines": 48,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 178,
+"name": "Dua 2 - Zilhajj",
+"category": "dhulhijjah",
+"lines": 32,
+"opening": "أَشْهَدُ أَنْ لَاإِلٰهَ إِلَّا اللَّهُ"
+},
+{
+"id": 179,
+"name": "Dua 3 - Zilhajj",
+"category": "dhulhijjah",
+"lines": 10,
+"opening": "لَا إِلٰهَ إِلَّا اللَّهُ عَدَدَ اللَّيَالِيْ وَالدُّهُورِ"
+},
+{
+"id": 180,
+"name": "Dua 1st Zilhajj",
+"category": "dhulhijjah",
+"lines": 8,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 181,
+"name": "Dua 1 night of Arafah",
+"category": "dhulhijjah",
+"lines": 266,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 182,
+"name": "Arafah Tasbeehat",
+"category": "dhulhijjah",
+"lines": 100,
+"opening": "سُبْحَانَ اللَّهِ قَبْلَ كُلِّ أَحَدٍ"
+},
+{
+"id": 183,
+"name": "Dua 2 Arafah",
+"category": "dhulhijjah",
+"lines": 51,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 184,
+"name": "Glorification day of Arafah",
+"category": "dhulhijjah",
+"lines": 10,
+"opening": "سُبْحَانَ الَّذِيْ فِيْ السَّمَاءِ عَرْشُهُ"
+},
+{
+"id": 185,
+"name": "Duas day of Arafah",
+"category": "dhulhijjah",
+"lines": 90,
+"opening": "لَا إِلٰهَ إِلَّا اللَّهُ"
+},
+{
+"id": 186,
+"name": "Duas day of Arafah",
+"category": "dhulhijjah",
+"lines": 220,
+"opening": "أَسْتَغْفِرُ اللّٰهَ الَّذِيْ لَاإِلٰهَ إِلَّا هُوَ"
+},
+{
+"id": 187,
+"name": "Duas day of Arafah",
+"category": "dhulhijjah",
+"lines": 9,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 188,
+"name": "Salawaat day of Arafah",
+"category": "dhulhijjah",
+"lines": 29,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 189,
+"name": "Dua last hour of Arafah",
+"category": "dhulhijjah",
+"lines": 10,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 190,
+"name": "Dua 48 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 195,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 191,
+"name": "Dua Ghadeer night",
+"category": "dhulhijjah",
+"lines": 21,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 192,
+"name": "Ghadeer Long Ziarat",
+"category": "ziyarat",
+"lines": 569,
+"opening": "اَلسَّلاَمُ عَلَى مُحَمَّدٍ رَسُولِ اللَّهِ"
+},
+{
+"id": 193,
+"name": "Ghadeer Short Ziarat",
+"category": "ziyarat",
+"lines": 45,
+"opening": "اَللَّهُمَّ صَلِّ عَلَى وَلِيِّكَ"
+},
+{
+"id": 194,
+"name": "Thanking Allah",
+"category": "famous",
+"lines": 1,
+"opening": "شُكْرًا لِلَّهِ"
+},
+{
+"id": 195,
+"name": "Dua day of Ghadeer",
+"category": "dhulhijjah",
+"lines": 125,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 196,
+"name": "Praising Allah",
+"category": "famous",
+"lines": 1,
+"opening": "اَلْحَمْدُ لِلَّهِ"
+},
+{
+"id": 197,
+"name": "Dua Ghadeer day",
+"category": "dhulhijjah",
+"lines": 96,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 198,
+"name": "Tasbeeh 1 Ghadir day",
+"category": "dhulhijjah",
+"lines": 7,
+"opening": "اَلْحَمْدُ لِلّٰهِ الَّذِيْ أَكْرَمَنَا بِهٰذَا الْيَوْمِ"
+},
+{
+"id": 199,
+"name": "Greeting Ghadir day",
+"category": "dhulhijjah",
+"lines": 2,
+"opening": "اَلْحَمْدُ لِلَّهِ الَّذِيْ جَعَلَنَا مِنَ الْمُتَمَسِّكِينَ"
+},
+{
+"id": 200,
+"name": "Tasbeeh 2 Ghadir day",
+"category": "dhulhijjah",
+"lines": 4,
+"opening": "اَلْحَمْدُ لِلَّهِ الَّذِيْ جَعَلَ كَمَالَ دِينِهِ"
+},
+{
+"id": 201,
+"name": "Dua Mubahila day",
+"category": "dhulhijjah",
+"lines": 186,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 202,
+"name": "Dua Last day of Zilhajj",
+"category": "dhulhijjah",
+"lines": 9,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 203,
+"name": "Dua 1 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 125,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 204,
+"name": "Dua 2 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 50,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 205,
+"name": "Dua 3 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 62,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 206,
+"name": "Dua 4 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 47,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 207,
+"name": "Dua 5 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 56,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 208,
+"name": "Dua 6 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 80,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 209,
+"name": "Dua 7 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 39,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 210,
+"name": "Dua 8 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 31,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 211,
+"name": "Dua 9 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 25,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 212,
+"name": "Dua 10 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 22,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 213,
+"name": "Dua 11 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 23,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 214,
+"name": "Dua 12 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 72,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 215,
+"name": "Dua 13 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 55,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 216,
+"name": "Dua 14 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 48,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 217,
+"name": "Dua 15 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 31,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 218,
+"name": "Dua 16 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 130,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 219,
+"name": "Dua 17 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 60,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 220,
+"name": "Dua 18 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 12,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 221,
+"name": "Dua 19 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 35,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 222,
+"name": "Dua 21 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 71,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 223,
+"name": "Dua 22 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 97,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 224,
+"name": "Dua 23 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 50,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 225,
+"name": "Dua 24 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 78,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 226,
+"name": "Dua 25 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 67,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 227,
+"name": "Dua 26 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 29,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 228,
+"name": "Dua 27 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 124,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 229,
+"name": "Dua 28 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 32,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 230,
+"name": "Dua 29 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 17,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 231,
+"name": "Dua 30 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 31,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 232,
+"name": "Dua 31 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 135,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 233,
+"name": "Dua 32 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 136,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 234,
+"name": "Dua 33 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 22,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 235,
+"name": "Dua 34 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 24,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 236,
+"name": "Dua 35 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 25,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 237,
+"name": "Dua 36 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 37,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 238,
+"name": "Dua 37 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 68,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 239,
+"name": "Dua 38 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 18,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 240,
+"name": "Dua 39 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 71,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 241,
+"name": "Dua 40 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 25,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 242,
+"name": "Dua 41 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 22,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 243,
+"name": "Dua 42 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 133,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 244,
+"name": "Dua 43 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 46,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 245,
+"name": "Dua 44 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 110,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 246,
+"name": "Dua 45 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 224,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 247,
+"name": "Dua 46 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 79,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 248,
+"name": "Dua 49 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 92,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 249,
+"name": "Dua 50 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 44,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 250,
+"name": "Dua 51 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 67,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 251,
+"name": "Dua 52 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 55,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 252,
+"name": "Dua 53 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 28,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 253,
+"name": "Dua 54 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 80,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 254,
+"name": "Dua 55 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 25,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 255,
+"name": "Dua 56 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 57,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 256,
+"name": "Dua 57 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 13,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 257,
+"name": "Dua 58 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 19,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 258,
+"name": "Dua 59 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 52,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 259,
+"name": "Dua 60 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 37,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 260,
+"name": "Dua 61 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 38,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 264,
+"name": "Munajat 1 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 53,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 265,
+"name": "Munajat 2 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 43,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 266,
+"name": "Munajat 3 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 43,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 267,
+"name": "Munajat 4 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 39,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 268,
+"name": "Munajat 5 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 47,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 269,
+"name": "Munajat 6 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 44,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 270,
+"name": "Munajat 7 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 31,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 271,
+"name": "Munajat 8 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 59,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 272,
+"name": "Munajat 9 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 46,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 273,
+"name": "Munajat 10 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 26,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 274,
+"name": "Munajat 11 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 49,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 275,
+"name": "Munajat 12 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 41,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 276,
+"name": "Munajat 13 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 41,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 277,
+"name": "Munajat 14 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 39,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 278,
+"name": "Munajat 15 - Sahifat Sajjadiyyah",
+"category": "sahifa",
+"lines": 26,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 282,
+"name": "Dua after Salaat - 1",
+"category": "salaat",
+"lines": 16,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 283,
+"name": "Dua after Salaat - 2",
+"category": "salaat",
+"lines": 30,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 284,
+"name": "Dua after Salaat - 3",
+"category": "salaat",
+"lines": 10,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 285,
+"name": "Dua after Salaat - 4",
+"category": "salaat",
+"lines": 22,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 286,
+"name": "Dua after Salaat - 5",
+"category": "salaat",
+"lines": 11,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 287,
+"name": "Ayat ush-Shahadah [3:18-19]",
+"category": "salaat",
+"lines": 3,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 288,
+"name": "Ayat ul-Mulk [3:26-27]",
+"category": "salaat",
+"lines": 3,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 289,
+"name": "Dua for Sajdah ash-Shukr - 1",
+"category": "salaat",
+"lines": 6,
+"opening": "سُبْحَانَكَ اللَّهُمَّ"
+},
+{
+"id": 290,
+"name": "Dua for Sajdah ash-Shukr - 2",
+"category": "salaat",
+"lines": 3,
+"opening": "اَللَّهُمَّ مَغْفِرَتُكَ اَوْسَعُ مِنْ ذُنُوبِي"
+},
+{
+"id": 291,
+"name": "Dua for Sajdah ash-Shukr - 3",
+"category": "salaat",
+"lines": 8,
+"opening": "يَا رَبَّ الْأَرْبَابِ"
+},
+{
+"id": 292,
+"name": "Dua for Qunoot - 1 [3:147]",
+"category": "salaat",
+"lines": 2,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 293,
+"name": "Dua for Qunoot - 2 [3:8]",
+"category": "salaat",
+"lines": 2,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 294,
+"name": "Dua for Qunoot - 3 [27:19]",
+"category": "salaat",
+"lines": 2,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 295,
+"name": "Dua for Qunoot - 4 [3:38]",
+"category": "salaat",
+"lines": 2,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 296,
+"name": "Dua after Subh - 1",
+"category": "salaat",
+"lines": 28,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 297,
+"name": "Dua after Dhuhr - 1",
+"category": "salaat",
+"lines": 19,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 298,
+"name": "Tasbih after Dhuhr",
+"category": "salaat",
+"lines": 5,
+"opening": "بِاللَّهِ اعْتَصَمْتُ"
+},
+{
+"id": 299,
+"name": "Dua after Dhuhr - 2",
+"category": "salaat",
+"lines": 11,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 300,
+"name": "Dua after Asr",
+"category": "salaat",
+"lines": 23,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 301,
+"name": "Dua after Maghrib",
+"category": "salaat",
+"lines": 12,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 302,
+"name": "Dua after Isha",
+"category": "salaat",
+"lines": 25,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 303,
+"name": "Dua for Saturday",
+"category": "week",
+"lines": 29,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 304,
+"name": "Ziarat for Saturday",
+"category": "ziyarat",
+"lines": 69,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 305,
+"name": "Dua for Sunday",
+"category": "week",
+"lines": 38,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 306,
+"name": "Ziarat for Sunday",
+"category": "ziyarat",
+"lines": 36,
+"opening": "اَلسَّلَامُ عَلَى الشَّجَرَةِ النَّبَوِيَّةِ"
+},
+{
+"id": 307,
+"name": "Dua for Monday",
+"category": "week",
+"lines": 56,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 308,
+"name": "Ziarat for Monday",
+"category": "ziyarat",
+"lines": 56,
+"opening": "اَلسَّلَامُ عَلَيْكَ يَا ابْنَ رَسُولِ رَبِّ الْعَالَمِيْنَ"
+},
+{
+"id": 309,
+"name": "Dua for Tuesday",
+"category": "week",
+"lines": 41,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 310,
+"name": "Ziarat for Tuesday",
+"category": "ziyarat",
+"lines": 27,
+"opening": "اَلسَّلامُ عَلَيْكُمْ يَا خُزَّانَ عِلْمِ اللَّهِ"
+},
+{
+"id": 311,
+"name": "Dua for Wednesday",
+"category": "week",
+"lines": 37,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 312,
+"name": "Ziarat for Wednesday",
+"category": "ziyarat",
+"lines": 29,
+"opening": "اَلسَّلامُ عَلَيْكُمْ يَا أَوْلِيَاءَاللَّهِ"
+},
+{
+"id": 313,
+"name": "Dua for Thursday",
+"category": "week",
+"lines": 37,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 314,
+"name": "Ziarat for Thursday",
+"category": "ziyarat",
+"lines": 15,
+"opening": "اَلسَّلَامُ عَلَيْكَ يَا وَلِيَّ اللَّهِ"
+},
+{
+"id": 315,
+"name": "Dua for Friday",
+"category": "week",
+"lines": 36,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 316,
+"name": "Ziarat for Friday",
+"category": "ziyarat",
+"lines": 39,
+"opening": "اَلسَّلامُ عَلَيْكَ يَا حُجَّةَ اللَّهِ فِيْ أَرْضِهِ"
+},
+{
+"id": 317,
+"name": "Salatul Ghufayla - First Unit Ayahs",
+"category": "salaat",
+"lines": 2,
+"opening": "وَذَا النُّونِ إِذ ذَّهَبَ مُغَـٰضِبًا فَظَنَّ أَن لَّن نَّقْدِرَ عَلَيْهِ فَنَا"
+},
+{
+"id": 318,
+"name": "Salatul Ghufayla - Second Unit Ayah",
+"category": "salaat",
+"lines": 1,
+"opening": "وَعِندَهُۥ مَفَاتِحُ الْغَيْبِ لَا يَعْلَمُهَآ إِلَّا هُوَ ۚ وَيَعْلَمُ مَا فِي"
+},
+{
+"id": 319,
+"name": "Salatul Ghufayla - Qunoot",
+"category": "salaat",
+"lines": 10,
+"opening": "اَللَّهُمَّ إِنِّيْ أَسْأَلُكَ بِمَفَاتِحِ الْغَيْبِ"
+},
+{
+"id": 320,
+"name": "Short Ziarat for Saturday",
+"category": "ziyarat",
+"lines": 18,
+"opening": "اَلسَّلَامُ عَلَيْكَ يَا رَسُولَ اللَّهِ"
+},
+{
+"id": 329,
+"name": "Salatul Wahshat",
+"category": "salaat",
+"lines": 3,
+"opening": "اَللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَ آلِ مُحَمَّدٍ"
+},
+{
+"id": 330,
+"name": "Namaz Jafare Tayyar - Dua in Sajdah",
+"category": "salaat",
+"lines": 13,
+"opening": "سُبْحَانَ مَنْ لَبِسَ الْعِزَّ وَالْوَقَارَ"
+},
+{
+"id": 331,
+"name": "Namaz Jafare Tayyar - Tasbih",
+"category": "salaat",
+"lines": 18,
+"opening": "يَا رَبِّ يَا رَبِّ"
+},
+{
+"id": 332,
+"name": "Namaz Jafare Tayyar - Dua after",
+"category": "salaat",
+"lines": 16,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 350,
+"name": "Dua after Subh - 2",
+"category": "salaat",
+"lines": 20,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 352,
+"name": "Dua for entering the cemetary - I.  Ali",
+"category": "daily",
+"lines": 12,
+"opening": "اَلسَّلَامُ عَلَى اَهْلِ لَا إِلٰهَ إِلَّا اللَّهُ"
+},
+{
+"id": 353,
+"name": "Dua for entering the cemetary - I.  Hussain",
+"category": "daily",
+"lines": 5,
+"opening": "اَللَّهُمَّ رَبَّ هٰذِهِ الْاَرْوَاحِ الْفَانِيَةِ"
+},
+{
+"id": 354,
+"name": "Dua for entering the cemetary - I.  Sadiq",
+"category": "daily",
+"lines": 3,
+"opening": "اَلسَّلاَمُ عَلَى اَهْلِ الدِّيَارِ مِنَ الْمُؤْمِنِيْنَ وَالْمُسْلِمِيْنَ"
+},
+{
+"id": 355,
+"name": "A Gift from Imam Hussain",
+"category": "famous",
+"lines": 13,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 356,
+"name": "Dua Asharaat",
+"category": "famous",
+"lines": 211,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 357,
+"name": "Dua Saif Al Sagheer-Al Qamoos",
+"category": "famous",
+"lines": 47,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 358,
+"name": "Dua Hujjat",
+"category": "famous",
+"lines": 10,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 359,
+"name": "Dua al Hujjah",
+"category": "famous",
+"lines": 10,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 360,
+"name": "Dua Jawshan Sagheer",
+"category": "famous",
+"lines": 441,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 361,
+"name": "Talqeen",
+"category": "daily",
+"lines": 86,
+"opening": "إِسْمَعْ إِفْهَمْ"
+},
+{
+"id": 362,
+"name": "Dua Wahdah",
+"category": "famous",
+"lines": 8,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 363,
+"name": "General Ziarat",
+"category": "ziyarat",
+"lines": 19,
+"opening": "اَلسَّلَامُ عَلَيْكَ يَا رَسُوْلَ اللَّه"
+},
+{
+"id": 364,
+"name": "4th Imam Ziarat 3",
+"category": "ziyarat",
+"lines": 19,
+"opening": "اَلسَّلَامُ عَلَيْكَ يَا وَلِيَّ اللَّهِ"
+},
+{
+"id": 365,
+"name": "Dua upon waking up",
+"category": "daily",
+"lines": 6,
+"opening": "أَلْحَمْدُ لِلَّهِ الَّذِيْ أَحْـيَانِيْ"
+},
+{
+"id": 366,
+"name": "Dua after rising from your bed",
+"category": "daily",
+"lines": 4,
+"opening": "اَللَّهُمَّ اَعِنِّيْ عَلَى هَوْلِ الْمُطَّلَعِ"
+},
+{
+"id": 367,
+"name": "After waking up [3:190-194]",
+"category": "daily",
+"lines": 6,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 368,
+"name": "Dua for dawn and dusk",
+"category": "daily",
+"lines": 6,
+"opening": "اَللَّهُمَّ اِنِّيْ اُشْهِدُكَ اَنَّهُ مَا اَصْبَحَ"
+},
+{
+"id": 369,
+"name": "Dua when in the washroom",
+"category": "daily",
+"lines": 7,
+"opening": "اَلْحَمْدُ لِلَّهِ الَّذِيْ عَرَفَنِيْ لَذَّتَهُ"
+},
+{
+"id": 370,
+"name": "Dua when wearing clothes",
+"category": "daily",
+"lines": 2,
+"opening": "اَلْحَمْدُ لِلَّهِ الَّذِيْ كَسَانِيْ مَا يُوَارِيْ عَوْرَتِيْ"
+},
+{
+"id": 371,
+"name": "Dua when wearing new clothes",
+"category": "daily",
+"lines": 6,
+"opening": "اَللَّهُمَّ اجْعَلْهُ ثَوْبَ يُمْنٍ وَتُقًى وَبَرَكَةٍ"
+},
+{
+"id": 372,
+"name": "Dua when looking into the mirror",
+"category": "daily",
+"lines": 5,
+"opening": "اَللَّهُ اَكْبَرُ"
+},
+{
+"id": 373,
+"name": "Dua when combing hair",
+"category": "daily",
+"lines": 4,
+"opening": "اَللَّهُمَّ سَرِّحْ عَنِّيْ"
+},
+{
+"id": 374,
+"name": "Dua when combing hair [20:25-26]",
+"category": "daily",
+"lines": 3,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 375,
+"name": "Dua before meals",
+"category": "daily",
+"lines": 8,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 376,
+"name": "Dua after meals",
+"category": "daily",
+"lines": 5,
+"opening": "اَلْحَمْدُ لِلَّهِ الَّذِيْ اَطْعَمَنَا"
+},
+{
+"id": 377,
+"name": "Dua when wearing shoes",
+"category": "daily",
+"lines": 3,
+"opening": "وَوَطِّىءْ قَدَمَيَّ فِيْ الدُّنْيَا وَالْاَخِرَةِ"
+},
+{
+"id": 378,
+"name": "Dua  1 when leaving home",
+"category": "daily",
+"lines": 5,
+"opening": "خَرَجْتُ بِحَوْلِ اللَّهِ وَقُوَّتِهِ"
+},
+{
+"id": 379,
+"name": "Dua 2 when leaving home",
+"category": "daily",
+"lines": 3,
+"opening": "بِسْمِ اللَّهِ"
+},
+{
+"id": 380,
+"name": "Dua in the evening",
+"category": "daily",
+"lines": 6,
+"opening": "اَللَّهُمَّ اِنِّيْ اُشْهِدُكَ اَنَّهُ مَا اَمْسَى بِيْ"
+},
+{
+"id": 381,
+"name": "Dua when lights are turned off",
+"category": "daily",
+"lines": 1,
+"opening": "اَللَّهُمَّ اَخْرِجْنَا مِنَ الظُّلُمَاتِ اِلَى النُّوْرِ"
+},
+{
+"id": 382,
+"name": "Dua when going to bed [18:110]",
+"category": "daily",
+"lines": 2,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 383,
+"name": "Salawaat when going to bed",
+"category": "daily",
+"lines": 2,
+"opening": "اَللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَّعَلَى آلِهِ"
+},
+{
+"id": 384,
+"name": "Dua before sleeping",
+"category": "daily",
+"lines": 9,
+"opening": "بِسْمِ اللَّهِ"
+},
+{
+"id": 385,
+"name": "Wudhu - on seeing the water",
+"category": "salaat",
+"lines": 1,
+"opening": "بِسْمِ اللَّهِ وَالْحَمْدُ لِلَّهِ الَّذِيْ جَعَلَ الْمَاءَ طَهُوْرًا وَلَمْ يَج"
+},
+{
+"id": 386,
+"name": "Wudhu - when washing hands",
+"category": "salaat",
+"lines": 2,
+"opening": "بِسْمِ اللَّهِ وَبِاللَّهِ"
+},
+{
+"id": 387,
+"name": "Wudhu - when gargling",
+"category": "salaat",
+"lines": 2,
+"opening": "اَللّٰهُمَّ لَقِّنِىْ حُجَّتِىْ يَوْمَ اَلْقَاكَ"
+},
+{
+"id": 388,
+"name": "Wudhu - when rinsing the nose",
+"category": "salaat",
+"lines": 2,
+"opening": "اَللّٰهُمَّ لَا تُحَرِّمْ عَلَيَّ رِيْحَ الْجَنَّةِ"
+},
+{
+"id": 389,
+"name": "Wudhu - when washing the face",
+"category": "salaat",
+"lines": 2,
+"opening": "اَللّٰهُمَّ بَيِّضْ وَجْهِىْ يَوْمَ تَسْوَدُّ الْوُجُوْهُ"
+},
+{
+"id": 390,
+"name": "Wudhu - when wiping the right hand",
+"category": "salaat",
+"lines": 3,
+"opening": "اَللّٰهُمَّ اَعْطِنِىْ كِتَابِىْ بِيَمِيْنِىْ"
+},
+{
+"id": 391,
+"name": "Wudhu - when wiping the left hand",
+"category": "salaat",
+"lines": 4,
+"opening": "اَللّٰهُمَّ لَا تُعْطِنِىْ كِتَابِىْ بِشِمَالِىْ"
+},
+{
+"id": 392,
+"name": "Wudhu - when doing masah of the head",
+"category": "salaat",
+"lines": 1,
+"opening": "اَللّٰهُمَّ غَشِّنِىْ رَحْمَتَكَ وَبَرَكَاتِكَ"
+},
+{
+"id": 393,
+"name": "Wudhu - when doing masah of the feet",
+"category": "salaat",
+"lines": 3,
+"opening": "اَللَّهُمَّ ثَبِّتْنِيْ عَلَى الصِّرَاطِ يَوْمَ تَزِلُّ فِيْهِ الْاَقْدَامُ"
+},
+{
+"id": 394,
+"name": "Wudhu - after completion",
+"category": "salaat",
+"lines": 3,
+"opening": "اَللّٰهُمَّ اِنِّيْ اَسْئَلُكَ تَمَامَ الْوُضُوْءِ"
+},
+{
+"id": 395,
+"name": "Praising Allah",
+"category": "famous",
+"lines": 1,
+"opening": "اَلْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِيْنَ"
+},
+{
+"id": 396,
+"name": "Dua when hearing the Adhan",
+"category": "salaat",
+"lines": 8,
+"opening": "اَللَّهُمَّ اِنِّيْ اَسْئَلُكَ بِإِقْبَالِ نَهَارِكَ"
+},
+{
+"id": 397,
+"name": "Dua between Adhan and Iqamah",
+"category": "salaat",
+"lines": 6,
+"opening": "اَللَّهُمَّ اجْعَلْ قَلْبِيْ بَارًّا"
+},
+{
+"id": 398,
+"name": "Dua in Sajdah after Adhan",
+"category": "salaat",
+"lines": 5,
+"opening": "لَا اِلٰهَ إِلَّا اَنْتَ رَبِّيْ"
+},
+{
+"id": 399,
+"name": "Dua 1 after Iqamah",
+"category": "salaat",
+"lines": 6,
+"opening": "يَا مُحْسِنُ قَدْ اَتَاكَ الْمُسِيْءُ"
+},
+{
+"id": 400,
+"name": "Dua 2 after Iqamah",
+"category": "salaat",
+"lines": 9,
+"opening": "وَجَّهْتُ وَجْهِيَ لِلَّذِيْ فَطَرَ السَّمَاوَاتِ وَالْأَرْضَ"
+},
+{
+"id": 401,
+"name": "Dhikr of Ruku",
+"category": "salaat",
+"lines": 9,
+"opening": "اَللَّهُمَّ لَكَ رَكَعْتُ وَلَكَ اَسْلَمْتُ"
+},
+{
+"id": 402,
+"name": "Dua in Qiyam after Ruku",
+"category": "salaat",
+"lines": 4,
+"opening": "سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ"
+},
+{
+"id": 403,
+"name": "Dhikr of Sajdah",
+"category": "salaat",
+"lines": 7,
+"opening": "اَللَّهُمَّ لَكَ سَجَدْتُ وَلَكَ اَسْلَمْتُ"
+},
+{
+"id": 404,
+"name": "Dua between two Sajdahs",
+"category": "salaat",
+"lines": 5,
+"opening": "اَسْتَغْفِرُ اللَّهَ رَبِّيْ وَاَتُوْبُ اِلَيْهِ"
+},
+{
+"id": 405,
+"name": "Dua in Qunoot",
+"category": "salaat",
+"lines": 7,
+"opening": "اَللَّهُمَّ مَنْ اَصْبَحَ وَاَمْسَى"
+},
+{
+"id": 406,
+"name": "Dhikr of Tashahhud",
+"category": "salaat",
+"lines": 9,
+"opening": "بِسْمِ اللَّهِ وَبِاللَّهِ وَالْحَمْدُ لِلَّهِ وَخَيْرُ الْأَسْمَاءِ لِلَّهِ"
+},
+{
+"id": 407,
+"name": "Dua after Salaat - 6",
+"category": "salaat",
+"lines": 6,
+"opening": "اَللَّهُمَّ اِنِّيْ اَسْئَلُكَ مِنْ كُلِّ خَيْرٍ"
+},
+{
+"id": 408,
+"name": "Dua before reciting the Quran",
+"category": "daily",
+"lines": 12,
+"opening": "اَللَّهُمَّ إِنِّيْ أَشْهَدُ أَنَّ هٰذَا كِتَابُكَ الْمُنْزَلُ مِنْ عِنْدِكَ"
+},
+{
+"id": 409,
+"name": "Dua after reciting the Quran",
+"category": "daily",
+"lines": 6,
+"opening": "اَللَّهُمَّ اشْرَحْ بِالْقُرْآنِ صَدْرِيْ"
+},
+{
+"id": 410,
+"name": "Dua of Maqatil bin Sulayman",
+"category": "famous",
+"lines": 8,
+"opening": "إِلٰهِيْ كَيْفَ أَدْعُوكَ وَأَنَا أَنَا؟ وَكَيْفَ أَقْطَعُ رَجَائِي مِنْكَ وَأَن"
+},
+{
+"id": 411,
+"name": "Dua for the betterment of society",
+"category": "famous",
+"lines": 28,
+"opening": "اَللَّهُمَّ ارْزُقْنَا تَوْفِيقَ الطَّاعَةِ"
+},
+{
+"id": 412,
+"name": "Duas day of Arafah",
+"category": "dhulhijjah",
+"lines": 8,
+"opening": "لَا إِلٰهَ إِلَّا اللَّهُ"
+},
+{
+"id": 413,
+"name": "Duas day of Arafah",
+"category": "dhulhijjah",
+"lines": 29,
+"opening": "أَسْتَغْفِرُ اللَّهَ الَّذِيْ لَا إِلٰهَ إِلَّا هُوَ"
+},
+{
+"id": 414,
+"name": "Salatul Layl - Qunoot",
+"category": "salaat",
+"lines": 33,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 415,
+"name": "Jafare Tayyar",
+"category": "salaat",
+"lines": 241,
+"opening": "بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ"
+},
+{
+"id": 416,
+"name": "Dua Bahaa",
+"category": "famous",
+"lines": 68,
+"opening": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ"
+},
+{
+"id": 417,
+"name": "Ziarat for the nights of Qadr",
+"category": "ziyarat",
+"lines": 52,
+"opening": "اَلسَّلاَمُ عَلَيْكَ يَا بْنَ رَسُولِ اللَّهِ"
+},
+{
+"id": 418,
+"name": "Ghusl Dua for Ziarat",
+"category": "ziyarat",
+"lines": 7,
+"opening": "بِسْمِ اللَّهِ وَبِاللَّهِ"
+},
+{
+"id": 419,
+"name": "Before Leaving for Ziarat of Imam Hussain",
+"category": "ziyarat",
+"lines": 14,
+"opening": "اَللَّهُمَّ إِنِّيْ اَسْتَوْدِعُكَ الْيَوْمَ نَفْسِيْ وَ اَهْلِيْ"
+},
+{
+"id": 420,
+"name": "Entrance - Ziarat of Imam Hussain",
+"category": "ziyarat",
+"lines": 51,
+"opening": "اَللَّهُ أَكْبَرُ كَبِيْرًا"
+},
+{
+"id": 421,
+"name": "Ziarat of Imam Hussain in Karbala",
+"category": "ziyarat",
+"lines": 61,
+"opening": "اَلسَّلَامُ عَلَيْكَ يَا وَارِثَ آدَمَ صَفْوَةِ اللَّهِ"
+},
+{
+"id": 422,
+"name": "Ziarat [contd.] of Imam Hussain",
+"category": "ziyarat",
+"lines": 32,
+"opening": "اَللَّهُمَّ إِنِّيْ صَلَّيْتُ وَرَكَعْتُ وَسَجَدْتُ"
+},
+{
+"id": 423,
+"name": "Ziarat of Shuhada in Karbala",
+"category": "ziyarat",
+"lines": 13,
+"opening": "اَلسَّلَامُ عَلَيْكُمْ يَا أَوْلِيَاءَ اللَّهِ وَأَحِبَّائَهُ"
+},
+{
+"id": 424,
+"name": "Ziarat Wida of Imam Hussain in Karbala",
+"category": "ziyarat",
+"lines": 16,
+"opening": "اَلسَّلَامُ عَلَيْكَ يَا مَوْلَايَ"
+},
+{
+"id": 425,
+"name": "Ziarat of Hazrat Abbas in Karbala",
+"category": "ziyarat",
+"lines": 72,
+"opening": "سَلاَمُ اللَّهِ وَسَلَامُ مَلَائِكَتِهِ الْمُقَرَّبِيْنَ"
+},
+{
+"id": 426,
+"name": "Ziarat of Hazrat Abbas [contd.]",
+"category": "ziyarat",
+"lines": 46,
+"opening": "اَللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَ آلِ مُحَمَّدٍ"
+},
+{
+"id": 427,
+"name": "Ziarat Wida of Hazrat Abbas in Karbala",
+"category": "ziyarat",
+"lines": 17,
+"opening": "أَسْتَوْدِعُكَ اللَّهَ وَأَسْتَرْعِيْكَ"
+},
+{
+"id": 428,
+"name": "Before Leaving for Ziarat of Imam Rida",
+"category": "ziyarat",
+"lines": 22,
+"opening": "اَللَّهُمَّ طَهِّرْنِيْ وَطَهِّرْ قَلْبِيْ"
+},
+{
+"id": 429,
+"name": "After Ghusl in Mashhad",
+"category": "ziyarat",
+"lines": 9,
+"opening": "اَللَّهُمَّ طَهِّرْنِيْ وَطَهِّرْ لِيْ قَلْبِيْ"
+},
+{
+"id": 430,
+"name": "Courtyard - Ziarat of Imam Rida",
+"category": "ziyarat",
+"lines": 7,
+"opening": "بِسْمِ اللَّهِ وَبِاللَّهِ"
+},
+{
+"id": 431,
+"name": "Entrance - Ziarat of Imam Rida",
+"category": "ziyarat",
+"lines": 18,
+"opening": "اَللّٰهُمَّ اِنِّىْ وَقَفْتُ عَلٰى بَابٍ مِنْ اَبْوَابِ بُيُوْتِ نَبِيِّكَ صَلَو"
+},
+{
+"id": 432,
+"name": "Ziarat of Imam Rida in Mashhad",
+"category": "ziyarat",
+"lines": 147,
+"opening": "أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللَّهُ"
+},
+{
+"id": 433,
+"name": "Dua after Ziarat Imam Rida in Mashhad",
+"category": "ziyarat",
+"lines": 104,
+"opening": "اَللَّهُمَّ إِنِّيْ أَسْأَلُكَ يَا اَللَّهُ"
+},
+{
+"id": 434,
+"name": "Farewell Dua in Mashhad",
+"category": "ziyarat",
+"lines": 12,
+"opening": "اَلسَّلَامُ عَلَيْكَ يَا وَلِيَّ اللَّهِ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ"
+},
+{
+"id": 435,
+"name": "Izne Dukhool Bibi Masuma",
+"category": "ziyarat",
+"lines": 10,
+"opening": "بِإِذْنِ اللّٰهِ وَ إِذْنِ رَسُولِهِ وَ إِذْنِ خُلَفَائِهِ أَدْخُلُ هٰذَا أَلْبَ"
+},
+{
+"id": 436,
+"name": "Ziarat of Bibi Masumah in Qom",
+"category": "ziyarat",
+"lines": 86,
+"opening": "اَللَّهُ أَكْبَرُ"
+}
+]
+}
