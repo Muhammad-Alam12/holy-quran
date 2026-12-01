@@ -9,15 +9,30 @@ import '../../core/constants/asset_paths.dart';
 import '../../core/services/settings_service.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_fonts.dart';
+import '../../app/routes/app_routes.dart';
 import '../../core/utils/hijri_utils.dart';
+import '../duas/data/dua_models.dart';
+import '../duas/presentation/controllers/duas_controller.dart';
 
 class ShiaEvent {
-  const ShiaEvent(this.month, this.day, this.title, this.type, this.source);
+  const ShiaEvent(this.month, this.day, this.title, this.type, this.source,
+      {this.masum,
+      this.explanation,
+      this.recommended = const [],
+      this.disputed,
+      this.detailSource,
+      this.recommendedIds = const []});
   final int month;
   final int day;
   final String title;
   final String type; // birth | martyrdom | eid | occasion | night
   final String? source;
+  final String? masum;
+  final String? explanation;
+  final List<String> recommended;
+  final String? disputed;
+  final String? detailSource;
+  final List<int?> recommendedIds;
 
   factory ShiaEvent.fromJson(Map<String, dynamic> j) => ShiaEvent(
         j['month'] as int,
@@ -25,6 +40,15 @@ class ShiaEvent {
         j['title_en'] as String,
         j['type'] as String,
         j['source_url'] as String?,
+        masum: j['masum'] as String?,
+        explanation: j['explanation'] as String?,
+        recommended:
+            ((j['recommended'] as List?) ?? const []).cast<String>().toList(),
+        disputed: j['disputed'] as String?,
+        detailSource: j['detail_source_url'] as String?,
+        recommendedIds: ((j['recommended_ids'] as List?) ?? const [])
+            .map((e) => e as int?)
+            .toList(),
       );
 
   Color get color => switch (type) {
@@ -199,16 +223,10 @@ class _CalendarPageState extends State<CalendarPage> {
             const Text('No listed events this month.')
           else
             for (final e in monthEvents)
-              Card(
-                margin: const EdgeInsets.only(bottom: 8),
-                child: ListTile(
-                  leading: CircleAvatar(
-                    backgroundColor: e.color.withValues(alpha: 0.15),
-                    child: Icon(e.icon, color: e.color, size: 20),
-                  ),
-                  title: Text(e.title),
-                  subtitle: Text('${e.day} ${_monthName(e.month)}'),
-                ),
+              _EventCard(
+                event: e,
+                hijriLabel: '${e.day} ${_monthName(e.month)} $year AH',
+                greg: _greg(year, e.month, e.day, adj),
               ),
           const SizedBox(height: 12),
           Text('Hijri date adjustment (moon sighting)',
@@ -235,6 +253,15 @@ class _CalendarPageState extends State<CalendarPage> {
         ],
       ),
     );
+  }
+
+  static DateTime? _greg(int y, int m, int d, int adj) {
+    try {
+      final g = HijriCalendar().hijriToGregorian(y, m, d);
+      return DateTime(g.year, g.month, g.day).subtract(Duration(days: adj));
+    } catch (_) {
+      return null;
+    }
   }
 
   static String _monthName(int m) => const [
@@ -318,6 +345,95 @@ class _DayCell extends StatelessWidget {
                         : theme.colorScheme.onSurface.withValues(alpha: 0.5))),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _EventCard extends StatelessWidget {
+  const _EventCard(
+      {required this.event, required this.hijriLabel, required this.greg});
+  final ShiaEvent event;
+  final String hijriLabel;
+  final DateTime? greg;
+
+  static const _months = [
+    'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+    'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final e = event;
+    final g = greg;
+    final gText = g == null ? '' : ' • ${g.day} ${_months[g.month - 1]} ${g.year}';
+    final masumName = DuaMeta.masumNames[e.masum];
+    final lib = Get.isRegistered<DuasController>()
+        ? Get.find<DuasController>()
+        : null;
+    return Card(
+      margin: const EdgeInsets.only(bottom: 8),
+      child: ExpansionTile(
+        shape: const Border(),
+        leading: CircleAvatar(
+          backgroundColor: e.color.withValues(alpha: 0.15),
+          child: Icon(e.icon, color: e.color, size: 20),
+        ),
+        title: Text(e.title),
+        subtitle: Text('$hijriLabel$gText', style: theme.textTheme.bodySmall),
+        childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
+        expandedCrossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (masumName != null)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 6),
+              child: Text(masumName,
+                  style: theme.textTheme.labelLarge
+                      ?.copyWith(color: theme.colorScheme.primary)),
+            ),
+          if (e.explanation != null) Text(e.explanation!),
+          if (e.recommended.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            Text('Recommended', style: theme.textTheme.labelLarge),
+            const SizedBox(height: 4),
+            Wrap(spacing: 6, runSpacing: 6, children: [
+              for (var k = 0; k < e.recommended.length; k++)
+                Builder(builder: (_) {
+                  final r = e.recommended[k];
+                  final id = k < e.recommendedIds.length
+                      ? e.recommendedIds[k]
+                      : null;
+                  final match = id == null ? null : lib?.byId(id);
+                  return ActionChip(
+                    label: Text(r),
+                    avatar: Icon(
+                        match != null
+                            ? Icons.menu_book_rounded
+                            : Icons.info_outline,
+                        size: 16),
+                    onPressed: match == null
+                        ? null
+                        : () => Get.toNamed(AppRoutes.duaReader,
+                            arguments: {'id': match.id}),
+                  );
+                }),
+            ]),
+          ],
+          if (e.disputed != null) ...[
+            const SizedBox(height: 10),
+            Text('Note on dates: ${e.disputed}',
+                style: theme.textTheme.bodySmall
+                    ?.copyWith(fontStyle: FontStyle.italic)),
+          ],
+          const SizedBox(height: 8),
+          Text('Source: ${e.detailSource ?? e.source ?? '-'}',
+              style: theme.textTheme.bodySmall),
+          if (g != null)
+            Text('Gregorian date is calculated and may differ by a day or two '
+                'with moon sighting.',
+                style: theme.textTheme.bodySmall),
+        ],
       ),
     );
   }

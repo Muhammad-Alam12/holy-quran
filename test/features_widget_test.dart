@@ -11,6 +11,7 @@ import 'package:shia_companion/features/duas/presentation/controllers/duas_contr
 import 'package:shia_companion/features/duas/presentation/pages/dua_list_page.dart';
 import 'package:shia_companion/features/duas/presentation/pages/dua_reader_page.dart';
 import 'package:shia_companion/features/duas/presentation/pages/duas_home_page.dart';
+import 'package:shia_companion/features/library/library.dart';
 import 'package:shia_companion/features/masumeen/masumeen.dart';
 import 'package:shia_companion/features/prayer/location_service.dart';
 import 'package:shia_companion/features/prayer/prayer_pages.dart';
@@ -26,6 +27,7 @@ Future<void> boot() async {
   Get.put(DuasController(Get.find<DuaRepository>()));
   await Get.putAsync<CalendarService>(() => CalendarService().init());
   Get.put(LocationService().init());
+  Get.put(LibraryService().init());
 }
 
 Widget app(String initial) => GetMaterialApp(
@@ -45,6 +47,12 @@ Widget app(String initial) => GetMaterialApp(
             name: AppRoutes.prayerTimes, page: () => const PrayerTimesPage()),
         GetPage(name: AppRoutes.qibla, page: () => const QiblaPage()),
         GetPage(name: AppRoutes.tasbeeh, page: () => const TasbeehPage()),
+        GetPage(name: AppRoutes.library, page: () => const LibraryHomePage()),
+        GetPage(name: AppRoutes.nahj, page: () => const NahjPage()),
+        GetPage(name: AppRoutes.kafi, page: () => const KafiPage()),
+        GetPage(
+            name: AppRoutes.librarySaved,
+            page: () => const LibrarySavedPage()),
       ],
     );
 
@@ -151,5 +159,56 @@ void main() {
     expect(find.text('Fajr'), findsWidgets);
     expect(find.text('Maghrib'), findsWidgets);
     expect(find.textContaining('Jafari'), findsOneWidget);
+  });
+
+  testWidgets('Ziyarat Ashura shows Urdu under Arabic and its source card',
+      (t) async {
+    await t.runAsync(boot);
+    final c = Get.find<DuasController>();
+    final id = c.all.firstWhere((d) => d.name == 'Ziarat Ashura').id;
+    await t.pumpWidget(app(AppRoutes.duas));
+    await settle(t);
+    Get.toNamed(AppRoutes.duaReader, arguments: {'id': id});
+    await settle(t);
+    // Urdu text (Arabic script, RTL) is rendered.
+    expect(
+        find.byWidgetPredicate((w) =>
+            w is Text &&
+            (w.data ?? '').contains('اے') &&
+            w.textDirection == TextDirection.rtl),
+        findsWidgets);
+    await t.tap(find.text('Source & details'));
+    await settle(t);
+    expect(find.textContaining('Imam Husayn (a)'), findsWidgets);
+    expect(find.textContaining('Kamil al-Ziyarat'), findsWidgets);
+  });
+
+  testWidgets('Nahj al-Balagha: open sermon 1 and bookmark it', (t) async {
+    await t.runAsync(boot);
+    await t.pumpWidget(app(AppRoutes.nahj));
+    await settle(t);
+    await settle(t);
+    expect(find.text('Sermons'), findsOneWidget);
+    await t.tap(find.text('1').first);
+    await settle(t);
+    await t.tap(find.byTooltip('Bookmark'));
+    await t.pump();
+    final lib = Get.find<LibraryService>();
+    expect(lib.isBookmarked('nahj:1:1'), isTrue);
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getStringList('library_bookmarks'), contains('nahj:1:1'));
+  });
+
+  testWidgets('Al-Kafi: chapter shows Arabic, English and gradings', (t) async {
+    await t.runAsync(boot);
+    final vols = await t.runAsync(() => Get.find<LibraryService>().kafi());
+    final chapter = vols!.first.$2.firstWhere(
+        (c) => c.hadith.any((h) => h.gradings.isNotEmpty));
+    await t.pumpWidget(app(AppRoutes.kafi));
+    await settle(t);
+    Get.to(() => KafiChapterPage(chapter: chapter));
+    await settle(t);
+    expect(find.text('Grading'), findsWidgets);
+    expect(find.textContaining('Al-Kafi, vol.'), findsWidgets);
   });
 }

@@ -25,7 +25,12 @@ class DuaRepository {
     if (_index != null) return _index!;
     final raw = await _bundle.loadString(AssetPaths.duaIndex);
     final j = jsonDecode(raw) as Map<String, dynamic>;
-    source = (j['source'] as String?) ?? '';
+    final src = j['source'];
+    source = src is String
+        ? src
+        : src is Map
+            ? src.values.whereType<String>().join('\n')
+            : '';
     _index = (j['items'] as List)
         .map((e) => DuaInfo.fromJson(e as Map<String, dynamic>))
         .toList();

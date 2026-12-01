@@ -41,6 +41,10 @@ class DuaInfo {
     required this.category,
     required this.lines,
     required this.opening,
+    this.nameArabic,
+    this.nameUrdu,
+    this.src = 'abt',
+    this.meta = const DuaMeta(),
   });
 
   final int id;
@@ -48,6 +52,18 @@ class DuaInfo {
   final String category;
   final int lines;
   final String opening;
+  final String? nameArabic;
+  final String? nameUrdu;
+
+  /// Text source: 'abt' (Ahlul Bayt Treasures) or 'duas.pro' (with Urdu).
+  final String src;
+  final DuaMeta meta;
+
+  bool get hasUrdu => src == 'duas.pro';
+
+  String get sourceLabel => src == 'duas.pro'
+      ? 'Arabic, English, transliteration and Urdu: duas.pro Shia Duas API'
+      : 'Arabic, transliteration and English: Ahlul Bayt Treasures (MIT)';
 
   factory DuaInfo.fromJson(Map<String, dynamic> j) => DuaInfo(
         id: j['id'] as int,
@@ -55,6 +71,65 @@ class DuaInfo {
         category: j['category'] as String,
         lines: j['lines'] as int,
         opening: (j['opening'] as String?) ?? '',
+        nameArabic: j['name_ar'] as String?,
+        nameUrdu: j['name_ur'] as String?,
+        src: (j['src'] as String?) ?? 'abt',
+        meta: j['meta'] is Map<String, dynamic>
+            ? DuaMeta.fromJson(j['meta'] as Map<String, dynamic>)
+            : const DuaMeta(),
+      );
+}
+
+/// Researched facts about a text, each with the page it came from.
+class DuaMeta {
+  const DuaMeta({
+    this.masum,
+    this.attributedTo,
+    this.occasion,
+    this.sourceBook,
+    this.sourceUrl,
+    this.verification,
+    this.note,
+  });
+
+  final String? masum;
+  final String? attributedTo;
+  final String? occasion;
+  final String? sourceBook;
+  final String? sourceUrl;
+  final String? verification;
+  final String? note;
+
+  bool get isEmpty =>
+      attributedTo == null && occasion == null && sourceBook == null;
+
+  static const masumNames = {
+    'prophet': 'Prophet Muhammad (s)',
+    'fatima': 'Lady Fatima al-Zahra (a)',
+    'ali': 'Imam Ali (a)',
+    'hasan': 'Imam Hasan (a)',
+    'husayn': 'Imam Husayn (a)',
+    'sajjad': 'Imam Zayn al-Abidin (a)',
+    'baqir': 'Imam Muhammad al-Baqir (a)',
+    'sadiq': 'Imam Ja\'far al-Sadiq (a)',
+    'kazim': 'Imam Musa al-Kazim (a)',
+    'rida': 'Imam Ali al-Rida (a)',
+    'jawad': 'Imam Muhammad al-Jawad (a)',
+    'hadi': 'Imam Ali al-Hadi (a)',
+    'askari': 'Imam Hasan al-Askari (a)',
+    'mahdi': 'Imam al-Mahdi (aj)',
+  };
+
+  String? get masumName => masumNames[masum];
+
+  factory DuaMeta.fromJson(Map<String, dynamic> j) => DuaMeta(
+        masum: j['masum'] as String?,
+        attributedTo: j['attributed_to'] as String?,
+        occasion: j['occasion'] as String?,
+        sourceBook: j['source_book'] as String?,
+        sourceUrl: j['source_url'] as String?,
+        verification: j['verification'] as String?,
+        note: j['note'] as String?,
       );
 }
 
@@ -93,6 +168,7 @@ class DuaLine {
 
 class DuaText {
   const DuaText({required this.id, required this.name, required this.lines});
+
   final int id;
   final String name;
   final List<DuaLine> lines;

@@ -28,6 +28,19 @@ void main() {
       }
     });
 
+    test('key texts carry Urdu', () {
+      for (final n in ['Dua Kumayl', 'Ziarat Ashura', 'Dua Tawassul',
+          'Ziarat Ale Yasin', 'Ziarat Waritha', 'Dua Nudba']) {
+        final d = infos.firstWhere((x) => x.name == n);
+        expect(d.hasUrdu, isTrue, reason: n);
+        final t = DuaText.fromJson(jsonDecode(
+            File('assets/duas/texts/${d.id}.json').readAsStringSync()));
+        final recited = t.lines.where((l) => l.isRecited).toList();
+        final withUrdu = recited.where((l) => l.urdu != null).length;
+        expect(withUrdu / recited.length, greaterThan(0.9), reason: n);
+      }
+    });
+
     test('key texts are present', () {
       final names = infos.map((d) => d.name.toLowerCase()).toList();
       for (final n in [
@@ -51,8 +64,11 @@ void main() {
       final id = infos.firstWhere((d) => d.name == 'Dua Kumayl').id;
       final t = DuaText.fromJson(jsonDecode(
           File('assets/duas/texts/$id.json').readAsStringSync()));
-      final firstMain = t.lines.firstWhere((l) => l.number == '1');
-      expect(firstMain.arabic, contains('بِرَحْمَتِكَ'));
+      expect(
+          t.lines.take(4).any((l) => (l.arabic ?? '').contains('بِرَحْمَتِكَ')),
+          isTrue);
+      // Urdu sits under the Arabic.
+      expect(t.hasUrdu, isTrue);
       expect(t.lines.length, greaterThan(200));
     });
   });
@@ -107,6 +123,34 @@ void main() {
 
     test('Qibla bearing from Chicago is about 48.6 degrees', () {
       expect(PrayerCalc.qiblaBearing(41.88, -87.63), closeTo(48.6, 0.6));
+    });
+  });
+
+  group('Library', () {
+    test('Nahj al-Balagha has sermons, letters and sayings', () {
+      final j = jsonDecode(File('assets/library/nahj.json').readAsStringSync());
+      final parts = j['parts'] as List;
+      expect(parts.length, 3);
+      expect((parts[0]['items'] as List).length, greaterThan(200));
+      expect((parts[1]['items'] as List).length, greaterThan(70));
+      expect((parts[2]['items'] as List).length, greaterThan(400));
+    });
+
+    test('Al-Kafi entries all have Arabic, human English and a reference', () {
+      final j = jsonDecode(File('assets/library/kafi.json').readAsStringSync());
+      var n = 0;
+      for (final v in j['volumes'] as List) {
+        for (final c in v['chapters'] as List) {
+          for (final h in c['h'] as List) {
+            expect((h['a'] as String).isNotEmpty, isTrue);
+            expect((h['e'] as String).isNotEmpty, isTrue);
+            expect(['HubeAli.com', 'Shaykh Muhammad Sarwar'], contains(h['tr']));
+            expect((h['e'] as String).contains('<sup>'), isFalse);
+            n++;
+          }
+        }
+      }
+      expect(n, j['count']);
     });
   });
 }

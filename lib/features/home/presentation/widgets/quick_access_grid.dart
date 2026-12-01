@@ -30,6 +30,8 @@ class QuickAccessGrid extends StatelessWidget {
     _QuickItem('Tasbeeh', Icons.radio_button_checked_rounded,
         AppRoutes.tasbeeh),
     _QuickItem('Qibla', Icons.explore_rounded, AppRoutes.qibla),
+    _QuickItem('Library', Icons.local_library_rounded, AppRoutes.library),
+    _QuickItem('Saved', Icons.bookmark_rounded, AppRoutes.librarySaved),
   ];
 
   @override

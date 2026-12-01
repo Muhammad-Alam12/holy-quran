@@ -16,4 +16,8 @@ abstract class AppRoutes {
   static const String prayerTimes = '/prayer';
   static const String tasbeeh = '/tasbeeh';
   static const String qibla = '/qibla';
+  static const library = '/library';
+  static const nahj = '/library/nahj';
+  static const kafi = '/library/kafi';
+  static const librarySaved = '/library/saved';
 }

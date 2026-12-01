@@ -9,6 +9,7 @@ import 'core/services/database_service.dart';
 import 'core/services/settings_service.dart';
 import 'core/theme/app_theme.dart';
 import 'features/calendar/calendar.dart';
+import 'features/library/library.dart';
 import 'features/prayer/location_service.dart';
 
 Future<void> main() async {
@@ -25,6 +26,7 @@ Future<void> main() async {
   await Get.putAsync<CalendarService>(() => CalendarService().init(),
       permanent: true);
   Get.put<LocationService>(LocationService().init(), permanent: true);
+  Get.put<LibraryService>(LibraryService().init(), permanent: true);
 
   runApp(const ShiaCompanionApp());
 }

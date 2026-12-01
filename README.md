@@ -63,3 +63,19 @@ lib/
 ## Content rules
 No Quranic text, dua, hadith, date or biography is generated. Sections not yet
 built show an honest "arrives in Phase N" screen, never sample religious text.
+
+## Phase 2–4: Shia content and tools (Dec 2026)
+
+| Section | Data (bundled, offline) | Source / licence |
+|---|---|---|
+| Duas, Ziyarat, Sahifa Sajjadiya, Ramadan, weekly, daily | `assets/duas/` (≈410 texts) | Ahlul Bayt Treasures v1.0.1 (MIT); 135 texts replaced by duas.pro Shia Duas API (Arabic, English, transliteration, Urdu). Built by `tool/build_duas.py` + `tool/merge_duas_pro.py` |
+| Per-text attribution, occasion, source book | `meta` in `assets/duas/index.json` | en.wikishia.net / duas.org pages, URL kept per entry; "partial" entries say so |
+| 14 Masumeen | `assets/data/masumeen.json` | wikishia / al-islam.org references in `assets/data/SOURCES.md` |
+| Shia calendar (74 events) | `assets/data/shia_events.json` | duas.org calendar, wikishia; disputed dates noted |
+| Nahj al-Balagha (800 sermons/letters/sayings) | `assets/library/nahj.json` | ThaqalaynData (CC0). Human English: Sayed Ali Raza; others machine-translated and labelled |
+| Al-Kafi hadith (2,245 with human English) | `assets/library/kafi.json` | ThaqalaynData (CC0). Gradings quoted from al-Majlisi / al-Behbudi |
+| Prayer times, Qibla | `lib/core/utils/prayer_calc.dart` | Ja'fari method (Fajr 16°, Maghrib 4°, Isha 14°), great-circle Qibla |
+
+Known limits: the Urdu in duas.pro, Nahj and Kafi reads as machine-assisted and has not been scholar-reviewed (labelled in the app). Texts without a verified source say so on their details card.
+
+Tests: `flutter test` (data integrity + widget tests), `integration_test/app_test.dart` runs on an Android emulator in CI (`release-and-device-test.yml`), which also publishes the release APK as a GitHub release.

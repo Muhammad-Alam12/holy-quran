@@ -74,19 +74,12 @@ class DuaReaderPage extends GetView<DuaReaderController> {
         final urduMissing = mode != 'en' && !t.hasUrdu;
         return ListView.builder(
           padding: const EdgeInsets.only(top: 4, bottom: 32),
-          itemCount: t.lines.length + (urduMissing ? 1 : 0),
+          itemCount: t.lines.length + 1,
           itemBuilder: (_, i) {
-            if (urduMissing && i == 0) {
-              return Padding(
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-                child: Text(
-                  'Urdu translation for this text is not bundled yet; '
-                  'showing English.',
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
-              );
+            if (i == 0) {
+              return _AboutCard(info: info, urduMissing: urduMissing);
             }
-            final line = t.lines[i - (urduMissing ? 1 : 0)];
+            final line = t.lines[i - 1];
             return DuaLineView(
               line: line,
               arabicSize: s.arabicFontSize.value,
@@ -98,6 +91,76 @@ class DuaReaderPage extends GetView<DuaReaderController> {
           },
         );
       }),
+    );
+  }
+}
+
+/// Source, attribution and occasion for the open text.
+class _AboutCard extends StatelessWidget {
+  const _AboutCard({required this.info, required this.urduMissing});
+  final DuaInfo? info;
+  final bool urduMissing;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final i = info;
+    if (i == null) return const SizedBox.shrink();
+    final m = i.meta;
+    Widget row(IconData icon, String label, String? value) => value == null
+        ? const SizedBox.shrink()
+        : Padding(
+            padding: const EdgeInsets.symmetric(vertical: 3),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(icon, size: 16, color: theme.colorScheme.primary),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text.rich(TextSpan(children: [
+                    TextSpan(
+                        text: '$label: ',
+                        style: const TextStyle(fontWeight: FontWeight.w700)),
+                    TextSpan(text: value),
+                  ])),
+                ),
+              ],
+            ),
+          );
+    return Card(
+      margin: const EdgeInsets.fromLTRB(16, 4, 16, 12),
+      child: ExpansionTile(
+        shape: const Border(),
+        leading: const Icon(Icons.menu_book_outlined),
+        title: Text(
+            i.nameUrdu != null ? '${i.name} • ${i.nameUrdu}' : i.name,
+            style: theme.textTheme.titleSmall),
+        subtitle: Text(
+          urduMissing
+              ? 'Urdu not available for this text yet; showing English'
+              : 'Source & details',
+          style: theme.textTheme.bodySmall,
+        ),
+        childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
+        expandedCrossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          row(Icons.person_outline, 'Related to', m.masumName),
+          row(Icons.record_voice_over_outlined, 'Attribution', m.attributedTo),
+          row(Icons.event_outlined, 'When to recite', m.occasion),
+          row(Icons.library_books_outlined, 'Source book', m.sourceBook),
+          row(Icons.link_rounded, 'Reference', m.sourceUrl),
+          if (m.note != null) row(Icons.info_outline, 'Note', m.note),
+          row(Icons.dataset_outlined, 'Text', i.sourceLabel),
+          if (i.hasUrdu)
+            row(Icons.translate_rounded, 'Urdu',
+                'Taken from duas.pro as published; it reads as a '
+                'machine-assisted translation and has not been reviewed by '
+                'a scholar.'),
+          if (m.isEmpty)
+            row(Icons.help_outline, 'Status',
+                'Attribution and source book not yet verified for this text.'),
+        ],
+      ),
     );
   }
 }
