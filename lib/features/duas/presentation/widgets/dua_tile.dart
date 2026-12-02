@@ -21,9 +21,12 @@ class DuaTile extends StatelessWidget {
     return ListTile(
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
       onTap: () => Get.toNamed(AppRoutes.duaReader, arguments: {'id': dua.id}),
-      title: Text(dua.name,
-          style: theme.textTheme.titleMedium
-              ?.copyWith(fontWeight: FontWeight.w600)),
+      title: Text(
+        dua.name,
+        style: theme.textTheme.titleMedium?.copyWith(
+          fontWeight: FontWeight.w600,
+        ),
+      ),
       subtitle: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -34,12 +37,16 @@ class DuaTile extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               textDirection: TextDirection.rtl,
               style: TextStyle(
-                  fontFamily: AppFonts.arabic, fontSize: 16, color: muted),
+                fontFamily: AppFonts.arabic,
+                fontSize: 16,
+                color: muted,
+              ),
             ),
           Text(
             [
-              if (showCategory) DuaCategory.byKey(dua.category).title,
-              '${dua.lines} lines',
+              if (showCategory) DuaCategory.byKey(dua.category).title.tr,
+              '@n lines'.trParams({'n': '${dua.lines}'}),
+              if (dua.hasUrdu) 'Urdu'.tr,
             ].join(' • '),
             style: theme.textTheme.bodySmall?.copyWith(color: muted),
           ),
@@ -48,9 +55,11 @@ class DuaTile extends StatelessWidget {
       trailing: Obx(() {
         final fav = c.isFavourite(dua.id);
         return IconButton(
-          tooltip: fav ? 'Remove favourite' : 'Add favourite',
-          icon: Icon(fav ? Icons.star_rounded : Icons.star_border_rounded,
-              color: fav ? AppColors.accent : muted),
+          tooltip: fav ? 'Remove favourite'.tr : 'Add favourite'.tr,
+          icon: Icon(
+            fav ? Icons.star_rounded : Icons.star_border_rounded,
+            color: fav ? AppColors.accent : muted,
+          ),
           onPressed: () => c.toggleFavourite(dua.id),
         );
       }),

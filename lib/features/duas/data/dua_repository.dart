@@ -60,6 +60,6 @@ class DuaRepository {
     final list = recent()..remove(id);
     list.insert(0, id);
     return prefs.setStringList(
-        _recentKey, list.take(8).map((e) => '$e').toList());
+        _recentKey, list.take(30).map((e) => '$e').toList());
   }
 }

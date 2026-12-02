@@ -16,6 +16,11 @@ class Masum {
 
   int get order => j['order'] as int;
   String get nameEn => j['name_en'] as String;
+
+  /// Name in the UI language when the data has an Urdu name.
+  String get name => Get.locale?.languageCode == 'ur' && j['name_ur'] is String
+      ? j['name_ur'] as String
+      : nameEn;
   String get nameAr => (j['name_ar'] as String?) ?? '';
   String? s(String k) {
     final v = j[k];
@@ -38,10 +43,11 @@ class MasumeenController extends GetxController {
   Future<void> _load() async {
     try {
       final raw = await rootBundle.loadString(AssetPaths.masumeen);
-      final list = (jsonDecode(raw) as List)
-          .map((e) => Masum(e as Map<String, dynamic>))
-          .toList()
-        ..sort((a, b) => a.order.compareTo(b.order));
+      final list =
+          (jsonDecode(raw) as List)
+              .map((e) => Masum(e as Map<String, dynamic>))
+              .toList()
+            ..sort((a, b) => a.order.compareTo(b.order));
       items.assignAll(list);
     } finally {
       isLoading.value = false;
@@ -57,7 +63,7 @@ class MasumeenPage extends StatelessWidget {
     final c = Get.put(MasumeenController());
     final theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('14 Masumeen (a)')),
+      appBar: AppBar(title: Text('14 Masumeen (a)'.tr)),
       body: Obx(() {
         if (c.isLoading.value) {
           return const Center(child: CircularProgressIndicator());
@@ -70,28 +76,35 @@ class MasumeenPage extends StatelessWidget {
             final m = c.items[i];
             return Card(
               child: ListTile(
-                contentPadding:
-                    const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 6,
+                ),
                 leading: CircleAvatar(
                   backgroundColor: theme.colorScheme.primary,
                   foregroundColor: Colors.white,
                   child: Text('${m.order}'),
                 ),
-                title: Text(m.nameEn,
-                    style: const TextStyle(fontWeight: FontWeight.w700)),
-                subtitle: Text(
-                  [m.s('title_en'), m.s('birth_hijri')]
-                      .whereType<String>()
-                      .join(' • '),
+                title: Text(
+                  m.name,
+                  style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
-                trailing: Text(m.nameAr,
-                    textDirection: TextDirection.rtl,
-                    style: TextStyle(
-                        fontFamily: AppFonts.arabic,
-                        fontSize: 15,
-                        color: theme.colorScheme.primary)),
-                onTap: () =>
-                    Get.toNamed(AppRoutes.masumDetail, arguments: m),
+                subtitle: Text(
+                  [
+                    m.s('title_en'),
+                    m.s('birth_hijri'),
+                  ].whereType<String>().join(' • '),
+                ),
+                trailing: Text(
+                  m.nameAr,
+                  textDirection: TextDirection.rtl,
+                  style: TextStyle(
+                    fontFamily: AppFonts.arabic,
+                    fontSize: 15,
+                    color: theme.colorScheme.primary,
+                  ),
+                ),
+                onTap: () => Get.toNamed(AppRoutes.masumDetail, arguments: m),
               ),
             );
           },
@@ -109,19 +122,19 @@ class MasumDetailPage extends StatelessWidget {
     final m = Get.arguments as Masum;
     final theme = Theme.of(context);
     final rows = <(String, String?)>[
-      ('Title', m.s('title_en')),
-      ('Kunya', m.s('kunya')),
-      ('Father', m.s('father')),
-      ('Mother', m.s('mother')),
-      ('Birth', m.s('birth_hijri')),
-      ('Birthplace', m.s('birth_place')),
-      ('Martyrdom / demise', m.s('death_hijri')),
-      ('Resting place', m.s('burial_place')),
-      ('Age', m.s('age_at_death')),
-      ('Years of Imamate', m.s('imamate_years')),
+      ('Title'.tr, m.s('title_en')),
+      ('Kunya'.tr, m.s('kunya')),
+      ('Father'.tr, m.s('father')),
+      ('Mother'.tr, m.s('mother')),
+      ('Birth'.tr, m.s('birth_hijri')),
+      ('Birthplace'.tr, m.s('birth_place')),
+      ('Martyrdom / demise'.tr, m.s('death_hijri')),
+      ('Resting place'.tr, m.s('burial_place')),
+      ('Age'.tr, m.s('age_at_death')),
+      ('Years of Imamate'.tr, m.s('imamate_years')),
     ];
     return Scaffold(
-      appBar: AppBar(title: Text(m.nameEn)),
+      appBar: AppBar(title: Text(m.name)),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
         children: [
@@ -133,18 +146,25 @@ class MasumDetailPage extends StatelessWidget {
             ),
             child: Column(
               children: [
-                Text(m.nameAr,
-                    textDirection: TextDirection.rtl,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                        fontFamily: AppFonts.arabic,
-                        fontSize: 30,
-                        color: Colors.white)),
+                Text(
+                  m.nameAr,
+                  textDirection: TextDirection.rtl,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontFamily: AppFonts.arabic,
+                    fontSize: 30,
+                    color: Colors.white,
+                  ),
+                ),
                 const SizedBox(height: 6),
-                Text(m.nameEn,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                        color: Colors.white70, fontWeight: FontWeight.w600)),
+                Text(
+                  m.nameEn,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    color: Colors.white70,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
               ],
             ),
           ),
@@ -158,12 +178,15 @@ class MasumDetailPage extends StatelessWidget {
                     if (r.$2 != null)
                       ListTile(
                         dense: true,
-                        title: Text(r.$1,
-                            style: theme.textTheme.bodySmall?.copyWith(
-                                color: theme.colorScheme.onSurface
-                                    .withValues(alpha: 0.6))),
-                        subtitle: Text(r.$2!,
-                            style: theme.textTheme.bodyLarge),
+                        title: Text(
+                          r.$1,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: theme.colorScheme.onSurface.withValues(
+                              alpha: 0.6,
+                            ),
+                          ),
+                        ),
+                        subtitle: Text(r.$2!, style: theme.textTheme.bodyLarge),
                       ),
                 ],
               ),
@@ -171,21 +194,25 @@ class MasumDetailPage extends StatelessWidget {
           ),
           if (m.s('summary_en') != null) ...[
             const SizedBox(height: 16),
-            Text('About', style: theme.textTheme.titleMedium),
+            Text('About'.tr, style: theme.textTheme.titleMedium),
             const SizedBox(height: 6),
-            Text(m.s('summary_en')!,
-                style: theme.textTheme.bodyLarge?.copyWith(height: 1.55)),
+            Text(
+              m.s('summary_en')!,
+              style: theme.textTheme.bodyLarge?.copyWith(height: 1.55),
+            ),
           ],
           if (m.s('notes') != null) ...[
             const SizedBox(height: 16),
-            Text('Notes on sources', style: theme.textTheme.titleSmall),
+            Text('Notes on sources'.tr, style: theme.textTheme.titleSmall),
             const SizedBox(height: 4),
             Text(m.s('notes')!, style: theme.textTheme.bodySmall),
           ],
           if (m.s('source_url') != null) ...[
             const SizedBox(height: 12),
-            SelectableText('Source: ${m.s('source_url')}',
-                style: theme.textTheme.bodySmall),
+            SelectableText(
+              'Source: @src'.trParams({'src': m.s('source_url')!}),
+              style: theme.textTheme.bodySmall,
+            ),
           ],
         ],
       ),

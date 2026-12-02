@@ -14,7 +14,10 @@ class DuaLineView extends StatelessWidget {
     required this.showTransliteration,
     required this.showTranslation,
     required this.translationMode,
+    this.showArabic = true,
   });
+
+  final bool showArabic;
 
   final DuaLine line;
   final double arabicSize;
@@ -37,41 +40,54 @@ class DuaLineView extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             if (heading != null)
-              Text(heading,
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.titleMedium?.copyWith(
-                      color: theme.colorScheme.primary,
-                      fontWeight: FontWeight.w700)),
+              Text(
+                heading,
+                textAlign: TextAlign.center,
+                style: theme.textTheme.titleMedium?.copyWith(
+                  color: theme.colorScheme.primary,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
             if (note != null)
               Container(
                 margin: const EdgeInsets.only(top: 4),
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 8,
+                ),
                 decoration: BoxDecoration(
                   color: AppColors.accent.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: Text(note,
-                    style: theme.textTheme.bodyMedium
-                        ?.copyWith(fontStyle: FontStyle.italic)),
+                child: Text(
+                  note,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    fontStyle: FontStyle.italic,
+                  ),
+                ),
               ),
             if (line.english != null && showTranslation)
               Padding(
                 padding: const EdgeInsets.only(top: 6),
-                child: Text(line.english!,
-                    style: TextStyle(
-                        fontSize: translationSize,
-                        color: onSurface.withValues(alpha: 0.85))),
+                child: Text(
+                  line.english!,
+                  style: TextStyle(
+                    fontSize: translationSize,
+                    color: onSurface.withValues(alpha: 0.85),
+                  ),
+                ),
               ),
           ],
         ),
       );
     }
 
-    final showEn = showTranslation &&
+    final showEn =
+        showTranslation &&
         translationMode != 'ur' &&
         (line.english?.isNotEmpty ?? false);
-    final showUr = showTranslation &&
+    final showUr =
+        showTranslation &&
         translationMode != 'en' &&
         (line.urdu?.isNotEmpty ?? false);
 
@@ -89,69 +105,89 @@ class DuaLineView extends StatelessWidget {
           if (line.heading != null)
             Padding(
               padding: const EdgeInsets.only(bottom: 6),
-              child: Text(line.heading!,
-                  style: theme.textTheme.titleSmall?.copyWith(
-                      color: theme.colorScheme.primary,
-                      fontWeight: FontWeight.w700)),
-            ),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if (line.number != null)
-                Padding(
-                  padding: const EdgeInsets.only(top: 6, right: 8),
-                  child: Text(line.number!,
-                      style: theme.textTheme.labelSmall?.copyWith(
-                          color: onSurface.withValues(alpha: 0.45))),
-                ),
-              Expanded(
-                child: SelectableText(
-                  line.arabic!,
-                  textDirection: TextDirection.rtl,
-                  textAlign: TextAlign.right,
-                  style: TextStyle(
-                    fontFamily: AppFonts.arabic,
-                    fontSize: arabicSize,
-                    height: 1.9,
-                    color: onSurface,
-                  ),
+              child: Text(
+                line.heading!,
+                style: theme.textTheme.titleSmall?.copyWith(
+                  color: theme.colorScheme.primary,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
-            ],
-          ),
+            ),
+          if (showArabic || (!showEn && !showUr))
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (line.number != null)
+                  Padding(
+                    padding: const EdgeInsetsDirectional.only(top: 6, end: 8),
+                    child: Text(
+                      line.number!,
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color: onSurface.withValues(alpha: 0.45),
+                      ),
+                    ),
+                  ),
+                Expanded(
+                  child: SelectableText(
+                    line.arabic!,
+                    textDirection: TextDirection.rtl,
+                    textAlign: TextAlign.right,
+                    style: TextStyle(
+                      fontFamily: AppFonts.arabic,
+                      fontSize: arabicSize,
+                      height: 1.9,
+                      color: onSurface,
+                    ),
+                  ),
+                ),
+              ],
+            ),
           if (showTransliteration && line.transliteration != null) ...[
             const SizedBox(height: 8),
-            Text(line.transliteration!,
-                style: TextStyle(
-                    fontSize: translationSize - 1,
-                    fontStyle: FontStyle.italic,
-                    height: 1.5,
-                    color: theme.colorScheme.primary)),
+            Text(
+              line.transliteration!,
+              style: TextStyle(
+                fontSize: translationSize - 1,
+                fontStyle: FontStyle.italic,
+                height: 1.5,
+                color: theme.colorScheme.primary,
+              ),
+            ),
           ],
           if (showEn) ...[
             const SizedBox(height: 8),
-            Text(line.english!,
-                style: TextStyle(
-                    fontSize: translationSize,
-                    height: 1.5,
-                    color: onSurface.withValues(alpha: 0.85))),
+            Text(
+              line.english!,
+              style: TextStyle(
+                fontSize: translationSize,
+                height: 1.5,
+                color: onSurface.withValues(alpha: 0.85),
+              ),
+            ),
           ],
           if (showUr) ...[
             const SizedBox(height: 8),
-            Text(line.urdu!,
-                textDirection: TextDirection.rtl,
-                textAlign: TextAlign.right,
-                style: TextStyle(
-                    fontFamily: AppFonts.urdu,
-                    fontSize: translationSize + 1,
-                    height: 1.9,
-                    color: onSurface.withValues(alpha: 0.85))),
+            Text(
+              line.urdu!,
+              textDirection: TextDirection.rtl,
+              textAlign: TextAlign.right,
+              style: TextStyle(
+                fontFamily: AppFonts.urdu,
+                fontSize: translationSize + 1,
+                height: 1.9,
+                color: onSurface.withValues(alpha: 0.85),
+              ),
+            ),
           ],
           if (line.instruction != null) ...[
             const SizedBox(height: 6),
-            Text(line.instruction!,
-                style: theme.textTheme.bodySmall?.copyWith(
-                    fontStyle: FontStyle.italic, color: AppColors.accent)),
+            Text(
+              line.instruction!,
+              style: theme.textTheme.bodySmall?.copyWith(
+                fontStyle: FontStyle.italic,
+                color: AppColors.accent,
+              ),
+            ),
           ],
         ],
       ),

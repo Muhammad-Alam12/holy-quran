@@ -1,3 +1,4 @@
+import 'package:get/get.dart';
 import 'package:hijri/hijri_calendar.dart';
 
 /// Hijri date helpers.
@@ -9,14 +10,38 @@ class HijriUtils {
   HijriUtils._();
 
   static HijriCalendar fromGregorian(DateTime date, {int adjustment = 0}) {
-    final shifted = DateTime(date.year, date.month, date.day)
-        .add(Duration(days: adjustment));
+    final shifted = DateTime(
+      date.year,
+      date.month,
+      date.day,
+    ).add(Duration(days: adjustment));
     HijriCalendar.setLocal('en');
     return HijriCalendar.fromDate(shifted);
   }
 
+  /// Transliterated month names (translation keys for the Urdu UI).
+  static const List<String> monthNames = [
+    'Muharram',
+    'Safar',
+    'Rabi al-Awwal',
+    'Rabi al-Thani',
+    'Jumada al-Ula',
+    'Jumada al-Thani',
+    'Rajab',
+    "Sha'ban",
+    'Ramadan',
+    'Shawwal',
+    "Dhu al-Qa'dah",
+    'Dhu al-Hijjah',
+  ];
+
+  /// e.g. "12 Rajab 1448 AH" (month name in the UI language).
   static String formatEnglish(HijriCalendar h) =>
-      '${h.hDay} ${h.longMonthName} ${h.hYear} AH';
+      '@day @month @year AH'.trParams({
+        'day': '${h.hDay}',
+        'month': monthNames[h.hMonth - 1].tr,
+        'year': '${h.hYear}',
+      });
 
   static const List<String> arabicMonths = [
     'مُحَرَّم',

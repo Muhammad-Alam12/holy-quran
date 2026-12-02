@@ -15,13 +15,19 @@ import '../duas/data/dua_models.dart';
 import '../duas/presentation/controllers/duas_controller.dart';
 
 class ShiaEvent {
-  const ShiaEvent(this.month, this.day, this.title, this.type, this.source,
-      {this.masum,
-      this.explanation,
-      this.recommended = const [],
-      this.disputed,
-      this.detailSource,
-      this.recommendedIds = const []});
+  const ShiaEvent(
+    this.month,
+    this.day,
+    this.title,
+    this.type,
+    this.source, {
+    this.masum,
+    this.explanation,
+    this.recommended = const [],
+    this.disputed,
+    this.detailSource,
+    this.recommendedIds = const [],
+  });
   final int month;
   final int day;
   final String title;
@@ -35,37 +41,38 @@ class ShiaEvent {
   final List<int?> recommendedIds;
 
   factory ShiaEvent.fromJson(Map<String, dynamic> j) => ShiaEvent(
-        j['month'] as int,
-        j['day'] as int,
-        j['title_en'] as String,
-        j['type'] as String,
-        j['source_url'] as String?,
-        masum: j['masum'] as String?,
-        explanation: j['explanation'] as String?,
-        recommended:
-            ((j['recommended'] as List?) ?? const []).cast<String>().toList(),
-        disputed: j['disputed'] as String?,
-        detailSource: j['detail_source_url'] as String?,
-        recommendedIds: ((j['recommended_ids'] as List?) ?? const [])
-            .map((e) => e as int?)
-            .toList(),
-      );
+    j['month'] as int,
+    j['day'] as int,
+    j['title_en'] as String,
+    j['type'] as String,
+    j['source_url'] as String?,
+    masum: j['masum'] as String?,
+    explanation: j['explanation'] as String?,
+    recommended: ((j['recommended'] as List?) ?? const [])
+        .cast<String>()
+        .toList(),
+    disputed: j['disputed'] as String?,
+    detailSource: j['detail_source_url'] as String?,
+    recommendedIds: ((j['recommended_ids'] as List?) ?? const [])
+        .map((e) => e as int?)
+        .toList(),
+  );
 
   Color get color => switch (type) {
-        'birth' => const Color(0xFF16A34A),
-        'martyrdom' => const Color(0xFF7F1D1D),
-        'eid' => AppColors.accent,
-        'night' => const Color(0xFF4338CA),
-        _ => AppColors.primary,
-      };
+    'birth' => const Color(0xFF16A34A),
+    'martyrdom' => const Color(0xFF7F1D1D),
+    'eid' => AppColors.accent,
+    'night' => const Color(0xFF4338CA),
+    _ => AppColors.primary,
+  };
 
   IconData get icon => switch (type) {
-        'birth' => Icons.celebration_rounded,
-        'martyrdom' => Icons.water_drop_rounded,
-        'eid' => Icons.star_rounded,
-        'night' => Icons.nightlight_round,
-        _ => Icons.event_rounded,
-      };
+    'birth' => Icons.celebration_rounded,
+    'martyrdom' => Icons.water_drop_rounded,
+    'eid' => Icons.star_rounded,
+    'night' => Icons.nightlight_round,
+    _ => Icons.event_rounded,
+  };
 }
 
 /// Loads the Shia events and answers "what is on this Hijri day".
@@ -74,8 +81,11 @@ class CalendarService extends GetxService {
 
   Future<CalendarService> init() async {
     final raw = await rootBundle.loadString(AssetPaths.shiaEvents);
-    events.addAll((jsonDecode(raw) as List)
-        .map((e) => ShiaEvent.fromJson(e as Map<String, dynamic>)));
+    events.addAll(
+      (jsonDecode(raw) as List).map(
+        (e) => ShiaEvent.fromJson(e as Map<String, dynamic>),
+      ),
+    );
     return this;
   }
 
@@ -87,11 +97,16 @@ class CalendarService extends GetxService {
         ..sort((a, b) => a.day.compareTo(b.day));
 
   /// Next events from today (Hijri), up to [count].
-  List<(ShiaEvent, int)> upcoming(HijriCalendar today, {int count = 3}) {
+  List<(ShiaEvent, int)> upcoming(
+    HijriCalendar today, {
+    int count = 3,
+    int adjustment = 0,
+  }) {
     final out = <(ShiaEvent, int)>[];
     final todayKey = today.hMonth * 100 + today.hDay;
-    final sorted = [...events]
-      ..sort((a, b) => (a.month * 100 + a.day).compareTo(b.month * 100 + b.day));
+    final sorted = [
+      ...events,
+    ]..sort((a, b) => (a.month * 100 + a.day).compareTo(b.month * 100 + b.day));
     for (final e in [
       ...sorted.where((e) => e.month * 100 + e.day >= todayKey),
       ...sorted.where((e) => e.month * 100 + e.day < todayKey),
@@ -99,11 +114,15 @@ class CalendarService extends GetxService {
       final year = (e.month * 100 + e.day >= todayKey)
           ? today.hYear
           : today.hYear + 1;
-      final g = HijriCalendar().hijriToGregorian(year, e.month, e.day);
+      final g = HijriCalendar()
+          .hijriToGregorian(year, e.month, e.day)
+          .subtract(Duration(days: adjustment));
       final now = DateTime.now();
-      final days = DateTime(g.year, g.month, g.day)
-          .difference(DateTime(now.year, now.month, now.day))
-          .inDays;
+      final days = DateTime(
+        g.year,
+        g.month,
+        g.day,
+      ).difference(DateTime(now.year, now.month, now.day)).inDays;
       out.add((e, days));
       if (out.length >= count) break;
     }
@@ -128,8 +147,10 @@ class _CalendarPageState extends State<CalendarPage> {
   @override
   void initState() {
     super.initState();
-    today = HijriUtils.fromGregorian(DateTime.now(),
-        adjustment: settings.hijriAdjustment.value);
+    today = HijriUtils.fromGregorian(
+      DateTime.now(),
+      adjustment: settings.hijriAdjustment.value,
+    );
     year = today.hYear;
     month = today.hMonth;
   }
@@ -163,38 +184,53 @@ class _CalendarPageState extends State<CalendarPage> {
     const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Islamic Calendar')),
+      appBar: AppBar(title: Text('Islamic Calendar'.tr)),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 0, 12, 32),
         children: [
           Row(
             children: [
               IconButton(
-                  onPressed: () => _shift(-1),
-                  icon: const Icon(Icons.chevron_left_rounded)),
+                onPressed: () => _shift(-1),
+                icon: const Icon(Icons.chevron_left_rounded),
+              ),
               Expanded(
                 child: Column(
                   children: [
-                    Text(HijriUtils.arabicMonths[month - 1],
-                        style: const TextStyle(
-                            fontFamily: AppFonts.arabic, fontSize: 22)),
-                    Text('${_monthName(month)} $year AH',
-                        style: theme.textTheme.titleSmall),
+                    Text(
+                      HijriUtils.arabicMonths[month - 1],
+                      style: const TextStyle(
+                        fontFamily: AppFonts.arabic,
+                        fontSize: 22,
+                      ),
+                    ),
+                    Text(
+                      '@month @year AH'.trParams({
+                        'month': _monthName(month),
+                        'year': '$year',
+                      }),
+                      style: theme.textTheme.titleSmall,
+                    ),
                   ],
                 ),
               ),
               IconButton(
-                  onPressed: () => _shift(1),
-                  icon: const Icon(Icons.chevron_right_rounded)),
+                onPressed: () => _shift(1),
+                icon: const Icon(Icons.chevron_right_rounded),
+              ),
             ],
           ),
           const SizedBox(height: 8),
-          Row(children: [
-            for (final w in weekdays)
-              Expanded(
+          Row(
+            children: [
+              for (final w in weekdays)
+                Expanded(
                   child: Center(
-                      child: Text(w, style: theme.textTheme.labelSmall))),
-          ]),
+                    child: Text(w.tr, style: theme.textTheme.labelSmall),
+                  ),
+                ),
+            ],
+          ),
           const SizedBox(height: 6),
           GridView.count(
             crossAxisCount: 7,
@@ -207,7 +243,8 @@ class _CalendarPageState extends State<CalendarPage> {
                 _DayCell(
                   hDay: d,
                   greg: first.add(Duration(days: d - 1)),
-                  isToday: year == today.hYear &&
+                  isToday:
+                      year == today.hYear &&
                       month == today.hMonth &&
                       d == today.hDay,
                   events: eventDays.contains(d) ? cal.on(month, d) : const [],
@@ -215,39 +252,52 @@ class _CalendarPageState extends State<CalendarPage> {
             ],
           ),
           const SizedBox(height: 16),
-          Text('Events this month',
-              style: theme.textTheme.titleMedium
-                  ?.copyWith(fontWeight: FontWeight.w700)),
+          Text(
+            'Events this month'.tr,
+            style: theme.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.w700,
+            ),
+          ),
           const SizedBox(height: 8),
           if (monthEvents.isEmpty)
-            const Text('No listed events this month.')
+            Text('No listed events this month.'.tr)
           else
             for (final e in monthEvents)
               _EventCard(
                 event: e,
-                hijriLabel: '${e.day} ${_monthName(e.month)} $year AH',
+                hijriLabel: '@day @month @year AH'.trParams({
+                  'day': '${e.day}',
+                  'month': _monthName(e.month),
+                  'year': '$year',
+                }),
                 greg: _greg(year, e.month, e.day, adj),
               ),
           const SizedBox(height: 12),
-          Text('Hijri date adjustment (moon sighting)',
-              style: theme.textTheme.labelLarge),
-          Obx(() => Slider(
-                value: settings.hijriAdjustment.value.toDouble(),
-                min: -2,
-                max: 2,
-                divisions: 4,
-                label: '${settings.hijriAdjustment.value}',
-                onChanged: (v) async {
-                  await settings.setHijriAdjustment(v.round());
-                  setState(() {
-                    today = HijriUtils.fromGregorian(DateTime.now(),
-                        adjustment: settings.hijriAdjustment.value);
-                  });
-                },
-              )),
           Text(
-            'Dates are calculated (Umm al-Qura). The actual date depends on '
-            'local moon sighting; follow your marja and local centre.',
+            'Hijri date adjustment (moon sighting)'.tr,
+            style: theme.textTheme.labelLarge,
+          ),
+          Obx(
+            () => Slider(
+              value: settings.hijriAdjustment.value.toDouble(),
+              min: -2,
+              max: 2,
+              divisions: 4,
+              label: '${settings.hijriAdjustment.value}',
+              onChanged: (v) async {
+                await settings.setHijriAdjustment(v.round());
+                setState(() {
+                  today = HijriUtils.fromGregorian(
+                    DateTime.now(),
+                    adjustment: settings.hijriAdjustment.value,
+                  );
+                });
+              },
+            ),
+          ),
+          Text(
+            'Dates are calculated (Umm al-Qura). The actual date depends on local moon sighting; follow your marja and local centre.'
+                .tr,
             style: theme.textTheme.bodySmall,
           ),
         ],
@@ -264,20 +314,20 @@ class _CalendarPageState extends State<CalendarPage> {
     }
   }
 
-  static String _monthName(int m) => const [
-        'Muharram',
-        'Safar',
-        'Rabi al-Awwal',
-        'Rabi al-Thani',
-        'Jumada al-Ula',
-        'Jumada al-Thani',
-        'Rajab',
-        "Sha'ban",
-        'Ramadan',
-        'Shawwal',
-        "Dhu al-Qa'dah",
-        'Dhu al-Hijjah',
-      ][m - 1];
+  static String _monthName(int m) => [
+    'Muharram',
+    'Safar',
+    'Rabi al-Awwal',
+    'Rabi al-Thani',
+    'Jumada al-Ula',
+    'Jumada al-Thani',
+    'Rajab',
+    "Sha'ban",
+    'Ramadan',
+    'Shawwal',
+    "Dhu al-Qa'dah",
+    'Dhu al-Hijjah',
+  ][m - 1].tr;
 }
 
 class _DayCell extends StatelessWidget {
@@ -301,7 +351,8 @@ class _DayCell extends StatelessWidget {
       borderRadius: BorderRadius.circular(12),
       onTap: events.isEmpty
           ? null
-          : () => Get.dialog(AlertDialog(
+          : () => Get.dialog(
+              AlertDialog(
                 title: Text('$hDay — ${greg.day}/${greg.month}/${greg.year}'),
                 content: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -310,15 +361,18 @@ class _DayCell extends StatelessWidget {
                     for (final e in events)
                       Padding(
                         padding: const EdgeInsets.only(bottom: 8),
-                        child: Row(children: [
-                          Icon(e.icon, color: e.color, size: 18),
-                          const SizedBox(width: 8),
-                          Expanded(child: Text(e.title)),
-                        ]),
+                        child: Row(
+                          children: [
+                            Icon(e.icon, color: e.color, size: 18),
+                            const SizedBox(width: 8),
+                            Expanded(child: Text(e.title)),
+                          ],
+                        ),
                       ),
                   ],
                 ),
-              )),
+              ),
+            ),
       child: Container(
         margin: const EdgeInsets.all(2),
         decoration: BoxDecoration(
@@ -333,16 +387,22 @@ class _DayCell extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text('$hDay',
-                style: TextStyle(
-                    fontWeight: FontWeight.w700,
-                    color: isToday ? Colors.white : null)),
-            Text('${greg.day}',
-                style: TextStyle(
-                    fontSize: 10,
-                    color: isToday
-                        ? Colors.white70
-                        : theme.colorScheme.onSurface.withValues(alpha: 0.5))),
+            Text(
+              '$hDay',
+              style: TextStyle(
+                fontWeight: FontWeight.w700,
+                color: isToday ? Colors.white : null,
+              ),
+            ),
+            Text(
+              '${greg.day}',
+              style: TextStyle(
+                fontSize: 10,
+                color: isToday
+                    ? Colors.white70
+                    : theme.colorScheme.onSurface.withValues(alpha: 0.5),
+              ),
+            ),
           ],
         ),
       ),
@@ -351,15 +411,28 @@ class _DayCell extends StatelessWidget {
 }
 
 class _EventCard extends StatelessWidget {
-  const _EventCard(
-      {required this.event, required this.hijriLabel, required this.greg});
+  const _EventCard({
+    required this.event,
+    required this.hijriLabel,
+    required this.greg,
+  });
   final ShiaEvent event;
   final String hijriLabel;
   final DateTime? greg;
 
   static const _months = [
-    'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-    'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'May',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sep',
+    'Oct',
+    'Nov',
+    'Dec',
   ];
 
   @override
@@ -367,7 +440,9 @@ class _EventCard extends StatelessWidget {
     final theme = Theme.of(context);
     final e = event;
     final g = greg;
-    final gText = g == null ? '' : ' • ${g.day} ${_months[g.month - 1]} ${g.year}';
+    final gText = g == null
+        ? ''
+        : ' • ${g.day} ${_months[g.month - 1].tr} ${g.year}';
     final masumName = DuaMeta.masumNames[e.masum];
     final lib = Get.isRegistered<DuasController>()
         ? Get.find<DuasController>()
@@ -388,51 +463,70 @@ class _EventCard extends StatelessWidget {
           if (masumName != null)
             Padding(
               padding: const EdgeInsets.only(bottom: 6),
-              child: Text(masumName,
-                  style: theme.textTheme.labelLarge
-                      ?.copyWith(color: theme.colorScheme.primary)),
+              child: Text(
+                masumName,
+                style: theme.textTheme.labelLarge?.copyWith(
+                  color: theme.colorScheme.primary,
+                ),
+              ),
             ),
           if (e.explanation != null) Text(e.explanation!),
           if (e.recommended.isNotEmpty) ...[
             const SizedBox(height: 10),
-            Text('Recommended', style: theme.textTheme.labelLarge),
+            Text('Recommended'.tr, style: theme.textTheme.labelLarge),
             const SizedBox(height: 4),
-            Wrap(spacing: 6, runSpacing: 6, children: [
-              for (var k = 0; k < e.recommended.length; k++)
-                Builder(builder: (_) {
-                  final r = e.recommended[k];
-                  final id = k < e.recommendedIds.length
-                      ? e.recommendedIds[k]
-                      : null;
-                  final match = id == null ? null : lib?.byId(id);
-                  return ActionChip(
-                    label: Text(r),
-                    avatar: Icon(
-                        match != null
-                            ? Icons.menu_book_rounded
-                            : Icons.info_outline,
-                        size: 16),
-                    onPressed: match == null
-                        ? null
-                        : () => Get.toNamed(AppRoutes.duaReader,
-                            arguments: {'id': match.id}),
-                  );
-                }),
-            ]),
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: [
+                for (var k = 0; k < e.recommended.length; k++)
+                  Builder(
+                    builder: (_) {
+                      final r = e.recommended[k];
+                      final id = k < e.recommendedIds.length
+                          ? e.recommendedIds[k]
+                          : null;
+                      final match = id == null ? null : lib?.byId(id);
+                      return ActionChip(
+                        label: Text(r),
+                        avatar: Icon(
+                          match != null
+                              ? Icons.menu_book_rounded
+                              : Icons.info_outline,
+                          size: 16,
+                        ),
+                        onPressed: match == null
+                            ? null
+                            : () => Get.toNamed(
+                                AppRoutes.duaReader,
+                                arguments: {'id': match.id},
+                              ),
+                      );
+                    },
+                  ),
+              ],
+            ),
           ],
           if (e.disputed != null) ...[
             const SizedBox(height: 10),
-            Text('Note on dates: ${e.disputed}',
-                style: theme.textTheme.bodySmall
-                    ?.copyWith(fontStyle: FontStyle.italic)),
+            Text(
+              'Note on dates: @note'.trParams({'note': e.disputed!}),
+              style: theme.textTheme.bodySmall?.copyWith(
+                fontStyle: FontStyle.italic,
+              ),
+            ),
           ],
           const SizedBox(height: 8),
-          Text('Source: ${e.detailSource ?? e.source ?? '-'}',
-              style: theme.textTheme.bodySmall),
+          Text(
+            'Source: @src'.trParams({'src': e.detailSource ?? e.source ?? '-'}),
+            style: theme.textTheme.bodySmall,
+          ),
           if (g != null)
-            Text('Gregorian date is calculated and may differ by a day or two '
-                'with moon sighting.',
-                style: theme.textTheme.bodySmall),
+            Text(
+              'Gregorian date is calculated and may differ by a day or two with moon sighting.'
+                  .tr,
+              style: theme.textTheme.bodySmall,
+            ),
         ],
       ),
     );

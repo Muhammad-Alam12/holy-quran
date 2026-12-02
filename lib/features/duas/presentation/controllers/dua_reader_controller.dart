@@ -27,7 +27,7 @@ class DuaReaderController extends GetxController {
       text.value = await repo.loadText(duaId);
       Get.find<DuasController>().markOpened(duaId);
     } catch (_) {
-      error.value = 'Could not open this text.';
+      error.value = 'Could not open this text.'.tr;
     } finally {
       isLoading.value = false;
     }

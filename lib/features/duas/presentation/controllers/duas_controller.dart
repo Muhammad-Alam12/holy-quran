@@ -31,10 +31,19 @@ class DuasController extends GetxController {
       all.assignAll(await repo.loadIndex());
       error.value = null;
     } catch (e) {
-      error.value = 'Could not load the dua library.';
+      error.value = 'Could not load the dua library.'.tr;
     } finally {
       isLoading.value = false;
     }
+  }
+
+  /// Category keys in the order they first appear in the data.
+  List<String> get categories {
+    final seen = <String>[];
+    for (final d in all) {
+      if (!seen.contains(d.category)) seen.add(d.category);
+    }
+    return seen;
   }
 
   int countIn(String category) =>
@@ -47,9 +56,8 @@ class DuasController extends GetxController {
       all.where((d) => favourites.contains(d.id)).toList();
 
   List<DuaInfo> get recentItems => [
-        for (final id in recent)
-          ...all.where((d) => d.id == id),
-      ];
+    for (final id in recent) ...all.where((d) => d.id == id),
+  ];
 
   DuaInfo? byId(int id) => all.firstWhereOrNull((d) => d.id == id);
 
@@ -59,14 +67,24 @@ class DuasController extends GetxController {
     if (s.isEmpty) return const [];
     if (ArabicUtils.containsArabic(s)) {
       final key = ArabicUtils.searchKey(s);
+      // Arabic script: opening line, Arabic title or Urdu title.
       return all
-          .where((d) => ArabicUtils.searchKey(d.opening).contains(key))
+          .where(
+            (d) =>
+                ArabicUtils.searchKey(d.opening).contains(key) ||
+                ArabicUtils.searchKey(d.nameArabic ?? '').contains(key) ||
+                (d.nameUrdu ?? '').contains(s),
+          )
           .toList();
     }
     final words = s.split(RegExp(r'\s+'));
     return all.where((d) {
-      final n = d.name.toLowerCase();
-      return words.every(n.contains);
+      final n = '${d.name} ${DuaCategory.byKey(d.category).title}'
+          .toLowerCase()
+          .replaceAll('ziyarat', 'ziarat');
+      return words
+          .map((w) => w.replaceAll('ziyarat', 'ziarat'))
+          .every(n.contains);
     }).toList();
   }
 

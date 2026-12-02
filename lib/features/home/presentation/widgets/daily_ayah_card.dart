@@ -16,37 +16,47 @@ class DailyAyahCard extends GetView<HomeController> {
     return Obx(() {
       final ayah = controller.dailyAyah.value;
       final surah = controller.dailyAyahSurah.value;
-      final lang =
-          QuranLanguages.byCode(controller.settings.translationLang.value);
+      final lang = QuranLanguages.byCode(
+        controller.settings.translationLang.value,
+      );
       return Card(
         child: InkWell(
           borderRadius: BorderRadius.circular(20),
           onTap: ayah == null
               ? null
-              : () => Get.toNamed(AppRoutes.surahReader, arguments: {
-                    'surahId': ayah.surahId,
-                    'ayahId': ayah.number,
-                  }),
+              : () => Get.toNamed(
+                  AppRoutes.surahReader,
+                  arguments: {'surahId': ayah.surahId, 'ayahId': ayah.number},
+                ),
           child: Padding(
             padding: const EdgeInsets.all(18),
             child: ayah == null || surah == null
                 ? const SizedBox(
                     height: 80,
-                    child: Center(child: CircularProgressIndicator()))
+                    child: Center(child: CircularProgressIndicator()),
+                  )
                 : Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       Row(
                         children: [
-                          const Icon(Icons.auto_awesome_rounded,
-                              color: AppColors.accent, size: 18),
+                          const Icon(
+                            Icons.auto_awesome_rounded,
+                            color: AppColors.accent,
+                            size: 18,
+                          ),
                           const SizedBox(width: 6),
-                          Text('Ayah of the day',
-                              style: theme.textTheme.labelLarge),
+                          Text(
+                            'Ayah of the day'.tr,
+                            style: theme.textTheme.labelLarge,
+                          ),
                           const Spacer(),
-                          Text('${surah.transliteration} ${ayah.key}',
-                              style: theme.textTheme.labelMedium?.copyWith(
-                                  color: theme.colorScheme.primary)),
+                          Text(
+                            '${surah.transliteration} ${ayah.key}',
+                            style: theme.textTheme.labelMedium?.copyWith(
+                              color: theme.colorScheme.primary,
+                            ),
+                          ),
                         ],
                       ),
                       const SizedBox(height: 12),
@@ -71,8 +81,9 @@ class DailyAyahCard extends GetView<HomeController> {
                           style: TextStyle(
                             fontFamily: lang.isRtl ? AppFonts.urdu : null,
                             height: lang.isRtl ? 1.9 : 1.5,
-                            color: theme.colorScheme.onSurface
-                                .withValues(alpha: 0.8),
+                            color: theme.colorScheme.onSurface.withValues(
+                              alpha: 0.8,
+                            ),
                           ),
                         ),
                       ],

@@ -24,6 +24,12 @@ class SettingsService extends GetxService {
   /// Dua translation shown under the Arabic: 'en', 'ur' or 'both'.
   final RxString duaTranslation = 'both'.obs;
 
+  /// Show the Arabic text of duas and library texts.
+  final RxBool showArabic = true.obs;
+
+  /// App interface language: 'en' or 'ur'.
+  final RxString language = 'en'.obs;
+
   /// Days added to the calculated Hijri date (-2..+2) for local moon sighting.
   final RxInt hijriAdjustment = 0.obs;
 
@@ -31,23 +37,35 @@ class SettingsService extends GetxService {
     _prefs = await SharedPreferences.getInstance();
     themeMode.value =
         ThemeMode.values[_prefs.getInt(StorageKeys.themeMode) ?? 0];
-    arabicFontSize.value =
-        _prefs.getDouble(StorageKeys.arabicFontSize) ?? 28.0;
+    arabicFontSize.value = _prefs.getDouble(StorageKeys.arabicFontSize) ?? 28.0;
     translationFontSize.value =
         _prefs.getDouble(StorageKeys.translationFontSize) ?? 16.0;
-    translationLang.value = _prefs.getString(StorageKeys.translationLang) ??
+    translationLang.value =
+        _prefs.getString(StorageKeys.translationLang) ??
         QuranLanguages.primaryCode;
-    showTranslation.value =
-        _prefs.getBool(StorageKeys.showTranslation) ?? true;
+    showTranslation.value = _prefs.getBool(StorageKeys.showTranslation) ?? true;
     showTransliteration.value =
         _prefs.getBool(StorageKeys.showTransliteration) ?? false;
     hijriAdjustment.value = _prefs.getInt(StorageKeys.hijriAdjustment) ?? 0;
     duaTranslation.value =
         _prefs.getString(StorageKeys.duaTranslation) ?? 'both';
+    language.value = _prefs.getString(StorageKeys.language) ?? 'en';
+    showArabic.value = _prefs.getBool(StorageKeys.showArabic) ?? true;
     return this;
   }
 
   SharedPreferences get prefs => _prefs;
+
+  bool get isUrdu => language.value == 'ur';
+
+  Locale get locale =>
+      isUrdu ? const Locale('ur', 'PK') : const Locale('en', 'US');
+
+  Future<void> setLanguage(String code) async {
+    language.value = code == 'ur' ? 'ur' : 'en';
+    await _prefs.setString(StorageKeys.language, language.value);
+    await Get.updateLocale(locale);
+  }
 
   Future<void> setThemeMode(ThemeMode mode) async {
     themeMode.value = mode;
@@ -61,10 +79,14 @@ class SettingsService extends GetxService {
   }
 
   Future<void> setTranslationFontSize(double size) async {
-    translationFontSize.value =
-        size.clamp(minTranslationSize, maxTranslationSize);
+    translationFontSize.value = size.clamp(
+      minTranslationSize,
+      maxTranslationSize,
+    );
     await _prefs.setDouble(
-        StorageKeys.translationFontSize, translationFontSize.value);
+      StorageKeys.translationFontSize,
+      translationFontSize.value,
+    );
   }
 
   Future<void> setTranslationLang(String code) async {
@@ -85,6 +107,34 @@ class SettingsService extends GetxService {
   Future<void> setHijriAdjustment(int days) async {
     hijriAdjustment.value = days.clamp(-2, 2);
     await _prefs.setInt(StorageKeys.hijriAdjustment, hijriAdjustment.value);
+  }
+
+  bool get showEnglishTr =>
+      showTranslation.value && duaTranslation.value != 'ur';
+  bool get showUrduTr => showTranslation.value && duaTranslation.value != 'en';
+
+  /// Turns the English and Urdu translations on or off independently.
+  Future<void> setTranslations({
+    required bool english,
+    required bool urdu,
+  }) async {
+    if (!english && !urdu) {
+      await setShowTranslation(false);
+      return;
+    }
+    await setShowTranslation(true);
+    await setDuaTranslation(
+      english && urdu
+          ? 'both'
+          : english
+          ? 'en'
+          : 'ur',
+    );
+  }
+
+  Future<void> setShowArabic(bool v) async {
+    showArabic.value = v;
+    await _prefs.setBool(StorageKeys.showArabic, v);
   }
 
   Future<void> setDuaTranslation(String mode) async {

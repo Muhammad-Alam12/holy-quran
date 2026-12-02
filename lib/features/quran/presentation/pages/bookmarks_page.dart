@@ -12,17 +12,18 @@ class BookmarksPage extends GetView<BookmarksController> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Quran Bookmarks')),
+      appBar: AppBar(title: Text('Quran Bookmarks'.tr)),
       body: Obx(() {
         if (controller.isLoading.value) {
           return const Center(child: CircularProgressIndicator());
         }
         if (controller.items.isEmpty) {
-          return const Center(
+          return Center(
             child: Padding(
               padding: EdgeInsets.all(32),
               child: Text(
-                'No bookmarks yet. Tap the bookmark icon on any ayah to save it.',
+                'No bookmarks yet. Tap the bookmark icon on any ayah to save it.'
+                    .tr,
                 textAlign: TextAlign.center,
               ),
             ),
@@ -40,19 +41,25 @@ class BookmarksPage extends GetView<BookmarksController> {
                 alignment: Alignment.centerRight,
                 padding: const EdgeInsets.only(right: 24),
                 color: theme.colorScheme.error.withValues(alpha: 0.15),
-                child: Icon(Icons.delete_outline_rounded,
-                    color: theme.colorScheme.error),
+                child: Icon(
+                  Icons.delete_outline_rounded,
+                  color: theme.colorScheme.error,
+                ),
               ),
               onDismissed: (_) => controller.remove(item),
               child: Card(
                 margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
                 child: ListTile(
-                  contentPadding:
-                      const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 8,
+                  ),
                   title: Text(
-                      '${item.surah.transliteration} ${item.ayah.key}',
-                      style: theme.textTheme.labelLarge
-                          ?.copyWith(color: theme.colorScheme.primary)),
+                    '${item.surah.transliteration} ${item.ayah.key}',
+                    style: theme.textTheme.labelLarge?.copyWith(
+                      color: theme.colorScheme.primary,
+                    ),
+                  ),
                   subtitle: Text(
                     item.ayah.arabic,
                     textDirection: TextDirection.rtl,
@@ -67,10 +74,13 @@ class BookmarksPage extends GetView<BookmarksController> {
                     ),
                   ),
                   onTap: () async {
-                    await Get.toNamed(AppRoutes.surahReader, arguments: {
-                      'surahId': item.ayah.surahId,
-                      'ayahId': item.ayah.number,
-                    });
+                    await Get.toNamed(
+                      AppRoutes.surahReader,
+                      arguments: {
+                        'surahId': item.ayah.surahId,
+                        'ayahId': item.ayah.number,
+                      },
+                    );
                     controller.load();
                   },
                 ),

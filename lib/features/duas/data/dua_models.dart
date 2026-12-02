@@ -1,3 +1,64 @@
+import 'package:flutter/material.dart';
+
+/// How the library's categories are grouped into clear sections. Category
+/// keys come from the data; any unknown key goes to "More".
+class DuaSections {
+  DuaSections._();
+
+  static const duaKeys = ['famous', 'daily', 'week'];
+  static const ziyaratKeys = ['ziyarat'];
+  static const sahifaKeys = ['sahifa'];
+  static const salaatKeys = ['salaat'];
+  static const monthKeys = [
+    'muharram_eid',
+    'rajab',
+    'shaban',
+    'ramadhan',
+    'dhulhijjah',
+  ];
+
+  /// Shown on Home under "Duas & Ziyarat".
+  static const homeKeys = [
+    'famous',
+    'ziyarat',
+    'sahifa',
+    'salaat',
+    'daily',
+    'week',
+  ];
+
+  /// (English title, category keys) in display order.
+  static const groups = [
+    ('Duas', duaKeys),
+    ('Ziyarat', ziyaratKeys),
+    ('Sahifa Sajjadiya', sahifaKeys),
+    ('Salaat & Ta\'qibaat', salaatKeys),
+    ('A\'maal by month', monthKeys),
+  ];
+
+  static const known = [
+    ...duaKeys,
+    ...ziyaratKeys,
+    ...sahifaKeys,
+    ...salaatKeys,
+    ...monthKeys,
+  ];
+
+  static IconData icon(String key) => switch (key) {
+    'famous' => Icons.auto_awesome_rounded,
+    'ziyarat' => Icons.mosque_rounded,
+    'sahifa' => Icons.import_contacts_rounded,
+    'salaat' => Icons.self_improvement_rounded,
+    'daily' => Icons.wb_sunny_outlined,
+    'week' => Icons.view_week_rounded,
+    'ramadhan' => Icons.nightlight_round,
+    'rajab' || 'shaban' => Icons.brightness_3_rounded,
+    'dhulhijjah' => Icons.landscape_rounded,
+    'muharram_eid' => Icons.water_drop_rounded,
+    _ => Icons.menu_book_rounded,
+  };
+}
+
 /// Category of the bundled dua library (keys match assets/duas/index.json).
 class DuaCategory {
   const DuaCategory(this.key, this.title, this.subtitle, this.arabic);
@@ -7,30 +68,88 @@ class DuaCategory {
   final String arabic;
 
   static const List<DuaCategory> all = [
-    DuaCategory('famous', 'Famous Duas', 'Kumayl, Tawassul, Nudba, Jawshan…',
-        'الأدعية المشهورة'),
-    DuaCategory('ziyarat', 'Ziyarat', 'Ashura, Waritha, Jamia Kabeera…',
-        'الزيارات'),
-    DuaCategory('sahifa', 'Sahifa Sajjadiya', 'Supplications of Imam Sajjad (a)',
-        'الصحيفة السجادية'),
-    DuaCategory('ramadhan', 'Ramadhan', 'Daily duas, Iftetah, Sahar, Qadr',
-        'شهر رمضان'),
-    DuaCategory('rajab', 'Rajab', 'Daily duas, Umm Dawood, Mab\'ath', 'شهر رجب'),
-    DuaCategory('shaban', 'Sha\'ban', 'Munajat Shabaniya, 15th Sha\'ban',
-        'شهر شعبان'),
-    DuaCategory('dhulhijjah', 'Dhul Hijjah', 'Arafah, Ghadeer, Mubahila',
-        'ذو الحجة'),
-    DuaCategory('muharram_eid', 'Muharram & Eid', 'Muharram, Safar, Eid nights',
-        'محرم والعيد'),
-    DuaCategory('week', 'Days of the Week', 'Duas for each day', 'أيام الأسبوع'),
-    DuaCategory('salaat', 'Salaat & Ta\'qibaat', 'Wudhu, Adhan, after prayers',
-        'الصلاة والتعقيبات'),
-    DuaCategory('daily', 'Daily Life', 'Waking, eating, leaving home, sleep',
-        'أدعية يومية'),
+    DuaCategory(
+      'famous',
+      'Famous Duas',
+      'Kumayl, Tawassul, Nudba, Jawshan…',
+      'الأدعية المشهورة',
+    ),
+    DuaCategory(
+      'ziyarat',
+      'Ziyarat',
+      'Ashura, Waritha, Jamia Kabeera…',
+      'الزيارات',
+    ),
+    DuaCategory(
+      'sahifa',
+      'Sahifa Sajjadiya',
+      'Supplications of Imam Sajjad (a)',
+      'الصحيفة السجادية',
+    ),
+    DuaCategory(
+      'ramadhan',
+      'Ramadhan',
+      'Daily duas, Iftetah, Sahar, Qadr',
+      'شهر رمضان',
+    ),
+    DuaCategory(
+      'rajab',
+      'Rajab',
+      'Daily duas, Umm Dawood, Mab\'ath',
+      'شهر رجب',
+    ),
+    DuaCategory(
+      'shaban',
+      'Sha\'ban',
+      'Munajat Shabaniya, 15th Sha\'ban',
+      'شهر شعبان',
+    ),
+    DuaCategory(
+      'dhulhijjah',
+      'Dhul Hijjah',
+      'Arafah, Ghadeer, Mubahila',
+      'ذو الحجة',
+    ),
+    DuaCategory(
+      'muharram_eid',
+      'Muharram & Eid',
+      'Muharram, Safar, Eid nights',
+      'محرم والعيد',
+    ),
+    DuaCategory(
+      'week',
+      'Days of the Week',
+      'Duas for each day',
+      'أيام الأسبوع',
+    ),
+    DuaCategory(
+      'salaat',
+      'Salaat & Ta\'qibaat',
+      'Wudhu, Adhan, after prayers',
+      'الصلاة والتعقيبات',
+    ),
+    DuaCategory(
+      'daily',
+      'Daily Life',
+      'Waking, eating, leaving home, sleep',
+      'أدعية يومية',
+    ),
   ];
 
-  static DuaCategory byKey(String key) =>
-      all.firstWhere((c) => c.key == key, orElse: () => all.first);
+  /// Known category, or a generic one titled from the key for categories
+  /// added to the data later.
+  static DuaCategory byKey(String key) => all.firstWhere(
+    (c) => c.key == key,
+    orElse: () => DuaCategory(
+      key,
+      key
+          .split('_')
+          .map((w) => w.isEmpty ? w : w[0].toUpperCase() + w.substring(1))
+          .join(' '),
+      '',
+      '',
+    ),
+  );
 }
 
 /// One entry of the library index.
@@ -45,7 +164,20 @@ class DuaInfo {
     this.nameUrdu,
     this.src = 'abt',
     this.meta = const DuaMeta(),
+    this.urStatus,
   });
+
+  /// Review status of the Urdu translation, when the data provides it:
+  /// 'verified', 'partial' or 'needs_review'.
+  final String? urStatus;
+
+  /// Badge text for the Urdu translation, or null when verified.
+  String? get urduBadge => switch (urStatus) {
+    'verified' => null,
+    'partial' => 'Urdu: partly reviewed',
+    'needs_review' => 'Urdu: machine translation, needs review',
+    _ => hasUrdu ? 'Urdu: machine translation, needs review' : null,
+  };
 
   final int id;
   final String name;
@@ -66,18 +198,19 @@ class DuaInfo {
       : 'Arabic, transliteration and English: Ahlul Bayt Treasures (MIT)';
 
   factory DuaInfo.fromJson(Map<String, dynamic> j) => DuaInfo(
-        id: j['id'] as int,
-        name: (j['name'] as String).replaceAll(RegExp(r'\s+'), ' ').trim(),
-        category: j['category'] as String,
-        lines: j['lines'] as int,
-        opening: (j['opening'] as String?) ?? '',
-        nameArabic: j['name_ar'] as String?,
-        nameUrdu: j['name_ur'] as String?,
-        src: (j['src'] as String?) ?? 'abt',
-        meta: j['meta'] is Map<String, dynamic>
-            ? DuaMeta.fromJson(j['meta'] as Map<String, dynamic>)
-            : const DuaMeta(),
-      );
+    id: j['id'] as int,
+    name: (j['name'] as String).replaceAll(RegExp(r'\s+'), ' ').trim(),
+    category: j['category'] as String,
+    lines: j['lines'] as int,
+    opening: (j['opening'] as String?) ?? '',
+    nameArabic: j['name_ar'] as String?,
+    nameUrdu: j['name_ur'] as String?,
+    src: (j['src'] as String?) ?? 'abt',
+    meta: j['meta'] is Map<String, dynamic>
+        ? DuaMeta.fromJson(j['meta'] as Map<String, dynamic>)
+        : const DuaMeta(),
+    urStatus: j['ur_status'] is String ? j['ur_status'] as String : null,
+  );
 }
 
 /// Researched facts about a text, each with the page it came from.
@@ -123,14 +256,14 @@ class DuaMeta {
   String? get masumName => masumNames[masum];
 
   factory DuaMeta.fromJson(Map<String, dynamic> j) => DuaMeta(
-        masum: j['masum'] as String?,
-        attributedTo: j['attributed_to'] as String?,
-        occasion: j['occasion'] as String?,
-        sourceBook: j['source_book'] as String?,
-        sourceUrl: j['source_url'] as String?,
-        verification: j['verification'] as String?,
-        note: j['note'] as String?,
-      );
+    masum: j['masum'] as String?,
+    attributedTo: j['attributed_to'] as String?,
+    occasion: j['occasion'] as String?,
+    sourceBook: j['source_book'] as String?,
+    sourceUrl: j['source_url'] as String?,
+    verification: j['verification'] as String?,
+    note: j['note'] as String?,
+  );
 }
 
 /// One row of a dua, exactly as in the source data.
@@ -156,14 +289,14 @@ class DuaLine {
   bool get isRecited => arabic != null;
 
   factory DuaLine.fromJson(Map<String, dynamic> j) => DuaLine(
-        number: j['n'] as String?,
-        arabic: j['a'] as String?,
-        transliteration: j['t'] as String?,
-        english: j['e'] as String?,
-        urdu: j['u'] as String?,
-        instruction: j['i'] as String?,
-        heading: j['h'] as String?,
-      );
+    number: j['n'] as String?,
+    arabic: j['a'] as String?,
+    transliteration: j['t'] as String?,
+    english: j['e'] as String?,
+    urdu: j['u'] as String?,
+    instruction: j['i'] as String?,
+    heading: j['h'] as String?,
+  );
 }
 
 class DuaText {
@@ -176,10 +309,10 @@ class DuaText {
   bool get hasUrdu => lines.any((l) => l.urdu != null);
 
   factory DuaText.fromJson(Map<String, dynamic> j) => DuaText(
-        id: j['id'] as int,
-        name: j['name'] as String,
-        lines: (j['rows'] as List)
-            .map((e) => DuaLine.fromJson(e as Map<String, dynamic>))
-            .toList(),
-      );
+    id: j['id'] as int,
+    name: j['name'] as String,
+    lines: (j['rows'] as List)
+        .map((e) => DuaLine.fromJson(e as Map<String, dynamic>))
+        .toList(),
+  );
 }

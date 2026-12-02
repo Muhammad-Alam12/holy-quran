@@ -1,6 +1,5 @@
 import 'package:get/get.dart';
 
-import '../../core/widgets/coming_soon.dart';
 import '../../features/home/presentation/bindings/home_binding.dart';
 import '../../features/home/presentation/pages/home_page.dart';
 import '../../features/quran/presentation/bindings/quran_bindings.dart';
@@ -65,9 +64,5 @@ class AppPages {
     GetPage(name: AppRoutes.kafi, page: () => const KafiPage()),
     GetPage(
         name: AppRoutes.librarySaved, page: () => const LibrarySavedPage()),
-    GetPage(
-      name: AppRoutes.comingSoon,
-      page: () => const ComingSoonPage(),
-    ),
   ];
 }

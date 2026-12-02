@@ -1,3 +1,4 @@
+import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
@@ -40,14 +41,18 @@ class SurahTile extends StatelessWidget {
                         child: Text(
                           surah.transliteration,
                           overflow: TextOverflow.ellipsis,
-                          style: theme.textTheme.titleMedium
-                              ?.copyWith(fontWeight: FontWeight.w600),
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
                       ),
                       if (isLastRead) ...[
                         const SizedBox(width: 6),
-                        const Icon(Icons.bookmark_added_rounded,
-                            size: 16, color: AppColors.accent),
+                        const Icon(
+                          Icons.bookmark_added_rounded,
+                          size: 16,
+                          color: AppColors.accent,
+                        ),
                       ],
                     ],
                   ),
@@ -56,7 +61,9 @@ class SurahTile extends StatelessWidget {
                     [
                       if (surah.translatedName != null) surah.translatedName!,
                       surah.revelationLabel,
-                      '${surah.totalVerses} ayahs',
+                      '@count ayahs'.trParams({
+                        'count': '${surah.totalVerses}',
+                      }),
                     ].join(' • '),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,

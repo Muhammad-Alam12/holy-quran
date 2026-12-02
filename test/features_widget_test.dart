@@ -15,6 +15,7 @@ import 'package:shia_companion/features/library/library.dart';
 import 'package:shia_companion/features/masumeen/masumeen.dart';
 import 'package:shia_companion/features/prayer/location_service.dart';
 import 'package:shia_companion/features/prayer/prayer_pages.dart';
+import 'package:shia_companion/features/tasbeeh/tasbeeh_controller.dart';
 import 'package:shia_companion/features/tasbeeh/tasbeeh_page.dart';
 
 /// Boots the services the new sections need (no SQLite: Quran not involved).
@@ -141,10 +142,10 @@ void main() {
     await t.pumpWidget(app(AppRoutes.tasbeeh));
     await settle(t);
     for (var i = 0; i < 3; i++) {
-      await t.tap(find.text('of 34'));
-      await t.pump();
+      await t.tap(find.byKey(const ValueKey('tasbeeh-counter')));
+      await t.pump(const Duration(milliseconds: 300));
     }
-    expect(find.text('3'), findsOneWidget);
+    expect(Get.find<TasbeehController>().count.value, 3);
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getInt('tasbeeh_total'), 3);
   });
