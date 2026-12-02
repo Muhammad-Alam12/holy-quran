@@ -61,3 +61,30 @@ al-islam.org blocks automated fetches (HTTP 403) except one chapter; the same bo
 ## Blocked / not used
 - https://www.duas.org/calendar.htm — 404 (the live page is Calendar.html above)
 - al-islam.org chapter pages other than the one above — HTTP 403 to automated fetch; mirror used instead
+
+# Duas, ziyarat and library translations (added 2026-12-01, branch urdu-translations)
+
+## Sources and licences
+| Source | Used for | Licence / terms |
+|---|---|---|
+| Ahlul Bayt Treasures v1.0.1 — https://github.com/KazTronics/AhlulBayt_Treasures | Base Arabic, transliteration, English of 278 texts | MIT |
+| duas.pro Shia Duas API — https://github.com/duas-pro/shia-duas-api (live API at dhreftlcbkiqbsprhjqh.supabase.co/functions/v1/duas) | 135 texts with Arabic/English/translit/Urdu (merged earlier). Re-checked 2026-12-01: the API still has exactly 135 texts, nothing new. | Repo has no licence file; README says the API is "openly accessible for anyone to use in their own projects". Urdu translator not named (reads machine-assisted). |
+| duas.org — https://www.duas.org | Arabic/translit/English of 5 added texts (Baqi Imams ziyarat, Zarrab Isfahani salawat, Ziyarat Rajabiyya, Dua Allahumma Arrifni (occultation), Ziyarat in the Sardab) | Site footer: "No Copyright - Extend credit if using the content" |
+| mafatih.duas.co — Mafatih al-Jinan with Urdu, line by line (https://mafatih.duas.co/about) | Urdu of ~350 texts (row field `us: "mdc"`); Arabic cross-check (`ar_check`) | Urdu tr. Allama Riaz Hussain Najafi, Allama Syed Niaz Hussain Naqvi, Maulana Muhammad Ali Fazil; site states the text was taken from the Shabakat al-Imamayn al-Hasanayn (alhassanain.org) site. **No licence stated**; robots.txt sets no restriction. Reproduced with attribution — owner should confirm permission before a public release. |
+| Tanzil Urdu (Abul A'la Maududi), already bundled in assets/quran | Urdu for 8 Qur'an-verse lines inside duas (`us: "quran"`) | Tanzil terms: verbatim, with attribution |
+| ThaqalaynData — https://github.com/narmafraz/ThaqalaynData | Nahj al-Balagha Arabic + 843 English paragraphs; Al-Kafi | CC0-1.0 |
+| nahjulbalagha.app (data file data/balagha/reader-demo-db.js, credited "balagha.app") | Nahj al-Balagha: English (Sayed Ali Reza), Urdu (Mufti Jafar Husain; else Allama Syed Zeeshan Haider Jawadi), paragraph-aligned | **No licence stated**; robots.txt allows all. Reproduced with attribution — owner should confirm permission. |
+
+Checked and not usable: GitHub search (sahifa/mafatih/dua Urdu) found no open Urdu datasets (adeeb10abbas/shia-library-json, WWGTX/sahifa_sajjadiyya, Rasool111/sahifa_sajjadiy are Arabic/English only); mafatih.net no longer serves its WordPress API; islaminurdu.com has Mufti Jafar Hussain's Sahifa Urdu only as paragraph prose (not line-aligned, not used).
+
+## Field reference
+`assets/duas/index.json` items:
+- `src` (`abt` | `duas.pro` | `duas.org`) and `src_ref` (citation) — every item.
+- `ur_status`: `verified` (every recited line has Urdu from a named published translation), `mixed` (every line has Urdu, some still from duas.pro), `partial` (some lines have no Urdu), `unverified` (all Urdu from duas.pro), `needs_review` (no Urdu).
+- `src_ur`: list of `mafatih-najafi`, `quran-maududi`, `duas.pro`; `ur_rows`: "lines with Urdu/recited lines"; `src_ur_page`: Mafatih page used.
+- `ar_check`: {source, match} — share of our Arabic found in the Mafatih text (second-source cross-check).
+- `name_ur` (title of the matching Mafatih page when the text is the whole page) or `section_ur` (Mafatih section the text sits in).
+- `same_as`: ids whose Arabic is (near-)identical (duplicates kept so favourites survive).
+Rows in `assets/duas/texts/{id}.json`: `us` on every row with Urdu (`mdc` | `quran` | `duas.pro`).
+
+`assets/library/nahj.json` paragraphs: `es`/`us` = `h` (human) or `ai` (machine, unreviewed); `et`/`ut` = translator name. `kafi.json` hadith: `es: "h"` (translator in `tr`), `us: "ai"` on the 258 machine-Urdu hadith.

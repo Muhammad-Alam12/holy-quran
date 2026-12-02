@@ -60,6 +60,58 @@ void main() {
       }
     });
 
+    test('every text carries a source and an Urdu status', () {
+      const statuses = {
+        'verified', 'mixed', 'partial', 'unverified', 'needs_review'
+      };
+      const rowSources = {'mdc', 'quran', 'duas.pro'};
+      for (final e in index.cast<Map<String, dynamic>>()) {
+        final name = e['name'] as String;
+        expect((e['src_ref'] as String?)?.isNotEmpty ?? false, isTrue,
+            reason: name);
+        final status = e['ur_status'] as String;
+        expect(statuses.contains(status), isTrue, reason: name);
+        final rows = (jsonDecode(File('assets/duas/texts/${e['id']}.json')
+                .readAsStringSync())['rows'] as List)
+            .cast<Map<String, dynamic>>()
+            .where((r) => r['a'] != null)
+            .toList();
+        final withUrdu = rows.where((r) => r['u'] != null).toList();
+        for (final r in rows) {
+          expect((r['e'] as String?)?.isNotEmpty ?? false, isTrue,
+              reason: 'English missing in $name');
+        }
+        for (final r in withUrdu) {
+          expect(rowSources.contains(r['us']), isTrue, reason: name);
+        }
+        if (status == 'verified' || status == 'mixed' ||
+            status == 'unverified') {
+          expect(withUrdu.length, rows.length, reason: name);
+        }
+        if (status == 'verified') {
+          expect(withUrdu.every((r) => r['us'] != 'duas.pro'), isTrue,
+              reason: name);
+        }
+        if (status == 'needs_review') {
+          expect(withUrdu, isEmpty, reason: name);
+        }
+      }
+    });
+
+    test('most texts carry published Urdu', () {
+      final verified =
+          infos.where((d) => d.urStatus == 'verified').length;
+      final none = infos.where((d) => !d.hasUrdu).length;
+      expect(verified, greaterThanOrEqualTo(180));
+      expect(none, lessThanOrEqualTo(30));
+      for (final n in ['Ziarat of the Imams of Baqi', 'Ziarat Rajabiyya',
+          'Salawat Zarrab Isfahani']) {
+        final d = infos.firstWhere((x) => x.name == n);
+        expect(d.urStatus, 'verified', reason: n);
+        expect(d.urduNote, isNotNull, reason: n);
+      }
+    });
+
     test('Dua Kumayl opens with its known first line', () {
       final id = infos.firstWhere((d) => d.name == 'Dua Kumayl').id;
       final t = DuaText.fromJson(jsonDecode(
@@ -134,6 +186,31 @@ void main() {
       expect((parts[0]['items'] as List).length, greaterThan(200));
       expect((parts[1]['items'] as List).length, greaterThan(70));
       expect((parts[2]['items'] as List).length, greaterThan(400));
+    });
+
+    test('Nahj al-Balagha translations are labelled by provenance', () {
+      final j = jsonDecode(File('assets/library/nahj.json').readAsStringSync());
+      var humanUrdu = 0, humanEnglish = 0, paras = 0;
+      for (final part in j['parts'] as List) {
+        for (final it in part['items'] as List) {
+          for (final p in (it['p'] as List).cast<Map<String, dynamic>>()) {
+            paras++;
+            if (p['u'] != null) {
+              expect(['h', 'ai'], contains(p['us']));
+              if (p['us'] == 'h') {
+                humanUrdu++;
+                expect((p['ut'] as String).isNotEmpty, isTrue);
+              }
+            }
+            if (p['es'] == 'h') {
+              humanEnglish++;
+              expect((p['et'] as String).isNotEmpty, isTrue);
+            }
+          }
+        }
+      }
+      expect(humanEnglish / paras, greaterThan(0.95));
+      expect(humanUrdu / paras, greaterThan(0.9));
     });
 
     test('Al-Kafi entries all have Arabic, human English and a reference', () {

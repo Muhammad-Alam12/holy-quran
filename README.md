@@ -76,6 +76,6 @@ built show an honest "arrives in Phase N" screen, never sample religious text.
 | Al-Kafi hadith (2,245 with human English) | `assets/library/kafi.json` | ThaqalaynData (CC0). Gradings quoted from al-Majlisi / al-Behbudi |
 | Prayer times, Qibla | `lib/core/utils/prayer_calc.dart` | Ja'fari method (Fajr 16°, Maghrib 4°, Isha 14°), great-circle Qibla |
 
-Known limits: the Urdu in duas.pro, Nahj and Kafi reads as machine-assisted and has not been scholar-reviewed (labelled in the app). Texts without a verified source say so on their details card.
+Known limits: Urdu provenance is per line (`us`) and per text (`ur_status`); duas.pro Urdu is unattributed and Kafi Urdu is machine translation (labelled). See assets/data/SOURCES.md.
 
 Tests: `flutter test` (data integrity + widget tests), `integration_test/app_test.dart` runs on an Android emulator in CI (`release-and-device-test.yml`), which also publishes the release APK as a GitHub release.
