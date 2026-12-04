@@ -75,6 +75,9 @@ class SettingsPage extends StatelessWidget {
                     const SizedBox(height: 8),
                     Center(
                       child: SegmentedButton<int>(
+                        // Five narrow segments: no tick, so the numbers fit
+                        // on a 320 dp phone.
+                        showSelectedIcon: false,
                         segments: const [
                           ButtonSegment(value: -2, label: Text('-2')),
                           ButtonSegment(value: -1, label: Text('-1')),

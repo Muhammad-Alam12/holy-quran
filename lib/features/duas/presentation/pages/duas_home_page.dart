@@ -213,6 +213,7 @@ class _CategoryCard extends StatelessWidget {
                 ),
                 const SizedBox(width: 14),
                 Expanded(
+                  flex: 3,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -230,13 +231,20 @@ class _CategoryCard extends StatelessWidget {
                     ],
                   ),
                 ),
-                Text(
-                  category.arabic,
-                  textDirection: TextDirection.rtl,
-                  style: TextStyle(
-                    fontFamily: AppFonts.arabic,
-                    fontSize: 16,
-                    color: theme.colorScheme.primary,
+                const SizedBox(width: 8),
+                // Long Arabic names wrap on narrow phones instead of
+                // pushing the row off screen.
+                Flexible(
+                  flex: 2,
+                  child: Text(
+                    category.arabic,
+                    textDirection: TextDirection.rtl,
+                    textAlign: TextAlign.end,
+                    style: TextStyle(
+                      fontFamily: AppFonts.arabic,
+                      fontSize: 16,
+                      color: theme.colorScheme.primary,
+                    ),
                   ),
                 ),
               ],

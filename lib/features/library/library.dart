@@ -97,9 +97,17 @@ class KafiChapter {
   final List<Hadith> hadith;
 
   /// English title with the English UI; the Arabic chapter title (from the
-  /// source) with the Urdu UI, since the data has no Urdu titles.
-  String get displayTitle =>
-      L10n.isUrdu && (titleAr?.isNotEmpty ?? false) ? titleAr! : title;
+  /// source) with the Urdu UI, since the data has no Urdu titles and
+  /// religious titles are not machine-translated. A chapter without an
+  /// Arabic title is shown as «باب N».
+  String get displayTitle {
+    if (!L10n.isUrdu) return title;
+    if (titleAr?.isNotEmpty ?? false) return titleAr!;
+    return chapterLabel;
+  }
+
+  /// «باب N» / "Chapter N" (the chapter number within its book).
+  String get chapterLabel => 'Chapter @n'.trParams({'n': ref.split(':').last});
 }
 
 Map<String, dynamic> _decode(String raw) =>
@@ -685,8 +693,15 @@ class KafiPage extends StatelessWidget {
                     for (final c in chapters)
                       ListTile(
                         dense: true,
-                        title: Text(c.displayTitle),
-                        subtitle: c.titleAr == null || L10n.isUrdu
+                        title: Text(
+                          c.displayTitle,
+                          style: L10n.isUrdu && c.titleAr != null
+                              ? const TextStyle(fontFamily: AppFonts.arabic)
+                              : null,
+                        ),
+                        subtitle: L10n.isUrdu
+                            ? Text(c.chapterLabel)
+                            : c.titleAr == null
                             ? null
                             : Text(
                                 c.titleAr!,

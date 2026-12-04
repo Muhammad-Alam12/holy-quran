@@ -506,6 +506,7 @@ const Map<String, String> urduStrings = {
       'قرآنی آیات: ترجمہ ابو الاعلیٰ مودودی (تنزیل)',
   'duas.pro (unattributed, reads as machine-assisted; not reviewed)': 'duas.pro (مترجم نامعلوم، مشینی مدد سے کیا گیا لگتا ہے؛ نظرِ ثانی نہیں ہوئی)',
   'My tasbeeh': 'میری تسبیح',
+  'Chapter @n': 'باب @n',
   'Shia Islamic Companion': 'شیعہ اسلامک کمپینین',
   'Surah': 'سورہ',
   'Tr. @name': 'ترجمہ: @name',

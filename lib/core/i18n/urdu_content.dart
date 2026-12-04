@@ -8,7 +8,8 @@
 
 /// English data text -> Urdu.
 const Map<String, String> urduContent = {
-  '\'Uyun Akhbar al-Rida / works of Shaykh al-Saduq (cited on the page); Mafatih al-Jinan': 'عیون اخبار الرضا / شیخ صدوق کی کتب (صفحے پر حوالہ)؛ مفاتیح الجنان',
+  '\'Uyun Akhbar al-Rida / works of Shaykh al-Saduq (cited on the page); Mafatih al-Jinan':
+      'عیون اخبار الرضا / شیخ صدوق کی کتب (صفحے پر حوالہ)؛ مفاتیح الجنان',
   '1': '۱',
   '1 Rajab, 57 AH': 'یکم رجب، ۵۷ ہجری',
   '1/10': '۱/۱۰',
@@ -18,21 +19,27 @@ const Map<String, String> urduContent = {
   '10th Imam Ziarat': 'زیارتِ امام علی نقیؑ',
   '11 Dhu al-Qadah, 148 AH': '۱۱ ذی القعدہ، ۱۴۸ ہجری',
   '11th Imam Ziarat': 'زیارتِ امام حسن عسکریؑ',
-  '12 Rabi al-Awwal is the other reported date (Sunni view).': 'دوسری نقل شدہ تاریخ ۱۲ ربیع الاول ہے (اہلِ سنت کا نظریہ)۔',
+  '12 Rabi al-Awwal is the other reported date (Sunni view).':
+      'دوسری نقل شدہ تاریخ ۱۲ ربیع الاول ہے (اہلِ سنت کا نظریہ)۔',
   '12th Imam Ziarat': 'زیارتِ امام زمانہؑ',
   '12th Imam Ziarat in the Sardab': 'سرداب میں زیارتِ امام زمانہؑ',
   '13 Rajab, 23 BH': '۱۳ رجب، ہجرت سے ۲۳ سال قبل',
   '15 Dhu al-Hijjah, 212 AH': '۱۵ ذی الحجہ، ۲۱۲ ہجری',
   '15 Ramadan, 3 AH': '۱۵ رمضان، ۳ ہجری',
   '15 Sha\'ban, 255 AH': '۱۵ شعبان، ۲۵۵ ہجری',
-  '15th of Rajab (part of the Umm Dawud practices)': 'پندرہ رجب (عملِ امِ داؤد کا حصہ)',
+  '15th of Rajab (part of the Umm Dawud practices)':
+      'پندرہ رجب (عملِ امِ داؤد کا حصہ)',
   '17 Rabi al-Awwal, 53 BH': '۱۷ ربیع الاول، ہجرت سے ۵۳ سال قبل',
   '17 Rabi al-Awwal, 83 AH': '۱۷ ربیع الاول، ۸۳ ہجری',
-  '1st of Muharram – Islamic New Year, start of the month of mourning': 'یکم محرم — اسلامی نیا سال، ایامِ عزا کا آغاز',
+  '1st of Muharram – Islamic New Year, start of the month of mourning':
+      'یکم محرم — اسلامی نیا سال، ایامِ عزا کا آغاز',
   '1st of Rajab and 15th of Sha\'ban': 'یکم رجب اور پندرہ شعبان',
-  '1st of Rajab – start of the sacred month of Rajab': 'یکم رجب — حرمت والے مہینے رجب کا آغاز',
-  '1st of Ramadan – start of the month of fasting': 'یکم رمضان — ماہِ صیام کا آغاز',
-  '1st of Sha\'ban – start of the month of Sha\'ban': 'یکم شعبان — ماہِ شعبان کا آغاز',
+  '1st of Rajab – start of the sacred month of Rajab':
+      'یکم رجب — حرمت والے مہینے رجب کا آغاز',
+  '1st of Ramadan – start of the month of fasting':
+      'یکم رمضان — ماہِ صیام کا آغاز',
+  '1st of Sha\'ban – start of the month of Sha\'ban':
+      'یکم شعبان — ماہِ شعبان کا آغاز',
   '2': '۲',
   '2/10': '۲/۱۰',
   '20 Jumada al-Thani, 8 BH': '۲۰ جمادی الثانی، ہجرت سے ۸ سال قبل',
@@ -40,8 +47,10 @@ const Map<String, String> urduContent = {
   '25 Muharram, 95 AH': '۲۵ محرم، ۹۵ ہجری',
   '25 Rajab, 183 AH': '۲۵ رجب، ۱۸۳ ہجری',
   '25 Shawwal, 148 AH': '۲۵ شوال، ۱۴۸ ہجری',
-  '28 Safar is the Twelver view; 12 Rabi al-Awwal is also reported.': '۲۸ صفر شیعہ اثنا عشری نظریہ ہے؛ ۱۲ ربیع الاول بھی نقل ہوا ہے۔',
-  '28 Safar is the date in the wikishia infobox; 7 Safar is an alternative narration.': 'وکی شیعہ کے خلاصے میں ۲۸ صفر درج ہے؛ ۷ صفر دوسری روایت ہے۔',
+  '28 Safar is the Twelver view; 12 Rabi al-Awwal is also reported.':
+      '۲۸ صفر شیعہ اثنا عشری نظریہ ہے؛ ۱۲ ربیع الاول بھی نقل ہوا ہے۔',
+  '28 Safar is the date in the wikishia infobox; 7 Safar is an alternative narration.':
+      'وکی شیعہ کے خلاصے میں ۲۸ صفر درج ہے؛ ۷ صفر دوسری روایت ہے۔',
   '28 Safar, 11 AH': '۲۸ صفر، ۱۱ ہجری',
   '28 Safar, 50 AH': '۲۸ صفر، ۵۰ ہجری',
   '29 Dhu al-Qadah, 220 AH': '۲۹ ذی القعدہ، ۲۲۰ ہجری',
@@ -68,7 +77,8 @@ const Map<String, String> urduContent = {
   '6th Imam Ziarat': 'زیارتِ امام جعفر صادقؑ',
   '7': '۷',
   '7 Dhu al-Hijjah, 114 AH': '۷ ذی الحجہ، ۱۱۴ ہجری',
-  '7 Safar is also observed per another narration.': 'ایک اور روایت کے مطابق ۷ صفر بھی منائی جاتی ہے۔',
+  '7 Safar is also observed per another narration.':
+      'ایک اور روایت کے مطابق ۷ صفر بھی منائی جاتی ہے۔',
   '7 Safar, 128 AH': '۷ صفر، ۱۲۸ ہجری',
   '7/10': '۷/۱۰',
   '7th and 9th Imam Ziarat': 'زیارتِ امام موسیٰ کاظمؑ و امام محمد تقیؑ',
@@ -84,8 +94,10 @@ const Map<String, String> urduContent = {
   '9th Imam Ziarat 3': 'زیارتِ امام محمد تقیؑ ۳',
   '9th Imam Ziarat 4': 'زیارتِ امام محمد تقیؑ ۴',
   'A Gift from Imam Hussain': 'امام حسینؑ کا تحفہ',
-  'A hadith from the Prophet Muhammad (s) on the virtues of the Pure Five': 'پنجتنِ پاکؑ کی فضیلت میں رسولِ اکرمؐ کی حدیث',
-  'A renewal of allegiance to Imam al-Mahdi (a); issued by Imam al-Sadiq (a).': 'امام مہدیؑ سے تجدیدِ عہد؛ امام جعفر صادقؑ سے صادر۔',
+  'A hadith from the Prophet Muhammad (s) on the virtues of the Pure Five':
+      'پنجتنِ پاکؑ کی فضیلت میں رسولِ اکرمؐ کی حدیث',
+  'A renewal of allegiance to Imam al-Mahdi (a); issued by Imam al-Sadiq (a).':
+      'امام مہدیؑ سے تجدیدِ عہد؛ امام جعفر صادقؑ سے صادر۔',
   'Abd Allah ibn Abd al-Muttalib': 'حضرت عبد اللہ بن عبد المطلب',
   'Abu Abd Allah': 'ابو عبد اللہ',
   'Abu Ja\'far': 'ابو جعفر',
@@ -104,18 +116,24 @@ const Map<String, String> urduContent = {
   'According to the 75-day narration, Lady Fatima al-Zahra (a) was martyred on 13 Jumada al-Ula 11 AH.': '۷۵ دن والی روایت کے مطابق حضرت فاطمہ زہراؑ ۱۳ جمادی الاول ۱۱ ہجری کو شہید ہوئیں۔',
   'According to the 95-day narration (followed by wikishia), Lady Fatima al-Zahra (a) was martyred on 3 Jumada al-Thani 11 AH in Medina; the location of her grave is unknown.': '۹۵ دن والی روایت (جسے وکی شیعہ اختیار کرتی ہے) کے مطابق حضرت فاطمہ زہراؑ ۳ جمادی الثانی ۱۱ ہجری کو مدینہ میں شہید ہوئیں؛ آپؑ کی قبر کا مقام نامعلوم ہے۔',
   'According to the Shi\'a view, the Prophet Muhammad (s) was born in Mecca on 17 Rabi al-Awwal. Recommended acts include ghusl, fasting, almsgiving and the ziyarah of the Prophet (s) and of Imam Ali (a).': 'شیعہ نظریے کے مطابق رسولِ اکرمؐ ۱۷ ربیع الاول کو مکہ میں پیدا ہوئے۔ اس دن غسل، روزہ، صدقہ اور رسولِ اکرمؐ و امام علیؑ کی زیارت مستحب ہے۔',
-  'Addressed to all the Imams, so masum=general; issued by Imam al-Hadi (a).': 'تمام ائمہؑ سے خطاب ہے؛ امام علی نقیؑ سے صادر۔',
-  'Addressed to the Fourteen Infallibles; wikishia gives no issuing Imam.': 'چہاردہ معصومینؑ سے توسل؛ وکی شیعہ میں صادر کرنے والے امامؑ کا ذکر نہیں۔',
+  'Addressed to all the Imams, so masum=general; issued by Imam al-Hadi (a).':
+      'تمام ائمہؑ سے خطاب ہے؛ امام علی نقیؑ سے صادر۔',
+  'Addressed to the Fourteen Infallibles; wikishia gives no issuing Imam.':
+      'چہاردہ معصومینؑ سے توسل؛ وکی شیعہ میں صادر کرنے والے امامؑ کا ذکر نہیں۔',
   'Addressed to the martyrs, not a Masum; identity of the app\'s text with wikishia\'s Ziyarat al-Shuhada\' not verified.': 'شہدائے کربلا سے خطاب ہے؛ ایپ کے متن اور وکی شیعہ کی زیارتِ شہداء کا ایک ہونا ثابت نہیں ہوا۔',
   'After Ghusl in Mashhad': 'مشہد میں غسل کے بعد',
   'After Laylat al-Qadr, the night of mid-Sha\'ban is described in hadith as the most honourable night; it is spent in vigil, prayer, supplication and seeking forgiveness, and the ziyarah of Imam al-Husayn (a) is described as its best act.': 'حدیث کے مطابق شبِ قدر کے بعد سب سے افضل رات نیمۂ شعبان کی رات ہے؛ یہ رات شب بیداری، نماز، دعا اور استغفار میں گزاری جاتی ہے اور اس کا بہترین عمل امام حسینؑ کی زیارت بتایا گیا ہے۔',
-  'After completed the prayer, go into sajdah and say:': 'نماز مکمل کرنے کے بعد سجدے میں جائیں اور کہیں:',
-  'After completing both prayers, say as many times as possible in one breath': 'دونوں نمازیں مکمل کرنے کے بعد ایک سانس میں جتنی بار ممکن ہو کہیں',
+  'After completed the prayer, go into sajdah and say:':
+      'نماز مکمل کرنے کے بعد سجدے میں جائیں اور کہیں:',
+  'After completing both prayers, say as many times as possible in one breath':
+      'دونوں نمازیں مکمل کرنے کے بعد ایک سانس میں جتنی بار ممکن ہو کہیں',
   'After completion of ziarat, say two rakat prayers and present it as your gift to Imam[ajtfs] and seek intercession of Imam to supplicate to God to grant your wishes & recite Dua Aliya Mazameen.': 'زیارت مکمل کرنے کے بعد دو رکعت نماز پڑھ کر امامِ زمانہؑ کی خدمت میں ہدیہ کریں، امامؑ کی شفاعت سے اللہ سے اپنی حاجات طلب کریں اور دعائے عالیۃ المضامین پڑھیں۔',
   'After reciting Ziyarat Ashura': 'زیارتِ عاشورا پڑھنے کے بعد',
   'After the Fajr (dawn) prayer': 'نمازِ فجر کے بعد',
-  'After the Fajr prayer / after the ziyarah of Imam al-Mahdi (a)': 'نمازِ فجر کے بعد / زیارتِ امام مہدیؑ کے بعد',
-  'After the ziyarah of any of the Infallible Imams': 'کسی بھی معصوم امامؑ کی زیارت کے بعد',
+  'After the Fajr prayer / after the ziyarah of Imam al-Mahdi (a)':
+      'نمازِ فجر کے بعد / زیارتِ امام مہدیؑ کے بعد',
+  'After the ziyarah of any of the Infallible Imams':
+      'کسی بھی معصوم امامؑ کی زیارت کے بعد',
   'After waking up [3:190-194]': 'جاگنے کے بعد [۳:۱۹۰-۱۹۴]',
   'Age 57 per WOFIS (https://al-islam.org/brief-history-fourteen-infallibles/fifth-infallible-third-imam); wikishia\'s Day of Ashura article says he was 56. Imamate: wikishia text and WOFIS say ten years; wikishia infobox says c. 11 years.': 'عمر ۵۷ سال، وفیس کے مطابق (https://al-islam.org/brief-history-fourteen-infallibles/fifth-infallible-third-imam)؛ وکی شیعہ کے مضمون «روزِ عاشور» کے مطابق ۵۶ سال۔ مدتِ امامت: وکی شیعہ کے متن اور وفیس کے مطابق دس سال؛ وکی شیعہ کے خلاصے میں تقریباً ۱۱ سال۔',
   'Age 65 per WOFIS (https://www.shiavault.com/books/brief-history-of-fourteen-infallibles/chapters/13-the-eighth-infallible-the-sixth-imam/).': 'عمر ۶۵ سال، وفیس کے مطابق (https://www.shiavault.com/books/brief-history-of-fourteen-infallibles/chapters/13-the-eighth-infallible-the-sixth-imam/)۔',
@@ -123,36 +141,47 @@ const Map<String, String> urduContent = {
   'Al-Abbas ibn Ali (Abu al-Fadl, Qamar Bani Hashim), son of Imam Ali (a) and Umm al-Banin, was born in 26 AH.': 'حضرت عباس بن علیؑ (ابو الفضل، قمرِ بنی ہاشم)، امام علیؑ اور حضرت ام البنینؑ کے فرزند، ۲۶ ہجری میں پیدا ہوئے۔',
   'Al-Baqi\' cemetery, Medina': 'جنت البقیع، مدینہ',
   'Al-Bi\'tha (al-Mab\'ath) marks the Prophet Muhammad (s) being chosen as prophet at the age of forty in the Cave of Hira, when the first verses of Qur\'an 96 were revealed; per the Shi\'a view it occurred on 27 Rajab, 13 years before the Hijra. Recommended acts include ghusl, fasting, salawat and the ziyarah of the Prophet (s) and Imam Ali (a).': 'بعثت (مبعث) وہ دن ہے جب چالیس برس کی عمر میں غارِ حرا میں رسولِ اکرمؐ کو نبوت عطا ہوئی اور سورۂ علق (۹۶) کی پہلی آیات نازل ہوئیں؛ شیعہ نظریے کے مطابق یہ ہجرت سے ۱۳ سال پہلے ۲۷ رجب کو ہوا۔ اس دن غسل، روزہ، صلوات اور رسولِ اکرمؐ و امام علیؑ کی زیارت مستحب ہے۔',
-  'Ali al-Akbar, eldest son of Imam al-Husayn (a), was born on 11 Sha\'ban.': 'امام حسینؑ کے بڑے فرزند حضرت علی اکبرؑ ۱۱ شعبان کو پیدا ہوئے۔',
+  'Ali al-Akbar, eldest son of Imam al-Husayn (a), was born on 11 Sha\'ban.':
+      'امام حسینؑ کے بڑے فرزند حضرت علی اکبرؑ ۱۱ شعبان کو پیدا ہوئے۔',
   'Ali al-Akbar, the eldest son of Imam al-Husayn (a), was martyred on the Day of Ashura at Karbala in 61 AH.': 'حضرت علی اکبرؑ، امام حسینؑ کے بڑے فرزند، ۶۱ ہجری میں روزِ عاشور کربلا میں شہید ہوئے۔',
   'Amaal for 15th night of Rajab': 'پندرہ رجب کی رات کے اعمال',
   'Amina bint Wahb': 'حضرت آمنہ بنتِ وہب',
   'Amir al-Mu\'minin': 'امیر المومنین',
   'Any time': 'کسی بھی وقت',
   'Any time and any place': 'کسی بھی وقت اور کسی بھی جگہ',
-  'Any time; Sundays; 3 Jumada al-Thani': 'کسی بھی وقت؛ اتوار کو؛ ۳ جمادی الثانی',
-  'Any time; recommended in Rajab and on Dahw al-Ard (25 Dhu al-Qa\'dah)': 'کسی بھی وقت؛ رجب میں اور روزِ دحو الارض (۲۵ ذی القعدہ) کو مستحب',
+  'Any time; Sundays; 3 Jumada al-Thani':
+      'کسی بھی وقت؛ اتوار کو؛ ۳ جمادی الثانی',
+  'Any time; recommended in Rajab and on Dahw al-Ard (25 Dhu al-Qa\'dah)':
+      'کسی بھی وقت؛ رجب میں اور روزِ دحو الارض (۲۵ ذی القعدہ) کو مستحب',
   'App labels it \'12th Imam Ziarat\'; it is a supplication for Imam al-Mahdi (a). Masum set to the teaching Imam (al-Rida); addressee is al-Mahdi. Classical book not named on the page.': 'یہ امام مہدیؑ کے لیے دعا ہے۔ اسے تعلیم فرمانے والے امام علی رضاؑ ہیں اور مخاطب امام مہدیؑ۔ صفحے پر قدیم ماخذ کتاب کا نام درج نہیں۔',
-  'App\'s specific salawat text not matched to a named source.': 'ایپ میں موجود صلوات کا یہ متن کسی نامزد ماخذ سے نہیں ملایا گیا۔',
+  'App\'s specific salawat text not matched to a named source.':
+      'ایپ میں موجود صلوات کا یہ متن کسی نامزد ماخذ سے نہیں ملایا گیا۔',
   'Arafah Tasbeehat': 'روزِ عرفہ کی تسبیحات',
   'Arba\'in, 20 Safar, is the fortieth day after the martyrdom of Imam al-Husayn (a); a ziyarah text for this day narrated from Imam al-Sadiq (a) is recorded in Mafatih al-Jinan and millions walk to Karbala.': 'اربعین (۲۰ صفر) امام حسینؑ کی شہادت کا چالیسواں دن ہے؛ اس دن کی زیارت، جو امام جعفر صادقؑ سے منقول ہے، مفاتیح الجنان میں درج ہے اور لاکھوں لوگ پیدل کربلا جاتے ہیں۔',
   'Arbaeen – 40th day after Ashura': 'اربعین — عاشور کے بعد چالیسواں دن',
-  'Ashura – Martyrdom of Imam al-Husayn (61 AH)': 'عاشور — شہادتِ امام حسینؑ (۶۱ ہجری)',
+  'Ashura – Martyrdom of Imam al-Husayn (61 AH)':
+      'عاشور — شہادتِ امام حسینؑ (۶۱ ہجری)',
   'Ask for the forgiveness of forty believers, men and women, who have died or are living, by repeating forty times': 'چالیس مومنین و مومنات کے لیے، جو فوت ہو چکے ہوں یا زندہ ہوں، چالیس بار یہ کہہ کر مغفرت طلب کریں',
   'At Karbala': 'کربلا میں',
-  'At Karbala; Day of Ashura (Ziyarat al-Shuhada\')': 'کربلا میں؛ روزِ عاشور (زیارتِ شہداء)',
+  'At Karbala; Day of Ashura (Ziyarat al-Shuhada\')':
+      'کربلا میں؛ روزِ عاشور (زیارتِ شہداء)',
   'At Mashhad': 'مشہد میں',
   'At Qom': 'قم میں',
   'At Samarra; Thursdays': 'سامرا میں؛ جمعرات کو',
   'At Samarra; Wednesdays': 'سامرا میں؛ بدھ کو',
   'At al-Baqi\'': 'جنت البقیع میں',
-  'At al-Baqi\' (with the other Baqi\' Imams)': 'جنت البقیع میں (بقیع کے دیگر ائمہؑ کے ساتھ)',
-  'At dawn (sahar) in Ramadan; Day of Mubahala (24 Dhu al-Hijjah)': 'رمضان میں سحر کے وقت؛ روزِ مباہلہ (۲۴ ذی الحجہ)',
+  'At al-Baqi\' (with the other Baqi\' Imams)':
+      'جنت البقیع میں (بقیع کے دیگر ائمہؑ کے ساتھ)',
+  'At dawn (sahar) in Ramadan; Day of Mubahala (24 Dhu al-Hijjah)':
+      'رمضان میں سحر کے وقت؛ روزِ مباہلہ (۲۴ ذی الحجہ)',
   'At dawn (sahar) in the month of Ramadan': 'ماہِ رمضان میں سحر کے وقت',
   'At entrance': 'داخل ہوتے وقت',
-  'At the Prophet\'s tomb (any time); also 17 Rabi al-Awwal': 'روضۂ رسولؐ پر (کسی بھی وقت)؛ ۱۷ ربیع الاول کو بھی',
-  'At the door of the Hai\'r, you may stop and say the following words:': 'حائر (حرم) کے دروازے پر رک کر یہ کلمات کہیں:',
-  'Attributed to Imam al-Mahdi (a); narrated by one of his four special deputies': 'امام مہدیؑ سے منسوب؛ آپؑ کے چار خاص نائبین میں سے ایک سے منقول',
+  'At the Prophet\'s tomb (any time); also 17 Rabi al-Awwal':
+      'روضۂ رسولؐ پر (کسی بھی وقت)؛ ۱۷ ربیع الاول کو بھی',
+  'At the door of the Hai\'r, you may stop and say the following words:':
+      'حائر (حرم) کے دروازے پر رک کر یہ کلمات کہیں:',
+  'Attributed to Imam al-Mahdi (a); narrated by one of his four special deputies':
+      'امام مہدیؑ سے منسوب؛ آپؑ کے چار خاص نائبین میں سے ایک سے منقول',
   'Ayat ul-Kursi': 'آیت الکرسی',
   'Ayat ul-Mulk [3:26-27]': 'آیتِ ملک [۳:۲۶-۲۷]',
   'Ayat ush-Shahadah [3:18-19]': 'آیتِ شہادت [۳:۱۸-۱۹]',
@@ -160,27 +189,39 @@ const Map<String, String> urduContent = {
   'Ayyam al-Bid (White Days) of Rajab': 'رجب کے ایامِ بیض',
   'Ayyam al-Bid (White Days) of Ramadan': 'رمضان کے ایامِ بیض',
   'Ayyam al-Bid (White Days) of Sha\'ban': 'شعبان کے ایامِ بیض',
-  'Before Leaving for Ziarat of Imam Hussain': 'زیارتِ امام حسینؑ کے لیے روانگی سے پہلے',
-  'Before Leaving for Ziarat of Imam Rida': 'زیارتِ امام رضاؑ کے لیے روانگی سے پہلے',
+  'Before Leaving for Ziarat of Imam Hussain':
+      'زیارتِ امام حسینؑ کے لیے روانگی سے پہلے',
+  'Before Leaving for Ziarat of Imam Rida':
+      'زیارتِ امام رضاؑ کے لیے روانگی سے پہلے',
   'Before ziyarah': 'زیارت سے پہلے',
   'Bihar al-Anwar (al-Majlisi)': 'بحار الانوار (مجلسی)',
-  'Bihar al-Anwar; Zad al-Ma\'ad; Tuhfat al-Za\'ir (al-Majlisi)': 'بحار الانوار؛ زاد المعاد؛ تحفۃ الزائر (مجلسی)',
-  'Birth of Abu Talib, father of Imam Ali': 'ولادتِ حضرت ابو طالبؑ، والدِ امام علیؑ',
-  'Birth of Ali al-Akbar ibn al-Husayn (33 AH)': 'ولادتِ حضرت علی اکبرؑ بن حسینؑ (۳۳ ہجری)',
+  'Bihar al-Anwar; Zad al-Ma\'ad; Tuhfat al-Za\'ir (al-Majlisi)':
+      'بحار الانوار؛ زاد المعاد؛ تحفۃ الزائر (مجلسی)',
+  'Birth of Abu Talib, father of Imam Ali':
+      'ولادتِ حضرت ابو طالبؑ، والدِ امام علیؑ',
+  'Birth of Ali al-Akbar ibn al-Husayn (33 AH)':
+      'ولادتِ حضرت علی اکبرؑ بن حسینؑ (۳۳ ہجری)',
   'Birth of Ali al-Asghar ibn al-Husayn': 'ولادتِ حضرت علی اصغرؑ بن حسینؑ',
-  'Birth of Imam Ali Zayn al-Abidin (al-Sajjad) (38 AH)': 'ولادتِ امام علی زین العابدینؑ (سجادؑ) (۳۸ ہجری)',
+  'Birth of Imam Ali Zayn al-Abidin (al-Sajjad) (38 AH)':
+      'ولادتِ امام علی زین العابدینؑ (سجادؑ) (۳۸ ہجری)',
   'Birth of Imam Ali al-Hadi (212 AH)': 'ولادتِ امام علی نقیؑ (۲۱۲ ہجری)',
   'Birth of Imam Ali al-Rida (148 AH)': 'ولادتِ امام علی رضاؑ (۱۴۸ ہجری)',
-  'Birth of Imam Ali ibn Abi Talib (23 BH)': 'ولادتِ امام علی بن ابی طالبؑ (ہجرت سے ۲۳ سال قبل)',
+  'Birth of Imam Ali ibn Abi Talib (23 BH)':
+      'ولادتِ امام علی بن ابی طالبؑ (ہجرت سے ۲۳ سال قبل)',
   'Birth of Imam Ja\'far al-Sadiq (83 AH)': 'ولادتِ امام جعفر صادقؑ (۸۳ ہجری)',
   'Birth of Imam Muhammad al-Baqir (57 AH)': 'ولادتِ امام محمد باقرؑ (۵۷ ہجری)',
-  'Birth of Imam Muhammad al-Jawad (195 AH)': 'ولادتِ امام محمد تقیؑ (جوادؑ) (۱۹۵ ہجری)',
-  'Birth of Imam Muhammad al-Mahdi (255 AH)': 'ولادتِ امام محمد مہدیؑ (۲۵۵ ہجری)',
+  'Birth of Imam Muhammad al-Jawad (195 AH)':
+      'ولادتِ امام محمد تقیؑ (جوادؑ) (۱۹۵ ہجری)',
+  'Birth of Imam Muhammad al-Mahdi (255 AH)':
+      'ولادتِ امام محمد مہدیؑ (۲۵۵ ہجری)',
   'Birth of Imam Musa al-Kazim (128 AH)': 'ولادتِ امام موسیٰ کاظمؑ (۱۲۸ ہجری)',
-  'Birth of Imam al-Hasan al-Askari (232 AH)': 'ولادتِ امام حسن عسکریؑ (۲۳۲ ہجری)',
-  'Birth of Imam al-Hasan al-Mujtaba (3 AH)': 'ولادتِ امام حسن مجتبیٰؑ (۳ ہجری)',
+  'Birth of Imam al-Hasan al-Askari (232 AH)':
+      'ولادتِ امام حسن عسکریؑ (۲۳۲ ہجری)',
+  'Birth of Imam al-Hasan al-Mujtaba (3 AH)':
+      'ولادتِ امام حسن مجتبیٰؑ (۳ ہجری)',
   'Birth of Imam al-Husayn (4 AH)': 'ولادتِ امام حسینؑ (۴ ہجری)',
-  'Birth of Lady Fatima al-Ma\'suma of Qom (173 AH)': 'ولادتِ حضرت فاطمہ معصومۂ قمؑ (۱۷۳ ہجری)',
+  'Birth of Lady Fatima al-Ma\'suma of Qom (173 AH)':
+      'ولادتِ حضرت فاطمہ معصومۂ قمؑ (۱۷۳ ہجری)',
   'Birth of Lady Fatima al-Zahra': 'ولادتِ حضرت فاطمہ زہراؑ',
   'Birth of Lady Zaynab bint Ali (5 AH)': 'ولادتِ حضرت زینب بنتِ علیؑ (۵ ہجری)',
   'Birth of al-Abbas ibn Ali (26 AH)': 'ولادتِ حضرت عباس بن علیؑ (۲۶ ہجری)',
@@ -189,13 +230,15 @@ const Map<String, String> urduContent = {
   'Birth year 128 or 129 AH.': 'سالِ ولادت ۱۲۸ یا ۱۲۹ ہجری۔',
   'Birth year 33 AH per duas.org (\'some traditions\'); wikishia Sha\'ban page gives 32 AH.': 'duas.org کے مطابق سالِ ولادت ۳۳ ہجری («بعض روایات»)؛ وکی شیعہ کے شعبان والے صفحے پر ۳۲ ہجری۔',
   'Birth year 5 or 6 AH.': 'سالِ ولادت ۵ یا ۶ ہجری۔',
-  'Birth year 8 BH (wikishia) or the fifth year after the start of the mission (WOFIS).': 'سالِ ولادت ہجرت سے ۸ سال پہلے (وکی شیعہ) یا بعثت کے پانچویں سال (وفیس)۔',
+  'Birth year 8 BH (wikishia) or the fifth year after the start of the mission (WOFIS).':
+      'سالِ ولادت ہجرت سے ۸ سال پہلے (وکی شیعہ) یا بعثت کے پانچویں سال (وفیس)۔',
   'Birth: 1 Rajab 57 AH (wikishia, WOFIS profile, duas.org); WOFIS chronological list gives 3 Safar 57 AH. Age 57 per WOFIS (https://www.shiavault.com/books/brief-history-of-fourteen-infallibles/chapters/12-the-seventh-infallible-the-fifth-imam/). Poisoned by order of Hisham ibn Abd al-Malik (wikishia Fourteen Infallibles table).': 'ولادت: یکم رجب ۵۷ ہجری (وکی شیعہ، وفیس کا تعارف، duas.org)؛ وفیس کی تاریخ وار فہرست میں ۳ صفر ۵۷ ہجری۔ عمر ۵۷ سال، وفیس کے مطابق (https://www.shiavault.com/books/brief-history-of-fourteen-infallibles/chapters/12-the-seventh-infallible-the-fifth-imam/)۔ ہشام بن عبد الملک کے حکم پر زہر دیا گیا (وکی شیعہ کا چہاردہ معصومینؑ والا جدول)۔',
   'Birth: 15 Dhu al-Hijjah 212 AH (wikishia, duas.org); WOFIS gives 2 Rajab 212 AH (duas.org also lists 2nd/5th Rajab). Martyrdom: 3 Rajab (wikishia, duas.org, WOFIS chronological list); WOFIS profile gives 26 Jumada al-Thani. Age 42 per WOFIS (https://www.shiavault.com/books/brief-history-of-fourteen-infallibles/chapters/17-the-twelfth-infallible-the-tenth-imam/). WOFIS gives Imamate as 35 years.': 'ولادت: ۱۵ ذی الحجہ ۲۱۲ ہجری (وکی شیعہ، duas.org)؛ وفیس میں ۲ رجب ۲۱۲ ہجری (duas.org میں ۲ یا ۵ رجب بھی)۔ شہادت: ۳ رجب (وکی شیعہ، duas.org، وفیس کی تاریخ وار فہرست)؛ وفیس کے تعارف میں ۲۶ جمادی الثانی۔ عمر ۴۲ سال، وفیس کے مطابق (https://www.shiavault.com/books/brief-history-of-fourteen-infallibles/chapters/17-the-twelfth-infallible-the-tenth-imam/)۔ وفیس مدتِ امامت ۳۵ سال بتاتی ہے۔',
   'Birth: 5 Sha\'ban 38 AH per wikishia and duas.org; WOFIS profile gives 15 Jumada al-Ula 36 AH (duas.org also lists 15 Jumada al-Ula). Age: 57 follows the 38-95 AH dates used here; WOFIS says 58 (based on 36 AH birth). Death year 94 or 95 AH (WOFIS chronological list). Kunya: wikishia Abu al-Hasan; WOFIS Abu Muhammad.': 'ولادت: وکی شیعہ اور duas.org کے مطابق ۵ شعبان ۳۸ ہجری؛ وفیس کے تعارف میں ۱۵ جمادی الاول ۳۶ ہجری (duas.org میں بھی ۱۵ جمادی الاول درج ہے)۔ عمر: یہاں لی گئی تاریخوں (۳۸ تا ۹۵ ہجری) کے مطابق ۵۷ سال؛ وفیس کے مطابق ۵۸ سال (۳۶ ہجری کی ولادت کی بنیاد پر)۔ سالِ وفات ۹۴ یا ۹۵ ہجری (وفیس کی تاریخ وار فہرست)۔ کنیت: وکی شیعہ ابو الحسن؛ وفیس ابو محمد۔',
   'Birth: Shia view 17 Rabi al-Awwal; 12 Rabi al-Awwal is the other reported date. Death: wikishia also reports 12 Rabi al-Awwal as an alternative; 28 Safar is the Twelver view. Age 63 per wikishia and WOFIS \'Brief History of Fourteen Infallibles\' (al-islam.org text, read via shiavault mirror https://www.shiavault.com/books/brief-history-of-fourteen-infallibles/chapters/5-the-first-infallible-the-holy-prophet-of-islam-muhammad-ibn-abdullah-peace-be-on-him-and-his-progeny/).': 'ولادت: شیعہ نظریہ ۱۷ ربیع الاول؛ دوسری نقل شدہ تاریخ ۱۲ ربیع الاول ہے۔ رحلت: وکی شیعہ میں ۱۲ ربیع الاول بھی بطور متبادل درج ہے؛ ۲۸ صفر شیعہ اثنا عشری نظریہ ہے۔ عمر ۶۳ سال، وکی شیعہ اور وفیس کی کتاب «چہاردہ معصومینؑ کی مختصر تاریخ» کے مطابق (al-islam.org کا متن، shiavault.com کے ذریعے: https://www.shiavault.com/books/brief-history-of-fourteen-infallibles/chapters/5-the-first-infallible-the-holy-prophet-of-islam-muhammad-ibn-abdullah-peace-be-on-him-and-his-progeny/)۔',
   'Brought by Gabriel to the Prophet (s); narrated by Imam al-Sajjad from Imam al-Husayn from Imam Ali from the Prophet': 'جبرئیلؑ رسولِ اکرمؐ کے پاس لائے؛ امام زین العابدینؑ نے امام حسینؑ سے، انہوں نے امام علیؑ سے اور انہوں نے رسولِ اکرمؐ سے روایت کی',
-  'Brought by Gabriel to the Prophet Muhammad (s)': 'جبرئیلؑ رسولِ اکرمؐ کے پاس لائے',
+  'Brought by Gabriel to the Prophet Muhammad (s)':
+      'جبرئیلؑ رسولِ اکرمؐ کے پاس لائے',
   'Complete the prayer.': 'نماز مکمل کریں۔',
   'Condolence ziyarah recited for Imam al-Husayn on Ashura afternoon; source book not named.': 'روزِ عاشور عصر کے وقت امام حسینؑ کی تعزیت کی زیارت؛ ماخذ کتاب کا نام درج نہیں۔',
   'Courtyard - Ziarat of Imam Rida': 'حرمِ امام رضاؑ کا صحن',
@@ -203,22 +246,29 @@ const Map<String, String> urduContent = {
   'Daily amaal Shabaan': 'شعبان کے روزانہ اعمال',
   'Daily salawaat Shabaan': 'شعبان کی روزانہ صلوات',
   'Dates differ by narration: 13 (or 14) Jumada al-Ula (75 days), 3 Jumada al-Thani (95 days), 8 Rabi al-Thani (40 days).': 'روایات میں تاریخیں مختلف ہیں: ۱۳ (یا ۱۴) جمادی الاول (۷۵ دن)، ۳ جمادی الثانی (۹۵ دن)، ۸ ربیع الثانی (۴۰ دن)۔',
-  'Day and night of Arafah and Eid al-Adha; also recommended in Muharram': 'عرفہ اور عید الاضحیٰ کے دن و رات؛ محرم میں بھی مستحب',
+  'Day and night of Arafah and Eid al-Adha; also recommended in Muharram':
+      'عرفہ اور عید الاضحیٰ کے دن و رات؛ محرم میں بھی مستحب',
   'Day of Arafah': 'روزِ عرفہ',
   'Day of Arafah (9 Dhu al-Hijjah)': 'روزِ عرفہ (۹ ذی الحجہ)',
   'Day of Arba\'in (20 Safar)': 'روزِ اربعین (۲۰ صفر)',
   'Day of Ashura and other occasions': 'روزِ عاشور اور دیگر مواقع',
   'Day of Ashura, after Asr': 'روزِ عاشور، عصر کے بعد',
-  'Day of Ashura; Imam al-Baqir advised reciting it every day': 'روزِ عاشور؛ امام محمد باقرؑ نے اسے روزانہ پڑھنے کی تاکید فرمائی',
+  'Day of Ashura; Imam al-Baqir advised reciting it every day':
+      'روزِ عاشور؛ امام محمد باقرؑ نے اسے روزانہ پڑھنے کی تاکید فرمائی',
   'Day-to-Masum mapping read from duas.org weekday ziyarat headings; wikishia \'Mafatih al-jinan (book)\' confirms the chapter. The Imam al-Hadi tradition behind the mapping was not on a fetched page (al-islam.org 403).': 'کون سا دن کس معصومؑ سے منسوب ہے، یہ duas.org کی روزانہ زیارات کے عنوانات سے لیا گیا ہے؛ وکی شیعہ کا مضمون «مفاتیح الجنان» اس باب کی تصدیق کرتا ہے۔ اس ترتیب کی بنیاد والی امام علی نقیؑ کی روایت دستیاب صفحات پر نہیں ملی۔',
   'Days of Eid al-Fitr and Eid al-Adha': 'عید الفطر اور عید الاضحیٰ کے دن',
   'Death date differs by narration: 3 Jumada al-Thani (95-day narration, used here, per wikishia) or 13 Jumada al-Ula (75-day narration); WOFIS gives 14 Jumada al-Ula in its profile but 3 Jumada al-Thani in its chronological list; duas.org also lists 8 Rabi al-Thani (40-day narration). Birth year: wikishia 8 BH; WOFIS says fifth year after the declaration of prophethood. Age 18 per WOFIS (https://www.shiavault.com/books/brief-history-of-fourteen-infallibles/chapters/6-the-second-infallible-the-daughter-of-the-holy-prophet-fatimah-az-zahra-peace-be-on-her/). WOFIS names al-Baqi\' as burial; wikishia says the grave is hidden.': 'تاریخِ شہادت روایات میں مختلف ہے: ۳ جمادی الثانی (۹۵ دن والی روایت، جو یہاں وکی شیعہ کے مطابق لی گئی ہے) یا ۱۳ جمادی الاول (۷۵ دن والی روایت)؛ وفیس اپنے تعارف میں ۱۴ جمادی الاول اور تاریخ وار فہرست میں ۳ جمادی الثانی دیتی ہے؛ duas.org میں ۸ ربیع الثانی (۴۰ دن والی روایت) بھی درج ہے۔ سالِ ولادت: وکی شیعہ کے مطابق ہجرت سے ۸ سال قبل؛ وفیس کے مطابق اعلانِ نبوت کے پانچویں سال۔ عمر ۱۸ سال، وفیس کے مطابق (https://www.shiavault.com/books/brief-history-of-fourteen-infallibles/chapters/6-the-second-infallible-the-daughter-of-the-holy-prophet-fatimah-az-zahra-peace-be-on-her/)۔ وفیس مدفن جنت البقیع بتاتی ہے؛ وکی شیعہ کے مطابق قبر پوشیدہ ہے۔',
-  'Death of Abu Talib, father of Imam Ali (4 BH)': 'وفاتِ حضرت ابو طالبؑ، والدِ امام علیؑ (ہجرت سے ۴ سال قبل)',
-  'Death of Lady Fatima al-Ma\'suma of Qom (201 AH)': 'وفاتِ حضرت فاطمہ معصومۂ قمؑ (۲۰۱ ہجری)',
+  'Death of Abu Talib, father of Imam Ali (4 BH)':
+      'وفاتِ حضرت ابو طالبؑ، والدِ امام علیؑ (ہجرت سے ۴ سال قبل)',
+  'Death of Lady Fatima al-Ma\'suma of Qom (201 AH)':
+      'وفاتِ حضرت فاطمہ معصومۂ قمؑ (۲۰۱ ہجری)',
   'Death of Lady Khadija bint Khuwaylid': 'وفاتِ حضرت خدیجہ بنتِ خویلدؑ',
-  'Death of Lady Umm al-Banin, mother of al-Abbas (64 AH)': 'وفاتِ حضرت ام البنینؑ، والدۂ حضرت عباسؑ (۶۴ ہجری)',
-  'Death of Lady Zaynab bint Ali (62 AH)': 'وفاتِ حضرت زینب بنتِ علیؑ (۶۲ ہجری)',
-  'Death year 94 or 95 AH (WOFIS chronological list).': 'سالِ وفات ۹۴ یا ۹۵ ہجری (وفیس کی تاریخ وار فہرست)۔',
+  'Death of Lady Umm al-Banin, mother of al-Abbas (64 AH)':
+      'وفاتِ حضرت ام البنینؑ، والدۂ حضرت عباسؑ (۶۴ ہجری)',
+  'Death of Lady Zaynab bint Ali (62 AH)':
+      'وفاتِ حضرت زینب بنتِ علیؑ (۶۲ ہجری)',
+  'Death year 94 or 95 AH (WOFIS chronological list).':
+      'سالِ وفات ۹۴ یا ۹۵ ہجری (وفیس کی تاریخ وار فہرست)۔',
   'Demise of the Holy Prophet Muhammad (11 AH)': 'رحلتِ رسولِ اکرمؐ (۱۱ ہجری)',
   'Dhikr of Ruku': 'رکوع کا ذکر',
   'Dhikr of Sajdah': 'سجدے کا ذکر',
@@ -383,7 +433,8 @@ const Map<String, String> urduContent = {
   'Dua day of Ghadeer': 'روزِ غدیر کی دعا',
   'Dua for 15th day of Rajab': 'پندرہ رجب کے دن کی دعا',
   'Dua for Friday': 'جمعہ کے دن کی دعا',
-  'Dua for Imam al-Mahdi (Allahumma kun li-waliyyik)': 'دعا برائے امام مہدیؑ (اللّٰہم کن لولیک)',
+  'Dua for Imam al-Mahdi (Allahumma kun li-waliyyik)':
+      'دعا برائے امام مہدیؑ (اللّٰہم کن لولیک)',
   'Dua for Monday': 'پیر کے دن کی دعا',
   'Dua for Qunoot - 1 [3:147]': 'قنوت کی دعا ۱ [۳:۱۴۷]',
   'Dua for Qunoot - 2 [3:8]': 'قنوت کی دعا ۲ [۳:۸]',
@@ -399,20 +450,27 @@ const Map<String, String> urduContent = {
   'Dua for Wednesday': 'بدھ کے دن کی دعا',
   'Dua for dawn and dusk': 'صبح و شام کی دعا',
   'Dua for day of Mab\'ath': 'روزِ مبعث کی دعا',
-  'Dua for entering the cemetary - I. Ali': 'قبرستان میں داخل ہونے کی دعا (امام علیؑ سے)',
-  'Dua for entering the cemetary - I. Hussain': 'قبرستان میں داخل ہونے کی دعا (امام حسینؑ سے)',
-  'Dua for entering the cemetary - I. Sadiq': 'قبرستان میں داخل ہونے کی دعا (امام جعفر صادقؑ سے)',
+  'Dua for entering the cemetary - I. Ali':
+      'قبرستان میں داخل ہونے کی دعا (امام علیؑ سے)',
+  'Dua for entering the cemetary - I. Hussain':
+      'قبرستان میں داخل ہونے کی دعا (امام حسینؑ سے)',
+  'Dua for entering the cemetary - I. Sadiq':
+      'قبرستان میں داخل ہونے کی دعا (امام جعفر صادقؑ سے)',
   'Dua for last 10 nights': 'آخری دس راتوں کی دعا',
   'Dua for night of Mab\'ath': 'شبِ مبعث کی دعا',
-  'Dua for the betterment of society': 'معاشرے کی اصلاح کی دعا (اللّٰہم ارزقنا)',
+  'Dua for the betterment of society':
+      'معاشرے کی اصلاح کی دعا (اللّٰہم ارزقنا)',
   'Dua in Qiyam after Ruku': 'رکوع کے بعد قیام کی دعا',
   'Dua in Qunoot': 'قنوت کی دعا',
   'Dua in Sajdah after Adhan': 'اذان کے بعد سجدے کی دعا',
-  'Dua in the Occultation of Imam al-Asr (Allahumma Arrifni Nafsak)': 'زمانۂ غیبت کی دعا (اللّٰہم عرفنی نفسک)',
+  'Dua in the Occultation of Imam al-Asr (Allahumma Arrifni Nafsak)':
+      'زمانۂ غیبت کی دعا (اللّٰہم عرفنی نفسک)',
   'Dua in the evening': 'شام کی دعا',
   'Dua last hour of Arafah': 'روزِ عرفہ کی آخری گھڑی کی دعا',
-  'Dua of 3rd Sha\'ban (Allahumma inni as\'aluka bi-haqqi al-mawlud)': 'تین شعبان کی دعا (اللّٰہم انی اسئلک بحق المولود)',
-  'Dua of Imam Husayn (Allahumma anta muta\'ali al-makan)': 'دعائے امام حسینؑ (اللّٰہم انت متعال المکان)',
+  'Dua of 3rd Sha\'ban (Allahumma inni as\'aluka bi-haqqi al-mawlud)':
+      'تین شعبان کی دعا (اللّٰہم انی اسئلک بحق المولود)',
+  'Dua of Imam Husayn (Allahumma anta muta\'ali al-makan)':
+      'دعائے امام حسینؑ (اللّٰہم انت متعال المکان)',
   'Dua of Imam Hussain': 'دعائے امام حسینؑ',
   'Dua of Maqatil bin Sulayman': 'دعائے مقاتل بن سلیمان',
   'Dua on first day of Muharram': 'یکم محرم کی دعا',
@@ -431,8 +489,10 @@ const Map<String, String> urduContent = {
   'Dua when wearing shoes': 'جوتے پہنتے وقت کی دعا',
   'Dua\' Ya Dhal-Mann Wal-Tawl': 'دعا: یا ذا المن والطول',
   'Duas day of Arafah': 'روزِ عرفہ کی دعائیں',
-  'During the occultation of Imam al-Mahdi (a); for forty successive mornings': 'امام مہدیؑ کی غیبت کے زمانے میں؛ چالیس دن مسلسل صبح کے وقت',
-  'During the occultation; throughout Ramadan; eve of 23rd Ramadan': 'زمانۂ غیبت میں؛ پورے رمضان میں؛ تئیسویں رمضان کی رات',
+  'During the occultation of Imam al-Mahdi (a); for forty successive mornings':
+      'امام مہدیؑ کی غیبت کے زمانے میں؛ چالیس دن مسلسل صبح کے وقت',
+  'During the occultation; throughout Ramadan; eve of 23rd Ramadan':
+      'زمانۂ غیبت میں؛ پورے رمضان میں؛ تئیسویں رمضان کی رات',
   'Eid Night Dua 1': 'شبِ عید کی دعا ۱',
   'Eid Night Dua 2': 'شبِ عید کی دعا ۲',
   'Eid Night Dua 3': 'شبِ عید کی دعا ۳',
@@ -442,21 +502,27 @@ const Map<String, String> urduContent = {
   'Eid al-Adha, 10 Dhu al-Hijjah, commemorates the divine command to Prophet Ibrahim (a) to sacrifice his son Isma\'il (a). Recommended acts include ghusl, the Eid prayer, sacrifice, Sahifa supplications 46 and 48, Dua al-Nudba and the ziyarah of Imam al-Husayn (a).': 'عید الاضحیٰ (۱۰ ذی الحجہ) حضرت ابراہیمؑ کو اپنے بیٹے حضرت اسماعیلؑ کی قربانی کے الٰہی حکم کی یاد ہے۔ اس دن غسل، نمازِ عید، قربانی، صحیفۂ سجادیہ کی دعائیں ۴۶ اور ۴۸، دعائے ندبہ اور امام حسینؑ کی زیارت مستحب ہے۔',
   'Eid al-Fitr': 'عید الفطر',
   'Eid al-Fitr, 1 Shawwal, marks the end of Ramadan; fasting is forbidden, Zakat al-Fitra is obligatory and the Eid prayer is held. Ghusl and the ziyarah of Imam al-Husayn (a) are recommended on its eve.': 'عید الفطر (یکم شوال) رمضان کے اختتام کا دن ہے؛ اس دن روزہ حرام، زکاتِ فطرہ واجب ہے اور نمازِ عید ادا کی جاتی ہے۔ عید کی رات غسل اور امام حسینؑ کی زیارت مستحب ہے۔',
-  'Eid al-Fitr, Eid al-Adha, Eid al-Ghadir and Friday mornings': 'عید الفطر، عید الاضحیٰ، عیدِ غدیر اور جمعہ کی صبح',
+  'Eid al-Fitr, Eid al-Adha, Eid al-Ghadir and Friday mornings':
+      'عید الفطر، عید الاضحیٰ، عیدِ غدیر اور جمعہ کی صبح',
   'Eid al-Ghadir (18 Dhu al-Hijjah)': 'عیدِ غدیر (۱۸ ذی الحجہ)',
   'Eid al-Ghadir – the Prophet appoints Imam Ali at Ghadir Khumm (10 AH)': 'عیدِ غدیر — غدیرِ خم میں رسولِ اکرمؐ کا امام علیؑ کو جانشین مقرر کرنا (۱۰ ہجری)',
   'Eid al-Ghadir, 18 Dhu al-Hijjah 10 AH, marks the Prophet\'s (s) appointment of Imam Ali (a) as his successor at Ghadir Khumm during the Farewell Hajj. Recommended acts include fasting, ghusl, Ziyarat Amin Allah and Dua al-Nudba.': 'عیدِ غدیر (۱۸ ذی الحجہ ۱۰ ہجری) وہ دن ہے جب حجۃ الوداع کے موقع پر غدیرِ خم میں رسولِ اکرمؐ نے امام علیؑ کو اپنا جانشین مقرر فرمایا۔ اس دن روزہ، غسل، زیارتِ امین اللہ اور دعائے ندبہ مستحب ہے۔',
-  'Eid al-Mab\'ath – beginning of the Prophet\'s mission (Bi\'tha)': 'عیدِ مبعث — رسولِ اکرمؐ کی بعثت',
+  'Eid al-Mab\'ath – beginning of the Prophet\'s mission (Bi\'tha)':
+      'عیدِ مبعث — رسولِ اکرمؐ کی بعثت',
   'Eid al-Mubahala (9 AH)': 'عیدِ مباہلہ (۹ ہجری)',
-  'Eid-day ziyarah of Imam al-Husayn; classical source not named on the fetched page.': 'روزِ عید کی زیارتِ امام حسینؑ؛ صفحے پر قدیم ماخذ کا نام درج نہیں۔',
+  'Eid-day ziyarah of Imam al-Husayn; classical source not named on the fetched page.':
+      'روزِ عید کی زیارتِ امام حسینؑ؛ صفحے پر قدیم ماخذ کا نام درج نہیں۔',
   'End of Safar (29 or 30 Safar), 203 AH': 'آخرِ صفر (۲۹ یا ۳۰ صفر)، ۲۰۳ ہجری',
   'Entrance - Ziarat of Imam Hussain': 'حرمِ امام حسینؑ میں داخلہ',
   'Entrance - Ziarat of Imam Rida': 'حرمِ امام رضاؑ میں داخلہ',
   'Eve and day of 27 Rajab (al-Mab\'ath)': '۲۷ رجب (مبعث) کی رات اور دن',
-  'Every morning and evening; Friday evening; also listed among the practices of the Day of Ashura': 'ہر صبح و شام؛ جمعہ کی شام؛ روزِ عاشور کے اعمال میں بھی شامل',
+  'Every morning and evening; Friday evening; also listed among the practices of the Day of Ashura':
+      'ہر صبح و شام؛ جمعہ کی شام؛ روزِ عاشور کے اعمال میں بھی شامل',
   'Every night of the month of Ramadan': 'ماہِ رمضان کی ہر رات',
-  'Eves of Friday (Thursday nights); eve of 15th Sha\'ban': 'شبِ جمعہ (جمعرات کی رات)؛ پندرہ شعبان کی رات',
-  'Fada\'il al-Ashhur al-Thalatha (al-Saduq); Misbah al-Mutahajjid; Iqbal al-A\'mal': 'فضائل الاشہر الثلاثہ (شیخ صدوق)؛ مصباح المتہجد؛ اقبال الاعمال',
+  'Eves of Friday (Thursday nights); eve of 15th Sha\'ban':
+      'شبِ جمعہ (جمعرات کی رات)؛ پندرہ شعبان کی رات',
+  'Fada\'il al-Ashhur al-Thalatha (al-Saduq); Misbah al-Mutahajjid; Iqbal al-A\'mal':
+      'فضائل الاشہر الثلاثہ (شیخ صدوق)؛ مصباح المتہجد؛ اقبال الاعمال',
   'Farewell Dua in Mashhad': 'مشہد میں وداع کی دعا',
   'Fatima al-Ma\'suma (a), daughter of Imam Musa al-Kazim (a) and sister of Imam al-Rida (a), was born in 173 AH; her shrine is in Qom.': 'حضرت فاطمہ معصومہؑ، امام موسیٰ کاظمؑ کی بیٹی اور امام علی رضاؑ کی بہن، ۱۷۳ ہجری میں پیدا ہوئیں؛ آپؑ کا روضہ قم میں ہے۔',
   'Fatima al-Ma\'suma (a), daughter of Imam al-Kazim (a) and sister of Imam al-Rida (a), fell ill on her way to visit her brother in Tus and died in 201 AH; she is buried in Qom.': 'حضرت فاطمہ معصومہؑ، امام موسیٰ کاظمؑ کی بیٹی اور امام علی رضاؑ کی بہن، طوس میں اپنے بھائی سے ملنے جاتے ہوئے بیمار ہوئیں اور ۲۰۱ ہجری میں وفات پائی؛ آپؑ قم میں دفن ہیں۔',
@@ -470,23 +536,30 @@ const Map<String, String> urduContent = {
   'Ghusl Dua for Ziarat': 'زیارت کے غسل کی دعا',
   'Glorification day of Arafah': 'روزِ عرفہ کی تمجید',
   'Go into sajdah and say the following:': 'سجدے میں جائیں اور یہ کہیں:',
-  'Go to Ruku, and recite Tasbeehatul Arba 10 times': 'رکوع میں جائیں اور تسبیحاتِ اربعہ ۱۰ بار پڑھیں',
-  'Go to sajdah and recite Tasbeehatul Arba 10 times': 'سجدے میں جائیں اور تسبیحاتِ اربعہ ۱۰ بار پڑھیں',
+  'Go to Ruku, and recite Tasbeehatul Arba 10 times':
+      'رکوع میں جائیں اور تسبیحاتِ اربعہ ۱۰ بار پڑھیں',
+  'Go to sajdah and recite Tasbeehatul Arba 10 times':
+      'سجدے میں جائیں اور تسبیحاتِ اربعہ ۱۰ بار پڑھیں',
   'Greeting Ghadir day': 'روزِ غدیر کی مبارکباد',
   'Hadith e Kisa': 'حدیثِ کساء',
   'Hajaat': 'حاجات',
   'Hamida al-Barbariyya': 'حمیدہ بربریہ',
-  'Her burial place (Damascus or Egypt) is disputed.': 'آپؑ کے مدفن (شام یا مصر) کے بارے میں اختلاف ہے۔',
+  'Her burial place (Damascus or Egypt) is disputed.':
+      'آپؑ کے مدفن (شام یا مصر) کے بارے میں اختلاف ہے۔',
   'Hudayth (also Hadithah or Susan)': 'حدیث (نیز حدیثہ یا سوسن)',
-  'Identified by title; text not matched line-by-line.': 'عنوان سے شناخت کی گئی؛ متن سطر بہ سطر نہیں ملایا گیا۔',
+  'Identified by title; text not matched line-by-line.':
+      'عنوان سے شناخت کی گئی؛ متن سطر بہ سطر نہیں ملایا گیا۔',
   'If it is not possible to name forty believers, name as many as possible and then say:': 'اگر چالیس مومنین کے نام لینا ممکن نہ ہو تو جتنے ممکن ہوں نام لیں، پھر کہیں:',
   'If you feel that your heart has become submissive and your eyes have become tearful, then that will be the sign of permission to enter. You then should enter and say these words:': 'اگر آپ محسوس کریں کہ دل میں خشوع پیدا ہو گیا ہے اور آنکھیں نم ہو گئی ہیں تو یہ اذنِ دخول کی علامت ہے؛ پھر داخل ہوں اور یہ کلمات کہیں:',
   'Ikhtiyar al-Misbah': 'اختیار المصباح',
   'Imam Ali (a)': 'امام علیؑ',
-  'Imam Ali (a) (recited after the dawn prayer)': 'امام علیؑ (نمازِ فجر کے بعد پڑھی جاتی ہے)',
-  'Imam Ali (a) taught Kumayl ibn Ziyad al-Nakha\'i': 'امام علیؑ نے کمیل بن زیاد نخعی کو تعلیم فرمائی',
+  'Imam Ali (a) (recited after the dawn prayer)':
+      'امام علیؑ (نمازِ فجر کے بعد پڑھی جاتی ہے)',
+  'Imam Ali (a) taught Kumayl ibn Ziyad al-Nakha\'i':
+      'امام علیؑ نے کمیل بن زیاد نخعی کو تعلیم فرمائی',
   'Imam Ali (a); narrated by Ibn Khalawayh': 'امام علیؑ؛ راوی: ابن خالویہ',
-  'Imam Ali (a); narrated by Imam al-Baqir (a)': 'امام علیؑ؛ راوی: امام محمد باقرؑ',
+  'Imam Ali (a); narrated by Imam al-Baqir (a)':
+      'امام علیؑ؛ راوی: امام محمد باقرؑ',
   'Imam Ali (a); narrated by Imam al-Husayn (a)': 'امام علیؑ؛ راوی: امام حسینؑ',
   'Imam Ali al-Hadi': 'امام علی نقیؑ (ہادیؑ)',
   'Imam Ali al-Rida': 'امام علی رضاؑ',
@@ -503,7 +576,8 @@ const Map<String, String> urduContent = {
   'Imam Ali ibn al-Husayn (al-Sajjad)': 'امام علی بن حسینؑ (سجادؑ)',
   'Imam Ali ibn al-Husayn al-Sajjad (a), the fourth Imam, died on 25 Muharram 95 AH and was buried in al-Baqi\' cemetery, Medina.': 'چوتھے امام، امام علی بن حسین سجادؑ نے ۲۵ محرم ۹۵ ہجری کو وفات پائی اور مدینہ کے قبرستان جنت البقیع میں دفن ہوئے۔',
   'Imam Ali ibn al-Husayn al-Sajjad (a), the fourth Imam, was born in Medina on 5 Sha\'ban 38 AH.': 'چوتھے امام، امام علی بن حسین سجادؑ ۵ شعبان ۳۸ ہجری کو مدینہ میں پیدا ہوئے۔',
-  'Imam Ali struck by the sword in the Mosque of Kufa during morning prayer (40 AH)': 'مسجدِ کوفہ میں نمازِ صبح کے دوران امام علیؑ پر ضربت (۴۰ ہجری)',
+  'Imam Ali struck by the sword in the Mosque of Kufa during morning prayer (40 AH)':
+      'مسجدِ کوفہ میں نمازِ صبح کے دوران امام علیؑ پر ضربت (۴۰ ہجری)',
   'Imam Ja\'far al-Sadiq': 'امام جعفر صادقؑ',
   'Imam Ja\'far ibn Muhammad': 'امام جعفر بن محمدؑ',
   'Imam Ja\'far ibn Muhammad al-Sadiq (a), the sixth Imam, was born in Medina on 17 Rabi al-Awwal 83 AH.': 'چھٹے امام، امام جعفر بن محمد صادقؑ ۱۷ ربیع الاول ۸۳ ہجری کو مدینہ میں پیدا ہوئے۔',
@@ -522,10 +596,14 @@ const Map<String, String> urduContent = {
   'Imam Musa ibn Ja\'far al-Kazim (a), the seventh Imam, was born on 7 Safar 128 AH at al-Abwa\' between Mecca and Medina.': 'ساتویں امام، امام موسیٰ بن جعفر کاظمؑ ۷ صفر ۱۲۸ ہجری کو مکہ اور مدینہ کے درمیان مقامِ ابواء میں پیدا ہوئے۔',
   'Imam Musa ibn Ja\'far al-Kazim (a), the seventh Imam, was martyred in Baghdad on 25 Rajab 183 AH and buried in Kadhimiya.': 'ساتویں امام، امام موسیٰ بن جعفر کاظمؑ ۲۵ رجب ۱۸۳ ہجری کو بغداد میں شہید ہوئے اور کاظمین میں دفن ہوئے۔',
   'Imam [peace be upon him] then besought Almighty Allah so earnestly that his eyes shed tears. He then said': 'پھر امامؑ نے اللہ تعالیٰ سے اس قدر گڑگڑا کر دعا کی کہ آپؑ کی آنکھوں سے آنسو جاری ہو گئے، پھر فرمایا',
-  'Imam al-Baqir (a) taught Alqama ibn Muhammad al-Hadrami': 'امام محمد باقرؑ نے علقمہ بن محمد حضرمی کو تعلیم فرمائی',
-  'Imam al-Baqir (a); narrated by Imam al-Rida (a)': 'امام محمد باقرؑ؛ راوی: امام علی رضاؑ',
-  'Imam al-Baqir (a); narrated by Muhammad ibn Uthman al-Amri': 'امام محمد باقرؑ؛ راوی: محمد بن عثمان عمری',
-  'Imam al-Hadi (a) taught Musa ibn Abd Allah al-Nakha\'i': 'امام علی نقیؑ نے موسیٰ بن عبد اللہ نخعی کو تعلیم فرمائی',
+  'Imam al-Baqir (a) taught Alqama ibn Muhammad al-Hadrami':
+      'امام محمد باقرؑ نے علقمہ بن محمد حضرمی کو تعلیم فرمائی',
+  'Imam al-Baqir (a); narrated by Imam al-Rida (a)':
+      'امام محمد باقرؑ؛ راوی: امام علی رضاؑ',
+  'Imam al-Baqir (a); narrated by Muhammad ibn Uthman al-Amri':
+      'امام محمد باقرؑ؛ راوی: محمد بن عثمان عمری',
+  'Imam al-Hadi (a) taught Musa ibn Abd Allah al-Nakha\'i':
+      'امام علی نقیؑ نے موسیٰ بن عبد اللہ نخعی کو تعلیم فرمائی',
   'Imam al-Hasan al-Askari': 'امام حسن عسکریؑ',
   'Imam al-Hasan al-Askari (a), the eleventh Imam, was born in Medina on 8 Rabi al-Thani 232 AH.': 'گیارہویں امام، امام حسن عسکریؑ ۸ ربیع الثانی ۲۳۲ ہجری کو مدینہ میں پیدا ہوئے۔',
   'Imam al-Hasan al-Askari (a), the eleventh Imam, was martyred on 8 Rabi al-Awwal 260 AH and buried in Samarra.': 'گیارہویں امام، امام حسن عسکریؑ ۸ ربیع الاول ۲۶۰ ہجری کو شہید ہوئے اور سامرا میں دفن ہوئے۔',
@@ -533,49 +611,69 @@ const Map<String, String> urduContent = {
   'Imam al-Hasan ibn Ali': 'امام حسن بن علیؑ',
   'Imam al-Hasan ibn Ali al-Mujtaba (a), the second Imam, was born in Medina on 15 Ramadan 3 AH.': 'دوسرے امام، امام حسن بن علی مجتبیٰؑ ۱۵ رمضان ۳ ہجری کو مدینہ میں پیدا ہوئے۔',
   'Imam al-Husayn (a)\'s last supplication on the Day of Ashura; Imam al-Sadiq (a) recited it on 3rd Sha\'ban': 'روزِ عاشور امام حسینؑ کی آخری دعا؛ امام جعفر صادقؑ نے اسے تین شعبان کو پڑھا',
-  'Imam al-Husayn (a); narrated by Bishr and Bashir, sons of Ghalib al-Asadi': 'امام حسینؑ؛ راوی: غالب اسدی کے بیٹے بشر اور بشیر',
+  'Imam al-Husayn (a); narrated by Bishr and Bashir, sons of Ghalib al-Asadi':
+      'امام حسینؑ؛ راوی: غالب اسدی کے بیٹے بشر اور بشیر',
   'Imam al-Husayn [peace be upon him] then raised his head and sight to the sky with teary eyes and said with an audible voice': 'پھر امام حسینؑ نے اشکبار آنکھوں کے ساتھ سر اور نگاہ آسمان کی طرف اٹھائی اور بلند آواز سے فرمایا',
   'Imam al-Husayn [peace be upon him] then repeated ya-rabbi so frequently and effectively that he attracted the attentions of all the others who, instead of praying for granting their needs, surrounded Imam al-Husayn [peace be upon him] to listen to him and pray for the response of his supplication. Then, they wept with him. At sunset, they left Mount `Arafat with him.': 'پھر امام حسینؑ نے اتنی کثرت اور اثر سے «یا ربّ» دہرایا کہ سب لوگ اپنی حاجات کی دعا چھوڑ کر آپؑ کے گرد جمع ہو گئے، آپؑ کی دعا سنتے اور اس کی قبولیت کی دعا کرتے رہے، پھر آپؑ کے ساتھ روئے۔ غروبِ آفتاب کے وقت وہ آپؑ کے ساتھ میدانِ عرفات سے روانہ ہوئے۔',
   'Imam al-Husayn ibn Ali': 'امام حسین بن علیؑ',
   'Imam al-Husayn ibn Ali (a), the third Imam, was born in Medina on 3 Sha\'ban 4 AH. Recommended acts on this day include fasting and two supplications, one beginning \'Allahumma inni as\'aluka bi-haqqi al-mawlud\' and Imam al-Husayn\'s own \'Allahumma anta muta\'ali al-makan\'.': 'تیسرے امام، امام حسین بن علیؑ ۳ شعبان ۴ ہجری کو مدینہ میں پیدا ہوئے۔ اس دن روزہ اور دو دعائیں مستحب ہیں: ایک «اللّٰہم انی اسئلک بحق المولود» سے شروع ہوتی ہے اور دوسری امام حسینؑ کی اپنی دعا «اللّٰہم انت متعال المکان»۔',
-  'Imam al-Mahdi (a); narrated by Muhammad ibn Ahmad ibn Abi al-Layth': 'امام مہدیؑ؛ راوی: محمد بن احمد بن ابی اللیث',
-  'Imam al-Mahdi (a); narrated by Muhammad ibn Uthman (al-Amri)': 'امام مہدیؑ؛ راوی: محمد بن عثمان (عمری)',
+  'Imam al-Mahdi (a); narrated by Muhammad ibn Ahmad ibn Abi al-Layth':
+      'امام مہدیؑ؛ راوی: محمد بن احمد بن ابی اللیث',
+  'Imam al-Mahdi (a); narrated by Muhammad ibn Uthman (al-Amri)':
+      'امام مہدیؑ؛ راوی: محمد بن عثمان (عمری)',
   'Imam al-Rida (a) instructed his companions to recite it, per Yunus ibn Abd al-Rahman': 'یونس بن عبد الرحمٰن کے مطابق امام علی رضاؑ نے اپنے اصحاب کو اسے پڑھنے کی ہدایت فرمائی',
   'Imam al-Sadiq (a)': 'امام جعفر صادقؑ',
-  'Imam al-Sadiq (a) taught Safwan ibn Mihran': 'امام جعفر صادقؑ نے صفوان بن مہران کو تعلیم فرمائی',
-  'Imam al-Sadiq (a) taught Umm Dawud': 'امام جعفر صادقؑ نے امِ داؤد کو تعلیم فرمائی',
-  'Imam al-Sadiq (a); narrated by Safwan ibn Mihran': 'امام جعفر صادقؑ؛ راوی: صفوان بن مہران',
+  'Imam al-Sadiq (a) taught Safwan ibn Mihran':
+      'امام جعفر صادقؑ نے صفوان بن مہران کو تعلیم فرمائی',
+  'Imam al-Sadiq (a) taught Umm Dawud':
+      'امام جعفر صادقؑ نے امِ داؤد کو تعلیم فرمائی',
+  'Imam al-Sadiq (a); narrated by Safwan ibn Mihran':
+      'امام جعفر صادقؑ؛ راوی: صفوان بن مہران',
   'Imam al-Sadiq [peace be upon him] then grasped his beard with his left hand, while saying this prayer, and moved ceaselessly the forefinger of his right hand:': 'پھر امام جعفر صادقؑ نے یہ دعا پڑھتے ہوئے بائیں ہاتھ سے اپنی ریشِ مبارک پکڑی اور دائیں ہاتھ کی شہادت کی انگلی مسلسل ہلاتے رہے:',
-  'Imam al-Sajjad (a) taught Abu Hamza al-Thumali': 'امام زین العابدینؑ نے ابو حمزہ ثمالی کو تعلیم فرمائی',
-  'Imam al-Sajjad (a); narrated by Mutawakkil ibn Harun': 'امام زین العابدینؑ؛ راوی: متوکل بن ہارون',
-  'In occultation (alive and hidden, per Twelver belief)': 'غیبت میں (شیعہ اثنا عشری عقیدے کے مطابق زندہ اور پوشیدہ)',
-  'In the 3rd and 4th rak\'as of daily prayers': 'روزانہ نمازوں کی تیسری اور چوتھی رکعت میں',
+  'Imam al-Sajjad (a) taught Abu Hamza al-Thumali':
+      'امام زین العابدینؑ نے ابو حمزہ ثمالی کو تعلیم فرمائی',
+  'Imam al-Sajjad (a); narrated by Mutawakkil ibn Harun':
+      'امام زین العابدینؑ؛ راوی: متوکل بن ہارون',
+  'In occultation (alive and hidden, per Twelver belief)':
+      'غیبت میں (شیعہ اثنا عشری عقیدے کے مطابق زندہ اور پوشیدہ)',
+  'In the 3rd and 4th rak\'as of daily prayers':
+      'روزانہ نمازوں کی تیسری اور چوتھی رکعت میں',
   'In the first rak\'ah after Sura al Fatiha, recite 1000 times Sura al Ikhlas [or 100 or 10 if 1000 is not possible]': 'پہلی رکعت میں سورۂ فاتحہ کے بعد ۱۰۰۰ بار سورۂ اخلاص پڑھیں [اگر ممکن نہ ہو تو ۱۰۰ یا ۱۰ بار]',
-  'In the second rak\'ah recite Sura al Ikhlas once after Sura Al Fatiha': 'دوسری رکعت میں سورۂ فاتحہ کے بعد ایک بار سورۂ اخلاص پڑھیں',
+  'In the second rak\'ah recite Sura al Ikhlas once after Sura Al Fatiha':
+      'دوسری رکعت میں سورۂ فاتحہ کے بعد ایک بار سورۂ اخلاص پڑھیں',
   'Inside the Ka\'ba, Mecca': 'خانۂ کعبہ کے اندر، مکہ',
   'Iqbal al-A\'mal (Ibn Tawus)': 'اقبال الاعمال (ابن طاؤس)',
-  'Iqbal al-A\'mal (Ibn Tawus); Bihar al-Anwar': 'اقبال الاعمال (ابن طاؤس)؛ بحار الانوار',
-  'Iqbal al-A\'mal (Ibn Tawus); Zad al-Ma\'ad (al-Majlisi); Mafatih al-Jinan': 'اقبال الاعمال (ابن طاؤس)؛ زاد المعاد (مجلسی)؛ مفاتیح الجنان',
+  'Iqbal al-A\'mal (Ibn Tawus); Bihar al-Anwar':
+      'اقبال الاعمال (ابن طاؤس)؛ بحار الانوار',
+  'Iqbal al-A\'mal (Ibn Tawus); Zad al-Ma\'ad (al-Majlisi); Mafatih al-Jinan':
+      'اقبال الاعمال (ابن طاؤس)؛ زاد المعاد (مجلسی)؛ مفاتیح الجنان',
   'Issued by Imam al-Baqir (a) and Imam al-Sadiq (a); narrated by Muhammad ibn Isa ibn Ubayd': 'امام محمد باقرؑ اور امام جعفر صادقؑ سے صادر؛ راوی: محمد بن عیسیٰ بن عبید',
   'Izne Dukhool Bibi Masuma': 'حرمِ حضرت معصومہؑ میں داخلے کا اذن',
   'Jafare Tayyar': 'نمازِ جعفرِ طیار',
   'Jamal al-Usbu\' (Ibn Tawus)': 'جمال الاسبوع (ابن طاؤس)',
   'Kadhimiya, Baghdad': 'کاظمین، بغداد',
-  'Kamil al-Ziyarat (Ibn Qulawayh); Misbah al-Mutahajjid (Shaykh al-Tusi)': 'کامل الزیارات (ابن قولویہ)؛ مصباح المتہجد (شیخ طوسی)',
-  'Kamil al-Ziyarat; Misbah al-Mutahajjid; al-Mazar al-Kabir; Misbah al-Za\'ir': 'کامل الزیارات؛ مصباح المتہجد؛ المزار الکبیر؛ مصباح الزائر',
+  'Kamil al-Ziyarat (Ibn Qulawayh); Misbah al-Mutahajjid (Shaykh al-Tusi)':
+      'کامل الزیارات (ابن قولویہ)؛ مصباح المتہجد (شیخ طوسی)',
+  'Kamil al-Ziyarat; Misbah al-Mutahajjid; al-Mazar al-Kabir; Misbah al-Za\'ir':
+      'کامل الزیارات؛ مصباح المتہجد؛ المزار الکبیر؛ مصباح الزائر',
   'Karbala': 'کربلا',
   'Khadija bint Khuwaylid': 'حضرت خدیجہ بنتِ خویلدؑ',
-  'Kitab al-Mazar; Misbah al-Mutahajjid (Shaykh al-Tusi)': 'کتاب المزار؛ مصباح المتہجد (شیخ طوسی)',
-  'Kunuz al-Najah; Jamal al-Usbu\' (Ibn Tawus); Wasa\'il al-Shi\'a': 'کنوز النجاح؛ جمال الاسبوع (ابن طاؤس)؛ وسائل الشیعہ',
+  'Kitab al-Mazar; Misbah al-Mutahajjid (Shaykh al-Tusi)':
+      'کتاب المزار؛ مصباح المتہجد (شیخ طوسی)',
+  'Kunuz al-Najah; Jamal al-Usbu\' (Ibn Tawus); Wasa\'il al-Shi\'a':
+      'کنوز النجاح؛ جمال الاسبوع (ابن طاؤس)؛ وسائل الشیعہ',
   'Lady Fatima al-Zahra': 'حضرت فاطمہ زہراؑ',
   'Lady Fatima al-Zahra (a), daughter of the Prophet (s) and Khadija (a), was born in Mecca on 20 Jumada al-Thani.': 'حضرت فاطمہ زہراؑ، رسولِ اکرمؐ اور حضرت خدیجہؑ کی بیٹی، ۲۰ جمادی الثانی کو مکہ میں پیدا ہوئیں۔',
   'Lady Khadija bint Khuwaylid (Khadija al-Kubra), first wife of the Prophet (s), mother of Lady Fatima (a) and the first woman to embrace Islam, devoted her wealth to Islam and died in 3 BH.': 'حضرت خدیجہ بنتِ خویلدؑ (خدیجۃ الکبریٰ)، رسولِ اکرمؐ کی پہلی زوجہ، حضرت فاطمہؑ کی والدہ اور اسلام قبول کرنے والی پہلی خاتون، نے اپنا مال اسلام پر وقف کیا اور ہجرت سے ۳ سال پہلے وفات پائی۔',
-  'Lady Ma\'suma is not one of the Fourteen, so masum=general.': 'حضرت معصومہؑ چہاردہ معصومینؑ میں شامل نہیں۔',
-  'Lady Ma\'suma is not one of the Fourteen.': 'حضرت معصومہؑ چہاردہ معصومینؑ میں شامل نہیں۔',
+  'Lady Ma\'suma is not one of the Fourteen, so masum=general.':
+      'حضرت معصومہؑ چہاردہ معصومینؑ میں شامل نہیں۔',
+  'Lady Ma\'suma is not one of the Fourteen.':
+      'حضرت معصومہؑ چہاردہ معصومینؑ میں شامل نہیں۔',
   'Lady Zaynab bint Ali (a), who survived Karbala and was taken captive to Kufa and Damascus, passed away in 62 AH. The 15th of Rajab is also the day of the Umm Dawud practices and ziyarah of Imam al-Husayn (a).': 'حضرت زینب بنتِ علیؑ، جو کربلا کے بعد اسیر ہو کر کوفہ اور شام لے جائی گئیں، نے ۶۲ ہجری میں وفات پائی۔ ۱۵ رجب عملِ امِ داؤد اور زیارتِ امام حسینؑ کا دن بھی ہے۔',
   'Lady Zaynab, daughter of Imam Ali (a) and Lady Fatima (a), was born in 5 (or 6) AH; she accompanied Imam al-Husayn (a) to Karbala and is famed for her sermons in Kufa and Damascus.': 'حضرت زینبؑ، امام علیؑ اور حضرت فاطمہؑ کی بیٹی، ۵ (یا ۶) ہجری میں پیدا ہوئیں؛ آپؑ امام حسینؑ کے ساتھ کربلا گئیں اور کوفہ و شام میں اپنے خطبوں کے لیے مشہور ہیں۔',
   'Lamentation addressed to Imam al-Mahdi (a); wikishia infobox leaves \'issued by\' blank but the article says it is narrated from Imam al-Sadiq (a).': 'امام مہدیؑ سے خطاب میں ندبہ؛ وکی شیعہ کے خلاصے میں صادر کنندہ درج نہیں، مگر مضمون کے مطابق یہ امام جعفر صادقؑ سے منقول ہے۔',
-  'Last hours of Friday (Friday afternoon before sunset)': 'جمعہ کی آخری گھڑیاں (غروبِ آفتاب سے پہلے)',
+  'Last hours of Friday (Friday afternoon before sunset)':
+      'جمعہ کی آخری گھڑیاں (غروبِ آفتاب سے پہلے)',
   'Last night of Shabaan': 'شعبان کی آخری رات کی دعا',
   'Laylat al-Qadr – 19th night of Ramadan': 'شبِ قدر — رمضان کی انیسویں رات',
   'Laylat al-Qadr – 21st night of Ramadan': 'شبِ قدر — رمضان کی اکیسویں رات',
@@ -583,45 +681,71 @@ const Map<String, String> urduContent = {
   'Laylat al-Qadr, in which the Qur\'an was sent down and angels and the Spirit descend (Qur\'an 97), is sought on the 19th, 21st or 23rd night of Ramadan. Common acts include ghusl, vigil, the Qadr prayer, Suras 44 and 97, Jawshan al-Kabir, ziyarah of Imam al-Husayn (a) and holding the Qur\'an on the head.': 'شبِ قدر، جس میں قرآن نازل ہوا اور فرشتے اور روح اترتے ہیں (سورۂ قدر)، رمضان کی انیسویں، اکیسویں یا تئیسویں رات میں تلاش کی جاتی ہے۔ عام اعمال میں غسل، شب بیداری، نمازِ شبِ قدر، سورۂ دخان و سورۂ قدر، جوشنِ کبیر، زیارتِ امام حسینؑ اور قرآن سر پر رکھنا شامل ہیں۔',
   'Listed on duas.org\'s common ziyarat page (from Mafatih); attribution and classical source not confirmed.': 'duas.org کے عمومی زیارات کے صفحے پر (مفاتیح سے) درج ہے؛ نسبت اور قدیم ماخذ کی تصدیق نہیں ہوئی۔',
   'Mafatih al-Jinan': 'مفاتیح الجنان',
-  'Mafatih al-Jinan (per wikishia Rajab practices)': 'مفاتیح الجنان (وکی شیعہ کے مطابق اعمالِ رجب)',
-  'Mafatih al-Jinan (ziyarat of the Infallibles on the days of the week)': 'مفاتیح الجنان (ہفتے کے دنوں میں معصومینؑ کی زیارات)',
-  'Man La Yahduruhu al-Faqih (al-Saduq); \'Uyun Akhbar al-Rida (al-Saduq)': 'من لا یحضرہ الفقیہ (شیخ صدوق)؛ عیون اخبار الرضا (شیخ صدوق)',
-  'Marriage of Imam Ali and Lady Fatima al-Zahra (2 AH)': 'امام علیؑ اور حضرت فاطمہ زہراؑ کی شادی (۲ ہجری)',
+  'Mafatih al-Jinan (per wikishia Rajab practices)':
+      'مفاتیح الجنان (وکی شیعہ کے مطابق اعمالِ رجب)',
+  'Mafatih al-Jinan (ziyarat of the Infallibles on the days of the week)':
+      'مفاتیح الجنان (ہفتے کے دنوں میں معصومینؑ کی زیارات)',
+  'Man La Yahduruhu al-Faqih (al-Saduq); \'Uyun Akhbar al-Rida (al-Saduq)':
+      'من لا یحضرہ الفقیہ (شیخ صدوق)؛ عیون اخبار الرضا (شیخ صدوق)',
+  'Marriage of Imam Ali and Lady Fatima al-Zahra (2 AH)':
+      'امام علیؑ اور حضرت فاطمہ زہراؑ کی شادی (۲ ہجری)',
   'Martyrdom date varies: last day of Safar (29/30) per wikishia infobox (used here); 17 Safar per WOFIS and duas.org (one tradition); duas.org also lists 23 Dhu al-Qadah. Age 55 per al-Kulayni (cited by wikishia) and WOFIS.': 'تاریخِ شہادت میں اختلاف ہے: وکی شیعہ کے خلاصے کے مطابق صفر کا آخری دن (۲۹/۳۰) (جو یہاں لیا گیا ہے)؛ وفیس اور duas.org کے مطابق ایک روایت میں ۱۷ صفر؛ duas.org میں ۲۳ ذی القعدہ بھی درج ہے۔ عمر ۵۵ سال، کلینی (بحوالہ وکی شیعہ) اور وفیس کے مطابق۔',
   'Martyrdom date: 28 Safar (wikishia infobox, WOFIS profile); 7 Safar is also widely observed (al-Shahid al-Awwal; observed in Iraq/Najaf; WOFIS chronological list; duas.org lists 7th/28th). Age: WOFIS gives 46; wikishia says 46, 47 or 48 depending on the date.': 'تاریخِ شہادت: ۲۸ صفر (وکی شیعہ کا خلاصہ، وفیس کا تعارف)؛ ۷ صفر بھی بڑے پیمانے پر منائی جاتی ہے (شہیدِ اول؛ عراق/نجف میں رائج؛ وفیس کی تاریخ وار فہرست؛ duas.org میں ۷ اور ۲۸ دونوں)۔ عمر: وفیس کے مطابق ۴۶ سال؛ وکی شیعہ کے مطابق تاریخ کے لحاظ سے ۴۶، ۴۷ یا ۴۸ سال۔',
-  'Martyrdom of Ali al-Akbar ibn al-Husayn at Karbala (61 AH)': 'کربلا میں شہادتِ حضرت علی اکبرؑ بن حسینؑ (۶۱ ہجری)',
-  'Martyrdom of Imam Ali Zayn al-Abidin (al-Sajjad) (95 AH)': 'شہادتِ امام علی زین العابدینؑ (سجادؑ) (۹۵ ہجری)',
+  'Martyrdom of Ali al-Akbar ibn al-Husayn at Karbala (61 AH)':
+      'کربلا میں شہادتِ حضرت علی اکبرؑ بن حسینؑ (۶۱ ہجری)',
+  'Martyrdom of Imam Ali Zayn al-Abidin (al-Sajjad) (95 AH)':
+      'شہادتِ امام علی زین العابدینؑ (سجادؑ) (۹۵ ہجری)',
   'Martyrdom of Imam Ali al-Hadi (254 AH)': 'شہادتِ امام علی نقیؑ (۲۵۴ ہجری)',
-  'Martyrdom of Imam Ali al-Rida (one narration; 203 AH)': 'شہادتِ امام علی رضاؑ (ایک روایت؛ ۲۰۳ ہجری)',
-  'Martyrdom of Imam Ali al-Rida – end of Safar (29th or 30th; 203 AH)': 'شہادتِ امام علی رضاؑ — آخرِ صفر (۲۹ یا ۳۰؛ ۲۰۳ ہجری)',
-  'Martyrdom of Imam Ali ibn Abi Talib (40 AH)': 'شہادتِ امام علی بن ابی طالبؑ (۴۰ ہجری)',
-  'Martyrdom of Imam Ja\'far al-Sadiq (148 AH)': 'شہادتِ امام جعفر صادقؑ (۱۴۸ ہجری)',
-  'Martyrdom of Imam Muhammad al-Baqir (114 AH)': 'شہادتِ امام محمد باقرؑ (۱۱۴ ہجری)',
-  'Martyrdom of Imam Muhammad al-Jawad (220 AH)': 'شہادتِ امام محمد تقیؑ (جوادؑ) (۲۲۰ ہجری)',
-  'Martyrdom of Imam Musa al-Kazim (183 AH)': 'شہادتِ امام موسیٰ کاظمؑ (۱۸۳ ہجری)',
-  'Martyrdom of Imam al-Hasan al-Askari (260 AH)': 'شہادتِ امام حسن عسکریؑ (۲۶۰ ہجری)',
-  'Martyrdom of Imam al-Hasan al-Mujtaba (50 AH)': 'شہادتِ امام حسن مجتبیٰؑ (۵۰ ہجری)',
-  'Martyrdom of Imam al-Hasan al-Mujtaba (one narration; 50 AH)': 'شہادتِ امام حسن مجتبیٰؑ (ایک روایت؛ ۵۰ ہجری)',
-  'Martyrdom of Lady Fatima al-Zahra (75-day narration)': 'شہادتِ حضرت فاطمہ زہراؑ (۷۵ دن والی روایت)',
-  'Martyrdom of Lady Fatima al-Zahra (95-day narration; 11 AH)': 'شہادتِ حضرت فاطمہ زہراؑ (۹۵ دن والی روایت؛ ۱۱ ہجری)',
+  'Martyrdom of Imam Ali al-Rida (one narration; 203 AH)':
+      'شہادتِ امام علی رضاؑ (ایک روایت؛ ۲۰۳ ہجری)',
+  'Martyrdom of Imam Ali al-Rida – end of Safar (29th or 30th; 203 AH)':
+      'شہادتِ امام علی رضاؑ — آخرِ صفر (۲۹ یا ۳۰؛ ۲۰۳ ہجری)',
+  'Martyrdom of Imam Ali ibn Abi Talib (40 AH)':
+      'شہادتِ امام علی بن ابی طالبؑ (۴۰ ہجری)',
+  'Martyrdom of Imam Ja\'far al-Sadiq (148 AH)':
+      'شہادتِ امام جعفر صادقؑ (۱۴۸ ہجری)',
+  'Martyrdom of Imam Muhammad al-Baqir (114 AH)':
+      'شہادتِ امام محمد باقرؑ (۱۱۴ ہجری)',
+  'Martyrdom of Imam Muhammad al-Jawad (220 AH)':
+      'شہادتِ امام محمد تقیؑ (جوادؑ) (۲۲۰ ہجری)',
+  'Martyrdom of Imam Musa al-Kazim (183 AH)':
+      'شہادتِ امام موسیٰ کاظمؑ (۱۸۳ ہجری)',
+  'Martyrdom of Imam al-Hasan al-Askari (260 AH)':
+      'شہادتِ امام حسن عسکریؑ (۲۶۰ ہجری)',
+  'Martyrdom of Imam al-Hasan al-Mujtaba (50 AH)':
+      'شہادتِ امام حسن مجتبیٰؑ (۵۰ ہجری)',
+  'Martyrdom of Imam al-Hasan al-Mujtaba (one narration; 50 AH)':
+      'شہادتِ امام حسن مجتبیٰؑ (ایک روایت؛ ۵۰ ہجری)',
+  'Martyrdom of Lady Fatima al-Zahra (75-day narration)':
+      'شہادتِ حضرت فاطمہ زہراؑ (۷۵ دن والی روایت)',
+  'Martyrdom of Lady Fatima al-Zahra (95-day narration; 11 AH)':
+      'شہادتِ حضرت فاطمہ زہراؑ (۹۵ دن والی روایت؛ ۱۱ ہجری)',
   'Martyrdom of Muslim ibn Aqil': 'شہادتِ حضرت مسلم بن عقیلؑ',
-  'Martyrdom of al-Abbas ibn Ali at Karbala (61 AH)': 'کربلا میں شہادتِ حضرت عباس بن علیؑ (۶۱ ہجری)',
+  'Martyrdom of al-Abbas ibn Ali at Karbala (61 AH)':
+      'کربلا میں شہادتِ حضرت عباس بن علیؑ (۶۱ ہجری)',
   'Martyrdom: 29 Dhu al-Qadah (wikishia Fourteen Infallibles table, WOFIS profile, duas.org) or 30 Dhu al-Qadah (wikishia article infobox, WOFIS chronological list).': 'شہادت: ۲۹ ذی القعدہ (وکی شیعہ کا چہاردہ معصومینؑ والا جدول، وفیس کا تعارف، duas.org) یا ۳۰ ذی القعدہ (وکی شیعہ کے مضمون کا خلاصہ، وفیس کی تاریخ وار فہرست)۔',
   'Mashhad (Tus), Iran': 'مشہد (طوس)، ایران',
   'Masum set to the subject (Imam al-Mahdi); the teaching Imams are al-Baqir and al-Sadiq.': 'دعا امام مہدیؑ کے بارے میں ہے؛ تعلیم فرمانے والے امام محمد باقرؑ اور امام جعفر صادقؑ ہیں۔',
   'Mecca': 'مکہ',
   'Medina': 'مدینہ',
   'Medina (al-Masjid al-Nabawi)': 'مدینہ (مسجدِ نبوی)',
-  'Medina (exact location of her grave is unknown)': 'مدینہ (قبر کا صحیح مقام نامعلوم ہے)',
-  'Misbah al-Kaf\'ami; al-Balad al-Amin (al-Kaf\'ami)': 'مصباحِ کفعمی؛ البلد الامین (کفعمی)',
+  'Medina (exact location of her grave is unknown)':
+      'مدینہ (قبر کا صحیح مقام نامعلوم ہے)',
+  'Misbah al-Kaf\'ami; al-Balad al-Amin (al-Kaf\'ami)':
+      'مصباحِ کفعمی؛ البلد الامین (کفعمی)',
   'Misbah al-Mutahajjid (Shaykh al-Tusi)': 'مصباح المتہجد (شیخ طوسی)',
-  'Misbah al-Mutahajjid (Shaykh al-Tusi) (cited on the page)': 'مصباح المتہجد (شیخ طوسی) (صفحے پر حوالہ)',
-  'Misbah al-Mutahajjid (Shaykh al-Tusi); Iqbal al-A\'mal (Ibn Tawus); Zad al-Ma\'ad (al-Majlisi)': 'مصباح المتہجد (شیخ طوسی)؛ اقبال الاعمال (ابن طاؤس)؛ زاد المعاد (مجلسی)',
+  'Misbah al-Mutahajjid (Shaykh al-Tusi) (cited on the page)':
+      'مصباح المتہجد (شیخ طوسی) (صفحے پر حوالہ)',
+  'Misbah al-Mutahajjid (Shaykh al-Tusi); Iqbal al-A\'mal (Ibn Tawus); Zad al-Ma\'ad (al-Majlisi)':
+      'مصباح المتہجد (شیخ طوسی)؛ اقبال الاعمال (ابن طاؤس)؛ زاد المعاد (مجلسی)',
   'Misbah al-Mutahajjid (Shaykh al-Tusi); Iqbal al-A\'mal; Misbah al-Kaf\'ami; al-Balad al-Amin; Zad al-Ma\'ad; Mafatih al-Jinan': 'مصباح المتہجد (شیخ طوسی)؛ اقبال الاعمال؛ مصباحِ کفعمی؛ البلد الامین؛ زاد المعاد؛ مفاتیح الجنان',
-  'Misbah al-Mutahajjid (Shaykh al-Tusi); Iqbal al-A\'mal; al-Balad al-Amin; Zad al-Ma\'ad': 'مصباح المتہجد (شیخ طوسی)؛ اقبال الاعمال؛ البلد الامین؛ زاد المعاد',
+  'Misbah al-Mutahajjid (Shaykh al-Tusi); Iqbal al-A\'mal; al-Balad al-Amin; Zad al-Ma\'ad':
+      'مصباح المتہجد (شیخ طوسی)؛ اقبال الاعمال؛ البلد الامین؛ زاد المعاد',
   'Misbah al-Mutahajjid (Shaykh al-Tusi); Jamal al-Usbu\' (Ibn Tawus); al-Balad al-Amin (al-Kaf\'ami); Bihar al-Anwar': 'مصباح المتہجد (شیخ طوسی)؛ جمال الاسبوع (ابن طاؤس)؛ البلد الامین (کفعمی)؛ بحار الانوار',
-  'Misbah al-Za\'ir (Ibn Tawus); Mafatih al-Jinan': 'مصباح الزائر (ابن طاؤس)؛ مفاتیح الجنان',
-  'Misbah al-Za\'ir (Ibn Tawus); al-Balad al-Amin; Bihar al-Anwar; Mafatih al-Jinan': 'مصباح الزائر (ابن طاؤس)؛ البلد الامین؛ بحار الانوار؛ مفاتیح الجنان',
+  'Misbah al-Za\'ir (Ibn Tawus); Mafatih al-Jinan':
+      'مصباح الزائر (ابن طاؤس)؛ مفاتیح الجنان',
+  'Misbah al-Za\'ir (Ibn Tawus); al-Balad al-Amin; Bihar al-Anwar; Mafatih al-Jinan':
+      'مصباح الزائر (ابن طاؤس)؛ البلد الامین؛ بحار الانوار؛ مفاتیح الجنان',
   'Misbah al-Za\'ir (Ibn Tawus); al-Mazar al-Kabir (Ibn al-Mashhadi); al-Balad al-Amin (al-Kaf\'ami); Bihar al-Anwar': 'مصباح الزائر (ابن طاؤس)؛ المزار الکبیر (ابن المشہدی)؛ البلد الامین (کفعمی)؛ بحار الانوار',
   'Monday is dedicated to Imams al-Hasan and al-Husayn; masum set to hasan. Day-to-Masum mapping read from duas.org weekday ziyarat headings; wikishia \'Mafatih al-jinan (book)\' confirms the chapter. The Imam al-Hadi tradition behind the mapping was not on a fetched page (al-islam.org 403).': 'پیر امام حسنؑ اور امام حسینؑ سے منسوب ہے۔ کون سا دن کس معصومؑ سے منسوب ہے، یہ duas.org کی روزانہ زیارات کے عنوانات سے لیا گیا ہے؛ وکی شیعہ کا مضمون «مفاتیح الجنان» اس باب کی تصدیق کرتا ہے۔ اس ترتیب کی بنیاد والی امام علی نقیؑ کی روایت دستیاب صفحات پر نہیں ملی۔',
   'Mondays': 'پیر کو',
@@ -629,7 +753,8 @@ const Map<String, String> urduContent = {
   'Monthly amaal Shabaan': 'ماہِ شعبان کے اعمال',
   'Mubahala, 24 Dhu al-Hijjah 9 AH, was the mutual imprecation between the Prophet (s), accompanied by his Ahl al-Bayt, and the Christian delegation of Najran (Qur\'an 3:61). Mafatih al-Jinan recommends ghusl and fasting on this day.': 'مباہلہ (۲۴ ذی الحجہ ۹ ہجری) وہ دن ہے جب رسولِ اکرمؐ اپنے اہلبیتؑ کے ساتھ نجران کے عیسائی وفد کے مقابلے میں مباہلے کے لیے نکلے (سورۂ آلِ عمران، آیت ۶۱)۔ مفاتیح الجنان کے مطابق اس دن غسل اور روزہ مستحب ہے۔',
   'Muhaj al-Da\'awat (Ibn Tawus)': 'مہج الدعوات (ابن طاؤس)',
-  'Muhaj al-Da\'awat (Ibn Tawus); al-Balad al-Amin (al-Kaf\'ami); Bihar al-Anwar': 'مہج الدعوات (ابن طاؤس)؛ البلد الامین (کفعمی)؛ بحار الانوار',
+  'Muhaj al-Da\'awat (Ibn Tawus); al-Balad al-Amin (al-Kaf\'ami); Bihar al-Anwar':
+      'مہج الدعوات (ابن طاؤس)؛ البلد الامین (کفعمی)؛ بحار الانوار',
   'Muharram is the first month of the Hijri calendar; for Shi\'a it is the month of mourning because the tragedy of Ashura and the martyrdom of Imam al-Husayn (a) took place in it.': 'محرم ہجری کیلنڈر کا پہلا مہینہ ہے؛ شیعوں کے لیے یہ عزا کا مہینہ ہے کیونکہ اسی میں سانحۂ عاشور اور امام حسینؑ کی شہادت ہوئی۔',
   'Munajat 1 - Sahifat Sajjadiyyah': 'صحیفۂ سجادیہ — مناجات ۱',
   'Munajat 10 - Sahifat Sajjadiyyah': 'صحیفۂ سجادیہ — مناجات ۱۰',
@@ -658,23 +783,30 @@ const Map<String, String> urduContent = {
   'Narjis': 'نرجس',
   'Narrated by al-Shaykh al-Saduq (per wikishia); no Infallible named as issuer': 'شیخ صدوق سے منقول (وکی شیعہ کے مطابق)؛ کسی معصومؑ کا نام بطور صادر کنندہ درج نہیں',
   'Narrated from Imam Ali al-Hadi (a)': 'امام علی نقیؑ سے منقول',
-  'Narrated from Imam al-Sadiq (a) (per wikishia article text)': 'امام جعفر صادقؑ سے منقول (وکی شیعہ کے مضمون کے مطابق)',
-  'Night of 15th Sha\'ban (mid-Sha\'ban) – recommended A\'mal': 'شبِ نیمۂ شعبان (پندرہ شعبان کی رات) — مستحب اعمال',
+  'Narrated from Imam al-Sadiq (a) (per wikishia article text)':
+      'امام جعفر صادقؑ سے منقول (وکی شیعہ کے مضمون کے مطابق)',
+  'Night of 15th Sha\'ban (mid-Sha\'ban) – recommended A\'mal':
+      'شبِ نیمۂ شعبان (پندرہ شعبان کی رات) — مستحب اعمال',
   'Night of Dahw al-Ard': 'شبِ دحو الارض',
-  'Night of the Hijra; Laylat al-Mabit (Imam Ali sleeps in the Prophet\'s bed)': 'شبِ ہجرت؛ لیلۃ المبیت (امام علیؑ کا بسترِ رسولؐ پر سونا)',
-  'Nights before Eid al-Fitr and Eid al-Adha (and mid-Sha\'ban night)': 'عید الفطر اور عید الاضحیٰ کی راتیں (اور پندرہ شعبان کی رات)',
+  'Night of the Hijra; Laylat al-Mabit (Imam Ali sleeps in the Prophet\'s bed)':
+      'شبِ ہجرت؛ لیلۃ المبیت (امام علیؑ کا بسترِ رسولؐ پر سونا)',
+  'Nights before Eid al-Fitr and Eid al-Adha (and mid-Sha\'ban night)':
+      'عید الفطر اور عید الاضحیٰ کی راتیں (اور پندرہ شعبان کی رات)',
   'Nights of al-Qadr': 'شبہائے قدر',
-  'Nights of al-Qadr (holding the Qur\'an on the head)': 'شبہائے قدر (قرآن سر پر رکھنا)',
+  'Nights of al-Qadr (holding the Qur\'an on the head)':
+      'شبہائے قدر (قرآن سر پر رکھنا)',
   'No issuing Infallible named.': 'صادر کرنے والے معصومؑ کا نام درج نہیں۔',
   'Now enter whilst saying:': 'اب یہ کہتے ہوئے داخل ہوں:',
   'Occasion from wikishia \'Sha\'ban\' page (recitation is a common act of the month).': 'موقع وکی شیعہ کے «شعبان» کے صفحے سے (اس کا پڑھنا اس مہینے کا عام عمل ہے)۔',
-  'Occasions from wikishia Rajab and Dahw al-Ard pages.': 'مواقع وکی شیعہ کے «رجب» اور «دحو الارض» کے صفحات سے لیے گئے ہیں۔',
+  'Occasions from wikishia Rajab and Dahw al-Ard pages.':
+      'مواقع وکی شیعہ کے «رجب» اور «دحو الارض» کے صفحات سے لیے گئے ہیں۔',
   'On 10 Muharram 61 AH Imam al-Husayn (a), his family and companions were martyred at Karbala. Mafatih al-Jinan recommends mourning, abstaining from worldly affairs and visiting or reciting the ziyarah of Imam al-Husayn (a) on this day.': '۱۰ محرم ۶۱ ہجری کو امام حسینؑ، آپؑ کے اہلِ خانہ اور اصحاب کربلا میں شہید ہوئے۔ مفاتیح الجنان کے مطابق اس دن عزاداری، دنیاوی کاموں سے پرہیز اور امام حسینؑ کی زیارت یا زیارت پڑھنا مستحب ہے۔',
   'On 19 Ramadan 40 AH Imam Ali (a) was struck with a sword by Ibn Muljam while leading the morning prayer in the Mosque of Kufa; he died two days later.': '۱۹ رمضان ۴۰ ہجری کو مسجدِ کوفہ میں نمازِ صبح پڑھاتے ہوئے ابنِ ملجم نے امام علیؑ پر تلوار سے وار کیا؛ دو دن بعد آپؑ شہید ہو گئے۔',
   'On the night of 1 Rabi al-Awwal the Prophet (s) began his emigration from Mecca to Medina while Imam Ali (a) slept in his bed so the Quraysh assassins would not notice; Qur\'an 2:207 was revealed about this sacrifice.': 'یکم ربیع الاول کی رات رسولِ اکرمؐ نے مکہ سے مدینہ ہجرت کا آغاز فرمایا اور امام علیؑ آپؐ کے بستر پر سوئے تاکہ قریش کے قاتلوں کو خبر نہ ہو؛ اس قربانی کے بارے میں سورۂ بقرہ کی آیت ۲۰۷ نازل ہوئی۔',
   'One tradition (WOFIS, duas.org) places the martyrdom of Imam Ali al-Rida (a) on 17 Safar 203 AH in Tus.': 'ایک روایت (وفیس، duas.org) کے مطابق امام علی رضاؑ ۱۷ صفر ۲۰۳ ہجری کو طوس میں شہید ہوئے۔',
   'Page cites Misbah al-Mutahajjid for the ziyarah etiquette; exact text not matched line-by-line.': 'صفحہ آدابِ زیارت کے لیے مصباح المتہجد کا حوالہ دیتا ہے؛ متن کو سطر بہ سطر نہیں ملایا گیا۔',
-  'Perform Ghusl before you leave your house and say the following words:': 'گھر سے نکلنے سے پہلے غسل کریں اور یہ کلمات کہیں:',
+  'Perform Ghusl before you leave your house and say the following words:':
+      'گھر سے نکلنے سے پہلے غسل کریں اور یہ کلمات کہیں:',
   'Permission to enter': 'اذنِ دخول',
   'Popularly named after Alqama though wikishia gives Safwan ibn Mihran as narrator.': 'عام طور پر علقمہ کے نام سے مشہور ہے، اگرچہ وکی شیعہ میں راوی صفوان بن مہران ہیں۔',
   'Praising Allah': 'اللہ کی حمد',
@@ -683,7 +815,8 @@ const Map<String, String> urduContent = {
   'Prayer 2 - Unit 1': 'دوسری نماز — پہلی رکعت',
   'Prayer 2 - Unit 2': 'دوسری نماز — دوسری رکعت',
   'Prayer of Lady Fatima al-Zahra (a)': 'نمازِ حضرت فاطمہ زہراؑ',
-  'Pre-dawn (sahar) in Ramadan (inferred from app category)': 'رمضان میں سحر کے وقت (ایپ کے زمرے سے اخذ شدہ)',
+  'Pre-dawn (sahar) in Ramadan (inferred from app category)':
+      'رمضان میں سحر کے وقت (ایپ کے زمرے سے اخذ شدہ)',
   'Preparatory act; text not matched.': 'ابتدائی عمل؛ متن نہیں ملایا گیا۔',
   'Prophet Muhammad': 'حضرت محمد مصطفیٰؐ',
   'Prophet Muhammad ibn Abd Allah': 'حضرت محمد مصطفیٰؐ بن عبد اللہ',
@@ -750,7 +883,8 @@ const Map<String, String> urduContent = {
   'Ramadhan Dua for Night 29': 'رمضان کی انتیسویں شب کی دعا',
   'Ramadhan Dua for Night 30': 'رمضان کی تیسویں شب کی دعا',
   'Rasul Allah (al-Mustafa)': 'رسول اللہ (المصطفیٰ)',
-  'Received by Abu al-Qasim ibn al-Ala al-Hamadani, representative of Imam al-Hasan al-Askari (a)': 'امام حسن عسکریؑ کے وکیل ابو القاسم بن علاء ہمدانی کو موصول ہوئی',
+  'Received by Abu al-Qasim ibn al-Ala al-Hamadani, representative of Imam al-Hasan al-Askari (a)':
+      'امام حسن عسکریؑ کے وکیل ابو القاسم بن علاء ہمدانی کو موصول ہوئی',
   'Received in a letter (tawqi\') from Imam al-Mahdi (a) by Abu Ja\'far Muhammad ibn Abd Allah al-Himyari al-Qummi': 'امام مہدیؑ کی توقیع (مکتوب) کے ذریعے ابو جعفر محمد بن عبد اللہ حمیری قمی کو ملی',
   'Recite Sura Aadiyaat [#100]:': 'سورۂ عادیات [۱۰۰] پڑھیں:',
   'Recite Sura Zilzaal [#99]:': 'سورۂ زلزال [۹۹] پڑھیں:',
@@ -758,12 +892,15 @@ const Map<String, String> urduContent = {
   'Recite Sura al-Ikhlas [#112]:': 'سورۂ اخلاص [۱۱۲] پڑھیں:',
   'Recite Sura an-Nasr [#110]:': 'سورۂ نصر [۱۱۰] پڑھیں:',
   'Recite Tasbeehatul Arba 15 times': 'تسبیحاتِ اربعہ ۱۵ بار پڑھیں',
-  'Recite Tashahud and Salaam, and complete the prayer': 'تشہد اور سلام پڑھ کر نماز مکمل کریں',
+  'Recite Tashahud and Salaam, and complete the prayer':
+      'تشہد اور سلام پڑھ کر نماز مکمل کریں',
   'Recite this 21 times': 'یہ ۲۱ بار پڑھیں',
   'Recite this dua in sajdah:': 'سجدے میں یہ دعا پڑھیں:',
   'Recited by Imam al-Sajjad (a) at Imam Ali\'s grave; narrated by Imam al-Rida (a) from his fathers and by Jabir al-Ju\'fi from Imam al-Baqir (a)': 'امام زین العابدینؑ نے امام علیؑ کی قبر پر پڑھی؛ امام علی رضاؑ نے اپنے آباؑ سے اور جابر جعفی نے امام محمد باقرؑ سے روایت کی',
-  'Recommended at the deathbed (no fixed time)': 'جانکنی کے وقت مستحب (کوئی مقررہ وقت نہیں)',
-  'Recommended on many occasions, e.g. whenever God is mentioned': 'بہت سے مواقع پر مستحب، مثلاً جب بھی اللہ کا ذکر ہو',
+  'Recommended at the deathbed (no fixed time)':
+      'جانکنی کے وقت مستحب (کوئی مقررہ وقت نہیں)',
+  'Recommended on many occasions, e.g. whenever God is mentioned':
+      'بہت سے مواقع پر مستحب، مثلاً جب بھی اللہ کا ذکر ہو',
   'Repeat 10 times': '۱۰ بار پڑھیں',
   'Repeat 100 times': '۱۰۰ بار پڑھیں',
   'Repeat 1000 times': '۱۰۰۰ بار پڑھیں',
@@ -783,7 +920,8 @@ const Map<String, String> urduContent = {
   'Repeat the following Dua 10 times:': 'یہ دعا ۱۰ بار پڑھیں:',
   'Sabika (also called Khayzuran)': 'سبیکہ (جنہیں خیزران بھی کہا جاتا ہے)',
   'Safar Daily Dua': 'ماہِ صفر کی روزانہ دعا',
-  'Sahifa Sajjadiyya Dua 43 (sighting the new moon)': 'صحیفۂ سجادیہ کی دعا ۴۳ (نیا چاند دیکھنے پر)',
+  'Sahifa Sajjadiyya Dua 43 (sighting the new moon)':
+      'صحیفۂ سجادیہ کی دعا ۴۳ (نیا چاند دیکھنے پر)',
   'Sahifa Sajjadiyya Dua 46 and 48': 'صحیفۂ سجادیہ کی دعائیں ۴۶ اور ۴۸',
   'Sajda Dua 1 - 15th Shabaan': 'پندرہ شعبان: سجدے کی دعا ۱',
   'Sajda Dua 2 - 15th Shabaan': 'پندرہ شعبان: سجدے کی دعا ۲',
@@ -803,23 +941,31 @@ const Map<String, String> urduContent = {
   'Samarra, Iraq': 'سامرا، عراق',
   'Sarya (Surya), near Medina': 'صریا، مدینہ کے قریب',
   'Saturdays': 'ہفتے کو',
-  'Say as many times as possible in one breath': 'ایک سانس میں جتنی بار ممکن ہو کہیں',
+  'Say as many times as possible in one breath':
+      'ایک سانس میں جتنی بار ممکن ہو کہیں',
   'Say the following as you leave your house:': 'گھر سے نکلتے وقت یہ کہیں:',
   'Say the name of the deceased': 'میت کا نام لیں',
-  'Sayyid Ibn Baqi in al-Misbah advises to say the following:': 'سید ابنِ باقی نے «المصباح» میں یہ کہنے کی ہدایت کی ہے:',
+  'Sayyid Ibn Baqi in al-Misbah advises to say the following:':
+      'سید ابنِ باقی نے «المصباح» میں یہ کہنے کی ہدایت کی ہے:',
   'Sayyid al-Shuhada': 'سید الشہداء',
-  'Scholars report a ten-month gap between the marriage formula and the actual wedding.': 'علماء کے مطابق نکاح اور رخصتی کے درمیان دس ماہ کا فاصلہ تھا۔',
-  'Second form of the Prophet\'s ziyarah; source not confirmed.': 'زیارتِ رسولِ اکرمؐ کی دوسری صورت؛ ماخذ کی تصدیق نہیں ہوئی۔',
-  'Second form; exact source not confirmed.': 'دوسری صورت؛ درست ماخذ کی تصدیق نہیں ہوئی۔',
+  'Scholars report a ten-month gap between the marriage formula and the actual wedding.':
+      'علماء کے مطابق نکاح اور رخصتی کے درمیان دس ماہ کا فاصلہ تھا۔',
+  'Second form of the Prophet\'s ziyarah; source not confirmed.':
+      'زیارتِ رسولِ اکرمؐ کی دوسری صورت؛ ماخذ کی تصدیق نہیں ہوئی۔',
+  'Second form; exact source not confirmed.':
+      'دوسری صورت؛ درست ماخذ کی تصدیق نہیں ہوئی۔',
   'Section 100: To cure thigh pain': 'حصہ ۱۰۰: ران کے درد کے علاج کے لیے',
   'Section 10: To get conduct approved': 'حصہ ۱۰: کردار کی قبولیت کے لیے',
-  'Section 11: To avoid evil and gain prosperity': 'حصہ ۱۱: برائی سے بچنے اور خوشحالی کے لیے',
-  'Section 12: To dismiss affliction and secure good fortune': 'حصہ ۱۲: مصیبت دور کرنے اور خوش نصیبی کے لیے',
+  'Section 11: To avoid evil and gain prosperity':
+      'حصہ ۱۱: برائی سے بچنے اور خوشحالی کے لیے',
+  'Section 12: To dismiss affliction and secure good fortune':
+      'حصہ ۱۲: مصیبت دور کرنے اور خوش نصیبی کے لیے',
   'Section 13: To cure eye disease': 'حصہ ۱۳: آنکھ کی بیماری کے علاج کے لیے',
   'Section 14: To incease health': 'حصہ ۱۴: صحت میں اضافے کے لیے',
   'Section 15: To ask for more benefits': 'حصہ ۱۵: مزید فائدوں کی طلب کے لیے',
   'Section 16: To solve problems': 'حصہ ۱۶: مسائل حل کرنے کے لیے',
-  'Section 17: To succeed in all tasks': 'حصہ ۱۷: تمام کاموں میں کامیابی کے لیے',
+  'Section 17: To succeed in all tasks':
+      'حصہ ۱۷: تمام کاموں میں کامیابی کے لیے',
   'Section 18: To increase livelihood': 'حصہ ۱۸: رزق میں اضافے کے لیے',
   'Section 19: To attain distinction': 'حصہ ۱۹: امتیاز حاصل کرنے کے لیے',
   'Section 1: To overcome difficulties': 'حصہ ۱: مشکلات پر قابو پانے کے لیے',
@@ -827,10 +973,12 @@ const Map<String, String> urduContent = {
   'Section 21: To ask for pardon': 'حصہ ۲۱: معافی طلب کرنے کے لیے',
   'Section 22: To increase livelihood': 'حصہ ۲۲: رزق میں اضافے کے لیے',
   'Section 23: To get more beneficence': 'حصہ ۲۳: مزید احسان کے لیے',
-  'Section 24: To receive bliss from Allah': 'حصہ ۲۴: اللہ کی طرف سے سعادت کے لیے',
+  'Section 24: To receive bliss from Allah':
+      'حصہ ۲۴: اللہ کی طرف سے سعادت کے لیے',
   'Section 25: To dispel ill-luck': 'حصہ ۲۵: نحوست دور کرنے کے لیے',
   'Section 26: To get rid of fever': 'حصہ ۲۶: بخار سے نجات کے لیے',
-  'Section 27: To dismiss fear of rulers': 'حصہ ۲۷: حکمرانوں کا خوف دور کرنے کے لیے',
+  'Section 27: To dismiss fear of rulers':
+      'حصہ ۲۷: حکمرانوں کا خوف دور کرنے کے لیے',
   'Section 28: To cure migraine': 'حصہ ۲۸: آدھے سر کے درد کے علاج کے لیے',
   'Section 29: To build up defence': 'حصہ ۲۹: دفاع مضبوط کرنے کے لیے',
   'Section 2: To seek help': 'حصہ ۲: مدد طلب کرنے کے لیے',
@@ -838,7 +986,8 @@ const Map<String, String> urduContent = {
   'Section 31: To cure eye disease': 'حصہ ۳۱: آنکھ کی بیماری کے علاج کے لیے',
   'Section 32: To subdue enemies': 'حصہ ۳۲: دشمنوں پر غلبے کے لیے',
   'Section 33: To face rulers': 'حصہ ۳۳: حکمرانوں کا سامنا کرنے کے لیے',
-  'Section 34: To dispel fear of dark nights': 'حصہ ۳۴: اندھیری راتوں کا خوف دور کرنے کے لیے',
+  'Section 34: To dispel fear of dark nights':
+      'حصہ ۳۴: اندھیری راتوں کا خوف دور کرنے کے لیے',
   'Section 35: To cure toothache': 'حصہ ۳۵: دانت کے درد کے علاج کے لیے',
   'Section 36: To drive away Jinn': 'حصہ ۳۶: جنات کو دور کرنے کے لیے',
   'Section 37: To win in battle': 'حصہ ۳۷: معرکے میں فتح کے لیے',
@@ -846,18 +995,21 @@ const Map<String, String> urduContent = {
   'Section 39: To overwhelm enemy': 'حصہ ۳۹: دشمن پر غلبے کے لیے',
   'Section 3: To attain honor, dignity': 'حصہ ۳: عزت و وقار کے لیے',
   'Section 40: To seek forgiveness': 'حصہ ۴۰: مغفرت طلب کرنے کے لیے',
-  'Section 41: To disperse poisonous winds': 'حصہ ۴۱: زہریلی ہواؤں کو دور کرنے کے لیے',
+  'Section 41: To disperse poisonous winds':
+      'حصہ ۴۱: زہریلی ہواؤں کو دور کرنے کے لیے',
   'Section 42: To avoid calamities': 'حصہ ۴۲: آفات سے بچنے کے لیے',
   'Section 43: To get rid of sins': 'حصہ ۴۳: گناہوں سے نجات کے لیے',
   'Section 44: To cultivate love': 'حصہ ۴۴: محبت پیدا کرنے کے لیے',
   'Section 45: To dispel fearful dreams': 'حصہ ۴۵: ڈراؤنے خواب دور کرنے کے لیے',
-  'Section 46: To cure infantile paralysis': 'حصہ ۴۶: بچوں کے فالج کے علاج کے لیے',
+  'Section 46: To cure infantile paralysis':
+      'حصہ ۴۶: بچوں کے فالج کے علاج کے لیے',
   'Section 47: To cure epilepsy': 'حصہ ۴۷: مرگی کے علاج کے لیے',
   'Section 48: To get rid of constipation': 'حصہ ۴۸: قبض سے نجات کے لیے',
   'Section 49: To cure heart ailments': 'حصہ ۴۹: دل کی بیماریوں کے علاج کے لیے',
   'Section 4: To acquire nobility': 'حصہ ۴: شرافت حاصل کرنے کے لیے',
   'Section 50: To improve eye sight': 'حصہ ۵۰: بینائی بہتر کرنے کے لیے',
-  'Section 51: To dispel mischief of enemy': 'حصہ ۵۱: دشمن کی شرارت دور کرنے کے لیے',
+  'Section 51: To dispel mischief of enemy':
+      'حصہ ۵۱: دشمن کی شرارت دور کرنے کے لیے',
   'Section 52: To get rid of poverty': 'حصہ ۵۲: غربت سے نجات کے لیے',
   'Section 53: To cultivate love': 'حصہ ۵۳: محبت پیدا کرنے کے لیے',
   'Section 54: To cure toothache': 'حصہ ۵۴: دانت کے درد کے علاج کے لیے',
@@ -867,9 +1019,11 @@ const Map<String, String> urduContent = {
   'Section 58: To obtain honor and respect': 'حصہ ۵۸: عزت و احترام کے لیے',
   'Section 59: To cure stomachache': 'حصہ ۵۹: پیٹ کے درد کے علاج کے لیے',
   'Section 5: To achieve renown, success': 'حصہ ۵: شہرت اور کامیابی کے لیے',
-  'Section 60: To succeed in vital jobs': 'حصہ ۶۰: اہم کاموں میں کامیابی کے لیے',
+  'Section 60: To succeed in vital jobs':
+      'حصہ ۶۰: اہم کاموں میں کامیابی کے لیے',
   'Section 61: For satisfaction of heart': 'حصہ ۶۱: دل کے اطمینان کے لیے',
-  'Section 62: To win friendship of the rich': 'حصہ ۶۲: مالداروں کی دوستی کے لیے',
+  'Section 62: To win friendship of the rich':
+      'حصہ ۶۲: مالداروں کی دوستی کے لیے',
   'Section 63: To make profit in business': 'حصہ ۶۳: کاروبار میں منافع کے لیے',
   'Section 64: To cure headache': 'حصہ ۶۴: سر درد کے علاج کے لیے',
   'Section 65: To seek forgiveness': 'حصہ ۶۵: مغفرت طلب کرنے کے لیے',
@@ -893,43 +1047,62 @@ const Map<String, String> urduContent = {
   'Section 81: To cure migraine': 'حصہ ۸۱: آدھے سر کے درد کے علاج کے لیے',
   'Section 82: To cure ulcer': 'حصہ ۸۲: السر کے علاج کے لیے',
   'Section 83: To cure backache': 'حصہ ۸۳: کمر درد کے علاج کے لیے',
-  'Section 84: To cure pain in the ribs': 'حصہ ۸۴: پسلیوں کے درد کے علاج کے لیے',
-  'Section 85: To cure pain in the waist': 'حصہ ۸۵: کمر کے نچلے حصے کے درد کے علاج کے لیے',
-  'Section 86: To cure spleen ailments': 'حصہ ۸۶: تلی کی بیماریوں کے علاج کے لیے',
+  'Section 84: To cure pain in the ribs':
+      'حصہ ۸۴: پسلیوں کے درد کے علاج کے لیے',
+  'Section 85: To cure pain in the waist':
+      'حصہ ۸۵: کمر کے نچلے حصے کے درد کے علاج کے لیے',
+  'Section 86: To cure spleen ailments':
+      'حصہ ۸۶: تلی کی بیماریوں کے علاج کے لیے',
   'Section 87: To cure headache': 'حصہ ۸۷: سر درد کے علاج کے لیے',
-  'Section 88: To cure pain in forehead': 'حصہ ۸۸: پیشانی کے درد کے علاج کے لیے',
-  'Section 89: To cure urinary incontinence': 'حصہ ۸۹: پیشاب کے نہ رکنے کے علاج کے لیے',
+  'Section 88: To cure pain in forehead':
+      'حصہ ۸۸: پیشانی کے درد کے علاج کے لیے',
+  'Section 89: To cure urinary incontinence':
+      'حصہ ۸۹: پیشاب کے نہ رکنے کے علاج کے لیے',
   'Section 90: To cure pain in navel': 'حصہ ۹۰: ناف کے درد کے علاج کے لیے',
-  'Section 91: To remove stone from bladder': 'حصہ ۹۱: مثانے کی پتھری نکالنے کے لیے',
+  'Section 91: To remove stone from bladder':
+      'حصہ ۹۱: مثانے کی پتھری نکالنے کے لیے',
   'Section 92: To cure piles': 'حصہ ۹۲: بواسیر کے علاج کے لیے',
   'Section 93: To cure ulcers': 'حصہ ۹۳: زخموں کے علاج کے لیے',
-  'Section 94: To cure nonse ailments': 'حصہ ۹۴: ناک کی بیماریوں کے علاج کے لیے',
+  'Section 94: To cure nonse ailments':
+      'حصہ ۹۴: ناک کی بیماریوں کے علاج کے لیے',
   'Section 95: To cure stomachache': 'حصہ ۹۵: پیٹ کے درد کے علاج کے لیے',
   'Section 96: To cure knee pain': 'حصہ ۹۶: گھٹنے کے درد کے علاج کے لیے',
   'Section 97: To cure throat pain': 'حصہ ۹۷: گلے کے درد کے علاج کے لیے',
-  'Section 98: To seek fulfillment of ligitimate desires': 'حصہ ۹۸: جائز حاجات کی تکمیل کے لیے',
+  'Section 98: To seek fulfillment of ligitimate desires':
+      'حصہ ۹۸: جائز حاجات کی تکمیل کے لیے',
   'Section 99: To cure pain in legs': 'حصہ ۹۹: ٹانگوں کے درد کے علاج کے لیے',
-  'Section 9: To clear away fear, disease': 'حصہ ۹: خوف اور بیماری دور کرنے کے لیے',
+  'Section 9: To clear away fear, disease':
+      'حصہ ۹: خوف اور بیماری دور کرنے کے لیے',
   'See 13 Jumada al-Ula (75-day narration) and 8 Rabi al-Thani (40-day narration).': 'دیکھیے ۱۳ جمادی الاول (۷۵ دن والی روایت) اور ۸ ربیع الثانی (۴۰ دن والی روایت)۔',
   'Sha\'ban is the eighth lunar month, described in hadiths as a month of great virtue; common acts include fasting, charity, salawat and the al-Sha\'baniyya supplication.': 'شعبان قمری سال کا آٹھواں مہینہ ہے جسے احادیث میں بڑی فضیلت والا مہینہ کہا گیا ہے؛ اس کے عام اعمال میں روزہ، صدقہ، صلوات اور مناجاتِ شعبانیہ شامل ہیں۔',
-  'Shahrbanu (name and lineage disputed)': 'شہربانو (نام اور نسب میں اختلاف ہے)',
-  'Shared Baqi\' ziyarah of the four Imams.': 'بقیع کے چاروں ائمہؑ کی مشترکہ زیارت۔',
+  'Shahrbanu (name and lineage disputed)':
+      'شہربانو (نام اور نسب میں اختلاف ہے)',
+  'Shared Baqi\' ziyarah of the four Imams.':
+      'بقیع کے چاروں ائمہؑ کی مشترکہ زیارت۔',
   'Shared Baqi\' ziyarah.': 'بقیع کی مشترکہ زیارت۔',
-  'Short Ghadir form; attribution not given.': 'غدیر کی مختصر صورت؛ نسبت درج نہیں۔',
+  'Short Ghadir form; attribution not given.':
+      'غدیر کی مختصر صورت؛ نسبت درج نہیں۔',
   'Short Ziarat for Saturday': 'ہفتے کے دن کی مختصر زیارت',
-  'Sit up and recite Tasbeehatul Arba 10 times': 'بیٹھ کر تسبیحاتِ اربعہ ۱۰ بار پڑھیں',
-  'Source book not named on fetched page.': 'صفحے پر ماخذ کتاب کا نام درج نہیں۔',
+  'Sit up and recite Tasbeehatul Arba 10 times':
+      'بیٹھ کر تسبیحاتِ اربعہ ۱۰ بار پڑھیں',
+  'Source book not named on fetched page.':
+      'صفحے پر ماخذ کتاب کا نام درج نہیں۔',
   'Source book not named.': 'ماخذ کتاب کا نام درج نہیں۔',
-  'Special ziyarah of Imam Ali on Eid al-Ghadir; also any time': 'عیدِ غدیر کے دن امام علیؑ کی خاص زیارت؛ کسی بھی وقت بھی',
+  'Special ziyarah of Imam Ali on Eid al-Ghadir; also any time':
+      'عیدِ غدیر کے دن امام علیؑ کی خاص زیارت؛ کسی بھی وقت بھی',
   'Stand up for the next unit.': 'اگلی رکعت کے لیے کھڑے ہو جائیں۔',
-  'Stand up from ruku and recite Tasbeehatul Arba 10 times': 'رکوع سے کھڑے ہو کر تسبیحاتِ اربعہ ۱۰ بار پڑھیں',
+  'Stand up from ruku and recite Tasbeehatul Arba 10 times':
+      'رکوع سے کھڑے ہو کر تسبیحاتِ اربعہ ۱۰ بار پڑھیں',
   'Struck on 19 Ramadan, died 21 Ramadan 40 AH. Imamate 29 years (11-40 AH) per wikishia infobox; his caliphate was 35-40 AH. Age 63 per wikishia and WOFIS.': '۱۹ رمضان کو ضربت لگی اور ۲۱ رمضان ۴۰ ہجری کو شہادت ہوئی۔ وکی شیعہ کے مطابق مدتِ امامت ۲۹ سال (۱۱ تا ۴۰ ہجری)؛ ظاہری خلافت ۳۵ تا ۴۰ ہجری۔ عمر ۶۳ سال، وکی شیعہ اور وفیس کے مطابق۔',
   'Sunday is dedicated to Imam Ali and Lady Fatima; masum set to ali. Day-to-Masum mapping read from duas.org weekday ziyarat headings; wikishia \'Mafatih al-jinan (book)\' confirms the chapter. The Imam al-Hadi tradition behind the mapping was not on a fetched page (al-islam.org 403).': 'اتوار امام علیؑ اور حضرت فاطمہؑ سے منسوب ہے۔ کون سا دن کس معصومؑ سے منسوب ہے، یہ duas.org کی روزانہ زیارات کے عنوانات سے لیا گیا ہے؛ وکی شیعہ کا مضمون «مفاتیح الجنان» اس باب کی تصدیق کرتا ہے۔ اس ترتیب کی بنیاد والی امام علی نقیؑ کی روایت دستیاب صفحات پر نہیں ملی۔',
   'Sundays': 'اتوار کو',
-  'Tafsir al-Qummi; Tafsir Furat al-Kufi; al-Burhan fi Tafsir al-Qur\'an': 'تفسیرِ قمی؛ تفسیرِ فرات کوفی؛ البرہان فی تفسیر القرآن',
+  'Tafsir al-Qummi; Tafsir Furat al-Kufi; al-Burhan fi Tafsir al-Qur\'an':
+      'تفسیرِ قمی؛ تفسیرِ فرات کوفی؛ البرہان فی تفسیر القرآن',
   'Tahdhib al-Ahkam (Shaykh al-Tusi)': 'تہذیب الاحکام (شیخ طوسی)',
-  'Tahdhib al-Ahkam (Shaykh al-Tusi) (cited on the page)': 'تہذیب الاحکام (شیخ طوسی) (صفحے پر حوالہ)',
-  'Tahdhib al-Ahkam (Shaykh al-Tusi); Mafatih al-Jinan': 'تہذیب الاحکام (شیخ طوسی)؛ مفاتیح الجنان',
+  'Tahdhib al-Ahkam (Shaykh al-Tusi) (cited on the page)':
+      'تہذیب الاحکام (شیخ طوسی) (صفحے پر حوالہ)',
+  'Tahdhib al-Ahkam (Shaykh al-Tusi); Mafatih al-Jinan':
+      'تہذیب الاحکام (شیخ طوسی)؛ مفاتیح الجنان',
   'Takbeeraat': 'تکبیراتِ عید',
   'Takbir Eid': 'عید کی تکبیرات',
   'Talqeen': 'تلقینِ میت',
@@ -942,16 +1115,19 @@ const Map<String, String> urduContent = {
   'Tasbih Sahur': 'سحری کی تسبیح',
   'Tasbih after Dhuhr': 'نمازِ ظہر کے بعد کی تسبیح',
   'Tasbihat Arba': 'تسبیحاتِ اربعہ',
-  'Tasu\'a – day dedicated to mourning al-Abbas ibn Ali': 'تاسوعا — حضرت عباس بن علیؑ کی عزا کا دن',
+  'Tasu\'a – day dedicated to mourning al-Abbas ibn Ali':
+      'تاسوعا — حضرت عباس بن علیؑ کی عزا کا دن',
   'Tasu\'a, 9 Muharram 61 AH, was the eve of the battle when Shimr brought Ibn Ziyad\'s orders to Karbala; that evening Imam al-Husayn (a) sent al-Abbas to ask the enemy for a night\'s respite. It is dedicated to mourning al-Abbas.': 'تاسوعا (۹ محرم ۶۱ ہجری) جنگ سے پہلے کا دن تھا جب شمر ابنِ زیاد کا حکم لے کر کربلا پہنچا؛ اسی شام امام حسینؑ نے حضرت عباسؑ کو دشمن سے ایک رات کی مہلت مانگنے بھیجا۔ یہ دن حضرت عباسؑ کی عزا سے مخصوص ہے۔',
   'Text identified by its opening as part of the Qur\'an practice of Qadr nights; not quoted on the fetched page.': 'متن کے آغاز سے شبِ قدر کے قرآن والے عمل کا حصہ معلوم ہوتا ہے؛ صفحے پر پورا متن درج نہیں۔',
   'Thanking Allah': 'اللہ کا شکر',
   'The 13th, 14th and 15th of the lunar month are Ayyam al-Bid (the White Days), on which fasting is recommended; those of Rajab, followed by Sha\'ban and Ramadan, are especially important to Shi\'a.': 'قمری مہینے کی ۱۳، ۱۴ اور ۱۵ تاریخ ایامِ بیض کہلاتی ہیں جن میں روزہ مستحب ہے؛ شیعوں کے ہاں رجب کے ایامِ بیض، اور ان کے بعد شعبان و رمضان کے، خاص اہمیت رکھتے ہیں۔',
   'The 13th-15th of Ramadan are Ayyam al-Bid; a special two-rak\'a prayer is recommended on the 13th night and Dua Mujir is recited on these nights.': 'رمضان کی ۱۳ سے ۱۵ تاریخ ایامِ بیض ہیں؛ تیرہویں رات دو رکعت کی خاص نماز مستحب ہے اور ان راتوں میں دعائے مجیر پڑھی جاتی ہے۔',
   'The 13th-15th of Sha\'ban are Ayyam al-Bid (the White Days), on which fasting is recommended; they rank in importance after those of Rajab.': 'شعبان کی ۱۳ سے ۱۵ تاریخ ایامِ بیض ہیں جن میں روزہ مستحب ہے؛ اہمیت میں یہ رجب کے ایامِ بیض کے بعد ہیں۔',
-  'The 21st is also reported; the 24th is the more famous account.': '۲۱ تاریخ بھی نقل ہوئی ہے؛ ۲۴ تاریخ زیادہ مشہور ہے۔',
+  'The 21st is also reported; the 24th is the more famous account.':
+      '۲۱ تاریخ بھی نقل ہوئی ہے؛ ۲۴ تاریخ زیادہ مشہور ہے۔',
   'The Day of Arafah, 9 Dhu al-Hijjah, is one of the most important days of the year; prayer and seeking forgiveness are its best acts, and Imam al-Husayn\'s (a) Supplication of Arafah and his ziyarah are highly recommended.': 'روزِ عرفہ (۹ ذی الحجہ) سال کے اہم ترین دنوں میں سے ہے؛ اس کے بہترین اعمال دعا اور استغفار ہیں، اور امام حسینؑ کی دعائے عرفہ اور آپؑ کی زیارت کی بہت تاکید ہے۔',
-  'The Prophet (s) taught it to Imam Ali (a)': 'رسولِ اکرمؐ نے امام علیؑ کو تعلیم فرمائی',
+  'The Prophet (s) taught it to Imam Ali (a)':
+      'رسولِ اکرمؐ نے امام علیؑ کو تعلیم فرمائی',
   'The Prophet Muhammad (s) passed away on 28 Safar 11 AH in Medina at the age of 63 and was buried in al-Masjid al-Nabawi.': 'رسولِ اکرم حضرت محمدؐ نے ۲۸ صفر ۱۱ ہجری کو ۶۳ برس کی عمر میں مدینہ میں رحلت فرمائی اور مسجدِ نبوی میں دفن ہوئے۔',
   'The Prophet of Islam and the last prophet of God, whose mission centred on monotheism and morality; his major miracle is the Qur\'an. He was chosen as a prophet at the age of forty, preached in Mecca for thirteen years and then migrated to Medina, the Hijra that marks the start of the Islamic calendar. He enjoined his followers to hold to the Qur\'an and the Ahl al-Bayt and designated Imam Ali as his successor.': 'پیغمبرِ اسلام اور اللہ کے آخری نبی، جن کی رسالت کا محور توحید اور اخلاق تھا؛ آپؐ کا سب سے بڑا معجزہ قرآن ہے۔ چالیس برس کی عمر میں نبوت پر مبعوث ہوئے، تیرہ سال مکہ میں تبلیغ کی اور پھر مدینہ ہجرت فرمائی؛ یہی ہجرت اسلامی کیلنڈر کا آغاز ہے۔ آپؐ نے اپنی امت کو قرآن اور اہلبیتؑ سے متمسک رہنے کی تاکید فرمائی اور امام علیؑ کو اپنا جانشین مقرر کیا۔',
   'The app\'s text (\'Ilahi waqafa al-sa\'iluna bi-babik\') is NOT the wikishia \'al-Sahar Supplication\' (Allahumma inni as\'aluka min baha\'ik, = app id 416). Its own attribution could not be verified; masum left general.': 'ایپ کا یہ متن («الٰہی وقف السائلون ببابک») وکی شیعہ کی «دعائے سحر» (اللّٰہم انی اسئلک من بہائک) نہیں ہے؛ وہ ایپ میں «دعائے بہاء» کے نام سے ہے۔ اس متن کی نسبت کی تصدیق نہیں ہو سکی۔',
@@ -959,7 +1135,8 @@ const Map<String, String> urduContent = {
   'The dua continues': 'دعا جاری ہے',
   'The eighth Imam of the Twelver Shia, who led the Shia for twenty years. Al-Ma\'mun brought him to Khorasan by force and made him heir apparent against his will, and the debates al-Ma\'mun held between him and figures of other religions and schools are well known. He was martyred by al-Ma\'mun in Tus, and his shrine in Mashhad is visited by millions each year.': 'شیعہ اثنا عشری کے آٹھویں امام، جنہوں نے بیس سال شیعوں کی رہنمائی کی۔ مامون آپؑ کو زبردستی خراسان لایا اور آپؑ کی مرضی کے خلاف ولی عہد بنایا؛ مامون کی منعقد کردہ وہ مناظرے مشہور ہیں جو آپؑ اور دوسرے ادیان و مکاتب کے علماء کے درمیان ہوئے۔ مامون نے آپؑ کو طوس میں شہید کیا اور مشہد میں آپؑ کے روضے کی ہر سال لاکھوں لوگ زیارت کرتے ہیں۔',
   'The eleventh Imam of the Twelver Shia and father of Imam al-Mahdi. He was called al-Askari because he was forced to live in Samarra, a garrison town known as \'Askar\'. Severe restrictions led him to communicate with the Shia through agents, among them Uthman ibn Sa\'id, who later became the first special deputy of Imam al-Mahdi. He was martyred on 8 Rabi al-Awwal 260 AH at 28 and buried in the house where his father was buried.': 'شیعہ اثنا عشری کے گیارہویں امام اور امام مہدیؑ کے والد۔ آپؑ کو عسکری اس لیے کہا گیا کہ آپؑ کو سامرا میں رہنے پر مجبور کیا گیا جو «عسکر» (فوجی چھاؤنی) کے نام سے معروف تھا۔ سخت پابندیوں کے سبب آپؑ وکلاء کے ذریعے شیعوں سے رابطہ رکھتے تھے، جن میں عثمان بن سعید بھی تھے جو بعد میں امام مہدیؑ کے پہلے نائبِ خاص بنے۔ آپؑ ۸ ربیع الاول ۲۶۰ ہجری کو ۲۸ برس کی عمر میں شہید ہوئے اور اسی گھر میں دفن ہوئے جہاں آپؑ کے والد دفن تھے۔',
-  'The exact night is uncertain: the 19th, 21st or 23rd of Ramadan.': 'صحیح رات معین نہیں: رمضان کی انیسویں، اکیسویں یا تئیسویں رات۔',
+  'The exact night is uncertain: the 19th, 21st or 23rd of Ramadan.':
+      'صحیح رات معین نہیں: رمضان کی انیسویں، اکیسویں یا تئیسویں رات۔',
   'The fifth Imam of the Shia, whose Imamate lasted nineteen years. He began a great scholarly movement that reached its peak under his son Imam al-Sadiq, and more narrations on religion, the Prophet\'s conduct, Qur\'anic sciences and ethics come from him than from other descendants of Imams al-Hasan and al-Husayn. According to historical sources he was present at Karbala as a child. He was martyred by poisoning.': 'شیعوں کے پانچویں امام جن کی امامت انیس سال رہی۔ آپؑ نے ایک عظیم علمی تحریک کا آغاز کیا جو آپؑ کے فرزند امام جعفر صادقؑ کے دور میں عروج پر پہنچی؛ دین، سیرتِ رسولؐ، علومِ قرآن اور اخلاق کے بارے میں امام حسنؑ و امام حسینؑ کی اولاد میں سب سے زیادہ روایات آپؑ سے منقول ہیں۔ تاریخی مآخذ کے مطابق آپؑ بچپن میں کربلا میں موجود تھے۔ آپؑ زہر سے شہید کیے گئے۔',
   'The first Imam of the Shia, cousin and son-in-law of the Prophet, husband of Lady Fatima and father of Imams al-Hasan and al-Husayn. According to Shia historians he was born inside the Ka\'ba and he was the first Muslim. Shia believe, based on the Qur\'an, hadith and history, that he was the Prophet\'s directly designated successor. He was struck by Ibn Muljam\'s sword during the morning prayer in the Mosque of Kufa and was martyred two days later.': 'شیعوں کے پہلے امام، رسولِ اکرمؐ کے چچا زاد بھائی اور داماد، حضرت فاطمہؑ کے شوہر اور امام حسنؑ و امام حسینؑ کے والد۔ شیعہ مورخین کے مطابق آپؑ خانۂ کعبہ کے اندر پیدا ہوئے اور سب سے پہلے اسلام لائے۔ شیعہ قرآن، حدیث اور تاریخ کی بنیاد پر آپؑ کو رسولِ اکرمؐ کا براہِ راست مقرر کردہ جانشین مانتے ہیں۔ مسجدِ کوفہ میں نمازِ صبح کے دوران ابنِ ملجم کی تلوار سے زخمی ہوئے اور دو دن بعد شہید ہو گئے۔',
   'The fourth Imam of the Shia, whose Imamate lasted 34 years. He was present at Karbala but did not fight because of illness, and was taken captive to Kufa and Damascus; his speeches before the Umayyad rulers made people aware of the position of the Ahl al-Bayt. His supplications are collected in al-Sahifa al-Sajjadiyya, and Risalat al-Huquq (Treatise on Rights) is also his. He was poisoned by order of al-Walid ibn Abd al-Malik and buried in al-Baqi\' beside his uncle Imam al-Hasan.': 'شیعوں کے چوتھے امام جن کی امامت ۳۴ سال رہی۔ آپؑ کربلا میں موجود تھے مگر بیماری کے سبب جنگ میں شریک نہ ہو سکے اور اسیر ہو کر کوفہ اور شام لے جائے گئے؛ اموی حکمرانوں کے سامنے آپؑ کے خطبوں نے لوگوں کو اہلبیتؑ کے مقام سے آگاہ کیا۔ آپؑ کی دعائیں صحیفۂ سجادیہ میں جمع ہیں اور رسالۃ الحقوق بھی آپؑ ہی کا ہے۔ ولید بن عبد الملک کے حکم پر زہر دیا گیا اور جنت البقیع میں اپنے چچا امام حسنؑ کے پہلو میں دفن ہوئے۔',
@@ -973,8 +1150,10 @@ const Map<String, String> urduContent = {
   'The tenth Imam of the Shia, son of Imam al-Jawad, known as al-Hadi (the guide) and al-Naqi (the pure), who was Imam for thirty-four years (220-254 AH). Much of his Imamate was spent in Samarra under the direct surveillance of Abbasid rulers including al-Mutawakkil. He managed the affairs of the Shia through the Wikala network, and al-Ziyarah al-Jami\'a al-Kabira is narrated from him. His shrine in Samarra is called the Askariyayn shrine.': 'شیعوں کے دسویں امام، امام محمد تقیؑ کے فرزند، جو الہادی (رہنما) اور النقی (پاکیزہ) کے لقب سے معروف ہیں اور چونتیس سال (۲۲۰ تا ۲۵۴ ہجری) امام رہے۔ آپؑ کی امامت کا بڑا حصہ متوکل سمیت عباسی حکمرانوں کی براہِ راست نگرانی میں سامرا میں گزرا۔ آپؑ وکلاء کے نظام کے ذریعے شیعوں کے امور چلاتے تھے اور زیارتِ جامعہ کبیرہ آپؑ سے منقول ہے۔ سامرا میں آپؑ کا روضہ حرمِ عسکریین کہلاتا ہے۔',
   'The third Imam of the Shia, second son of Imam Ali and Lady Fatima and grandson of the Prophet, who named him and, with his brother, called him a Master of the Youth of Paradise. He is one of the People of the Cloak and took part in the Mubahala. Refusing to pledge allegiance to Yazid, he set out for Kufa and was martyred with his family and companions in the Battle of Karbala on the Day of Ashura, after ten years of Imamate.': 'شیعوں کے تیسرے امام، امام علیؑ اور حضرت فاطمہؑ کے دوسرے فرزند اور رسولِ اکرمؐ کے نواسے؛ رسولِ اکرمؐ نے آپؑ کا نام رکھا اور آپؑ کو اور آپؑ کے بھائی کو جوانانِ جنت کا سردار فرمایا۔ آپؑ اصحابِ کساء میں سے ہیں اور مباہلے میں شریک تھے۔ یزید کی بیعت سے انکار کر کے کوفہ کی طرف روانہ ہوئے اور دس سالہ امامت کے بعد روزِ عاشور معرکۂ کربلا میں اپنے اہلِ خانہ اور اصحاب کے ساتھ شہید ہوئے۔',
   'The twelfth Imam in Twelver Shi\'ism and the promised saviour who will rise and fill the earth with peace and justice. He became Imam in 260 AH at the age of five after his father\'s martyrdom and, until 329 AH, kept in contact with his followers through his Four Deputies; then the Major Occultation began. Shia regard him as the Imam of the present age, and celebrate his birth every year on 15 Sha\'ban.': 'شیعہ اثنا عشری کے بارہویں امام اور وہ موعود نجات دہندہ جو قیام فرما کر زمین کو امن و عدل سے بھر دیں گے۔ ۲۶۰ ہجری میں اپنے والد کی شہادت کے بعد پانچ برس کی عمر میں امام ہوئے اور ۳۲۹ ہجری تک اپنے چار نائبین کے ذریعے پیروکاروں سے رابطے میں رہے؛ پھر غیبتِ کبریٰ شروع ہوئی۔ شیعہ آپؑ کو امامِ زمانہ مانتے ہیں اور ہر سال ۱۵ شعبان کو آپؑ کی ولادت کا جشن مناتے ہیں۔',
-  'Then invoke Allah to fulfill your legitimate desires.': 'پھر اپنی جائز حاجات کی تکمیل کے لیے اللہ سے دعا کریں۔',
-  'Then prostrate and say 100 times in Sajdah:': 'پھر سجدہ کریں اور سجدے میں ۱۰۰ بار کہیں:',
+  'Then invoke Allah to fulfill your legitimate desires.':
+      'پھر اپنی جائز حاجات کی تکمیل کے لیے اللہ سے دعا کریں۔',
+  'Then prostrate and say 100 times in Sajdah:':
+      'پھر سجدہ کریں اور سجدے میں ۱۰۰ بار کہیں:',
   'Then recite isteghfar 70 times:': 'پھر ۷۰ بار استغفار پڑھیں:',
   'Then recite:': 'پھر پڑھیں:',
   'Then repeat 300 times:': 'پھر ۳۰۰ بار پڑھیں:',
@@ -982,31 +1161,41 @@ const Map<String, String> urduContent = {
   'Then repeat seven times': 'پھر سات بار پڑھیں',
   'Then repeat the following ten times:': 'پھر یہ دس بار پڑھیں:',
   'Then say': 'پھر کہیں',
-  'Then say as many times as possible in one breath': 'پھر ایک سانس میں جتنی بار ممکن ہو کہیں',
+  'Then say as many times as possible in one breath':
+      'پھر ایک سانس میں جتنی بار ممکن ہو کہیں',
   'Then say:': 'پھر کہیں:',
   'Then you may bid farewell..': 'پھر وداع کریں۔',
   'Then, move to the side of the Imam’s feet, stop at the place of the head of `Ali ibn al-Husayn [\'a] and say the following words:': 'پھر امامؑ کی پائنتی کی طرف جائیں، حضرت علی بن حسینؑ (علی اکبرؑ) کے سرہانے رکیں اور یہ کلمات کہیں:',
   'Then, repeat the following ten times:': 'پھر یہ دس بار پڑھیں:',
   'Then, the prompter should ask:': 'پھر تلقین کرنے والا پوچھے:',
-  'Then, you may prostrate yourself and try to stick your cheeks to the ground, saying the following:': 'پھر سجدہ کریں اور کوشش کریں کہ اپنے رخسار زمین پر رکھیں اور یہ کہیں:',
-  'Then, you may recite the [famous] Tasbih al-Zahra\' and say the following:': 'پھر [مشہور] تسبیحِ حضرت فاطمہ زہراؑ پڑھیں اور یہ کہیں:',
-  'Then, you may throw yourself on the tomb, kiss it, and say these words:': 'پھر خود کو ضریح سے لپٹا دیں، اسے بوسہ دیں اور یہ کلمات کہیں:',
+  'Then, you may prostrate yourself and try to stick your cheeks to the ground, saying the following:':
+      'پھر سجدہ کریں اور کوشش کریں کہ اپنے رخسار زمین پر رکھیں اور یہ کہیں:',
+  'Then, you may recite the [famous] Tasbih al-Zahra\' and say the following:':
+      'پھر [مشہور] تسبیحِ حضرت فاطمہ زہراؑ پڑھیں اور یہ کہیں:',
+  'Then, you may throw yourself on the tomb, kiss it, and say these words:':
+      'پھر خود کو ضریح سے لپٹا دیں، اسے بوسہ دیں اور یہ کلمات کہیں:',
   'Then, you should say the following words:': 'پھر یہ کلمات کہیں:',
   'This is the end of Imam al-Husayn’s supplicatory prayer on the `Arafat Day according to the narrations of al-Kaf`ami in his book of al-Balad al-Amin and `Allamah al-Majlisi in his book of Zad al-Ma`ad. As for Sayyid Ibn Tawus, he, in his book of Iqbal al-A`mal, adds the following statements to the supplicatory prayer .However its attribution to Imam Hussain[as] may not be appropriate': 'کفعمی کی «البلد الامین» اور علامہ مجلسی کی «زاد المعاد» کی روایت کے مطابق روزِ عرفہ امام حسینؑ کی دعا یہاں ختم ہوتی ہے۔ سید ابنِ طاؤس نے «اقبال الاعمال» میں دعا کے ساتھ آگے کے جملے بھی شامل کیے ہیں، لیکن ان کی امام حسینؑ سے نسبت درست نہ ہونے کا امکان ہے۔',
   'Thursdays': 'جمعرات کو',
-  'Traditionally recited on Wednesday eves (Tuesday nights)': 'روایتاً شبِ بدھ (منگل کی رات) پڑھی جاتی ہے',
+  'Traditionally recited on Wednesday eves (Tuesday nights)':
+      'روایتاً شبِ بدھ (منگل کی رات) پڑھی جاتی ہے',
   'Tuesday covers al-Sajjad, al-Baqir and al-Sadiq; masum set to sajjad. Day-to-Masum mapping read from duas.org weekday ziyarat headings; wikishia \'Mafatih al-jinan (book)\' confirms the chapter. The Imam al-Hadi tradition behind the mapping was not on a fetched page (al-islam.org 403).': 'منگل امام زین العابدینؑ، امام محمد باقرؑ اور امام جعفر صادقؑ سے منسوب ہے۔ کون سا دن کس معصومؑ سے منسوب ہے، یہ duas.org کی روزانہ زیارات کے عنوانات سے لیا گیا ہے؛ وکی شیعہ کا مضمون «مفاتیح الجنان» اس باب کی تصدیق کرتا ہے۔ اس ترتیب کی بنیاد والی امام علی نقیؑ کی روایت دستیاب صفحات پر نہیں ملی۔',
   'Tuesdays': 'منگل کو',
   'Umm Abiha (also Umm al-A\'imma)': 'امِ ابیہا (نیز امِ الائمہ)',
   'Umm Farwa bint al-Qasim': 'امِ فروہ بنتِ قاسم',
   'Umm al-Banin (Fatima bint Hizam), wife of Imam Ali (a) and mother of al-Abbas and three other sons martyred at Karbala, died in 64 AH.': 'حضرت ام البنینؑ (فاطمہ بنتِ حزام)، امام علیؑ کی زوجہ اور حضرت عباسؑ سمیت کربلا میں شہید ہونے والے چار بیٹوں کی والدہ، نے ۶۴ ہجری میں وفات پائی۔',
-  'WOFIS chronological list gives 3 Safar 57 AH.': 'وفیس کی تاریخ وار فہرست میں ۳ صفر ۵۷ ہجری درج ہے۔',
-  'WOFIS gives 2 Rajab 212 AH; duas.org also lists 2nd/5th Rajab.': 'وفیس میں ۲ رجب ۲۱۲ ہجری؛ duas.org میں ۲ یا ۵ رجب بھی درج ہے۔',
-  'WOFIS profile gives 15 Jumada al-Ula 36 AH (also listed by duas.org).': 'وفیس کے تعارف میں ۱۵ جمادی الاول ۳۶ ہجری درج ہے (duas.org میں بھی)۔',
-  'WOFIS profile gives 26 Jumada al-Thani.': 'وفیس کے تعارف میں ۲۶ جمادی الثانی درج ہے۔',
+  'WOFIS chronological list gives 3 Safar 57 AH.':
+      'وفیس کی تاریخ وار فہرست میں ۳ صفر ۵۷ ہجری درج ہے۔',
+  'WOFIS gives 2 Rajab 212 AH; duas.org also lists 2nd/5th Rajab.':
+      'وفیس میں ۲ رجب ۲۱۲ ہجری؛ duas.org میں ۲ یا ۵ رجب بھی درج ہے۔',
+  'WOFIS profile gives 15 Jumada al-Ula 36 AH (also listed by duas.org).':
+      'وفیس کے تعارف میں ۱۵ جمادی الاول ۳۶ ہجری درج ہے (duas.org میں بھی)۔',
+  'WOFIS profile gives 26 Jumada al-Thani.':
+      'وفیس کے تعارف میں ۲۶ جمادی الثانی درج ہے۔',
   'Wednesday covers al-Kazim, al-Rida, al-Jawad and al-Hadi; masum set to kazim. Day-to-Masum mapping read from duas.org weekday ziyarat headings; wikishia \'Mafatih al-jinan (book)\' confirms the chapter. The Imam al-Hadi tradition behind the mapping was not on a fetched page (al-islam.org 403).': 'بدھ امام موسیٰ کاظمؑ، امام علی رضاؑ، امام محمد تقیؑ اور امام علی نقیؑ سے منسوب ہے۔ کون سا دن کس معصومؑ سے منسوب ہے، یہ duas.org کی روزانہ زیارات کے عنوانات سے لیا گیا ہے؛ وکی شیعہ کا مضمون «مفاتیح الجنان» اس باب کی تصدیق کرتا ہے۔ اس ترتیب کی بنیاد والی امام علی نقیؑ کی روایت دستیاب صفحات پر نہیں ملی۔',
   'Wednesdays': 'بدھ کو',
-  'Works of Shaykh al-Saduq and Shaykh al-Mufid (cited on the page); Mafatih al-Jinan': 'شیخ صدوق اور شیخ مفید کی کتب (صفحے پر حوالہ)؛ مفاتیح الجنان',
+  'Works of Shaykh al-Saduq and Shaykh al-Mufid (cited on the page); Mafatih al-Jinan':
+      'شیخ صدوق اور شیخ مفید کی کتب (صفحے پر حوالہ)؛ مفاتیح الجنان',
   'Wudhu - after completion': 'وضو — مکمل ہونے کے بعد',
   'Wudhu - on seeing the water': 'وضو — پانی دیکھنے پر',
   'Wudhu - when doing masah of the feet': 'وضو — پاؤں کا مسح کرتے وقت',
@@ -1017,22 +1206,31 @@ const Map<String, String> urduContent = {
   'Wudhu - when washing the face': 'وضو — چہرہ دھوتے وقت',
   'Wudhu - when wiping the left hand': 'وضو — بایاں ہاتھ دھوتے وقت',
   'Wudhu - when wiping the right hand': 'وضو — دایاں ہاتھ دھوتے وقت',
-  'You may now beseech Almighty Allah to grant you your personal requests. Then, say the following:': 'اب اللہ تعالیٰ سے اپنی حاجات طلب کریں، پھر یہ کہیں:',
+  'You may now beseech Almighty Allah to grant you your personal requests. Then, say the following:':
+      'اب اللہ تعالیٰ سے اپنی حاجات طلب کریں، پھر یہ کہیں:',
   'You may then leave your house while you are in a state of submission. You may repeat as many times as possible the following statements:': 'پھر عاجزی کی حالت میں گھر سے نکلیں اور جتنی بار ممکن ہو یہ کلمات دہرائیں:',
-  'You may then mention your need and continue as follows:': 'پھر اپنی حاجت بیان کریں اور یوں جاری رکھیں:',
+  'You may then mention your need and continue as follows:':
+      'پھر اپنی حاجت بیان کریں اور یوں جاری رکھیں:',
   'You may then put your right and then left cheeks on the tomb, turn to the kiblah direction, offer the Prayer of Ziyarah, and supplicate for anything you want.': 'پھر پہلے دایاں اور پھر بایاں رخسار ضریح پر رکھیں، قبلہ رخ ہو کر نمازِ زیارت پڑھیں اور جو چاہیں دعا کریں۔',
   'You may then raise your right hand towards the sky, stretch out your left hand on the tomb, and say the following prayer:': 'پھر دایاں ہاتھ آسمان کی طرف اٹھائیں، بایاں ہاتھ ضریح پر پھیلائیں اور یہ دعا پڑھیں:',
-  'You may then return to the tomb, stop at the side of the legs, and say the following words:': 'پھر ضریح کی طرف لوٹیں، پائنتی کی طرف رکیں اور یہ کلمات کہیں:',
+  'You may then return to the tomb, stop at the side of the legs, and say the following words:':
+      'پھر ضریح کی طرف لوٹیں، پائنتی کی طرف رکیں اور یہ کلمات کہیں:',
   'You may then say the following:': 'پھر یہ کہیں:',
-  'You may then sit to the side of the Imam’s head and say the following words:': 'پھر امامؑ کے سرہانے کی طرف بیٹھیں اور یہ کلمات کہیں:',
-  'You may then slap your right thigh with your hand three times and, at each time, say the following words:': 'پھر اپنے دائیں ران پر تین بار ہاتھ ماریں اور ہر بار یہ کلمات کہیں:',
-  'You may then throw yourself on the tomb and say the following prayer:': 'پھر خود کو ضریح سے لپٹا دیں اور یہ دعا پڑھیں:',
-  'You may turn to the side of the Imam’s feet and say the following words:': 'امامؑ کی پائنتی کی طرف رخ کریں اور یہ کلمات کہیں:',
+  'You may then sit to the side of the Imam’s head and say the following words:':
+      'پھر امامؑ کے سرہانے کی طرف بیٹھیں اور یہ کلمات کہیں:',
+  'You may then slap your right thigh with your hand three times and, at each time, say the following words:':
+      'پھر اپنے دائیں ران پر تین بار ہاتھ ماریں اور ہر بار یہ کلمات کہیں:',
+  'You may then throw yourself on the tomb and say the following prayer:':
+      'پھر خود کو ضریح سے لپٹا دیں اور یہ دعا پڑھیں:',
+  'You may turn to the side of the Imam’s feet and say the following words:':
+      'امامؑ کی پائنتی کی طرف رخ کریں اور یہ کلمات کہیں:',
   'You should then come near the door of the dome from the side of the Imam’s head and say these words:': 'پھر امامؑ کے سرہانے کی طرف سے گنبد کے دروازے کے قریب آئیں اور یہ کلمات کہیں:',
-  'You should then enter, throw yourself on the tomb, and say the following words:': 'پھر داخل ہوں، خود کو ضریح سے لپٹا دیں اور یہ کلمات کہیں:',
+  'You should then enter, throw yourself on the tomb, and say the following words:':
+      'پھر داخل ہوں، خود کو ضریح سے لپٹا دیں اور یہ کلمات کہیں:',
   'You should then say the following:': 'پھر یہ کہیں:',
   'You should then say these words:': 'پھر یہ کلمات کہیں:',
-  'You should then throw yourself on the tomb, kiss it, and say the following words:': 'پھر خود کو ضریح سے لپٹا دیں، اسے بوسہ دیں اور یہ کلمات کہیں:',
+  'You should then throw yourself on the tomb, kiss it, and say the following words:':
+      'پھر خود کو ضریح سے لپٹا دیں، اسے بوسہ دیں اور یہ کلمات کہیں:',
   'You should try to shed even a single drop of tear, for this is the signal of admission.': 'کوشش کریں کہ آنسو کا ایک قطرہ ہی سہی بہہ جائے، کیونکہ یہ قبولیت کی علامت ہے۔',
   'Ziarat 1 Holy Prophet': 'زیارتِ رسولِ اکرمؐ ۱',
   'Ziarat 2 Holy Prophet': 'زیارتِ رسولِ اکرمؐ ۲',
@@ -1052,8 +1250,10 @@ const Map<String, String> urduContent = {
   'Ziarat Rajabiyya': 'زیارتِ رجبیہ',
   'Ziarat Taziya': 'زیارتِ تعزیت',
   'Ziarat Waritha': 'زیارتِ وارثہ',
-  'Ziarat Wida of Hazrat Abbas in Karbala': 'کربلا میں حضرت عباسؑ کی زیارتِ وداع',
-  'Ziarat Wida of Imam Hussain in Karbala': 'کربلا میں امام حسینؑ کی زیارتِ وداع',
+  'Ziarat Wida of Hazrat Abbas in Karbala':
+      'کربلا میں حضرت عباسؑ کی زیارتِ وداع',
+  'Ziarat Wida of Imam Hussain in Karbala':
+      'کربلا میں امام حسینؑ کی زیارتِ وداع',
   'Ziarat [contd.] of Imam Hussain': 'زیارتِ امام حسینؑ (جاری)',
   'Ziarat for Friday': 'جمعہ کے دن کی زیارت',
   'Ziarat for Monday': 'پیر کے دن کی زیارت',
@@ -1072,7 +1272,8 @@ const Map<String, String> urduContent = {
   'Ziarat of Hazrat Abbas in Karbala': 'کربلا میں زیارتِ حضرت عباسؑ',
   'Ziarat of Hazrat Ali Akbar [A]': 'زیارتِ حضرت علی اکبرؑ',
   'Ziarat of Imam Ali for Mab\'ath': 'شب و روزِ مبعث کی زیارتِ امام علیؑ',
-  'Ziarat of Imam Hussain for Rajab and Shabaan': 'رجب و شعبان میں زیارتِ امام حسینؑ',
+  'Ziarat of Imam Hussain for Rajab and Shabaan':
+      'رجب و شعبان میں زیارتِ امام حسینؑ',
   'Ziarat of Imam Hussain in Karbala': 'کربلا میں زیارتِ امام حسینؑ',
   'Ziarat of Imam Rida in Mashhad': 'مشہد میں زیارتِ امام رضاؑ',
   'Ziarat of Shuhada': 'زیارتِ شہداء',
@@ -1080,15 +1281,18 @@ const Map<String, String> urduContent = {
   'Ziarat of the Imams of Baqi': 'زیارتِ ائمۂ بقیعؑ',
   'Zilhajj Salaat': 'ذی الحجہ کی نماز',
   'Ziyarah of \'Abbas ibn Ali [peace be upon him]': 'زیارتِ حضرت عباس بن علیؑ',
-  'Ziyarah of Ali ibn Husayn [peace be upon him]': 'زیارتِ حضرت علی بن حسینؑ (علی اکبرؑ)',
+  'Ziyarah of Ali ibn Husayn [peace be upon him]':
+      'زیارتِ حضرت علی بن حسینؑ (علی اکبرؑ)',
   'Ziyarah of Imam Ali (a)': 'زیارتِ امام علیؑ',
   'Ziyarah of Imam al-Husayn (a)': 'زیارتِ امام حسینؑ',
   'Ziyarah of Imam al-Mahdi (a)': 'زیارتِ امام مہدیؑ',
   'Ziyarah of al-Husayn is listed among 9 Dhu al-Hijjah practices; specific text not matched.': 'زیارتِ امام حسینؑ ۹ ذی الحجہ کے اعمال میں شامل ہے؛ یہ خاص متن نہیں ملایا گیا۔',
   'Ziyarah of the Martyrs': 'زیارتِ شہداء',
   'Ziyarah of the Prophet (s)': 'زیارتِ رسولِ اکرمؐ',
-  'Ziyarah text narrated from Imam al-Rida (a)': 'زیارت کا متن امام علی رضاؑ سے منقول',
-  'Ziyarah text of al-Abbas narrated from Imam al-Sadiq (a)': 'حضرت عباسؑ کی زیارت کا متن امام جعفر صادقؑ سے منقول',
+  'Ziyarah text narrated from Imam al-Rida (a)':
+      'زیارت کا متن امام علی رضاؑ سے منقول',
+  'Ziyarah text of al-Abbas narrated from Imam al-Sadiq (a)':
+      'حضرت عباسؑ کی زیارت کا متن امام جعفر صادقؑ سے منقول',
   'Ziyarat Aminullah': 'زیارتِ امین اللہ',
   'Ziyarat Arbaeen': 'زیارتِ اربعین',
   'Ziyarat Ashura': 'زیارتِ عاشورا',
@@ -1102,12 +1306,16 @@ const Map<String, String> urduContent = {
   'Ziyarat of Imam Ali for al-Mab\'ath': 'روزِ مبعث کی زیارتِ امام علیؑ',
   'Ziyarat of Imam Husayn for the Day of Eid': 'روزِ عید کی زیارتِ امام حسینؑ',
   'Ziyarat of Imam Husayn for the Night of Eid': 'شبِ عید کی زیارتِ امام حسینؑ',
-  'Ziyarat of Imam Husayn for the Nights of Qadr': 'شبہائے قدر کی زیارتِ امام حسینؑ',
-  'Ziyarat of Imam Husayn on the Day of Arafah': 'روزِ عرفہ کی زیارتِ امام حسینؑ',
+  'Ziyarat of Imam Husayn for the Nights of Qadr':
+      'شبہائے قدر کی زیارتِ امام حسینؑ',
+  'Ziyarat of Imam Husayn on the Day of Arafah':
+      'روزِ عرفہ کی زیارتِ امام حسینؑ',
   'Ziyarat of Imam Rida': 'زیارتِ امام علی رضاؑ',
-  'Ziyarat of Lady Fatima al-Zahra (form dedicated to the day of her demise)': 'زیارتِ حضرت فاطمہ زہراؑ (یومِ شہادت کے لیے مخصوص)',
+  'Ziyarat of Lady Fatima al-Zahra (form dedicated to the day of her demise)':
+      'زیارتِ حضرت فاطمہ زہراؑ (یومِ شہادت کے لیے مخصوص)',
   '[7/142]': '[۷/۱۴۲]',
-  '[You may here mention the name of your enemy]': '[یہاں اپنے دشمن کا نام لیں]',
+  '[You may here mention the name of your enemy]':
+      '[یہاں اپنے دشمن کا نام لیں]',
   '[i]': '[۱]',
   '[ii]': '[۲]',
   '[iii]': '[۳]',
@@ -1124,7 +1332,8 @@ const Map<String, String> urduContent = {
   'al-Hadi (al-Naqi)': 'الہادی (النقی)',
   'al-Ihtijaj (al-Tabrisi); Bihar al-Anwar': 'الاحتجاج (طبرسی)؛ بحار الانوار',
   'al-Jawad (al-Taqi)': 'الجواد (التقی)',
-  'al-Kafi (al-Kulayni); Tahdhib al-Ahkam; Misbah al-Mutahajjid; Iqbal al-A\'mal': 'الکافی (کلینی)؛ تہذیب الاحکام؛ مصباح المتہجد؛ اقبال الاعمال',
+  'al-Kafi (al-Kulayni); Tahdhib al-Ahkam; Misbah al-Mutahajjid; Iqbal al-A\'mal':
+      'الکافی (کلینی)؛ تہذیب الاحکام؛ مصباح المتہجد؛ اقبال الاعمال',
   'al-Kazim (also Bab al-Hawa\'ij)': 'الکاظم (نیز باب الحوائج)',
   'al-Mahdi (al-Qa\'im, Wali al-Asr)': 'المہدی (القائم، ولی العصر)',
   'al-Mazar al-Kabir (Ibn al-Mashhadi)': 'المزار الکبیر (ابن المشہدی)',
@@ -1137,22 +1346,27 @@ const Map<String, String> urduContent = {
   'al-Sahifa al-Sajjadiyya (supplication 20)': 'صحیفۂ سجادیہ (دعا ۲۰)',
   'al-Sahifa al-Sajjadiyya (supplication 31)': 'صحیفۂ سجادیہ (دعا ۳۱)',
   'al-Sajjad (Zayn al-Abidin)': 'السجاد (زین العابدین)',
-  'al-Zahra (also al-Batul, al-Siddiqa, Sayyidat Nisa al-Alamin)': 'الزہراء (نیز البتول، الصدیقہ، سیدۃ نساء العالمین)',
+  'al-Zahra (also al-Batul, al-Siddiqa, Sayyidat Nisa al-Alamin)':
+      'الزہراء (نیز البتول، الصدیقہ، سیدۃ نساء العالمین)',
   'death_hijri null: in occultation. Imamate began 260 AH and is ongoing (imamate_years left null). Minor Occultation 260-329 AH, then Major Occultation.': 'آپؑ غیبت میں ہیں، اس لیے تاریخِ وفات درج نہیں۔ امامت ۲۶۰ ہجری سے شروع ہوئی اور جاری ہے۔ غیبتِ صغریٰ ۲۶۰ تا ۳۲۹ ہجری، اس کے بعد غیبتِ کبریٰ۔',
   'duas.org Baqi\' page; the Baqi\' ziyarah is shared by Imams al-Hasan, al-Sajjad, al-Baqir and al-Sadiq.': 'duas.org کا بقیع والا صفحہ؛ بقیع کی زیارت امام حسنؑ، امام زین العابدینؑ، امام محمد باقرؑ اور امام جعفر صادقؑ کے لیے مشترک ہے۔',
   'duas.org Imam Rida ziyarah page; individual text not matched line-by-line.': 'duas.org کا زیارتِ امام رضاؑ والا صفحہ؛ یہ متن سطر بہ سطر نہیں ملایا گیا۔',
   'duas.org Karbala ziyarah page (marked as from Mafatih al-Jinan); individual text not matched line-by-line.': 'duas.org کا کربلا کی زیارات والا صفحہ (مفاتیح الجنان سے)؛ یہ متن سطر بہ سطر نہیں ملایا گیا۔',
   'duas.org cites a narration that visiting al-Husayn on these three nights brings forgiveness; text opens like Ziyarat Warith.': 'duas.org ایک روایت نقل کرتی ہے کہ ان تین راتوں میں امام حسینؑ کی زیارت سے مغفرت ہوتی ہے؛ متن کا آغاز زیارتِ وارثہ جیسا ہے۔',
   'duas.org gives this \'Ya mumtahana\' form from Mafatih and cites Shaykh al-Tusi.': 'duas.org یہ «یا ممتحنہ» والی صورت مفاتیح سے دیتی ہے اور شیخ طوسی کا حوالہ دیتی ہے۔',
-  'duas.org lists 10th or 12th Rabi al-Thani.': 'duas.org میں ۱۰ یا ۱۲ ربیع الثانی درج ہے۔',
+  'duas.org lists 10th or 12th Rabi al-Thani.':
+      'duas.org میں ۱۰ یا ۱۲ ربیع الثانی درج ہے۔',
   'duas.org lists 23 Dhu al-Qa\'dah as one narration for the martyrdom of Imam al-Rida (a) in 203 AH.': 'duas.org کے مطابق ایک روایت میں امام علی رضاؑ کی شہادت ۲۳ ذی القعدہ ۲۰۳ ہجری کو ہوئی۔',
   'duas.org lists 29 Shawwal as the birth of Abu Talib, father of Imam Ali (a) and guardian of the Prophet (s).': 'duas.org کے مطابق ۲۹ شوال امام علیؑ کے والد اور رسولِ اکرمؐ کے سرپرست حضرت ابو طالبؑ کی ولادت کا دن ہے۔',
-  'duas.org lists 8th or 10th Rabi al-Thani.': 'duas.org میں ۸ یا ۱۰ ربیع الثانی درج ہے۔',
+  'duas.org lists 8th or 10th Rabi al-Thani.':
+      'duas.org میں ۸ یا ۱۰ ربیع الثانی درج ہے۔',
   'duas.org lists 9 Rajab as the birth of Ali al-Asghar, the infant son of Imam al-Husayn (a).': 'duas.org کے مطابق ۹ رجب امام حسینؑ کے شیر خوار فرزند حضرت علی اصغرؑ کی ولادت کا دن ہے۔',
   'duas.org says Imam al-Hadi recited this form; classical book not named on page.': 'duas.org کے مطابق امام علی نقیؑ نے یہ صورت پڑھی؛ صفحے پر قدیم کتاب کا نام درج نہیں۔',
   'imamate_years 6 is computed from the sourced dates (father\'s martyrdom 3 Rajab 254 AH to 8 Rabi al-Awwal 260 AH, about 5 years 8 months); al-Tabataba\'i, quoted in WOFIS, says \'seven years\'. Birth 8 Rabi al-Thani (duas.org lists 8th/10th).': 'مدتِ امامت ۶ سال درج شدہ تاریخوں سے نکالی گئی ہے (والد کی شہادت ۳ رجب ۲۵۴ ہجری سے ۸ ربیع الاول ۲۶۰ ہجری تک، تقریباً ۵ سال ۸ ماہ)؛ وفیس میں منقول علامہ طباطبائی کے مطابق «سات سال»۔ ولادت ۸ ربیع الثانی (duas.org میں ۸ یا ۱۰)۔',
-  'stop at the door of your house and say the following :': 'اپنے گھر کے دروازے پر رک کر یہ کہیں:',
-  'wikishia gives the end of Safar 203 AH; 17 Safar per WOFIS.': 'وکی شیعہ کے مطابق آخرِ صفر ۲۰۳ ہجری؛ وفیس کے مطابق ۱۷ صفر۔',
+  'stop at the door of your house and say the following :':
+      'اپنے گھر کے دروازے پر رک کر یہ کہیں:',
+  'wikishia gives the end of Safar 203 AH; 17 Safar per WOFIS.':
+      'وکی شیعہ کے مطابق آخرِ صفر ۲۰۳ ہجری؛ وفیس کے مطابق ۱۷ صفر۔',
   'wikishia gives the last day of Safar (29/30); 23 Dhu al-Qa\'dah is also listed by duas.org.': 'وکی شیعہ کے مطابق صفر کا آخری دن (۲۹/۳۰)؛ duas.org میں ۲۳ ذی القعدہ بھی درج ہے۔',
   'wikishia lists \'holding the Qur\'an on the head\' among Qadr acts; the exact text was matched by its opening only.': 'وکی شیعہ میں «قرآن سر پر رکھنا» شبِ قدر کے اعمال میں شامل ہے؛ متن کا صرف آغاز ملایا گیا ہے۔',
   'wikishia lists Du\'a al-Baha\' and Du\'a al-Mubahala as other names of this supplication.': 'وکی شیعہ کے مطابق اس دعا کے دوسرے نام «دعائے بہاء» اور «دعائے مباہلہ» ہیں۔',

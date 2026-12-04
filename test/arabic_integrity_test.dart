@@ -1,0 +1,64 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:crypto/crypto.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+/// The localisation work must never change a recited Arabic text. Same
+/// walk as tool/l10n/arabic_hashes.py; the baseline was recorded before
+/// any Urdu/RTL change (34,360 fields).
+const _arabicKeys = {'a', 'name_ar', 'ta', 'text', 'i_ar', 'opening'};
+
+void _walk(Object? o, String path, List<String> out, String? key) {
+  if (o is Map) {
+    o.forEach((k, v) => _walk(v, '$path.$k', out, k as String));
+  } else if (o is List) {
+    for (var i = 0; i < o.length; i++) {
+      _walk(o[i], '$path[$i]', out, key);
+    }
+  } else if (o is String) {
+    final arabic =
+        _arabicKeys.contains(key) ||
+        (key == 'name' && path.contains('/quran/')) ||
+        (key == 'i' && path.contains('kafi'));
+    if (arabic) out.add('$path\t$o');
+  }
+}
+
+void main() {
+  test('Arabic Quran/dua/ziyarat/hadith text is byte-identical', () {
+    final base =
+        jsonDecode(
+              File('test/fixtures/arabic_hashes_baseline.json')
+                  .readAsStringSync(),
+            )
+            as Map<String, dynamic>;
+    final files =
+        Directory('assets')
+            .listSync(recursive: true)
+            .whereType<File>()
+            .where((f) => f.path.endsWith('.json'))
+            .toList()
+          ..sort((a, b) => a.path.compareTo(b.path));
+    final now = <String, Map<String, Object>>{};
+    var total = 0;
+    for (final f in files) {
+      final rows = <String>[];
+      _walk(jsonDecode(f.readAsStringSync()), '', rows, null);
+      if (rows.isEmpty) continue;
+      final rel = f.path.substring('assets/'.length);
+      now[rel] = {
+        'fields': rows.length,
+        'sha256': sha256.convert(utf8.encode(rows.join('\n'))).toString(),
+      };
+      total += rows.length;
+    }
+    expect(total, base['fields']);
+    final want = (base['files'] as Map).cast<String, dynamic>();
+    expect(now.keys.toSet(), want.keys.toSet());
+    for (final k in want.keys) {
+      expect(now[k]!['sha256'], want[k]['sha256'], reason: k);
+      expect(now[k]!['fields'], want[k]['fields'], reason: k);
+    }
+  });
+}
