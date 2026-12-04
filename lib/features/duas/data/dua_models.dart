@@ -175,6 +175,7 @@ class DuaInfo {
   /// Urdu from a named published translation.
   String? get urduBadge => switch (urStatus) {
     'verified' => null,
+    'complete' => 'Urdu: some lines newly translated for this app',
     'mixed' => 'Urdu: some lines unattributed, needs review',
     'partial' => 'Urdu: some lines not translated yet',
     'unverified' => 'Urdu: unattributed translation, needs review',
@@ -194,7 +195,9 @@ class DuaInfo {
   final String src;
 
   /// `ur_status` in index.json: 'verified' (every line has Urdu from a
-  /// published translation), 'mixed' (every line has Urdu, some of it from
+  /// published translation), 'complete' (every line has Urdu; lines no
+  /// published source covered were translated for this app, `us: hark`),
+  /// 'mixed' (every line has Urdu, some of it from
   /// duas.pro, unattributed), 'partial' (some lines lack Urdu),
   /// 'unverified' (all Urdu from duas.pro) or 'needs_review' (no Urdu).
   final String? urStatus;
@@ -228,6 +231,9 @@ class DuaInfo {
         'fzic.org library (Mafatih Urdu; Sahifa: tr. Mufti Jafar Husain)'.tr,
       if (urSources.contains('quran-maududi'))
         'Qur\'an verses: tr. Abul A\'la Maududi (Tanzil)'.tr,
+      if (urSources.contains('hark'))
+        'Lines with no published Urdu: translated for this app in the style of the Mafatih Urdu'
+            .tr,
       if (urSources.contains('duas.pro'))
         'duas.pro (unattributed, reads as machine-assisted; not reviewed)'.tr,
     ];
@@ -334,7 +340,8 @@ class DuaLine {
   final String? urdu;
 
   /// `us`: 'mdc' (Mafatih, Najafi), 'fzic' (fzic.org library), 'quran'
-  /// (Maududi) or 'duas.pro'.
+  /// (Maududi), 'hark' (translated for this app where no published Urdu
+  /// covered the line) or 'duas.pro'.
   final String? urduSource;
   final String? instruction;
   final String? heading;

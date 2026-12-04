@@ -1,0 +1,884 @@
+[
+ {
+  "id": 9,
+  "a_mafatih": "یَا سَادَتِیْ یَا ٲَوْ لِیَاءَ اللہِ",
+  "u": "اے میرے سردار اے خدا کے پیارے",
+  "e": "O my masters, O friends of Allah"
+ },
+ {
+  "id": 14,
+  "a_mafatih": "وَقَتَلَ ٲَبْطَالَھُمْ وَنَاوَشَ ذُؤْبَانَھُمْ",
+  "u": "ان کے بہادروں کو قتل کیا اور ان کے پہلوانوں کو پچھاڑا",
+  "e": "and slew their champions and fought off their wolves"
+ },
+ {
+  "id": 14,
+  "a_mafatih": "وَلِمِثْلِھِمْ فَلْتَذْرِفِ الدُّمُوْعُ، وَلْیَصْرُخِ الصَّارِخُوْنَ",
+  "u": "پس ان کیلئے آنسو بہائے جائیں رونے والے چیخ چیخ کر روئیں",
+  "e": "For the like of them let tears flow, and let those who cry out cry out"
+ },
+ {
+  "id": 14,
+  "a_mafatih": "یَا ابْنَ طٰہٰ وَالْمُحْكَمَاتِ",
+  "u": "اے طٰہ اور محکم آیتوں کے فرزند",
+  "e": "O son of Ta Ha and of the decisive verses"
+ },
+ {
+  "id": 14,
+  "a_mafatih": "وَٲَذَقْتَ ٲَعْدَائَكَ ھَوَانًا وَعِقَابًا",
+  "u": "آپ اپنے دشمنوں کو سختی و ذلت سے ہمکنار کریں گے",
+  "e": "and you will make Your enemies taste humiliation and punishment"
+ },
+ {
+  "id": 14,
+  "a_mafatih": "خَلَقْتَہٗ لَنَا عِصْمَۃً وَمَلَاذًا",
+  "u": "تو نے انہیں ہماری جائے پناہ بنایا، ہمارا سہارا قرار دیا",
+  "e": "whom You created as a protection and a refuge for us"
+ },
+ {
+  "id": 14,
+  "a_mafatih": "وَٲَدِلْ بِہٖ ٲَوْلِیَائَكَ وَٲَذْلِلْ بِہٖ ٲَعْدَائَكَ",
+  "u": "ان کے وجود سے اپنے دوستوں کو عزت دے ان کے ذریعے اپنے دشمنوں کو ذلت دے",
+  "e": "and through him honour Your friends and humble Your enemies"
+ },
+ {
+  "id": 15,
+  "a_mafatih": "اَللّٰھُمَّ اِنِّیْ صَلَّیْتُ وَرَكَعْتُ وَسَجَدْتُ لَكَ",
+  "u": "اے معبود! بے شک میں نے تیرے لیے نماز پڑھی، رکوع کیا اور سجدہ کیا ہے",
+  "e": "O Allah, I have prayed, bowed and prostrated for You"
+ },
+ {
+  "id": 15,
+  "a_mafatih": "وَحْدَكَ لَا شَرِیْكَ لَكَ",
+  "u": "کہ تو یگانہ ہے، تیرا کوئی شریک نہیں",
+  "e": "You alone, Who have no partner"
+ },
+ {
+  "id": 15,
+  "a_mafatih": "لِاَنَّ الصَّلَاۃَ وَالرُّكُوْعَ وَالسُّجُوْدَ لَا تَكُوْنُ اِلَّا لَكَ",
+  "u": "یہی وجہ ہے کہ نماز، رکوع اور سجدہ نہیں ہوتا مگر صرف تیرے ہی لیے",
+  "e": "for prayer, bowing and prostration are for none but You"
+ },
+ {
+  "id": 15,
+  "a_mafatih": "لِاَنَّكَ ٲَنْتَ ﷲُ لَا اِلٰہَ اِلَّا ٲَنْتَ۔",
+  "u": "کہ بے شک تو وہ اللہ ہے کہ تیرے سوا کوئی معبود نہیں",
+  "e": "for You are Allah, there is no god but You"
+ },
+ {
+  "id": 15,
+  "a_mafatih": "اَللّٰھُمَّ صَلِّ عَلٰی مُحَمَّدٍ وَاٰلِ مُحَمَّدٍ",
+  "u": "اے معبود محمدؐ وآل محمدؐ پر درود بھیج",
+  "e": "O Allah, send blessings upon Muhammad and the family of Muhammad"
+ },
+ {
+  "id": 15,
+  "a_mafatih": "وَٲَبْلِغْھُمْ عَنِّیْ ٲَفْضَلَ السَّلَامِ وَالتَّحِیَّۃِ",
+  "u": "اور ان کو میری طرف سے بہترین سلام اور دعا پہنچا",
+  "e": "and convey to them from me the best of peace and greetings"
+ },
+ {
+  "id": 15,
+  "a_mafatih": "وَارْدُدْ عَلَیَّ مِنْھُمُ السَّلَامَ",
+  "u": "اور لوٹا مجھ پر ان کی طرف سے دعائے سلامتی",
+  "e": "and return to me their greeting of peace"
+ },
+ {
+  "id": 15,
+  "a_mafatih": "اَللّٰھُمَّ وَھَاتَانِ الرَّكْعَتَانِ ھَدِیَّۃٌ مِنِّیْ",
+  "u": "اے معبود! یہ دو رکعت نماز ہدیہ ہے میری طرف سے",
+  "e": "O Allah, these two units of prayer are my gift"
+ },
+ {
+  "id": 15,
+  "a_mafatih": "اِلٰی مَوْلَایَ الْحُسَیْنِ بْنِ عَلِیٍّ عَلَیْھِمَا اَلسَّلَامُ",
+  "u": "میرے مولا حسین ابن علیؑ کی خدمت میں",
+  "e": "to my master al-Husayn son of Ali, peace be upon them both"
+ },
+ {
+  "id": 15,
+  "a_mafatih": "اَللّٰھُمَّ صَلِّ عَلٰی مُحَمَّدٍ وَعَلَیْہِ وَتَقَبَّلْ مِنِّیْ",
+  "u": "اے معبود! محمدؐ پر اور حسینؑ پر رحمت فرما اور میرا یہ عمل قبول فرما",
+  "e": "O Allah, bless Muhammad and him, and accept it from me"
+ },
+ {
+  "id": 15,
+  "a_mafatih": "وَٲْجِرْنِیْ عَلٰی ذٰلِكَ بِٲَفْضَلِ ٲَمَلِیْ وَرَجَائِیْ",
+  "u": "اور مجھ کو اس پر وہ بہترین اجر دے جس کی میں تجھ سے امید کرتا ہوں",
+  "e": "and reward me for it with the best of what I hope and wish"
+ },
+ {
+  "id": 15,
+  "a_mafatih": "فِیْكَ وَفِیْ وَلِیِّكَ یَا وَلِیَّ الْمُؤْمِنِیْنَ۔",
+  "u": "جب تیرے اس ولی اور مومنوں کے مولا کے دربار میں ہوں۔",
+  "e": "from You and from Your friend, O Guardian of the believers"
+ },
+ {
+  "id": 21,
+  "a_mafatih": "مَوَالِیَّ لَا ٲُحْصِیْ ثَنَائَكُمْ",
+  "u": "میرے سردارو، میں آپ کی تعریف کا اندازہ نہیں کر سکتا",
+  "e": "My masters, I cannot count your praise"
+ },
+ {
+  "id": 21,
+  "a_mafatih": "وَالْمَكَانُ الْمَعْلُوْمُ عِنْدَ ﷲِ عَزَّ وَجَلَّ",
+  "u": "اور اونچا مرتبہ ہے خدائے عزوجل کے ہاں",
+  "e": "and the known station with Allah, the Mighty and Glorious"
+ },
+ {
+  "id": 23,
+  "a_mafatih": "وَبِالْبَرَائَۃِ مِمَّنْ قَاتَلَكَ وَنَصَبَ لَكَ الْحَرْبَ",
+  "u": "اور اس سے بیزاری کے ذریعے جس نے آپ کو قتل کیا اور آتش جنگ بھڑکائی",
+  "e": "and by disowning those who fought you and waged war against you"
+ },
+ {
+  "id": 23,
+  "a_mafatih": "وَبِالْبَرَائَۃِ مِمَّنْ ٲَسَّسَ ٲَسَاسَ الْظُلْمِ وَالْجَوْرِ عَلَیْكُمْ",
+  "u": "اور اس سے بیزاری کے ذریعے جس نے تم پر ظلم وستم کی بنیاد رکھی",
+  "e": "and by disowning those who laid the foundation of oppression and injustice against you all"
+ },
+ {
+  "id": 23,
+  "a_mafatih": "وَٲَبْرَٲُ اِلَی ﷲِ وَاِلٰی رَسُوْلِہٖ",
+  "u": "اور میں بری الذمہ ہوں اللہ اور اس کے رسول کے سامنے",
+  "e": "and I disown them before Allah and His Messenger"
+ },
+ {
+  "id": 33,
+  "a_mafatih": "اَللّٰھُمَّ اِنِّیْ لَكَ صَلَّیْتُ وَلَكَ رَكَعْتُ",
+  "u": "اے معبود! بے شک میں نے تیرے لیے نماز پڑھی تیرے لیے رکوع کیا",
+  "e": "O Allah, for You I have prayed and for You I have bowed"
+ },
+ {
+  "id": 33,
+  "a_mafatih": "وَلَكَ سَجَدْتُ، وَحْدَكَ لَا شَرِیْكَ لَكَ",
+  "u": "اور تیرے لیے سجدہ کیا، تو یکتا ہے اور تیرا کوئی شریک نہیں",
+  "e": "and for You I have prostrated, You alone, Who have no partner"
+ },
+ {
+  "id": 33,
+  "a_mafatih": "فَاِنَّہٗ لَا تَجُوْزُ الصَّلَاۃُ وَالرُّكُوْعُ وَالسُّجُوْدُ اِلَّا لَكَ",
+  "u": "پس نہیں ہے جائز نماز پڑھنا اور رکوع کرنا اور سجدہ کرنا مگر تیرے ہی واسطے",
+  "e": "for prayer, bowing and prostration are lawful for none but You"
+ },
+ {
+  "id": 33,
+  "a_mafatih": "لِاَنَّكَ ٲَنْتَ ﷲُ الَّذِیْ لَا اِلٰہَ اِلَّا ٲَنْتَ",
+  "u": "اس لیے کہ تو وہ اللہ ہے کہ تیرے سوا کوئی معبود نہیں",
+  "e": "for You are Allah, there is no god but You"
+ },
+ {
+  "id": 33,
+  "a_mafatih": "اَللّٰھُمَّ صَلِّ عَلٰی مُحَمَّدٍ وَاٰلِ مُحَمَّدٍ",
+  "u": "اے معبود محمدؐ وآل محمدؐ پر رحمت نازل فرما",
+  "e": "O Allah, send blessings upon Muhammad and the family of Muhammad"
+ },
+ {
+  "id": 33,
+  "a_mafatih": "وَٲَبْلِغْھُمْ عَنِّیْ ٲَفْضَلَ السَّلَامِ وَالتَّحِیَّۃِ",
+  "u": "اور پہنچا ان کو میری طرف سے بہترین سلام اور درود",
+  "e": "and convey to them from me the best of peace and greetings"
+ },
+ {
+  "id": 33,
+  "a_mafatih": "وَارْدُدْ عَلَیَّ مِنْھُمُ السَّلَامَ۔",
+  "u": "اور پلٹا مجھ پر ان کی طرف سے دعا سلامتی",
+  "e": "and return to me their greeting of peace"
+ },
+ {
+  "id": 33,
+  "a_mafatih": "اَللّٰھُمَّ وَھَاتَانِ الرَّكْعَتَانِ ھَدِیَّۃٌ مِنِّیْ",
+  "u": "اے معبود! میری یہ دو رکعت نماز ہدیہ ہے میری طرف سے",
+  "e": "O Allah, these two units of prayer are my gift"
+ },
+ {
+  "id": 33,
+  "a_mafatih": "اِلٰی سَیِّدِی الْحُسَیْنِ بْنِ عَلِیٍّ۔",
+  "u": "میرے سردار حسینؑ کیلئے جو فرزند ہیں علیؑ کے، ان دونوں پر سلام",
+  "e": "to my master al-Husayn son of Ali"
+ },
+ {
+  "id": 33,
+  "a_mafatih": "اَللّٰھُمَّ صَلِّ عَلٰی مُحَمَّدٍ وَعَلَیْہِ",
+  "u": "اے معبود حضرت محمدؐ پر اور حسینؑ پر رحمت فرما",
+  "e": "O Allah, bless Muhammad and him"
+ },
+ {
+  "id": 33,
+  "a_mafatih": "وَتَقَبَّلْھُمَا مِنِّیْ وَاجْزِنِیْ عَلَیْھِمَا ٲَفْضَلَ ٲَمَلِیْ",
+  "u": "اور قبول کر ان (رکعتوں) کو میری طرف سے اور پوری کر ان کی خاطر میری بہترین آرزو",
+  "e": "and accept them from me and reward me for them with the best of what I hope"
+ },
+ {
+  "id": 33,
+  "a_mafatih": "وَرَجَائِیْ فِیْكَ وَفِیْ وَلِیِّكَ، یَا وَلِیَّ الْمُؤْمِنِیْنَ",
+  "u": "اور امید جو میں تجھ سے اور تیرے اس ولی سے رکھتا ہوں، اے مومنوں کے سرپرست۔",
+  "e": "and wish from You and from Your friend, O Guardian of the believers"
+ },
+ {
+  "id": 33,
+  "a_mafatih": "اَلسَّلَامُ عَلَی الْحُسَیْنِ بْنِ عَلِیٍّ الْمَظْلُوْمِ الشَّھِیْدِ",
+  "u": "سلام ہو حسینؑ ابن علیؑ پر کہ جو ستم رسیدہ شہید ہیں",
+  "e": "Peace be upon al-Husayn son of Ali, the wronged, the martyr"
+ },
+ {
+  "id": 33,
+  "a_mafatih": "قَتِیْلِ الْعَبَرَاتِ، وَٲَسِیْرِ الْكُرُبَاتِ",
+  "u": "ایسے مقتول ہیں جن پر آنسو بہائے گئے اور جن پر مصیبتیں آ پڑیں",
+  "e": "slain amid tears, captive of afflictions"
+ },
+ {
+  "id": 33,
+  "a_mafatih": "اَللّٰھُمَّ اِنِّیْ ٲَشْھَدُ ٲَنَّہٗ وَلِیُّكَ وَابْنُ وَلِیِّكَ",
+  "u": "اے معبود بے شک میں گواہی دیتا ہوں کہ ضرور وہ تیرے ولی اور تیرے ولی کے بیٹے",
+  "e": "O Allah, I bear witness that he is Your friend and the son of Your friend"
+ },
+ {
+  "id": 33,
+  "a_mafatih": "وَصَفِیُّكَ، الثَّائِرُ بِحَقِّكَ",
+  "u": "اور تیرے پسندیدہ، تیری خاطر انتقام لینے والے ہیں",
+  "e": "and Your chosen one, who rose to avenge Your right"
+ },
+ {
+  "id": 33,
+  "a_mafatih": "ٲَكْرَمْتَہٗ بِكَرَامَتِكَ، وَخَتَمْتَ لَہٗ بِالشَّھَادَۃِ",
+  "u": "جن کو تو نے اپنی عزت سے عزت دی اور انہیں شہادت کی موت نصیب فرمائی",
+  "e": "You honoured him with Your honour and sealed his life with martyrdom"
+ },
+ {
+  "id": 33,
+  "a_mafatih": "وَجَعَلْتَہٗ سَیِّدًا مِنَ السَّادَۃِ، وَقَائِدًا مِنَ الْقَادَۃِ",
+  "u": "اور انہیں سرداروں کا سردار اور رہنماؤں کا رہنما بنایا",
+  "e": "and made him a master among masters and a leader among leaders"
+ },
+ {
+  "id": 33,
+  "a_mafatih": "وَٲَكْرَمْتَہٗ بِطِیْبِ الْوِلَادَۃِ",
+  "u": "تو نے بزرگی دی ان کو پاکیزہ پیدائش سے",
+  "e": "and honoured him with a pure birth"
+ },
+ {
+  "id": 33,
+  "a_mafatih": "وَٲَعْطَیْتَہٗ مَوَارِیْثَ الْاَنْبِیَاءِ",
+  "u": "اور عطا فرمائے ان کو نبیوں کے ورثے",
+  "e": "and gave him the inheritance of the prophets"
+ },
+ {
+  "id": 33,
+  "a_mafatih": "وَجَعَلْتَہٗ حُجَّۃً عَلٰی خَلْقِكَ مِنَ الْاَوْصِیَاءِ",
+  "u": "تو نے قرار دیا ان کو اپنی مخلوق پر حجت اوصیاء میں سے",
+  "e": "and made him, among the successors, Your proof over Your creation"
+ },
+ {
+  "id": 33,
+  "a_mafatih": "فَٲَعْذَرَ فِی الدُّعَاءِ، وَمَنَحَ النَّصِیْحَۃَ",
+  "u": "پس انہوں نے دعوت حق میں حجت تمام کی، لگاتار نصیحت کرتے رہے",
+  "e": "He left no excuse in his call and gave sincere counsel"
+ },
+ {
+  "id": 33,
+  "a_mafatih": "وَبَذَلَ مُھْجَتَہٗ فِیْكَ",
+  "u": "اور تیرے نام پر گردن کٹا دی",
+  "e": "and gave his heart's blood for You"
+ },
+ {
+  "id": 33,
+  "a_mafatih": "حَتَّی اسْتَنْقَذَ عِبَادَكَ مِنَ الْجَھَالَۃِ، وَحَیْرَۃِ الضَّلَالَۃِ",
+  "u": "تاکہ تیرے بندوں کو جہالت کے اندھیروں اور گمراہی کی پریشانیوں سے نکالیں",
+  "e": "to rescue Your servants from ignorance and the confusion of misguidance"
+ },
+ {
+  "id": 33,
+  "a_mafatih": "وَقَدْ تَوَازَرَ عَلَیْہِ مَنْ غَرَّتْہُ الدُّنْیَا",
+  "u": "جب کہ ان کے خلاف وہ لوگ جمع تھے جن کو دنیا نے دھوکہ دیا",
+  "e": "while those whom the world had deceived joined forces against him"
+ },
+ {
+  "id": 33,
+  "a_mafatih": "وَبَاعَ حَظَّہٗ مِنَ الْاٰخِرَۃِ بِالْاَدْنٰی",
+  "u": "انہوں نے آخرت کو دنیا کے بدلے فروخت کر دیا",
+  "e": "and sold their share of the Hereafter for the lowest price"
+ },
+ {
+  "id": 33,
+  "a_mafatih": "وَتَرَدّٰی فِیْ ھَوَاہُ، وَٲَسْخَطَكَ وَٲَسْخَطَ نَبِیَّكَ",
+  "u": "اور خواہش کے پیچھے چل پڑے، انہوں نے تجھے اور تیرے نبیؐ کو ناراض کیا",
+  "e": "and fell headlong into their desires, angering You and angering Your Prophet"
+ },
+ {
+  "id": 33,
+  "a_mafatih": "وَٲَطَاعَ مِنْ عِبَادِكَ ٲُولِی الشِّقَاقِ وَالنِّفَاقِ",
+  "u": "تیرے ان بندوں کا کہنا مانا جو فسادی اور بے ایمان تھے",
+  "e": "and obeyed those of Your servants given to discord and hypocrisy"
+ },
+ {
+  "id": 33,
+  "a_mafatih": "وَحَمَلَۃَ الْاَوْزَارِ، الْمُسْتَوْجِبِیْنَ النَّارَ",
+  "u": "اور ان گناہوں کا بوجھ اٹھا لیا کہ ان کا جہنم میں جانا لازم ٹھہرا",
+  "e": "bearers of heavy sins, deserving of the Fire"
+ },
+ {
+  "id": 33,
+  "a_mafatih": "فَجَاھَدَھُمْ فِیْكَ صَابِرًا مُحْتَسِبًا",
+  "u": "پس حسینؑ نے تیرے لیے ان سے صبر و احتیاط کے ساتھ جہاد کیا",
+  "e": "So he strove against them for Your sake, patient and seeking reward"
+ },
+ {
+  "id": 33,
+  "a_mafatih": "مُقْبِلًا غَیْرَ مُدْبِرٍ",
+  "u": "[جہاد سے] پیچھے نہیں ہٹے",
+  "e": "advancing, never turning back"
+ },
+ {
+  "id": 33,
+  "a_mafatih": "لَا تَٲْخُذُھٗ فِی ﷲِ لَوْمَۃُ لَائِمٍ",
+  "u": "خدا کے بارے میں انہوں نے کسی ملامت کرنے والے کو اہمیت نہ دی",
+  "e": "fearing no one's blame in the way of Allah"
+ },
+ {
+  "id": 33,
+  "a_mafatih": "حَتّٰی سُفِكَ فِیْ طَاعَتِكَ دَمُہٗ وَاسْتُبِیْحَ حَرِیْمُہٗ۔",
+  "u": "حتیٰ کہ تیری فرمانبرداری میں ان کا خون بہا دیا گیا اور ان کی حرمت پامال کی گئی",
+  "e": "until his blood was shed in obedience to You and his sanctuary was violated"
+ },
+ {
+  "id": 33,
+  "a_mafatih": "اَللّٰھُمَّ الْعَنْھُمْ لَعْنًا وَبِیْلًا",
+  "u": "اے معبود! ان ظالموں پر لعنت کہ وہ لعنت جو سخت ہو",
+  "e": "O Allah, curse them with a heavy curse"
+ },
+ {
+  "id": 33,
+  "a_mafatih": "وَعَذِّبْھُمْ عَذَابًا ٲَلِیْمًا",
+  "u": "اور جھونک دے ان کو درد ناک عذاب میں",
+  "e": "and punish them with a painful punishment"
+ },
+ {
+  "id": 41,
+  "a_mafatih": "یَا ٲَخَ الشَّھِیْدِ، یَا ٲَبَا الشُّھَدَاءِ",
+  "u": "اے برادر شہید، اے پدر شہیداں",
+  "e": "O brother of the martyr, O father of martyrs"
+ },
+ {
+  "id": 110,
+  "a_mafatih": "وَھَبْ لِیْ ٲَمْنَ یَوْمِ الْمَعَادِ",
+  "u": "قیامت کے دن آسائش عطا فرما",
+  "e": "and grant me security on the Day of Return"
+ },
+ {
+  "id": 110,
+  "a_mafatih": "وَامْنِحْنِیْ حُسْنَ الْاِرْشَادِ۔",
+  "u": "اور بہترین رہبری سے بہرہ ور کر دے",
+  "e": "and bestow on me excellent guidance"
+ },
+ {
+  "id": 114,
+  "a_mafatih": "وَٲَھْلِ السَّمٰوَاتِ وَالْاَرَضِیْنَ",
+  "u": "آسمان و زمین پربسنے والی مخلوقات",
+  "e": "and the people of the heavens and the earths"
+ },
+ {
+  "id": 122,
+  "a_mafatih": "ٲُشْھِدُ ﷲَ وَرُسُلَہٗ وَمَلَائِكَتَہٗ",
+  "u": "میں اللہ، اس کے رسولوں اور فرشتوں کو گواہ بناتا ہوں",
+  "e": "I call Allah, His messengers and His angels to witness"
+ },
+ {
+  "id": 122,
+  "a_mafatih": "ٲَنِّیْ رَاضٍ عَمَّنْ رَضِیْتِ عَنْہُ",
+  "u": "کہ میں خوش ہوں اس سے جس سے آپ خوش ہیں",
+  "e": "that I am pleased with whomever you are pleased with"
+ },
+ {
+  "id": 122,
+  "a_mafatih": "سَاخِطٌ عَلٰی مَنْ سَخِطْتِ عَلَیْہِ",
+  "u": "اور خفا ہوں اس سے جس سے آپ خفا ہیں",
+  "e": "displeased with whomever you are displeased with"
+ },
+ {
+  "id": 122,
+  "a_mafatih": "مَتَبَرِّیٌٔ مِمَّنْ تَبَرَّٲْتِ مِنْہُ",
+  "u": "دور ہوں اس سے جس سے آپ دور ہیں",
+  "e": "disowning whomever you disown"
+ },
+ {
+  "id": 122,
+  "a_mafatih": "مُوَالٍ لِمَنْ وَالَیْتِ، مُعَادٍ لِمَنْ عَادَیْتِ",
+  "u": "ساتھی ہوں اس کا آپ جس کے ساتھ ہیں، دشمن ہوں اس کا جو آپ کا دشمن ہے",
+  "e": "a friend to whomever you befriend, an enemy to whomever you oppose"
+ },
+ {
+  "id": 122,
+  "a_mafatih": "مُبْغِضٌ لِمَنْ ٲَبْغَضْتِ، مُحِبٌّ لِمَنْ ٲَحْبَبْتِ",
+  "u": "نفرت کرتا ہوں اس سے جس سے آپ کو نفرت ہے، چاہتا ہوں اسے جس کو آپ چاہتی ہیں",
+  "e": "hating whomever you hate, loving whomever you love"
+ },
+ {
+  "id": 122,
+  "a_mafatih": "وَكَفٰی بِاللّٰهِ شَھِیْدًا وَحَسِیْبًا وَجَازِیًا وَمُثِیْبًا۔",
+  "u": "اور اللہ گواہی میں، حساب، سزا اور جزا دینے میں کافی ہے۔",
+  "e": "and Allah suffices as Witness, Reckoner, Requiter and Rewarder"
+ },
+ {
+  "id": 128,
+  "a_mafatih": "اَللّٰھُمَّ اِنِّیْ صَلَّیْتُ وَرَكَعْتُ وَسَجَدْتُ لَكَ",
+  "u": "اے معبود! بے شک میں نے تیرے لیے نماز پڑھی، رکوع کیا اور سجدہ کیا ہے",
+  "e": "O Allah, I have prayed, bowed and prostrated for You"
+ },
+ {
+  "id": 128,
+  "a_mafatih": "وَحْدَكَ لَا شَرِیْكَ لَكَ",
+  "u": "تو یگانہ ہے تیرا کوئی شریک نہیں",
+  "e": "You alone, Who have no partner"
+ },
+ {
+  "id": 128,
+  "a_mafatih": "لِاَنَّ الصَّلَاۃُ وَالرُّكُوْعَ وَالسُّجُوْدَ لَا تَكُوْنُ اِلَّا لَكَ",
+  "u": "یہی وجہ ہے کہ نماز، رکوع اور سجدہ نہیں ہوتا مگر صرف تیرے لیے",
+  "e": "for prayer, bowing and prostration are for none but You"
+ },
+ {
+  "id": 128,
+  "a_mafatih": "لِاَنَّكَ ٲَنْتَ ﷲُ لَا اِلٰہَ اِلَّا ٲَنْتَ۔",
+  "u": "کہ بے شک تو وہ اللہ ہے کہ تیرے سوا کوئی معبود نہیں ہے",
+  "e": "for You are Allah, there is no god but You"
+ },
+ {
+  "id": 128,
+  "a_mafatih": "اَللّٰھُمَّ صَلِّ عَلٰی مُحَمَّدٍ وَاٰلِ مُحَمَّدٍ",
+  "u": "اے معبود درود بھیج محمدؐ و آل محمدؐ پر",
+  "e": "O Allah, send blessings upon Muhammad and the family of Muhammad"
+ },
+ {
+  "id": 128,
+  "a_mafatih": "وَٲَبْلِغْھُمْ عَنِّیْ ٲَفْضَلَ التَّحِیَّۃِ وَالسَّلَامِ",
+  "u": "اور پہنچا ان کو میری طرف سے بہترین دعا اور سلام",
+  "e": "and convey to them from me the best of greetings and peace"
+ },
+ {
+  "id": 128,
+  "a_mafatih": "وَارْدُدْ عَلَیَّ مِنْھُمُ التَّحِیَّۃَ وَالسَّلَامَ",
+  "u": "اور لوٹا مجھ پر ان کی طرف سے دعائے امن و سلامتی",
+  "e": "and return to me from them greetings and peace"
+ },
+ {
+  "id": 128,
+  "a_mafatih": "اَللّٰھُمَّ وَھَاتَانِ الرَّكْعَتَانِ ھَدِیَّۃٌ مِنِّیْ اِلٰی مَوْلَایَ",
+  "u": "اے معبود! یہ دو رکعت نماز ہدیہ ہے میری طرف سے میرے مولا",
+  "e": "O Allah, these two units of prayer are my gift to my master"
+ },
+ {
+  "id": 128,
+  "a_mafatih": "وَسَیِّدِیْ وَاِمَامِی الْحُسَیْنِ بْنِ عَلِیٍّ عَلَیْھِمَا اَلسَّلَامُ۔",
+  "u": "میرے آقا اور میرے امام حسینؑ بن علیؑ کی خدمت میں",
+  "e": "my leader and my Imam, al-Husayn son of Ali, peace be upon them both"
+ },
+ {
+  "id": 128,
+  "a_mafatih": "اَللّٰھُمَّ صَلِّ عَلٰی مُحَمَّدٍ وَاٰلِ مُحَمَّدٍ وَتَقَبَّلْ ذٰلِكَ مِنِّیْ",
+  "u": "اے معبود محمدؐ و آل محمدؐ پر رحمت فرما اور میرا یہ عمل قبول فرما",
+  "e": "O Allah, bless Muhammad and the family of Muhammad and accept this from me"
+ },
+ {
+  "id": 128,
+  "a_mafatih": "وَاجْزِنِیْ عَلٰی ذٰلِكَ ٲَفْضَلَ ٲَمَلِیْ وَرَجَائِیْ",
+  "u": "اور مجھے اس پر بہترین اجر دے جس کی امید و تمنا کرتا ہوں",
+  "e": "and reward me for it with the best of what I hope and wish"
+ },
+ {
+  "id": 128,
+  "a_mafatih": "فِیْكَ وَفِیْ وَلِیِّكَ، یَا ٲَرْحَمَ الرَّاحِمِیْنَ۔",
+  "u": "تجھ سے اور تیرے اس ولی سے، اے سب سے زیادہ رحم کرنے والے۔",
+  "e": "from You and from Your friend, O Most Merciful of the merciful"
+ },
+ {
+  "id": 181,
+  "a_mafatih": "وَٲَنْجَیْتَ بِہٖ مُوْسَی بْنَ عِمْرَانَ وَمَنْ مَعَہٗ",
+  "u": "اور موسٰیؑ بن عمران کو ساتھیوں سمیت نجات دی",
+  "e": "and by it You saved Moses son of Imran and those with him"
+ },
+ {
+  "id": 193,
+  "a_mafatih": "وَوَالٰی ٲَوْلِیَائَكَ، وَعَادٰی ٲَعْدَائَكَ",
+  "u": "تیرے دوستوں سے محبت رکھی، اور تیرے دشمنوں کے دشمن رہے",
+  "e": "and befriended Your friends and opposed Your enemies"
+ },
+ {
+  "id": 232,
+  "a_mafatih": "لِاَنَّكَ الرَّبُّ الْكَرِیْمُ الَّذِیْ لَا یَتَعَاظَمُهُ غُفْرَانُ الذَّنْبِ العَظِیْمِ",
+  "u": "کیونکہ تو وہ رب کریم ہے جس کیلئے کسی بڑے سے بڑے گناہ کا بخشنا کچھ مشکل نہیں",
+  "e": "for You are the Generous Lord for Whom forgiving a great sin is no great matter"
+ },
+ {
+  "id": 232,
+  "a_mafatih": "اَللّٰهُمَّ فَہَا أَنَا ذَا قَدْجِئْتُكَ",
+  "u": "تو اے معبود! یہ ہوں میں جو تیری بارگاہ میں آیا ہوں",
+  "e": "O Allah, here I am, I have come to You"
+ },
+ {
+  "id": 356,
+  "a_mafatih": "یَا رَحْمٰنُ یَا رَحْمٰنُ",
+  "u": "اے رحمت کرنے والے، اے رحمت کرنے والے",
+  "e": "O Most Compassionate, O Most Compassionate"
+ },
+ {
+  "id": 360,
+  "a_mafatih": "وَفَارَقَ ٲَوِدَّائَہٗ وَٲَحِبَّائَہٗ وَٲَخِلَّائَہٗ",
+  "u": "اور وہ اپنے دوستوں، مہربانوں اور ساتھیوں سے جدا ہیں",
+  "e": "and is parted from his loved ones, his dear ones and his close friends"
+ },
+ {
+  "id": 408,
+  "a_mafatih": "وَاجْعَلْنِیْ مِمَّنْ اتَّعَظَ بِبَیَانِ مَوَاعِظِكَ فِیْہِ",
+  "u": "اور مجھے ان لوگوں میں رکھ جو اس میں تیرے بیان سے نصیحت پکڑتے ہیں",
+  "e": "and make me of those who take heed of the admonitions You set out in it"
+ },
+ {
+  "id": 408,
+  "a_mafatih": "وَاجْتَنَبَ مَعَاصِیَكَ",
+  "u": "اور تیری نافرمانیوں سے درکنار رہتے ہیں",
+  "e": "and keep away from disobeying You"
+ },
+ {
+  "id": 408,
+  "a_mafatih": "وَلَا تَطْبَعْ عِنْدَ قِرَائَتِیْ عَلٰی سَمْعِیْ",
+  "u": "اور اس کی تلاوت کے وقت میرے کان بند نہ کر",
+  "e": "and do not seal my hearing when I recite it"
+ },
+ {
+  "id": 408,
+  "a_mafatih": "وَلَا تَجْعَلْ عَلٰی بَصَرِیْ غِشَاوَۃً",
+  "u": "میری آنکھوں پر پردہ نہ ڈال",
+  "e": "and do not put a veil over my sight"
+ },
+ {
+  "id": 445,
+  "a_mafatih": "عَبْدِكَ وَوَلِیِّكَ وَٲَخِیْ رَسُوْلِكَ",
+  "u": "تیرے بندے، تیرے ولی، تیرے رسولؐ کے بھائی",
+  "e": "Your servant, Your friend and the brother of Your Messenger"
+ },
+ {
+  "id": 458,
+  "a_mafatih": "ٲَمِیْرَ الْمُؤْمِنِیْنَ عَلِیَّ بْنَ ٲَبِیْ طَالِبٍ",
+  "u": "اور وہ ہیں امیر المؤمنین علیؑ بن ابی طالبؑ",
+  "e": "the Commander of the Faithful, Ali son of Abu Talib"
+ },
+ {
+  "id": 459,
+  "a_mafatih": "وَعَرَّفَنَا ٲَوْلِیَائَہٗ وَٲَعْدَآئَہٗ",
+  "u": "ہمیں اپنے دوستوں اور اپنے دشمنوں کی پہچان کرائی",
+  "e": "and made us know His friends and His enemies"
+ },
+ {
+  "id": 22,
+  "a_mafatih": "اَللّٰھُمَّ اِنِّیْ ٲَسْٲَلُكَ ٲَنْ تُصَلِّیَ عَلٰی مُحَمَّدٍ",
+  "u": "اے معبود یقیناً میں سوال کرتا ہوں تجھ سے کہ اپنے نبی محمدؐپر رحمت فرما",
+  "e": "O Allah, I ask You to send blessings upon Muhammad"
+ },
+ {
+  "id": 22,
+  "a_mafatih": "نَبِیِّ رَحْمَتِكَ وَكَلِمَۃِ نُوْرِكَ",
+  "u": "جو رحمت و برکت والے اور تیرا نورانی کلمہ ہیں",
+  "e": "the Prophet of Your mercy and the Word of Your light"
+ },
+ {
+  "id": 22,
+  "a_mafatih": "وَٲَنْ تَمْلَأَ قَلْبِیْ نُوْرَ الْیَقِیْنِ",
+  "u": "اور یہ کہ میرے دل کو نور یقین سے بھر دے",
+  "e": "and to fill my heart with the light of certainty"
+ },
+ {
+  "id": 22,
+  "a_mafatih": "وَصَدْرِیْ نُوْرَ الْاِیْمَانِ",
+  "u": "اور سینے کو نور ایمان سے بھردے",
+  "e": "and my breast with the light of faith"
+ },
+ {
+  "id": 22,
+  "a_mafatih": "وَفِكْرِیْ نُوْرَ النِّیَّاتِ",
+  "u": "اور میرے ذہن کو روشن نیتوں سے،",
+  "e": "and my thoughts with the light of good intentions"
+ },
+ {
+  "id": 22,
+  "a_mafatih": "وَعَزْمِیْ نُوْرَ الْعِلْمِ",
+  "u": "میرے ارادے کو نور علم سے،",
+  "e": "and my resolve with the light of knowledge"
+ },
+ {
+  "id": 22,
+  "a_mafatih": "وَقُوَّتِیْ نُوْرَ الْعَمَلِ",
+  "u": "میری قوت کو نور عمل سے،",
+  "e": "and my strength with the light of action"
+ },
+ {
+  "id": 22,
+  "a_mafatih": "وَلِسَانِیْ نُوْرَ الصِّدْقِ",
+  "u": "میری زبان کو نور صداقت سے",
+  "e": "and my tongue with the light of truthfulness"
+ },
+ {
+  "id": 22,
+  "a_mafatih": "وَدِیْنِیْ نُوْرَ الْبَصَائِرِ مِنْ عِنْدِكَ",
+  "u": "اور میرے دین کو اپنی طرف سے بصیرتوں کے نور سے پُر کر دے",
+  "e": "and my religion with the light of insight from You"
+ },
+ {
+  "id": 22,
+  "a_mafatih": "وَبَصَرِیْ نُوْرَ الضِّیَاءِ",
+  "u": "میری آنکھ کو نور ضیاء سے،",
+  "e": "and my sight with the light of radiance"
+ },
+ {
+  "id": 22,
+  "a_mafatih": "وَسَمْعِیْ نُوْرَ الْحِكْمَۃِ",
+  "u": "میرے کان کو نور دانش",
+  "e": "and my hearing with the light of wisdom"
+ },
+ {
+  "id": 22,
+  "a_mafatih": "وَمَوَدَّتِیْ نُوْرَ الْمُوَالَاۃِ لِمُحَمَّدٍ وَاٰلِہٖ عَلَیْھِمُ السَّلَامُ",
+  "u": "اور میری دوستی کو محمد و آل محمد کی محبت کے نور سے بھر دے",
+  "e": "and my love with the light of devotion to Muhammad and his family, peace be upon them"
+ },
+ {
+  "id": 22,
+  "a_mafatih": "حَتّٰی ٲَلْقَاكَ، وَقَدْ وَفَیْتُ بِعَھْدِكَ وَمِیْثَاقِكَ",
+  "u": "حتی کہ تجھ سے ملاقات کروں جبکہ تیرے عہد و پیماں کو پورا کیا ہو",
+  "e": "until I meet You, having kept Your covenant and Your pledge"
+ },
+ {
+  "id": 22,
+  "a_mafatih": "فَتُغَشِّیْنِیْ رَحْمَتَكَ یَا وَلِیُّ یَا حَمِیْدُ۔",
+  "u": "پس تیری رحمت مجھے گھیر لے اے ولی اے تعریف والے",
+  "e": "and Your mercy envelops me, O Guardian, O Praiseworthy"
+ },
+ {
+  "id": 22,
+  "a_mafatih": "اَللّٰھُمَّ صَلِّ عَلٰی مُحَمَّدٍ حُجَّتِكَ فِیْ ٲَرْضِكَ",
+  "u": "اے معبود محمد مہدیؑ پر درود و رحمت فرما جو تیری زمین میں تیری حجت،",
+  "e": "O Allah, send blessings upon Muhammad, Your proof on Your earth"
+ },
+ {
+  "id": 22,
+  "a_mafatih": "وَخَلِیْفَتِكَ فِیْ بِلَادِكَ",
+  "u": "تیرے شہروں میں تیرے خلیفہ،",
+  "e": "and Your vicegerent in Your lands"
+ },
+ {
+  "id": 22,
+  "a_mafatih": "وَالدَّاعِیْ اِلٰی سَبِیْلِكَ",
+  "u": "تیرے راستے کی طرف بلانے والے،",
+  "e": "who calls to Your path"
+ },
+ {
+  "id": 22,
+  "a_mafatih": "وَالْقَائِمِ بِقِسْطِكَ، وَالثَّائِرِ بِٲَمْرِكَ",
+  "u": "تیری عدالت پر قائم رہنے والے، تیرے حکم سے بدلہ لینے والے،",
+  "e": "who upholds Your justice and rises by Your command"
+ },
+ {
+  "id": 22,
+  "a_mafatih": "وَلِیِّ الْمُؤْمِنِیْنَ، وَبَوَارِ الْكَافِرِیْنَ",
+  "u": "مومنوں کے ولی، کافروں کے لیے پیام موت،",
+  "e": "the guardian of the believers and the ruin of the disbelievers"
+ },
+ {
+  "id": 22,
+  "a_mafatih": "وَمُجَلِّی الظُّلْمَۃِ، وَمُنِیْرِ الْحَقِّ",
+  "u": "تاریکی میں روشنی کرنے والے، حق کو عیاں کرنے والے",
+  "e": "who dispels darkness and makes the truth shine"
+ },
+ {
+  "id": 22,
+  "a_mafatih": "وَالنَّاطِقِ بِالْحِكْمَۃِ وَالصِّدْقِ",
+  "u": "حکمت و سچائی سے کلام کرنے والے",
+  "e": "who speaks with wisdom and truth"
+ },
+ {
+  "id": 22,
+  "a_mafatih": "وَكَلِمَتِكَ التَّآمَّۃِ فِیْ ٲَرْضِكَ",
+  "u": "جو تیری زمین میں تیرا کلمۂ کامل",
+  "e": "Your perfect Word on Your earth"
+ },
+ {
+  "id": 22,
+  "a_mafatih": "الْمُرْتَقِبِ الْخَائِفِ، وَالْوَلِیِّ النَّاصِحِ",
+  "u": "وہ تیرے فرامین کے نگہبان اور تیرے جبروت سے خوف زدہ ہیں، خیر خواہ ولی،",
+  "e": "the watchful, the fearful, the sincere guardian"
+ },
+ {
+  "id": 22,
+  "a_mafatih": "سَفِیْنَۃِ النَّجَاۃِ، وَعَلَمِ الْھُدٰی",
+  "u": "نجات دلانے والی کشتی، ہدایت کے پرچم",
+  "e": "the ark of salvation and the banner of guidance"
+ },
+ {
+  "id": 22,
+  "a_mafatih": "وَنُوْرِ ٲَبْصَارِ الْوَرٰی",
+  "u": "اور لوگوں کی آنکھوں کا نور ہیں",
+  "e": "and the light of the eyes of mankind"
+ },
+ {
+  "id": 22,
+  "a_mafatih": "وَخَیْرِ مَنْ تَقَمَّصَ وَارْتَدٰی، وَمُجَلِّی الْعَمٰی",
+  "u": "قمیص اور چادر پہننے والوں میں بہترین اور اندھوں کو آنکھیں دینے والے ہیں",
+  "e": "the best of all who wear shirt and cloak, who removes blindness"
+ },
+ {
+  "id": 22,
+  "a_mafatih": "الَّذِیْ یَمْلَاُ الْاَرْضَ عَدْلًا وَقِسْطًا",
+  "u": "جو زمین کو عدل و انصاف سے پُر کریں گے",
+  "e": "who will fill the earth with justice and equity"
+ },
+ {
+  "id": 22,
+  "a_mafatih": "كَمَا مُلِئَتْ ظُلْمًا وَجَوْرًا",
+  "u": "جیسے وہ ظلم و جور سے بھری ہوئی ہو گی",
+  "e": "as it has been filled with oppression and tyranny"
+ },
+ {
+  "id": 22,
+  "a_mafatih": "اِنَّكَ عَلٰی كُلِّ شَیْءٍ قَدِیْرٌ۔",
+  "u": "بے شک تو ہر چیز پر قدرت رکھتا ہے",
+  "e": "Indeed, You have power over all things"
+ },
+ {
+  "id": 22,
+  "a_mafatih": "اَللّٰھُمَّ صَلِّ عَلٰی وَلِیِّكَ وَابْنِ ٲَوْلِیَائِكَ",
+  "u": "اے معبود اپنے ولی اور اپنے اولیاء کے ﴿نسل در نسل﴾ فرزند پر رحمت نازل فرما",
+  "e": "O Allah, send blessings upon Your friend, the son of Your friends"
+ },
+ {
+  "id": 22,
+  "a_mafatih": "الَّذِیْنَ فَرَضْتَ طَاعَتَھُمْ وَٲَوْجَبْتَ حَقَّھُمْ",
+  "u": "جن کی اطاعت تو نے لازم فرمائی ان کا حق واجب کیا",
+  "e": "whose obedience You made obligatory and whose right You made binding"
+ },
+ {
+  "id": 22,
+  "a_mafatih": "وَٲَذْھَبْتَ عَنْھُمُ الرِّجْسَ وَطَہَّرْتَھُمْ تَطْھِیْرًا۔",
+  "u": "اور ان سے پلیدی کو دور کیا انہیں پاک رکھا اور خوب پاک۔",
+  "e": "and from whom You removed all impurity and purified them thoroughly"
+ },
+ {
+  "id": 22,
+  "a_mafatih": "اَللّٰھُمَّ انْصُرْھُ وَانْتَصِرْ بِہٖ لِدِیْنِكَ",
+  "u": "اے معبود امام زمانؑ کی مدد کر ان کے ذریعے اپنے دین کو غلبہ دے",
+  "e": "O Allah, help him and through him give victory to Your religion"
+ },
+ {
+  "id": 22,
+  "a_mafatih": "وَانْصُرْ بِہٖ ٲَوْلِیَائَكَ وَٲَوْلِیَائَہٗ",
+  "u": "اور ان کے ذریعے قوت دے اپنے دوستوں، ان کے دوستوں،",
+  "e": "and through him help Your friends and his friends"
+ },
+ {
+  "id": 22,
+  "a_mafatih": "وَشِیْعَتَہٗ وَٲَنْصَارَھٗ، وَاجْعَلْنَا مِنْھُمْ۔",
+  "u": "شیعوں اور مددگاروں کو، اور ہمیں ان میں سے قرار دے",
+  "e": "and his followers and helpers, and make us among them"
+ },
+ {
+  "id": 22,
+  "a_mafatih": "اَللّٰھُمَّ ٲَعِذْھُ مِنْ شَرِّ كُلِّ بَاغٍ وَطَاغٍ",
+  "u": "اے معبود بچائے رکھ ان کو ہر باغی اور سرکش کے شر سے",
+  "e": "O Allah, protect him from the evil of every rebel and tyrant"
+ },
+ {
+  "id": 22,
+  "a_mafatih": "وَمِنْ شَرِّ جَمِیْعِ خَلْقِكَ",
+  "u": "اور اپنی مخلوقات کے شر سے ان کو محفوظ رکھ",
+  "e": "and from the evil of all Your creation"
+ },
+ {
+  "id": 22,
+  "a_mafatih": "وَاحْفَظْہُ مِنْ بَیْنِ یَدَیْہِ",
+  "u": "ان کی نگہبانی کر ان کے آگے سے،",
+  "e": "and guard him from in front of him"
+ },
+ {
+  "id": 22,
+  "a_mafatih": "وَمِنْ خَلْفِہٖ وَعَنْ یَمِیْنِہٖ وَعَنْ شِمَالِہٖ",
+  "u": "ان کے پیچھے سے ان کے دائیں سے اور ان کے بائیں سے",
+  "e": "and from behind him, and from his right and from his left"
+ },
+ {
+  "id": 22,
+  "a_mafatih": "وَاحْرُسْہُ وَامْنَعْہُ مِنْ ٲَنْ یُوْصَلَ اِلَیْہِ بِسُوْءٍ",
+  "u": "ان کو بچائے رکھ اس سے کہ انہیں کوئی اذیت پہنچے",
+  "e": "and watch over him and keep any harm from reaching him"
+ },
+ {
+  "id": 22,
+  "a_mafatih": "وَاحْفَظْ فِیْہِ رَسُوْلَكَ وَاٰلَ رَسُوْلِكَ",
+  "u": "ان کی حفاظت کر کے اپنے رسولؐ اور ان کی آلؑ کی حفاطت کر",
+  "e": "and through him preserve Your Messenger and the family of Your Messenger"
+ },
+ {
+  "id": 22,
+  "a_mafatih": "وَٲَظْھِرْ بِہِ الْعَدْلَ",
+  "u": "ان امام آخرؑ کے ذریعے عدل کو ظاہر کر",
+  "e": "and through him make justice manifest"
+ },
+ {
+  "id": 22,
+  "a_mafatih": "وَاقْصِمْ بِہٖ جَبَابِرَۃَ الْكُفْرِ",
+  "u": "ان کے ہاتھوں کفر کے سرداروں کو زیر کر",
+  "e": "and through him break the tyrants of disbelief"
+ },
+ {
+  "id": 22,
+  "a_mafatih": "وَاقْتُلْ بِہِ الْكُفَّارَ وَالْمُنَافِقِیْنَ وَجَمِیْعَ الْمُلْحِدِیْنَ",
+  "u": "ان کی تلوار سے کافروں، منافقوں اور سارے بے دینوں کو قتل کرا دے",
+  "e": "and through him slay the disbelievers, the hypocrites and all the heretics"
+ },
+ {
+  "id": 22,
+  "a_mafatih": "حَیْثُ كَانُوْا مِنْ مَشَارِقِ الْاَرْضِ وَمَغَارِبِہَا",
+  "u": "وہ جہاں جہاں ہیں زمین کے مشرقوں اور اس کے مغربوں میں",
+  "e": "wherever they are in the east and the west of the earth"
+ },
+ {
+  "id": 22,
+  "a_mafatih": "وَامْلَأْ بِہِ الْاَرْضَ عَدْلًا",
+  "u": "ان کے ذریعے زمین کو عدل سے بھر دے",
+  "e": "and through him fill the earth with justice"
+ },
+ {
+  "id": 22,
+  "a_mafatih": "وَٲَظْھِرْ بِہٖ دِیْنَ نَبِیِّكَ صَلَّی ﷲُ عَلَیْہِ وَاٰلِہٖ وَسَلَّمْ",
+  "u": "اور اپنے نبی کے دین کو غالب کر دے",
+  "e": "and through him make the religion of Your Prophet prevail, Allah's blessings and peace be upon him and his family"
+ },
+ {
+  "id": 22,
+  "a_mafatih": "وَاجْعَلْنِیْ اللّٰھُمَّ مِنْ ٲَنْصَارِھٖ وَٲَعْوَانِہٖ",
+  "u": "اور اے معبود مجھے امام مہدیؑ کے مددگاروں، ان کے ساتھیوں،",
+  "e": "and make me, O Allah, one of his helpers and supporters"
+ },
+ {
+  "id": 22,
+  "a_mafatih": "وَٲَرِنِیْ فِیْ اٰلِ مُحَمَّدٍ عَلَیْھِمُ السَّلَامُ مَا یَٲْمُلُوْنَ",
+  "u": "اور میرے لیے آشکار فرما آلؑ محمدؐ کے بارے میں جس کی وہ تمنا رکھتے ہیں",
+  "e": "and show me in the family of Muhammad, peace be upon them, what they hope for"
+ },
+ {
+  "id": 22,
+  "a_mafatih": "وَفِیْ عَدُوِّھِمْ مَا یَحْذَرُوْنَ",
+  "u": "اور ان کے دشمنوں میں جس سے وہ دور رہتے ہیں",
+  "e": "and in their enemy what they fear"
+ },
+ {
+  "id": 22,
+  "a_mafatih": "اِلٰہَ الْحَقِّ اٰمِیْنَ",
+  "u": "اے سچے معبود ایسا ہی ہوا",
+  "e": "God of truth, Amen"
+ },
+ {
+  "id": 22,
+  "a_mafatih": "یَا ذَا الْجَلَالِ وَالْاِكْرَامِ یَا ٲَرْحَمَ الرَّاحِمِیْنَ۔",
+  "u": "اے صاحب جلال و بزرگی اے سب سے زیادہ رحم کرنے والے۔",
+  "e": "O Possessor of Majesty and Honour, O Most Merciful of the merciful"
+ }
+]

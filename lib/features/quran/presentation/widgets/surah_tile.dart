@@ -73,13 +73,21 @@ class SurahTile extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 8),
-            Text(
-              surah.nameArabic,
-              textDirection: TextDirection.rtl,
-              style: TextStyle(
-                fontFamily: AppFonts.arabic,
-                fontSize: 22,
-                color: theme.colorScheme.primary,
+            // Long names (آل عمران) at large text sizes shrink rather than
+            // push the row past the screen edge.
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 110),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  surah.nameArabic,
+                  textDirection: TextDirection.rtl,
+                  style: TextStyle(
+                    fontFamily: AppFonts.arabic,
+                    fontSize: 22,
+                    color: theme.colorScheme.primary,
+                  ),
+                ),
               ),
             ),
           ],

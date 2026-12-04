@@ -132,6 +132,8 @@ const Map<String, String> urduContent = {
   'After the Fajr (dawn) prayer': 'نمازِ فجر کے بعد',
   'After the Fajr prayer / after the ziyarah of Imam al-Mahdi (a)':
       'نمازِ فجر کے بعد / زیارتِ امام مہدیؑ کے بعد',
+  'After the two-rak‘ah prayer of ziyarat, recite:':
+      'زیارت کی دو رکعت نماز کے بعد یہ پڑھیں:',
   'After the ziyarah of any of the Infallible Imams':
       'کسی بھی معصوم امامؑ کی زیارت کے بعد',
   'After waking up [3:190-194]': 'جاگنے کے بعد [۳:۱۹۰-۱۹۴]',

@@ -105,13 +105,21 @@ class MasumeenPage extends StatelessWidget {
                     m.s('birth_hijri'),
                   ].whereType<String>().join(' • '),
                 ),
-                trailing: Text(
-                  m.nameAr,
-                  textDirection: TextDirection.rtl,
-                  style: TextStyle(
-                    fontFamily: AppFonts.arabic,
-                    fontSize: 15,
-                    color: theme.colorScheme.primary,
+                // Bounded so long Arabic names cannot take the whole tile
+                // at large text sizes; they shrink instead.
+                trailing: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 96),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      m.nameAr,
+                      textDirection: TextDirection.rtl,
+                      style: TextStyle(
+                        fontFamily: AppFonts.arabic,
+                        fontSize: 15,
+                        color: theme.colorScheme.primary,
+                      ),
+                    ),
                   ),
                 ),
                 onTap: () => Get.toNamed(AppRoutes.masumDetail, arguments: m),

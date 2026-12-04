@@ -76,12 +76,13 @@ void main() {
     test('every text carries a source and an Urdu status', () {
       const statuses = {
         'verified',
+        'complete',
         'mixed',
         'partial',
         'unverified',
         'needs_review',
       };
-      const rowSources = {'mdc', 'fzic', 'quran', 'duas.pro'};
+      const rowSources = {'mdc', 'fzic', 'quran', 'hark', 'duas.pro'};
       for (final e in index.cast<Map<String, dynamic>>()) {
         final name = e['name'] as String;
         expect(
@@ -112,13 +113,14 @@ void main() {
           expect(rowSources.contains(r['us']), isTrue, reason: name);
         }
         if (status == 'verified' ||
+            status == 'complete' ||
             status == 'mixed' ||
             status == 'unverified') {
           expect(withUrdu.length, rows.length, reason: name);
         }
         if (status == 'verified') {
           expect(
-            withUrdu.every((r) => r['us'] != 'duas.pro'),
+            withUrdu.every((r) => r['us'] != 'duas.pro' && r['us'] != 'hark'),
             isTrue,
             reason: name,
           );

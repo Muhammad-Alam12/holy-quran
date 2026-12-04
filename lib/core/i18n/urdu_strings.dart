@@ -128,6 +128,8 @@ const Map<String, String> urduStrings = {
   'Urdu: unattributed translation, needs review':
       'اردو: نامعلوم مترجم، نظرِ ثانی درکار',
   'Urdu: not available yet': 'اردو: ابھی دستیاب نہیں',
+  'Urdu: some lines newly translated for this app':
+      'اردو: کچھ سطروں کا ترجمہ اس ایپ کے لیے نیا کیا گیا ہے',
   'No Urdu for this paragraph yet; English shown (needs review)': 'اس پیراگراف کا اردو ترجمہ ابھی دستیاب نہیں؛ انگریزی دکھائی گئی ہے (نظرِ ثانی درکار)',
   'Urdu: partly reviewed': 'اردو: جزوی نظرِ ثانی شدہ',
   'Could not load this book.': 'یہ کتاب لوڈ نہیں ہو سکی۔',
@@ -501,6 +503,8 @@ const Map<String, String> urduStrings = {
       'عربی، رومن تلفظ اور انگریزی: duas.org',
   'Mafatih al-Jinan, tr. Riaz Hussain Najafi et al. (mafatih.duas.co)':
       'مفاتیح الجنان، ترجمہ: علامہ ریاض حسین نجفی و دیگر (mafatih.duas.co)',
+  'Lines with no published Urdu: translated for this app in the style of the Mafatih Urdu':
+      'جن سطروں کا شائع شدہ اردو ترجمہ نہیں ملا: ان کا ترجمہ اس ایپ کے لیے مفاتیح کے اردو اسلوب میں کیا گیا',
   'fzic.org library (Mafatih Urdu; Sahifa: tr. Mufti Jafar Husain)': 'fzic.org کا کتب خانہ (مفاتیح کا اردو ترجمہ؛ صحیفہ: ترجمہ مفتی جعفر حسین)',
   'Qur\'an verses: tr. Abul A\'la Maududi (Tanzil)':
       'قرآنی آیات: ترجمہ ابو الاعلیٰ مودودی (تنزیل)',

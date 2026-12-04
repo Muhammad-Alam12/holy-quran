@@ -398,26 +398,31 @@ class _DayCell extends StatelessWidget {
               ? Border.all(color: color.withValues(alpha: 0.5))
               : null,
         ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              '$hDay',
-              style: TextStyle(
-                fontWeight: FontWeight.w700,
-                color: isToday ? Colors.white : null,
+        // Scales down instead of clipping at large text sizes on small
+        // screens (the cell size is fixed by the 7-column grid).
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                '$hDay',
+                style: TextStyle(
+                  fontWeight: FontWeight.w700,
+                  color: isToday ? Colors.white : null,
+                ),
               ),
-            ),
-            Text(
-              '${greg.day}',
-              style: TextStyle(
-                fontSize: 10,
-                color: isToday
-                    ? Colors.white70
-                    : theme.colorScheme.onSurface.withValues(alpha: 0.5),
+              Text(
+                '${greg.day}',
+                style: TextStyle(
+                  fontSize: 10,
+                  color: isToday
+                      ? Colors.white70
+                      : theme.colorScheme.onSurface.withValues(alpha: 0.5),
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

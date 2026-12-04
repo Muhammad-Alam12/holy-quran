@@ -1,0 +1,2595 @@
+{
+ "1": {
+  "name": "Ramadhan Daily Dua 1",
+  "slug": "ramadan-common",
+  "ours": 0.874,
+  "page": 0.455,
+  "missing_lines": [
+   "اَللّٰھُمَّ ارْزُقْنِیْ حَجَّ بَیْتِكَ الْحَرَامِ",
+   "فِیْ عَامِیْ ہٰذَا وَفِیْ كُلِّ عَامٍ",
+   "مَا ٲَبْقَیْتَنِیْ فِیْ یُسْرٍ مِنْكَ وَعَافِیَۃٍ وَسَعَۃِ رِزْقٍ",
+   "وَلَا تُخْلِنِیْ مِنْ تِلْكَ الْمَوَاقِفِ الْكَرِیْمَۃِ وَالْمَشَاھِدِ الشَّرِیْفَۃِ",
+   "وَزِیَارَۃِ قَبْرِ نَبِیِّكَ صَلَوَاتُكَ عَلَیْہِ وَاٰلِہٖ",
+   "وَفِیْ جَمِیْعِ حَوَائِجِ الدُّنْیَا وَالْاٰخِرَۃِ",
+   "فَكُنْ لِیْ اَللّٰھُمَّ اِنِّیْ ٲَسْٲَلُكَ فِیْمَا تَقْضِیْ وَتُقَدِّرُ",
+   "مِنْ الْاَمْرِ الْمَحْتُوْمِ فِیْ لَیْلَۃِ الْقَدْرِ",
+   "مِنَ الْقَضَاءِ الَّذِیْ لَا یُرَدُّ وَلَا یُبَدَّلُ",
+   "ٲَنْ تَكْتُبَنِیْ مِنْ حُجَّاجِ بَیْتِكَ الْحَرَامِ",
+   "الْمَبْرُوْرِ حَجُّھُمُ، الْمَشْكُوْرِ سَعْیُھُمُ",
+   "الْمَغْفُوْرِ ذُنُوْبُھُمُ، الْمُكَفَّرِ عَنْھُمْ سَیِّئَاتُھُمْ",
+   "وَاجْعَلْ فِیْمَا تَقْضِیْ وَتُقَدِّرُ",
+   "ٲَنْ تُطِیْلَ عُمْرِیْ، وَتُوَسِّعَ عَلَیَّ رِزْقِیْ",
+   "وَتُؤَدِّیَ عَنِّیْ ٲَمَانَتِیْ وَدَیْنِیْ",
+   "اٰمِیْنَ رَبَّ الْعَالَمِیْنَ"
+  ]
+ },
+ "2": {
+  "name": "Ramadhan Daily Dua 2",
+  "slug": "ramadan-common",
+  "ours": 0.863,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "3": {
+  "name": "Ramadhan Daily Dua 3",
+  "slug": "ramadan-nights-common1",
+  "ours": 0.755,
+  "page": 0.976,
+  "missing_lines": []
+ },
+ "4": {
+  "name": "Dua Iftetah",
+  "slug": "dua-iftatah",
+  "ours": 0.981,
+  "page": 0.995,
+  "missing_lines": []
+ },
+ "5": {
+  "name": "Ramadhan Daily Dua 5",
+  "slug": "ramadan-nights-common2",
+  "ours": 0.902,
+  "page": 0.991,
+  "missing_lines": []
+ },
+ "6": {
+  "name": "Ramadhan Daily Dua 6",
+  "slug": "ramadan-nights-common2",
+  "ours": 0.843,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "7": {
+  "name": "Ramadhan Daily Dua 7",
+  "slug": "ramadan-nights-common2",
+  "ours": 1.0,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "8": {
+  "name": "Dua Kumayl",
+  "slug": "dua-kumail",
+  "ours": 0.983,
+  "page": 0.99,
+  "missing_lines": []
+ },
+ "9": {
+  "name": "Dua Tawassul",
+  "slug": "dua-tawassul",
+  "ours": 0.969,
+  "page": 0.99,
+  "missing_lines": [
+   "یَا سَادَتِیْ یَا ٲَوْ لِیَاءَ اللہِ"
+  ]
+ },
+ "10": {
+  "name": "Dua Ahad",
+  "slug": "dua-ehed",
+  "ours": 0.963,
+  "page": 0.991,
+  "missing_lines": []
+ },
+ "11": {
+  "name": "Dua Sabah",
+  "slug": "dua-sabaah",
+  "ours": 0.972,
+  "page": 0.988,
+  "missing_lines": []
+ },
+ "12": {
+  "name": "12th Imam Ziarat",
+  "slug": "ziarat-hujjat-after-fajr",
+  "ours": 0.983,
+  "page": 0.991,
+  "missing_lines": []
+ },
+ "13": {
+  "name": "Dua Simaat",
+  "slug": "dua-simat",
+  "ours": 0.942,
+  "page": 0.969,
+  "missing_lines": []
+ },
+ "14": {
+  "name": "Dua Nudba",
+  "slug": "dua-nudba",
+  "ours": 0.64,
+  "page": 0.767,
+  "missing_lines": [
+   "وَكَرَّمْتَھُمْ بِوَحْیِكَ، وَرَفَدْتَھُمْ بِعِلْمِكَ",
+   "وَٲَوْطَٲْتَہٗ مَشَارِقَكَ وَمَغَارِبَكَ",
+   "وَسِلْمُكَ سِلْمِیْ وَحَرْبُكَ حَرْبِیْ",
+   "وَقَتَلَ ٲَبْطَالَھُمْ وَنَاوَشَ ذُؤْبَانَھُمْ",
+   "وَلِمِثْلِھِمْ فَلْتَذْرِفِ الدُّمُوْعُ، وَلْیَصْرُخِ الصَّارِخُوْنَ",
+   "وَیَضِجَّ الضَّاجُّوْنَ وَیَعِجَّ الْعَاجُّوْنَ",
+   "یَابْنَ الْاٰیَاتِ وَالْبَیِّنَاتِ",
+   "یَا ابْنَ طٰہٰ وَالْمُحْكَمَاتِ",
+   "یَابْنَ یٰسٓ وَالذَّارِیَاتِ",
+   "یَابْنَ الطُّوْرِ وَالْعَادِیَاتِ",
+   "وَٲَذَقْتَ ٲَعْدَائَكَ ھَوَانًا وَعِقَابًا",
+   "وَٲَبَرْتَ الْعُتَاۃَ وَجَحَدَۃَ الْحَقِّ",
+   "خَلَقْتَہٗ لَنَا عِصْمَۃً وَمَلَاذًا",
+   "وَعَلَیْہِ ٲَفْضَلَ وَٲَكْمَلَ وَٲَتَمَّ وَٲَدْوَمَ",
+   "وَٲَدِلْ بِہٖ ٲَوْلِیَائَكَ وَٲَذْلِلْ بِہٖ ٲَعْدَائَكَ"
+  ]
+ },
+ "15": {
+  "name": "Ziarat Waritha",
+  "slug": "ziarat-warisa",
+  "ours": 0.943,
+  "page": 0.956,
+  "missing_lines": []
+ },
+ "16": {
+  "name": "Hadith e Kisa",
+  "slug": "hadeese-kisa",
+  "ours": 0.913,
+  "page": 0.962,
+  "missing_lines": [
+   "عَنْ جَابِرِ بْنِ عَبْدِ اللہِ الْاَنْصَارِیِّ"
+  ]
+ },
+ "17": {
+  "name": "Dua Faraj",
+  "slug": "dua-faraj-hujjat1",
+  "ours": 0.838,
+  "page": 0.965,
+  "missing_lines": []
+ },
+ "18": {
+  "name": "Dua Mashlool",
+  "slug": "dua-mashlool",
+  "ours": 0.985,
+  "page": 0.984,
+  "missing_lines": []
+ },
+ "19": {
+  "name": "Dua Adeelah",
+  "slug": "dua-adeela",
+  "ours": 0.94,
+  "page": 0.946,
+  "missing_lines": []
+ },
+ "20": {
+  "name": "Dua Yastashir",
+  "slug": "dua-yastashir",
+  "ours": 0.962,
+  "page": 0.962,
+  "missing_lines": []
+ },
+ "21": {
+  "name": "Ziarat Jamia Kabeera",
+  "slug": "ziarat-jamia-kabira",
+  "ours": 0.981,
+  "page": 0.978,
+  "missing_lines": [
+   "مَوَالِیَّ لَا ٲُحْصِیْ ثَنَائَكُمْ",
+   "وَالْمَكَانُ الْمَعْلُوْمُ عِنْدَ ﷲِ عَزَّ وَجَلَّ"
+  ]
+ },
+ "22": {
+  "name": "Ziarat Ale Yasin",
+  "slug": "ziarat-aaleyasin",
+  "ours": 0.964,
+  "page": 0.555,
+  "missing_lines": [
+   "اَللّٰھُمَّ اِنِّیْ ٲَسْٲَلُكَ ٲَنْ تُصَلِّیَ عَلٰی مُحَمَّدٍ",
+   "نَبِیِّ رَحْمَتِكَ وَكَلِمَۃِ نُوْرِكَ",
+   "وَٲَنْ تَمْلَأَ قَلْبِیْ نُوْرَ الْیَقِیْنِ",
+   "وَصَدْرِیْ نُوْرَ الْاِیْمَانِ",
+   "وَفِكْرِیْ نُوْرَ النِّیَّاتِ",
+   "وَعَزْمِیْ نُوْرَ الْعِلْمِ",
+   "وَقُوَّتِیْ نُوْرَ الْعَمَلِ",
+   "وَلِسَانِیْ نُوْرَ الصِّدْقِ",
+   "وَدِیْنِیْ نُوْرَ الْبَصَائِرِ مِنْ عِنْدِكَ",
+   "وَبَصَرِیْ نُوْرَ الضِّیَاءِ",
+   "وَسَمْعِیْ نُوْرَ الْحِكْمَۃِ",
+   "وَمَوَدَّتِیْ نُوْرَ الْمُوَالَاۃِ لِمُحَمَّدٍ وَاٰلِہٖ عَلَیْھِمُ السَّلَامُ",
+   "حَتّٰی ٲَلْقَاكَ، وَقَدْ وَفَیْتُ بِعَھْدِكَ وَمِیْثَاقِكَ",
+   "فَتُغَشِّیْنِیْ رَحْمَتَكَ یَا وَلِیُّ یَا حَمِیْدُ۔",
+   "اَللّٰھُمَّ صَلِّ عَلٰی مُحَمَّدٍ حُجَّتِكَ فِیْ ٲَرْضِكَ",
+   "وَخَلِیْفَتِكَ فِیْ بِلَادِكَ",
+   "وَالدَّاعِیْ اِلٰی سَبِیْلِكَ",
+   "وَالْقَائِمِ بِقِسْطِكَ، وَالثَّائِرِ بِٲَمْرِكَ",
+   "وَلِیِّ الْمُؤْمِنِیْنَ، وَبَوَارِ الْكَافِرِیْنَ",
+   "وَمُجَلِّی الظُّلْمَۃِ، وَمُنِیْرِ الْحَقِّ",
+   "وَالنَّاطِقِ بِالْحِكْمَۃِ وَالصِّدْقِ",
+   "وَكَلِمَتِكَ التَّآمَّۃِ فِیْ ٲَرْضِكَ",
+   "الْمُرْتَقِبِ الْخَائِفِ، وَالْوَلِیِّ النَّاصِحِ",
+   "سَفِیْنَۃِ النَّجَاۃِ، وَعَلَمِ الْھُدٰی",
+   "وَنُوْرِ ٲَبْصَارِ الْوَرٰی",
+   "وَخَیْرِ مَنْ تَقَمَّصَ وَارْتَدٰی، وَمُجَلِّی الْعَمٰی",
+   "الَّذِیْ یَمْلَاُ الْاَرْضَ عَدْلًا وَقِسْطًا",
+   "كَمَا مُلِئَتْ ظُلْمًا وَجَوْرًا",
+   "اِنَّكَ عَلٰی كُلِّ شَیْءٍ قَدِیْرٌ۔",
+   "اَللّٰھُمَّ صَلِّ عَلٰی وَلِیِّكَ وَابْنِ ٲَوْلِیَائِكَ",
+   "الَّذِیْنَ فَرَضْتَ طَاعَتَھُمْ وَٲَوْجَبْتَ حَقَّھُمْ",
+   "وَٲَذْھَبْتَ عَنْھُمُ الرِّجْسَ وَطَہَّرْتَھُمْ تَطْھِیْرًا۔",
+   "اَللّٰھُمَّ انْصُرْھُ وَانْتَصِرْ بِہٖ لِدِیْنِكَ",
+   "وَانْصُرْ بِہٖ ٲَوْلِیَائَكَ وَٲَوْلِیَائَہٗ",
+   "وَشِیْعَتَہٗ وَٲَنْصَارَھٗ، وَاجْعَلْنَا مِنْھُمْ۔",
+   "اَللّٰھُمَّ ٲَعِذْھُ مِنْ شَرِّ كُلِّ بَاغٍ وَطَاغٍ",
+   "وَمِنْ شَرِّ جَمِیْعِ خَلْقِكَ",
+   "وَاحْفَظْہُ مِنْ بَیْنِ یَدَیْہِ",
+   "وَمِنْ خَلْفِہٖ وَعَنْ یَمِیْنِہٖ وَعَنْ شِمَالِہٖ",
+   "وَاحْرُسْہُ وَامْنَعْہُ مِنْ ٲَنْ یُوْصَلَ اِلَیْہِ بِسُوْءٍ",
+   "وَاحْفَظْ فِیْہِ رَسُوْلَكَ وَاٰلَ رَسُوْلِكَ",
+   "وَٲَظْھِرْ بِہِ الْعَدْلَ",
+   "وَاقْصِمْ بِہٖ جَبَابِرَۃَ الْكُفْرِ",
+   "وَاقْتُلْ بِہِ الْكُفَّارَ وَالْمُنَافِقِیْنَ وَجَمِیْعَ الْمُلْحِدِیْنَ",
+   "حَیْثُ كَانُوْا مِنْ مَشَارِقِ الْاَرْضِ وَمَغَارِبِہَا",
+   "وَامْلَأْ بِہِ الْاَرْضَ عَدْلًا",
+   "وَٲَظْھِرْ بِہٖ دِیْنَ نَبِیِّكَ صَلَّی ﷲُ عَلَیْہِ وَاٰلِہٖ وَسَلَّمْ",
+   "وَاجْعَلْنِیْ اللّٰھُمَّ مِنْ ٲَنْصَارِھٖ وَٲَعْوَانِہٖ",
+   "وَٲَرِنِیْ فِیْ اٰلِ مُحَمَّدٍ عَلَیْھِمُ السَّلَامُ مَا یَٲْمُلُوْنَ",
+   "وَفِیْ عَدُوِّھِمْ مَا یَحْذَرُوْنَ",
+   "اِلٰہَ الْحَقِّ اٰمِیْنَ",
+   "یَا ذَا الْجَلَالِ وَالْاِكْرَامِ یَا ٲَرْحَمَ الرَّاحِمِیْنَ۔"
+  ]
+ },
+ "23": {
+  "name": "Ziarat Ashura",
+  "slug": "ziarat-ashoora",
+  "ours": 0.938,
+  "page": 0.952,
+  "missing_lines": [
+   "وَبِالْبَرَائَۃِ مِمَّنْ قَاتَلَكَ وَنَصَبَ لَكَ الْحَرْبَ",
+   "وَبِالْبَرَائَۃِ مِمَّنْ ٲَسَّسَ ٲَسَاسَ الْظُلْمِ وَالْجَوْرِ عَلَیْكُمْ",
+   "وَٲَبْرَٲُ اِلَی ﷲِ وَاِلٰی رَسُوْلِہٖ"
+  ]
+ },
+ "24": {
+  "name": "Ziarat Jamia Sagheera",
+  "slug": "ziarat-jamia-saghira",
+  "ours": 0.984,
+  "page": 0.992,
+  "missing_lines": []
+ },
+ "25": {
+  "name": "Dua Aaliya Madhaameen",
+  "slug": "dua-after-ziarat-imams-2",
+  "ours": 0.946,
+  "page": 0.972,
+  "missing_lines": []
+ },
+ "27": {
+  "name": "Dua on first day of Muharram",
+  "slug": "muharram-day1",
+  "ours": 0.877,
+  "page": 0.894,
+  "missing_lines": []
+ },
+ "28": {
+  "name": "Takbir Eid",
+  "slug": "shawal-night1",
+  "ours": 0.857,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "29": {
+  "name": "Eid Night Dua 1",
+  "slug": "shawal-night1",
+  "ours": 0.683,
+  "page": 0.962,
+  "missing_lines": []
+ },
+ "30": {
+  "name": "Eid Night Dua 2",
+  "slug": "shabe-juma-duas",
+  "ours": 0.725,
+  "page": 0.964,
+  "missing_lines": []
+ },
+ "31": {
+  "name": "Eid Night Salaat",
+  "slug": "shawal-night1",
+  "ours": 0.714,
+  "page": 0.654,
+  "missing_lines": [
+   "ٲَتُوْبُ اِلَی ﷲِ",
+   "وَافْعَلْ بِیْ كَذَا وَكَذَا"
+  ]
+ },
+ "32": {
+  "name": "Eid Night Dua 3",
+  "slug": "shawal-night1",
+  "ours": 0.976,
+  "page": 0.992,
+  "missing_lines": []
+ },
+ "33": {
+  "name": "Ziarat for the night of Eid",
+  "slug": "ziarat-eids",
+  "ours": 0.927,
+  "page": 0.95,
+  "missing_lines": []
+ },
+ "34": {
+  "name": "Ziarat for the day of Eid",
+  "slug": "ziarat-eids",
+  "ours": 0.945,
+  "page": 0.964,
+  "missing_lines": []
+ },
+ "35": {
+  "name": "Eid Salat Qunut",
+  "slug": "shawal-day1",
+  "ours": 0.846,
+  "page": 0.917,
+  "missing_lines": []
+ },
+ "41": {
+  "name": "Ziarat Taziya",
+  "slug": "ziarat-ashoor-end",
+  "ours": 0.93,
+  "page": 0.937,
+  "missing_lines": [
+   "یَا ٲَخَ الشَّھِیْدِ، یَا ٲَبَا الشُّھَدَاءِ"
+  ]
+ },
+ "45": {
+  "name": "Safar Daily Dua",
+  "slug": "safar-common",
+  "ours": 0.797,
+  "page": 0.981,
+  "missing_lines": []
+ },
+ "46": {
+  "name": "2nd Imam Ziarat",
+  "slug": "monday-ziarat",
+  "ours": 0.949,
+  "page": 0.461,
+  "missing_lines": [
+   "اَلسَّلَامُ عَلَیْكَ یَا ابْنَ رَسُوْلِ ﷲِ",
+   "اَلسَّلَامُ عَلَیْكَ یَا ابْنَ ٲَمِیْرِالْمُؤْمِنِیْنَ",
+   "اَلسَّلَامُ عَلَیْكَ یَا ابْنَ سَیِّدَۃِ نِسَاءِ الْعَالَمِیْنَ",
+   "ٲَشْھَدُ ٲَنَّكَ ٲَقَمْتَ الصَّلَاۃَ، وَاٰتَیْتَ الزَّكَاۃَ",
+   "وَٲَمَرْتَ بِالْمَعْرُوْفِ، وَنَھَیْتَ عَنِ الْمُنْكَرِ",
+   "وَعَبَدْتَ ﷲَ مُخْلِصًا",
+   "وَجَاھَدْتَ فِی ﷲِ حَقَّ جِہَادِہٖ حَتّٰی ٲَتَاكَ الْیَقِیْنُ",
+   "فَعَلَیْكَ السَّلَامُ مِنِّیْ مَا بَقِیْتُ وَبَقِیَ اللَّیْلُ وَالنَّھَارُ",
+   "وَعَلٰی اٰلِ بَیْتِكَ الطَّیِّبِیْنَ الطَّاھِرِیْنَ",
+   "ٲَنَا یَا مَوْلَایَ مَوْلًى لَكَ وَلِاٰلِ بَیْتِكَ",
+   "سِلْمٌ لِمَنْ سَالَمَكُمْ وَحَرْبٌ لِمَنْ حَارَبَكُمْ",
+   "مُوْمِنٌ بِسِرِّكُمْ وَجَھْرِكُمْ وَظَاھِرِكُمْ وَبَاطِنِكُمْ",
+   "لَعَنَ ﷲُ ٲَعْدَائَكُمْ مِنَ الْاَوَّلِیْنَ وَالْأٰخِرِیْنَ",
+   "وَٲَنَا ٲَبْرَٲُ اِلَی ﷲِ تَعَالٰی مِنْھُمْ",
+   "یَا مَوْلَایَ یَا ٲَبَا مُحَمَّدٍ، یَا مَوْلَایَ یَا ٲَبَا عَبْدِ ﷲِ",
+   "ہٰذَا یَوْمُ الِْاثْنَیْنِ وَھُوَ یَوْمُكُمَا وَبِاسْمِكُمَا",
+   "وَٲَنَا فِیْہِ ضَیْفُكُمَا، فَٲَضِیْفَانِیْ وَٲَحْسِنَا ضِیَافَتِیْ",
+   "فَنِعْمَ مَنِ اسْتُضِیْفَ بِہٖ ٲَنْتُمَا",
+   "وَٲَنَا فِیْہِ مِنْ جِوَارِكُمَا فَٲَجِیْرَانِیْ",
+   "فَاِنَّكُمَا مَٲمُوْرَانِ بِالضِّیَافَۃِ وَالْاِجَارَۃِ",
+   "فَصَلَّی ﷲُ عَلَیْكُمَا وَاٰلِكُمَا الطَّیِّبِیْنَ"
+  ]
+ },
+ "47": {
+  "name": "7th and 9th Imam Ziarat",
+  "slug": "ziarat-kazmain-common",
+  "ours": 1.0,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "48": {
+  "name": "Rajab Daily Dua 1",
+  "slug": "rajab-regular-dua",
+  "ours": 0.83,
+  "page": 0.948,
+  "missing_lines": []
+ },
+ "49": {
+  "name": "9th Imam Ziarat 1",
+  "slug": "ziarat-imam-taqi",
+  "ours": 0.949,
+  "page": 0.974,
+  "missing_lines": []
+ },
+ "50": {
+  "name": "9th Imam Ziarat 2",
+  "slug": "ziarat-imam-taqi-2",
+  "ours": 0.977,
+  "page": 0.596,
+  "missing_lines": [
+   "اَللّٰھُمَّ صَلِّ عَلٰی مُحَمَّدٍ وَٲَھْلِ بَیْتِہٖ",
+   "وَصَلِّ عَلٰی مُحَمَّدِ بْنِ عَلِیٍّ الزَّكِیِّ التَّقِیِّ",
+   "وَالْبَرِّ الْوَفِیِّ، وَالْمُھَذَّبِ النَّقِیِّ",
+   "ہَادِی الْأُمَّۃِ، وَوَارِثِ الْاَئِمَّۃِ",
+   "وَخَازِنِ الرَّحْمَۃِ، وَیَنْبُوْعِ الْحِكْمَۃِ، وَقَائِدِ الْبَرَكَۃِ",
+   "وَعَدِیْلِ الْقُرْاٰنِ فِی الطَّاعَۃِ",
+   "وَوَاحِدِ الْاَوْصِیَاءِ فِی الْاِخْلَاصِ وَالْعِبَادَۃِ",
+   "وَحُجَّتِكَ الْعُلْیَا، وَمَثَلِكَ الْاَعْلٰی، وَكَلِمَتِكَ الْحُسْنٰی",
+   "الدَّاعِیْ اِلَیْكَ، وَالدَّالِّ عَلَیْكَ",
+   "الَّذِیْ نَصَبْتَہٗ عَلَمًا لِعِبَادِكَ",
+   "وَمُتَرْجِمًا لِكِتَابِكَ، وَصَادِعًا بِٲَمْرِكَ",
+   "وَنَاصِرًا لِدِیْنِكَ، وَحُجَّۃً عَلٰی خَلْقِكَ",
+   "وَنُوْرًا تَخْرُقُ بِہِ الظُّلَمَ",
+   "وَقُدْوَۃً تُدْرَكُ بِھَا الْھِدَایَۃُ",
+   "وَشَفِیْعًا تُنَالُ بِہِ الْجَنَّۃُ۔",
+   "اَللّٰھُمَّ وَكَمَا ٲَخَذَ فِیْ خُشُوْعِہٖ لَكَ حَظَّہٗ",
+   "وَاسْتَوْفٰی مِنْ خَشْیَتِكَ نَصِیْبَہٗ",
+   "فَصَلِّ عَلَیْہِ ٲَضْعَافَ مَا صَلَّیْتَ عَلٰی وَلِیٍّ",
+   "ارْتَضَیْتَ طَاعَتَہٗ وَقَبِلْتَ خِدْمَتَہٗ",
+   "وَبَلِّغْہُ مِنَّا تَحِیَّۃً وَسَلَامًا",
+   "وَاٰتِنَا فِیْ مُوَالَاتِہٖ مِنْ لَدُنْكَ فَضْلًا",
+   "وَاِحْسَانًا وَمَغْفِرَۃً وَرِضْوَانًا",
+   "اِنَّكَ ذُوالْمَنِّ الْقَدِیْمِ، وَالصَّفْحِ الْجَمِیْلِ"
+  ]
+ },
+ "51": {
+  "name": "9th Imam Ziarat 3",
+  "slug": "ziarat-imam-taqi-3",
+  "ours": 1.0,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "52": {
+  "name": "9th Imam Ziarat 4",
+  "slug": "ziarat-imam-taqi-4",
+  "ours": 0.971,
+  "page": 0.985,
+  "missing_lines": []
+ },
+ "53": {
+  "name": "Dua Mujeer",
+  "slug": "dua-mujeer",
+  "ours": 0.996,
+  "page": 0.997,
+  "missing_lines": []
+ },
+ "54": {
+  "name": "Dua for last 10 nights",
+  "slug": "ramadan-last10-common",
+  "ours": 0.904,
+  "page": 0.978,
+  "missing_lines": []
+ },
+ "55": {
+  "name": "Dua on sighting new Ramadhan Moon",
+  "slug": "ramadan-moon-sighting",
+  "ours": 0.698,
+  "page": 0.938,
+  "missing_lines": []
+ },
+ "57": {
+  "name": "Ramadhan Dua Day 1",
+  "slug": "ramadan-day1-dua",
+  "ours": 0.824,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "58": {
+  "name": "Ramadhan Dua Day 2",
+  "slug": "ramadan-day2-dua",
+  "ours": 0.609,
+  "page": 0.778,
+  "missing_lines": [
+   "بِرَحْمَتِكَ یَا ٲَرْحَمَ الرَّاحِمِیْنَ۔"
+  ]
+ },
+ "59": {
+  "name": "Ramadhan Dua Day 3",
+  "slug": "ramadan-day3-dua",
+  "ours": 0.75,
+  "page": 0.955,
+  "missing_lines": []
+ },
+ "60": {
+  "name": "Ramadhan Dua Day 4",
+  "slug": "ramadan-day4-dua",
+  "ours": 0.688,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "61": {
+  "name": "Ramadhan Dua Day 5",
+  "slug": "ramadan-day5-dua",
+  "ours": 0.633,
+  "page": 0.905,
+  "missing_lines": []
+ },
+ "62": {
+  "name": "Ramadhan Dua Day 6",
+  "slug": "ramadan-day6-dua",
+  "ours": 0.677,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "63": {
+  "name": "Ramadhan Dua Day 7",
+  "slug": "ramadan-day7-dua",
+  "ours": 0.655,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "64": {
+  "name": "Ramadhan Dua Day 8",
+  "slug": "ramadan-day8-dua",
+  "ours": 0.458,
+  "page": 0.688,
+  "missing_lines": [
+   "بِطَوْ لِكَ یَا مَلْجَٲَ الْاٰمِلِیْنَ"
+  ]
+ },
+ "65": {
+  "name": "Ramadhan Dua Day 9",
+  "slug": "ramadan-day9-dua",
+  "ours": 0.677,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "66": {
+  "name": "Ramadhan Dua Day 10",
+  "slug": "ramadan-day10-dua",
+  "ours": 0.667,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "67": {
+  "name": "Ramadhan Dua Day 11",
+  "slug": "ramadan-day11-dua",
+  "ours": 0.655,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "68": {
+  "name": "Ramadhan Dua Day 12",
+  "slug": "ramadan-day12-dua",
+  "ours": 0.714,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "69": {
+  "name": "Ramadhan Dua Day 13",
+  "slug": "ramadan-day13-dua",
+  "ours": 0.645,
+  "page": 0.909,
+  "missing_lines": []
+ },
+ "70": {
+  "name": "Ramadhan Dua Day 14",
+  "slug": "ramadan-day14-dua",
+  "ours": 0.667,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "72": {
+  "name": "Ramadhan Dua Day 16",
+  "slug": "ramadan-day16-dua",
+  "ours": 0.655,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "73": {
+  "name": "Ramadhan Dua Day 17",
+  "slug": "ramadan-day17-dua",
+  "ours": 0.737,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "74": {
+  "name": "Ramadhan Dua Day 18",
+  "slug": "ramadan-day18-dua",
+  "ours": 0.677,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "75": {
+  "name": "Ramadhan Dua Day 19",
+  "slug": "ramadan-day19-dua",
+  "ours": 0.633,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "76": {
+  "name": "Ramadhan Dua Day 20",
+  "slug": "ramadan-day20-dua",
+  "ours": 0.677,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "77": {
+  "name": "Ramadhan Dua Day 21",
+  "slug": "ramadan-day21-dua",
+  "ours": 0.667,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "78": {
+  "name": "Ramadhan Dua Day 22",
+  "slug": "ramadan-day22-dua",
+  "ours": 0.636,
+  "page": 0.955,
+  "missing_lines": []
+ },
+ "79": {
+  "name": "Ramadhan Dua Day 23",
+  "slug": "ramadan-day23-dua",
+  "ours": 0.621,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "80": {
+  "name": "Ramadhan Dua Day 24",
+  "slug": "ramadan-day24-dua",
+  "ours": 0.667,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "81": {
+  "name": "Ramadhan Dua Day 25",
+  "slug": "ramadan-day25-dua",
+  "ours": 0.6,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "82": {
+  "name": "Ramadhan Dua Day 26",
+  "slug": "ramadan-day26-dua",
+  "ours": 0.63,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "83": {
+  "name": "Ramadhan Dua Day 27",
+  "slug": "ramadan-day27-dua",
+  "ours": 0.697,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "84": {
+  "name": "Ramadhan Dua Day 28",
+  "slug": "ramadan-day28-dua",
+  "ours": 0.697,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "85": {
+  "name": "Ramadhan Dua Day 29",
+  "slug": "ramadan-day29-dua",
+  "ours": 0.63,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "86": {
+  "name": "Ramadhan Dua Day 30",
+  "slug": "ramadan-day30-dua",
+  "ours": 0.697,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "87": {
+  "name": "Ramadhan Dua for Night 21",
+  "slug": "ramadan-night21-dua",
+  "ours": 0.832,
+  "page": 0.945,
+  "missing_lines": []
+ },
+ "88": {
+  "name": "Ramadhan Dua for Night 22",
+  "slug": "ramadan-night22-dua",
+  "ours": 0.829,
+  "page": 0.928,
+  "missing_lines": []
+ },
+ "89": {
+  "name": "Ramadhan Dua for Night 23",
+  "slug": "ramadan-night23-dua",
+  "ours": 0.824,
+  "page": 0.923,
+  "missing_lines": []
+ },
+ "90": {
+  "name": "Ramadhan Dua for Night 24",
+  "slug": "ramadan-night24-dua",
+  "ours": 0.818,
+  "page": 0.908,
+  "missing_lines": []
+ },
+ "91": {
+  "name": "Ramadhan Dua for Night 25",
+  "slug": "ramadan-night25-dua",
+  "ours": 0.805,
+  "page": 0.908,
+  "missing_lines": []
+ },
+ "92": {
+  "name": "Ramadhan Dua for Night 26",
+  "slug": "ramadan-night26-dua",
+  "ours": 0.831,
+  "page": 0.92,
+  "missing_lines": []
+ },
+ "93": {
+  "name": "Ramadhan Dua for Night 27",
+  "slug": "ramadan-night27-dua",
+  "ours": 0.852,
+  "page": 0.92,
+  "missing_lines": []
+ },
+ "94": {
+  "name": "Ramadhan Dua for Night 28",
+  "slug": "ramadan-night28-dua",
+  "ours": 0.838,
+  "page": 0.924,
+  "missing_lines": []
+ },
+ "95": {
+  "name": "Ramadhan Dua for Night 29",
+  "slug": "ramadan-night29-dua",
+  "ours": 0.817,
+  "page": 0.899,
+  "missing_lines": []
+ },
+ "96": {
+  "name": "Ramadhan Dua for Night 30",
+  "slug": "ramadan-night30-dua",
+  "ours": 0.847,
+  "page": 0.924,
+  "missing_lines": []
+ },
+ "97": {
+  "name": "Dua Wida",
+  "slug": "dua-ramadan-wida",
+  "ours": 0.946,
+  "page": 0.977,
+  "missing_lines": []
+ },
+ "101": {
+  "name": "Dua 2 on the night of Qadr",
+  "slug": "shabe-qadr",
+  "ours": 0.875,
+  "page": 0.989,
+  "missing_lines": []
+ },
+ "102": {
+  "name": "Dua 3 on the night of Qadr",
+  "slug": "ramadan-days-common3",
+  "ours": 0.76,
+  "page": 0.905,
+  "missing_lines": []
+ },
+ "103": {
+  "name": "Dua 4 on the night of Qadr",
+  "slug": "ramadan-night19",
+  "ours": 0.787,
+  "page": 0.906,
+  "missing_lines": [
+   "وَتَفْعَلَ بِیْ كَذَا وَكَذَا"
+  ]
+ },
+ "104": {
+  "name": "Qur'an Amaal Dua 1",
+  "slug": "shabe-qadr",
+  "ours": 0.351,
+  "page": 0.0,
+  "missing_lines": []
+ },
+ "107": {
+  "name": "Munajat of Imam Ali",
+  "slug": "munajat-kufa",
+  "ours": 0.981,
+  "page": 0.998,
+  "missing_lines": []
+ },
+ "108": {
+  "name": "Ziarat Ameenullah",
+  "slug": "ziarat-ameenullah",
+  "ours": 0.922,
+  "page": 0.975,
+  "missing_lines": []
+ },
+ "109": {
+  "name": "Dua at-Tawbah",
+  "slug": "dua-tauba",
+  "ours": 0.949,
+  "page": 0.964,
+  "missing_lines": []
+ },
+ "110": {
+  "name": "Dua Makarimul Akhlaq",
+  "slug": "dua-makarem",
+  "ours": 0.975,
+  "page": 0.983,
+  "missing_lines": [
+   "وَھَبْ لِیْ ٲَمْنَ یَوْمِ الْمَعَادِ",
+   "وَامْنِحْنِیْ حُسْنَ الْاِرْشَادِ۔"
+  ]
+ },
+ "111": {
+  "name": "Dua Abu Hamza Thumali",
+  "slug": "dua-thumali",
+  "ours": 0.984,
+  "page": 0.99,
+  "missing_lines": []
+ },
+ "112": {
+  "name": "Dua Jawshan Kabeer",
+  "slug": "dua-joshan-kabir",
+  "ours": 0.757,
+  "page": 0.988,
+  "missing_lines": [
+   "سُبْحَانَكَ یَا لَا اِلٰہَ اِلَّا ٲَنْتَ الْغَوْثَ الْغَوْثَ الْغَوْثَ",
+   "صَلِّ عَلٰی مُحَمَّدٍ وَاٰلِہٖ وَخَلِّصْنَا مِنَ النَّارِ یَا رَبِّ",
+   "یَا ذَا الْجَلَالِ وَالْاِكْرَامِ، یَا ٲَرْحَمَ الرَّاحِمِیْنَ"
+  ]
+ },
+ "113": {
+  "name": "Ziarat Arbaeen",
+  "slug": "ziarat-arbaeen",
+  "ours": 0.977,
+  "page": 0.983,
+  "missing_lines": []
+ },
+ "114": {
+  "name": "Ziarat 1 Holy Prophet",
+  "slug": "ziarat-rasoolullah",
+  "ours": 0.869,
+  "page": 0.918,
+  "missing_lines": [
+   "وَٲَقَمْتَ الصَّلَاۃَ وَاٰتَیْتَ الزَّكَاۃَ",
+   "وَٲَنْبِیَائِكَ الْمُرْسَلِیْنَ وَعِبَادِكَ الصَّالِحِیْنَ",
+   "وَٲَھْلِ السَّمٰوَاتِ وَالْاَرَضِیْنَ"
+  ]
+ },
+ "115": {
+  "name": "Ziarat 2 Holy Prophet",
+  "slug": "ziarat-rasoolullah-distance",
+  "ours": 0.942,
+  "page": 0.967,
+  "missing_lines": [
+   "وَٲَنَّہٗ سَیِّدُ الْاَ نْبِیَاءِ وَالْمُرْسَلِیْنَ۔",
+   "وَٲَنْبِیَائِكَ الْمُرْسَلِیْنَ، وَٲَئِمَّتِكَ الْمُنْتَجَبِیْنَ"
+  ]
+ },
+ "117": {
+  "name": "8th Imam Ziarat",
+  "slug": "ziarat-imam-reza",
+  "ours": 0.989,
+  "page": 0.746,
+  "missing_lines": [
+   "اَللّٰھُمَّ اِلَیْكَ صَمَدْتُ مِنْ ٲَرْضِیْ",
+   "وَقَطَعْتُ الْبِلَادَ رَجَاءَ رَحْمَتِكَ",
+   "فَلَا تُخَیِّبْنِیْ وَلَا تَرُدَّنِیْ بِغَیْرِ قَضَاءِ حَاجَتِیْ",
+   "وَارْحَمْ تَقَلُّبِیْ عَلٰی قَبْرِ ابْنِ ٲَخِیْ رَسُوْلِكَ",
+   "صَلَوَاتُكَ عَلَیْہِ وَاٰلِہٖ",
+   "بِٲَبِیْ ٲَنْتَ وَٲُمِّیْ یَا مَوْلَایَ",
+   "ٲَتَیْتُكَ زَائِرًا وَافِدًا عَائِذًا مِمَّا جَنَیْتُ عَلٰی نَفْسِیْ",
+   "وَاحْتَطَبْتُ عَلٰی ظَھْرِیْ",
+   "فَكُنْ لِیْ شَافِعًا اِلَی ﷲِ یَوْمَ فَقْرِیْ وَفَاقَتِیْ",
+   "فَلَكَ عِنْدَ ﷲِ مَقَامٌ مَحْمُوْدٌ وَٲَنْتَ عِنْدَھٗ وَجِیْہٌ۔"
+  ]
+ },
+ "118": {
+  "name": "Ziarat Masoomah Qom",
+  "slug": "ziarat-bibi-masooma",
+  "ours": 0.969,
+  "page": 0.983,
+  "missing_lines": []
+ },
+ "119": {
+  "name": "11th Imam Ziarat",
+  "slug": "ziarat-imam-askari",
+  "ours": 0.942,
+  "page": 0.97,
+  "missing_lines": []
+ },
+ "121": {
+  "name": "Ziarat Bibi Fatema",
+  "slug": "ziarat-bibi-fatima",
+  "ours": 0.927,
+  "page": 0.962,
+  "missing_lines": []
+ },
+ "122": {
+  "name": "Ziarat Bibi Fatema",
+  "slug": "ziarat-bibi-fatima",
+  "ours": 0.955,
+  "page": 0.8,
+  "missing_lines": [
+   "یَا مُمْتَحَنَۃُ امْتَحَنَكِ ﷲُ الَّذِیْ خَلَقَكِ قَبْلَ ٲَنْ یَخْلُقَكِ",
+   "فَوَجَدَكِ لِمَا امْتَحَنَكِ صَابِرَۃً",
+   "وَزَعَمْنَا ٲَنَّا لَكِ ٲَوْلِیَاءٌ وَمُصَدِّقُوْنَ وَصَابِرُوْنَ",
+   "لِكُلِّ مَا ٲَتَانَا بِہٖ ٲَبُوْكِ صَلَّی ﷲُ عَلَیْہِ وَاٰلِہٖ وَٲَتٰی بِہٖ وَصِیُّہٗ",
+   "فَاِنّا نَسْٲَلُكِ اِنْ كُنَّا صَدَّقْنَاكِ",
+   "اِلَّا ٲَلْحَقْتِنَا بِتَصْدِیْقِنَا لَھُمَا",
+   "لِنُبَشِّرَ ٲَنْفُسَنَا بِٲَنَّا قَدْ طَھُرْنَا بِوِلَایَتِكِ",
+   "ٲُشْھِدُ ﷲَ وَرُسُلَہٗ وَمَلَائِكَتَہٗ",
+   "ٲَنِّیْ رَاضٍ عَمَّنْ رَضِیْتِ عَنْہُ",
+   "سَاخِطٌ عَلٰی مَنْ سَخِطْتِ عَلَیْہِ",
+   "مَتَبَرِّیٌٔ مِمَّنْ تَبَرَّٲْتِ مِنْہُ",
+   "مُوَالٍ لِمَنْ وَالَیْتِ، مُعَادٍ لِمَنْ عَادَیْتِ",
+   "مُبْغِضٌ لِمَنْ ٲَبْغَضْتِ، مُحِبٌّ لِمَنْ ٲَحْبَبْتِ",
+   "وَكَفٰی بِاللّٰهِ شَھِیْدًا وَحَسِیْبًا وَجَازِیًا وَمُثِیْبًا۔"
+  ]
+ },
+ "125": {
+  "name": "Dua 20 - Sahifat Sajjadiyyah",
+  "slug": "dua-makarem",
+  "ours": 0.972,
+  "page": 0.991,
+  "missing_lines": []
+ },
+ "126": {
+  "name": "Zilhajj Salaat",
+  "slug": "zilhajj-first10",
+  "ours": 0.87,
+  "page": 0.87,
+  "missing_lines": []
+ },
+ "127": {
+  "name": "Ziarat Muslim bin Aqeel",
+  "slug": "ziarat-muslim-bin-aqeel",
+  "ours": 0.98,
+  "page": 0.976,
+  "missing_lines": []
+ },
+ "128": {
+  "name": "Ziarat Imam Hussain Day of Arafah",
+  "slug": "ziarat-arafa",
+  "ours": 0.924,
+  "page": 0.884,
+  "missing_lines": [
+   "اِنَّہٗ حَمِیْدٌ مَجِیْدٌ",
+   "اَللّٰھُمَّ لَكَ تَعَرَّضْتُ وَلِزِیَارَۃِ ٲَوْلِیَائِكَ قَصَدْتُ",
+   "رَغْبَۃً فِیْ ثَوَابِكَ",
+   "وَرَجَاءً لِمَغْفِرَتِكَ وَجَزِیْلِ اِحْسَانِكَ",
+   "فٲَسْٲَلُكَ ٲَنْ تُصَلِّیَ عَلٰی مُحَمَّدٍ وَاٰلِ مُحَمَّدٍ",
+   "وَٲَنْ تَجْعَلَ رِزْقِیْ بِھِمْ دَارًّا، وَعَیْشِیْ بِھِمْ قَارًّا",
+   "وَزِیَارَتِیْ بِھِمْ مَقْبُوْلَۃً، وَذَنْبِیْ بِھِمْ مَغْفُوْرًا",
+   "وَاقْلِبْنِیْ بِھِمْ مُفْلِحًا مُنْجِحًا مُسْتَجَابًا دُعَائِیْ",
+   "بِٲَفْضَلِ مَا یَنْقَلِبُ بِہٖ ٲَحَدٌ مِنْ زُوَّارِہٖ وَالْقَاصِدِیْنَ اِلَیْہِ",
+   "بِرَحْمَتِكَ یَا ٲَرْحَمَ الرَّاحِمِیْنَ۔"
+  ]
+ },
+ "129": {
+  "name": "Dua Arafah - Imam Hussain",
+  "slug": "dua-arafa",
+  "ours": 0.976,
+  "page": 0.983,
+  "missing_lines": []
+ },
+ "131": {
+  "name": "Dua Alqama",
+  "slug": "dua-alqama",
+  "ours": 0.949,
+  "page": 0.949,
+  "missing_lines": [
+   "وَذُلٍّ لَا تُعِزُّہٗ، وَبِمَسْكَنَۃٍ لَا تَجْبُرُھَا"
+  ]
+ },
+ "134": {
+  "name": "Rajab General Dua",
+  "slug": "rajab-merits",
+  "ours": 1.0,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "137": {
+  "name": "Ayat ul-Kursi",
+  "slug": "ayat-kursi",
+  "ours": 0.969,
+  "page": 0.931,
+  "missing_lines": [
+   "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِیْمِ"
+  ]
+ },
+ "138": {
+  "name": "Rajab General Dua",
+  "slug": "taqibat-namaz-fajr",
+  "ours": 1.0,
+  "page": 0.0,
+  "missing_lines": []
+ },
+ "140": {
+  "name": "Rajab Daily Dua 2",
+  "slug": "rajab-daily-duas",
+  "ours": 0.745,
+  "page": 0.974,
+  "missing_lines": []
+ },
+ "141": {
+  "name": "Rajab Daily Dua 3",
+  "slug": "rajab-daily-duas",
+  "ours": 0.877,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "142": {
+  "name": "Rajab Daily Dua 4",
+  "slug": "rajab-daily-duas",
+  "ours": 0.827,
+  "page": 0.968,
+  "missing_lines": []
+ },
+ "145": {
+  "name": "Rajab Sighting of Moon",
+  "slug": "rajab-night1",
+  "ours": 0.676,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "146": {
+  "name": "Ziarat of Imam Hussain for Rajab and Shabaan",
+  "slug": "ziarat-rajab",
+  "ours": 0.967,
+  "page": 0.978,
+  "missing_lines": []
+ },
+ "148": {
+  "name": "Rajab 1st Night Dua",
+  "slug": "rajab-night1",
+  "ours": 0.812,
+  "page": 0.982,
+  "missing_lines": []
+ },
+ "149": {
+  "name": "Dua Umm Dawood",
+  "slug": "umm-daud",
+  "ours": 0.967,
+  "page": 0.985,
+  "missing_lines": []
+ },
+ "150": {
+  "name": "Amaal for 15th night of Rajab",
+  "slug": "rajab-night15",
+  "ours": 1.0,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "151": {
+  "name": "Dua for 15th day of Rajab",
+  "slug": "rajab-day15",
+  "ours": 0.876,
+  "page": 0.943,
+  "missing_lines": []
+ },
+ "152": {
+  "name": "10th Imam Ziarat",
+  "slug": "ziarat-imam-naqi",
+  "ours": 0.965,
+  "page": 0.975,
+  "missing_lines": []
+ },
+ "153": {
+  "name": "Dua for night of Mab'ath",
+  "slug": "rajab-night27",
+  "ours": 0.8,
+  "page": 0.981,
+  "missing_lines": []
+ },
+ "154": {
+  "name": "Ziarat of Imam Ali for Mab'ath",
+  "slug": "ziarat-ameer-bethat",
+  "ours": 0.969,
+  "page": 0.982,
+  "missing_lines": []
+ },
+ "155": {
+  "name": "Dua for day of Mab'ath",
+  "slug": "rajab-day27",
+  "ours": 0.857,
+  "page": 0.978,
+  "missing_lines": []
+ },
+ "157": {
+  "name": "Daily salawaat Shabaan",
+  "slug": "shaban-salawat",
+  "ours": 0.907,
+  "page": 0.96,
+  "missing_lines": []
+ },
+ "158": {
+  "name": "Monthly amaal Shabaan",
+  "slug": "shaban-common",
+  "ours": 1.0,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "159": {
+  "name": "Dua of Imam Hussain",
+  "slug": "shaban-day3",
+  "ours": 0.939,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "160": {
+  "name": "Dua of Imam Hussain",
+  "slug": "shaban-day3",
+  "ours": 0.912,
+  "page": 0.981,
+  "missing_lines": []
+ },
+ "161": {
+  "name": "Munajat Shabaniya",
+  "slug": "shaban-munajat",
+  "ours": 0.978,
+  "page": 0.978,
+  "missing_lines": []
+ },
+ "162": {
+  "name": "Dua 1 - 15th Shabaan",
+  "slug": "shaban-night15",
+  "ours": 0.845,
+  "page": 0.958,
+  "missing_lines": []
+ },
+ "163": {
+  "name": "Tasbihat Arba",
+  "slug": "namaz-zuhr-adaab",
+  "ours": 0.385,
+  "page": 0.0,
+  "missing_lines": []
+ },
+ "165": {
+  "name": "Dua 3 - 15th Shabaan",
+  "slug": "shaban-night15",
+  "ours": 0.909,
+  "page": 0.959,
+  "missing_lines": []
+ },
+ "166": {
+  "name": "Dua 4 - 15th Shabaan",
+  "slug": "shaban-night15",
+  "ours": 0.862,
+  "page": 0.972,
+  "missing_lines": []
+ },
+ "167": {
+  "name": "Dua 5 - 15th Shabaan",
+  "slug": "shaban-night15",
+  "ours": 0.882,
+  "page": 0.97,
+  "missing_lines": []
+ },
+ "168": {
+  "name": "Dua 6 - 15th Shabaan",
+  "slug": "shaban-night15",
+  "ours": 0.879,
+  "page": 0.952,
+  "missing_lines": [
+   "اِنَّكَ لَا تُخْلِفُ الْمِیْعَادَ۔"
+  ]
+ },
+ "169": {
+  "name": "Sajda Dua 1 - 15th Shabaan",
+  "slug": "shaban-night15",
+  "ours": 0.933,
+  "page": 0.966,
+  "missing_lines": []
+ },
+ "170": {
+  "name": "Sajda Dua 2 - 15th Shabaan",
+  "slug": "shaban-night15",
+  "ours": 0.944,
+  "page": 0.919,
+  "missing_lines": []
+ },
+ "171": {
+  "name": "Sajda Dua 3 - 15th Shabaan",
+  "slug": "shaban-night15",
+  "ours": 1.0,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "172": {
+  "name": "Last night of Shabaan",
+  "slug": "shaban-last-night-dua",
+  "ours": 0.935,
+  "page": 0.974,
+  "missing_lines": []
+ },
+ "174": {
+  "name": "Dua 2 - Dahwul Arz",
+  "slug": "zeeqad-day25",
+  "ours": 0.694,
+  "page": 0.758,
+  "missing_lines": [
+   "لَا حَوْلَ وَلَا قُوَّۃَ اِلَّا بِاللّٰهِ الْعَلِیِّ الْعَظِیْمِ"
+  ]
+ },
+ "175": {
+  "name": "Dua 3 - Dahwul Arz",
+  "slug": "zeeqad-day25",
+  "ours": 0.943,
+  "page": 0.977,
+  "missing_lines": []
+ },
+ "177": {
+  "name": "Dua 1 - Zilhajj",
+  "slug": "zilhajj-first10",
+  "ours": 0.866,
+  "page": 0.941,
+  "missing_lines": [
+   "وَالْفَائِزِئنَ بِجَنَّتِكَ وَالنَّاجِیْنَ"
+  ]
+ },
+ "178": {
+  "name": "Dua 2 - Zilhajj",
+  "slug": "zilhajj-first10",
+  "ours": 0.91,
+  "page": 0.835,
+  "missing_lines": []
+ },
+ "179": {
+  "name": "Dua 3 - Zilhajj",
+  "slug": "zilhajj-first10",
+  "ours": 0.976,
+  "page": 0.988,
+  "missing_lines": []
+ },
+ "180": {
+  "name": "Dua 1st Zilhajj",
+  "slug": "zilhajj-day1",
+  "ours": 0.766,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "181": {
+  "name": "Dua 1 night of Arafah",
+  "slug": "zilhajj-night9",
+  "ours": 0.966,
+  "page": 0.972,
+  "missing_lines": [
+   "وَٲَنْجَیْتَ بِہٖ مُوْسَی بْنَ عِمْرَانَ وَمَنْ مَعَہٗ"
+  ]
+ },
+ "182": {
+  "name": "Arafah Tasbeehat",
+  "slug": "arafa-tasbihat",
+  "ours": 0.737,
+  "page": 0.961,
+  "missing_lines": []
+ },
+ "183": {
+  "name": "Dua 2 Arafah",
+  "slug": "shabe-juma-duas",
+  "ours": 0.941,
+  "page": 0.987,
+  "missing_lines": []
+ },
+ "184": {
+  "name": "Glorification day of Arafah",
+  "slug": "amaal-roz-arafa",
+  "ours": 0.941,
+  "page": 0.774,
+  "missing_lines": [
+   "سُبْحَانَ ﷲِ وَالْحَمْدُ لِلّٰہِ",
+   "وَلَا اِلٰہَ اِلَّا ﷲُ وَﷲُ اَكْبَرُ"
+  ]
+ },
+ "187": {
+  "name": "Duas day of Arafah",
+  "slug": "amaal-roz-arafa",
+  "ours": 0.824,
+  "page": 0.382,
+  "missing_lines": [
+   "لَا اِلٰہَ اِلَّا ﷲُ وَحْدَہٗ، لَا شَرِیْكَ لَہٗ",
+   "لَہُ الْمُلْكُ وَلَہُ الْحَمْدُ",
+   "یُحْیِیْ وَیُمِیْتُ وَیُمِیْتُ وَیُحْیِیْ",
+   "وَھُوَ حَیُّ لَا یَمُوْتُ، بِیَدِہِ الْخَیْرُ",
+   "وَھُوَ عَلٰی كُلِّ شَئْیٍ قَدِیْرُ",
+   "اَسْتَغْفِرُ ﷲُ الَّذِیْ لَا اِلٰہَ اِلَّا ھُوَ",
+   "الْحَيُّ الْقَیُّوْمُ وَاَتَوُبُ اِلَیْہِ",
+   "یَا بَدِیْعُ السَّمٰوَاتِ وَالْاَرْضِ، یَا ذَا الْجَلَالِ وَالْاِكْرَامِ",
+   "یَاحَيُّ یَا قَیُّوْمُ",
+   "یَا حَنَّانُ یَا مَنَّانُ",
+   "یَا لَا اِلٰہَ اِلَّا اَنْتَ"
+  ]
+ },
+ "188": {
+  "name": "Salawaat day of Arafah",
+  "slug": "amaal-roz-arafa",
+  "ours": 0.789,
+  "page": 0.891,
+  "missing_lines": []
+ },
+ "189": {
+  "name": "Dua last hour of Arafah",
+  "slug": "amaal-roz-arafa",
+  "ours": 0.865,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "192": {
+  "name": "Ghadeer Long Ziarat",
+  "slug": "ziarat-ghadeer",
+  "ours": 0.989,
+  "page": 0.993,
+  "missing_lines": []
+ },
+ "193": {
+  "name": "Ghadeer Short Ziarat",
+  "slug": "ziarat-ghadeer",
+  "ours": 0.967,
+  "page": 0.973,
+  "missing_lines": [
+   "وَوَالٰی ٲَوْلِیَائَكَ، وَعَادٰی ٲَعْدَائَكَ"
+  ]
+ },
+ "195": {
+  "name": "Dua day of Ghadeer",
+  "slug": "zilhajj-day18",
+  "ours": 0.948,
+  "page": 0.972,
+  "missing_lines": []
+ },
+ "197": {
+  "name": "Dua Ghadeer day",
+  "slug": "zilhajj-day18",
+  "ours": 0.922,
+  "page": 0.958,
+  "missing_lines": [
+   "اِنَّكَ لَا تُخْلِفُ الْمِیْعَادَ۔"
+  ]
+ },
+ "198": {
+  "name": "Tasbeeh 1 Ghadir day",
+  "slug": "zilhajj-day18",
+  "ours": 1.0,
+  "page": 0.491,
+  "missing_lines": [
+   "الْحَمْدُ لِلّٰہِ الَّذِیْ جَعَلَنَا مِنَ الْمُتَمَسِّكینَ",
+   "بِوِلَایَۃِ ٲَمِیْرِ الْمُؤْمِنِیْنَ وَالْاَئِمَّۃ عَلَیْھِمُ السَّلَامُ",
+   "الْحَمْدُ لِلّٰہِ الَّذِیْ جَعَلَ كَمَالَ دِیْنِہٖ وَتَمَامَ نِعْمَتِہٖ",
+   "بِوِلَایَۃِ ٲَمِیْرِ الْمُؤْمِنِیْنَ عَلِیِّ بْنِ ٲَبِیْ طَالِبٍ عَلَیْہِ اَلسَّلَامُ"
+  ]
+ },
+ "199": {
+  "name": "Greeting Ghadir day",
+  "slug": "zilhajj-day18",
+  "ours": 1.0,
+  "page": 0.0,
+  "missing_lines": []
+ },
+ "200": {
+  "name": "Tasbeeh 2 Ghadir day",
+  "slug": "zilhajj-day18",
+  "ours": 1.0,
+  "page": 0.298,
+  "missing_lines": [
+   "الْحَمْدُ لِلّٰہِ الَّذِیْ جَعَلَنَا مِنَ الْمُتَمَسِّكینَ",
+   "بِوِلَایَۃِ ٲَمِیْرِ الْمُؤْمِنِیْنَ وَالْاَئِمَّۃ عَلَیْھِمُ السَّلَامُ",
+   "الْحَمْدُ لِلّٰہِ الَّذِیْ ٲَكْرَمَنَا بِھٰذَا الْیَوْمِ",
+   "وَجَعَلَنَا مِنَ الْمُوْفِیْنَ بِعَھْدِہٖ اِلَیْنَا",
+   "وَمِیْثَاقِہِ الَّذِیْ وَاثَقَنَا بِہٖ",
+   "مِنْ وِلَایَۃِ وُلَاۃِ ٲَمْرِہٖ وَالْقُوَّامِ بِقِسْطِہٖ",
+   "وَلَمْ یَجْعَلْنَا مِنَ الْجَاحِدِیْنَ وَالْمُكَذِّبِیْنَ بِیَوْمِ الدِّیْنِ۔"
+  ]
+ },
+ "201": {
+  "name": "Dua Mubahila day",
+  "slug": "zilhajj-day24",
+  "ours": 0.948,
+  "page": 0.968,
+  "missing_lines": []
+ },
+ "202": {
+  "name": "Dua Last day of Zilhajj",
+  "slug": "zilhajj-day-last",
+  "ours": 0.788,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "209": {
+  "name": "Dua 7 - Sahifat Sajjadiyyah",
+  "slug": "dua-amn",
+  "ours": 0.974,
+  "page": 0.92,
+  "missing_lines": [
+   "فَٲَنْتَ قَادِرٌ یَا ٲَرْحَمَ الرَّاحِمِیْنَ",
+   "اٰمِیْنَ رَبَّ الْعَالَمِیْنَ"
+  ]
+ },
+ "232": {
+  "name": "Dua 31 - Sahifat Sajjadiyyah",
+  "slug": "dua-tauba",
+  "ours": 0.978,
+  "page": 0.96,
+  "missing_lines": [
+   "لِاَنَّكَ الرَّبُّ الْكَرِیْمُ الَّذِیْ لَا یَتَعَاظَمُهُ غُفْرَانُ الذَّنْبِ العَظِیْمِ",
+   "اَللّٰهُمَّ فَہَا أَنَا ذَا قَدْجِئْتُكَ"
+  ]
+ },
+ "244": {
+  "name": "Dua 43 - Sahifat Sajjadiyyah",
+  "slug": "ramadan-moon-sighting",
+  "ours": 1.0,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "249": {
+  "name": "Dua 50 - Sahifat Sajjadiyyah",
+  "slug": "dua-rahba",
+  "ours": 0.952,
+  "page": 0.978,
+  "missing_lines": []
+ },
+ "260": {
+  "name": "Dua 61 - Sahifat Sajjadiyyah",
+  "slug": "munajat-kufa",
+  "ours": 0.425,
+  "page": 0.0,
+  "missing_lines": []
+ },
+ "264": {
+  "name": "Munajat 1 - Sahifat Sajjadiyyah",
+  "slug": "munajat-taaibeen",
+  "ours": 0.962,
+  "page": 0.992,
+  "missing_lines": []
+ },
+ "265": {
+  "name": "Munajat 2 - Sahifat Sajjadiyyah",
+  "slug": "munajat-shakeen",
+  "ours": 0.929,
+  "page": 0.966,
+  "missing_lines": []
+ },
+ "266": {
+  "name": "Munajat 3 - Sahifat Sajjadiyyah",
+  "slug": "munajat-khaaifeen",
+  "ours": 0.955,
+  "page": 0.985,
+  "missing_lines": []
+ },
+ "267": {
+  "name": "Munajat 4 - Sahifat Sajjadiyyah",
+  "slug": "munajat-raajeen",
+  "ours": 0.96,
+  "page": 0.995,
+  "missing_lines": []
+ },
+ "268": {
+  "name": "Munajat 5 - Sahifat Sajjadiyyah",
+  "slug": "munajat-raghibeen",
+  "ours": 0.959,
+  "page": 0.995,
+  "missing_lines": []
+ },
+ "269": {
+  "name": "Munajat 6 - Sahifat Sajjadiyyah",
+  "slug": "munajat-shakireen",
+  "ours": 0.924,
+  "page": 0.968,
+  "missing_lines": []
+ },
+ "270": {
+  "name": "Munajat 7 - Sahifat Sajjadiyyah",
+  "slug": "munajat-mutieen",
+  "ours": 0.942,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "271": {
+  "name": "Munajat 8 - Sahifat Sajjadiyyah",
+  "slug": "munajat-murideen",
+  "ours": 0.95,
+  "page": 0.986,
+  "missing_lines": []
+ },
+ "272": {
+  "name": "Munajat 9 - Sahifat Sajjadiyyah",
+  "slug": "munajat-muhibbeen",
+  "ours": 0.959,
+  "page": 0.995,
+  "missing_lines": []
+ },
+ "273": {
+  "name": "Munajat 10 - Sahifat Sajjadiyyah",
+  "slug": "munajat-mutawassileen",
+  "ours": 0.946,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "274": {
+  "name": "Munajat 11 - Sahifat Sajjadiyyah",
+  "slug": "munajat-muftaqirreen",
+  "ours": 0.963,
+  "page": 0.99,
+  "missing_lines": []
+ },
+ "275": {
+  "name": "Munajat 12 - Sahifat Sajjadiyyah",
+  "slug": "munajat-arifeen",
+  "ours": 0.965,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "276": {
+  "name": "Munajat 13 - Sahifat Sajjadiyyah",
+  "slug": "munajat-zakireen",
+  "ours": 0.934,
+  "page": 0.966,
+  "missing_lines": []
+ },
+ "277": {
+  "name": "Munajat 14 - Sahifat Sajjadiyyah",
+  "slug": "munajat-mutasimeen",
+  "ours": 0.93,
+  "page": 0.975,
+  "missing_lines": []
+ },
+ "278": {
+  "name": "Munajat 15 - Sahifat Sajjadiyyah",
+  "slug": "munajat-zahideen",
+  "ours": 0.925,
+  "page": 0.971,
+  "missing_lines": []
+ },
+ "282": {
+  "name": "Dua after Salaat - 1",
+  "slug": "dua-razeet",
+  "ours": 0.737,
+  "page": 0.955,
+  "missing_lines": []
+ },
+ "283": {
+  "name": "Dua after Salaat - 2",
+  "slug": "taqibat-tahleel",
+  "ours": 0.882,
+  "page": 0.971,
+  "missing_lines": []
+ },
+ "284": {
+  "name": "Dua after Salaat - 3",
+  "slug": "taqibat-common-2",
+  "ours": 0.83,
+  "page": 0.846,
+  "missing_lines": [
+   "اَللّٰھُمَّ صَلِّ عَلٰی مُحَمَّدٍ وَاٰلِ مُحَمَّدٍ اَللّٰھُمَّ اِنِّیْ ٲَسْٲَلُكَ .... تا آخر"
+  ]
+ },
+ "285": {
+  "name": "Dua after Salaat - 4",
+  "slug": "taqibat-dua-misbah",
+  "ours": 0.841,
+  "page": 0.986,
+  "missing_lines": []
+ },
+ "286": {
+  "name": "Dua after Salaat - 5",
+  "slug": "taqibat-dua-alwiya",
+  "ours": 0.776,
+  "page": 0.613,
+  "missing_lines": [
+   "یَا مَنْ لَا یَشْغَلُہٗ سَمْعٌ عَنْ سَمْعٍ",
+   "وَیَا مَنْ لَا یُغَلِّطُہُ السَّائِلُوْنَ",
+   "وَیَا مَنْ لَا یُبْرِمُہٗ اِلْحَاحُ الْمُلِحِّیْنَ",
+   "ٲَذِقْنِیْ بَرْدَ عَفْوِكَ وَحَلَاوَۃَ رَحْمَتِكَ وَمَغْفِرَتِكَ"
+  ]
+ },
+ "287": {
+  "name": "Ayat ush-Shahadah [3:18-19]",
+  "slug": "taqibat-specific-ayaat",
+  "ours": 0.896,
+  "page": 0.0,
+  "missing_lines": []
+ },
+ "288": {
+  "name": "Ayat ul-Mulk [3:26-27]",
+  "slug": "taqibat-specific-ayaat",
+  "ours": 0.94,
+  "page": 0.0,
+  "missing_lines": []
+ },
+ "289": {
+  "name": "Dua for Sajdah ash-Shukr - 1",
+  "slug": "sajda-shukr",
+  "ours": 1.0,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "290": {
+  "name": "Dua for Sajdah ash-Shukr - 2",
+  "slug": "sajda-shukr",
+  "ours": 1.0,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "291": {
+  "name": "Dua for Sajdah ash-Shukr - 3",
+  "slug": "sajda-shukr",
+  "ours": 0.769,
+  "page": 0.87,
+  "missing_lines": []
+ },
+ "296": {
+  "name": "Dua after Subh - 1",
+  "slug": "dua-imam-reza-fajr",
+  "ours": 0.881,
+  "page": 0.957,
+  "missing_lines": []
+ },
+ "297": {
+  "name": "Dua after Dhuhr - 1",
+  "slug": "taqibat-zuhr",
+  "ours": 0.634,
+  "page": 0.5,
+  "missing_lines": [
+   "بِاللہِ اعْتَصَمْتُ، وَبِاللہِ ٲَثِقُ، وَعَلَی اللہِ ٲَتَوَكَّلُ",
+   "اَللّٰھُمَّ اِنْ عَظُمَتْ ذُنُوْبِیْ فَٲَنْتَ ٲَعْظَمُ",
+   "وَاِنْ كَبُرَ تَفْرِیْطِیْ فَٲَنْتَ ٲَكْبَرُ",
+   "وَاِنْ دَامَ بُخْلِیْ فَٲَنْتَ ٲَجْوَدُ",
+   "اَللّٰھُمَّ اغْفِرْ لِیْ عَظِیْمَ ذُنُوْبِیْ بِعَظِیْمِ عَفْوِكَ",
+   "وَكَثِیْرَ تَفْرِیْطِیْ بِظَاھِرِ كَرَمِكَ",
+   "وَاقْمَعْ بُخْلِیْ بِفَضْلِ جُوْدِكَ",
+   "اَللّٰھُمَّ مَا بِنَا مِنْ نِعْمَۃٍ فَمِنْكَ",
+   "لَا اِلٰہَ اِلَّا ٲَنْتَ ٲَسْتَغْفِرُكَ وَٲَتُوْبُ اِلَیْكَ"
+  ]
+ },
+ "299": {
+  "name": "Dua after Dhuhr - 2",
+  "slug": "taqibat-zuhr",
+  "ours": 0.778,
+  "page": 0.328,
+  "missing_lines": [
+   "لَا اِلٰہَ اِلَّا اللہُ الْعَظِیْمُ الْحَلِیْمُ",
+   "لَا اِلٰہَ اِلَّا اللہُ رَبُّ الْعَرْشِ الْكَرِیْمُ",
+   "الْحَمْدُ لِلّٰہِ رَبِّ الْعَالَمِیْنَ",
+   "اَللّٰھُمَّ اِنِّیْ ٲَسْٲَلُكَ مُوْجِبَاتِ رَحْمَتِكَ، وَعَزَائِمَ مَغْفِرَتِكَ",
+   "وَالْغَنِیْمَۃَ مِنْ كُلِّ بِرٍّ، وَالسَّلَامَۃَ مِنْ كُلِّ اِثْمٍ",
+   "اَللّٰھُمَّ لَا تَدَعْ لِیْ ذَنْبًا اِلَّا غَفَرْتَہٗ، وَلَا ھَمًّا اِلَّا فَرَّجْتَہٗ",
+   "وَلَا سُقْمًا اِلَّا شَفَیْتَہٗ، وَلَا عَیْبًا اِلَّا سَتَرْتَہٗ",
+   "وَلَا رِزْقًا اِلَّا بَسَطْتَہٗ، وَلَاخَوْفًا اِلَّا اٰمَنْتَہٗ",
+   "وَلَا سُوْءً اِلَّا صَرَفْتَہٗ",
+   "وَلَا حَاجَۃً ھِیَ لَكَ رِضًا وَلِیَ فِیْھَا صَلَاحٌ اِلَّا قَضَیْتَھَا",
+   "یَاٲَرْحَمَ الرَّاحِمِیْنَ، اٰمِیْنَ رَبَّ الْعَالَمِیْنَ",
+   "بِاللہِ اعْتَصَمْتُ، وَبِاللہِ ٲَثِقُ، وَعَلَی اللہِ ٲَتَوَكَّلُ"
+  ]
+ },
+ "300": {
+  "name": "Dua after Asr",
+  "slug": "taqibat-asr",
+  "ours": 0.739,
+  "page": 0.782,
+  "missing_lines": []
+ },
+ "301": {
+  "name": "Dua after Maghrib",
+  "slug": "taqibat-maghrib",
+  "ours": 0.837,
+  "page": 0.745,
+  "missing_lines": [
+   "مَا شَاءَ ﷲ، لَا قُوَّۃَ اِلَّا بِاللہِ، ٲَسْتَغْفِرُ ﷲَ"
+  ]
+ },
+ "302": {
+  "name": "Dua after Isha",
+  "slug": "taqibat-isha",
+  "ours": 0.863,
+  "page": 0.962,
+  "missing_lines": []
+ },
+ "303": {
+  "name": "Dua for Saturday",
+  "slug": "saturday-dua",
+  "ours": 0.929,
+  "page": 0.963,
+  "missing_lines": []
+ },
+ "304": {
+  "name": "Ziarat for Saturday",
+  "slug": "saturday-ziarat",
+  "ours": 0.975,
+  "page": 0.987,
+  "missing_lines": []
+ },
+ "305": {
+  "name": "Dua for Sunday",
+  "slug": "sunday-dua",
+  "ours": 0.939,
+  "page": 0.963,
+  "missing_lines": []
+ },
+ "306": {
+  "name": "Ziarat for Sunday",
+  "slug": "sunday-ziarat-1",
+  "ours": 0.594,
+  "page": 0.988,
+  "missing_lines": []
+ },
+ "307": {
+  "name": "Dua for Monday",
+  "slug": "monday-dua",
+  "ours": 0.926,
+  "page": 0.951,
+  "missing_lines": []
+ },
+ "308": {
+  "name": "Ziarat for Monday",
+  "slug": "monday-ziarat",
+  "ours": 0.924,
+  "page": 0.963,
+  "missing_lines": []
+ },
+ "309": {
+  "name": "Dua for Tuesday",
+  "slug": "tuesday-dua",
+  "ours": 0.674,
+  "page": 0.957,
+  "missing_lines": []
+ },
+ "310": {
+  "name": "Ziarat for Tuesday",
+  "slug": "tuesday-ziarat",
+  "ours": 0.965,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "311": {
+  "name": "Dua for Wednesday",
+  "slug": "wednesday-dua",
+  "ours": 0.941,
+  "page": 0.969,
+  "missing_lines": []
+ },
+ "312": {
+  "name": "Ziarat for Wednesday",
+  "slug": "wednesday-ziarat",
+  "ours": 0.956,
+  "page": 0.991,
+  "missing_lines": []
+ },
+ "313": {
+  "name": "Dua for Thursday",
+  "slug": "thursday-dua",
+  "ours": 0.946,
+  "page": 0.946,
+  "missing_lines": []
+ },
+ "314": {
+  "name": "Ziarat for Thursday",
+  "slug": "thursday-ziarat",
+  "ours": 0.938,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "315": {
+  "name": "Dua for Friday",
+  "slug": "friday-dua",
+  "ours": 0.921,
+  "page": 0.95,
+  "missing_lines": []
+ },
+ "316": {
+  "name": "Ziarat for Friday",
+  "slug": "ziarat-hujjat-friday",
+  "ours": 0.976,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "317": {
+  "name": "Salatul Ghufayla - First Unit Ayahs",
+  "slug": "namaz-ghufaila",
+  "ours": 0.774,
+  "page": 0.387,
+  "missing_lines": [
+   "وَكَذٰلِكَ نُنْجِی الْمُؤْمِنِیْنَ",
+   "وَعِنْدَہٗ مَفَاتِحُ الْغَیْبِ لَا یَعْلَمُھَا اِلَّا ھُوَ",
+   "وَیَعْلَمُ مَا فِی الْبَرِّ وَالْبَحْرِ",
+   "وَمَا تَسْقُطُ مِنْ وَرَقَۃٍ اِلَّا یَعْلَمُھَا",
+   "وَلَا حَبَّۃٍ فِیْ ظُلُمَاتِ الْاَرْضِ",
+   "وَلَا رَطْبٍ وَلَا یَابِسٍ اِلَّا فِیْ كِتَابٍ مُبِیْنٍ"
+  ]
+ },
+ "319": {
+  "name": "Salatul Ghufayla - Qunoot",
+  "slug": "namaz-ghufaila",
+  "ours": 0.725,
+  "page": 0.744,
+  "missing_lines": [
+   "وَٲَنْ تَفْعَلَ بِیْ كَذَا وَكَذَا"
+  ]
+ },
+ "320": {
+  "name": "Short Ziarat for Saturday",
+  "slug": "saturday-ziarat",
+  "ours": 0.953,
+  "page": 0.976,
+  "missing_lines": []
+ },
+ "329": {
+  "name": "Salatul Wahshat",
+  "slug": "namaz-wahshat-qabr",
+  "ours": 0.583,
+  "page": 0.636,
+  "missing_lines": []
+ },
+ "330": {
+  "name": "Namaz Jafare Tayyar - Dua in Sajdah",
+  "slug": "namaz-jafar-tayyar",
+  "ours": 0.947,
+  "page": 0.9,
+  "missing_lines": [
+   "وَافْعَلْ بِیْ كَذَا وَكَذَا"
+  ]
+ },
+ "331": {
+  "name": "Namaz Jafare Tayyar - Tasbih",
+  "slug": "namaz-jafar-tayyar",
+  "ours": 1.0,
+  "page": 0.333,
+  "missing_lines": [
+   "اَللّٰھُمَّ اِنِّیْ ٲَفْتَتِحُ الْقَوْلَ بِحَمْدِكَ",
+   "وَٲَنْطِقُ بِالثَّنَاءِ عَلَیْكَ وَاُمَجِّدُكَ",
+   "وَلَا غَایَۃَ لِمَدْحِكَ، وَٲُثْنِیْ عَلَیْكَ",
+   "وَمَنْ یَبْلُغُ غَایَۃَ ثَنَائِكَ وَٲَمَدَ مَجْدِكَ",
+   "وَٲَنّٰی لِخَلِیْقَتِكَ كُنْہُ مَعْرِفَۃِ مَجْدِكَ",
+   "وَٲَیُّ زَمَنٍ لَمْ تَكُنْ مَمْدُوْحًا بِفَضْلِكَ",
+   "عَوَّادًا عَلَی الْمُذْنِبِیْنَ بِحِلْمِكَ",
+   "تَخَلَّفَ سُكَّانُ ٲَرْضِكَ عَنْ طَاعَتِكَ",
+   "فَكُنْتَ عَلَیْھِمْ عَطُوْفًا بِجُوْدِكَ",
+   "جَوَادًا بِفَضْلِكَ، عَوَّادًا بِكَرَمِكَ",
+   "یَا لَا اِلٰہَ اِلَّا ٲَنْتَ الْمَنَّانُ ذُوالْجَلَالِ وَالْاِكْرَامِ"
+  ]
+ },
+ "332": {
+  "name": "Namaz Jafare Tayyar - Dua after",
+  "slug": "namaz-jafar-tayyar",
+  "ours": 0.792,
+  "page": 0.621,
+  "missing_lines": [
+   "یَا رَبِّ یَا رَبّ",
+   "یَا رَبَّاہُ یَا رَبَّاہُ",
+   "یَا اَللّٰہُ یَا اَللّٰہُ",
+   "یَا حَیُّ یَا حَیُّ",
+   "یَا رَحِیْمُ یَا رَحِیْمُ",
+   "یَا رَحْمٰنُ یَا رَحْمٰنُ",
+   "یَا اَرْحَمُ الرَّاحِمِیْنِ"
+  ]
+ },
+ "352": {
+  "name": "Dua for entering the cemetary - I.  Ali",
+  "slug": "ziarat-quboor",
+  "ours": 0.985,
+  "page": 0.931,
+  "missing_lines": [
+   "بِسْمِ ﷲِ الرَّحْمٰنِ الرَّحِیْمِ"
+  ]
+ },
+ "353": {
+  "name": "Dua for entering the cemetary - I.  Hussain",
+  "slug": "ziarat-quboor",
+  "ours": 1.0,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "354": {
+  "name": "Dua for entering the cemetary - I.  Sadiq",
+  "slug": "ziarat-quboor",
+  "ours": 1.0,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "355": {
+  "name": "A Gift from Imam Hussain",
+  "slug": "duas-hajaat-1",
+  "ours": 0.708,
+  "page": 0.765,
+  "missing_lines": [
+   "وَبِحَقِّ طٰهٰ وَالْقُرْاٰنِ الْعَظِیْمِ",
+   "صَلِّ عَلٰی مُحَمَّدٍ وَاٰلِ مُحَمَّدٍ وَافْعَلْ بِیْ كَذَا وَكَذَا"
+  ]
+ },
+ "356": {
+  "name": "Dua Asharaat",
+  "slug": "dua-asharat",
+  "ours": 0.944,
+  "page": 0.947,
+  "missing_lines": [
+   "یَا رَحْمٰنُ یَا رَحْمٰنُ",
+   "یَا ذَاالْجَلَالِ وَالْاِكْرَامِ"
+  ]
+ },
+ "357": {
+  "name": "Dua Saif Al Sagheer-Al Qamoos",
+  "slug": "dua-qamoos",
+  "ours": 0.974,
+  "page": 0.974,
+  "missing_lines": []
+ },
+ "358": {
+  "name": "Dua Hujjat",
+  "slug": "ramadan-night23-dua",
+  "ours": 0.818,
+  "page": 0.482,
+  "missing_lines": [
+   "الْحُجَّۃِ بنِ الْحَسَنِ",
+   "یَا مُدَبِّرَ الْاُمُوْرِ، یَا بَاعِثَ مَنْ فِی الْقُبُوْرِ",
+   "یَا مُجْرِیَ الْبُحُوْرِ، یَا مُلَیِّنَ الْحَدِیْدِ لِدَاوُوْدَ",
+   "صَلِّ عَلٰی مُحَمَّدٍ وَاٰلَ مُحَمَّدٍ وَافْعَلَ بِیْ كَذَا وَكَذَا"
+  ]
+ },
+ "359": {
+  "name": "Dua al Hujjah",
+  "slug": "dua-faraj-hujjat3",
+  "ours": 0.378,
+  "page": 0.549,
+  "missing_lines": [
+   "وَعَلٰی مَرْضَی الْمُوْمِنِیْنَ وَالْمُوْمِنَاتِ بِالشِّفَاءِ وَالصِّحَّۃِ",
+   "وَعَلٰی ٲَحْیَاءِ الْمُوْمِنِیْنَ وَالْمُوْمِنَاتِ بِاللُّطْفِ وَالْكَرَم",
+   "وَعَلٰی ٲَمْوَاتِ الْمُوْمِنِیْنَ وَالْمُوْمِنَاتِ بِالْمَغْفِرَۃِ وَالرَّحْمَۃِ",
+   "بِمُحَمَّدٍ وَاٰلِہٖ ٲَجْمَعِیْنَ"
+  ]
+ },
+ "360": {
+  "name": "Dua Jawshan Sagheer",
+  "slug": "dua-joshan-saghir",
+  "ours": 0.864,
+  "page": 0.987,
+  "missing_lines": [
+   "وَفَارَقَ ٲَوِدَّائَہٗ وَٲَحِبَّائَہٗ وَٲَخِلَّائَہٗ"
+  ]
+ },
+ "361": {
+  "name": "Talqeen",
+  "slug": "talqeen",
+  "ours": 0.95,
+  "page": 0.953,
+  "missing_lines": []
+ },
+ "362": {
+  "name": "Dua Wahdah",
+  "slug": "taqibat-after-salam",
+  "ours": 0.689,
+  "page": 0.0,
+  "missing_lines": []
+ },
+ "365": {
+  "name": "Dua upon waking up",
+  "slug": "tahajjud",
+  "ours": 0.889,
+  "page": 0.941,
+  "missing_lines": []
+ },
+ "366": {
+  "name": "Dua after rising from your bed",
+  "slug": "duas-sleeping-waking-up",
+  "ours": 1.0,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "367": {
+  "name": "After waking up [3:190-194]",
+  "slug": "tahajjud",
+  "ours": 0.753,
+  "page": 0.332,
+  "missing_lines": [
+   "اَللّٰھُمَّ ٲَعِنِّیْ عَلٰی ھَوْلِ الْمُطَّلَعِ",
+   "وَوَسِّعْ عَلَیَّ الْمَضْجَعَ",
+   "وَارْزُقْنِیْ خَیْرَ مَا بَعْدَ الْمَوْتِ۔",
+   "سُبُّوْحٌ قُدُّوْسٌ رَبُّ الْمَلَائِكَۃِ وَالرُّوْحِ",
+   "سَبَقَتْ رَحْمَتُكَ غَضَبَكَ",
+   "لَا اِلٰہَ اِلَّا ٲَنْتَ، عَمِلْتُ سُوْئًا",
+   "وَظَلَمْتُ نَفْسِیْ فَاغْفِرْ لِیْ",
+   "اِنَّہٗ لَا یَغْفِرُ الذُّنُوْبَ اِلَّا ٲَنْتَ",
+   "فَتُبْ عَلَیَّ اِنَّكَ ٲَنْتَ التَّوَّابُ الرَّحِیْمُ۔",
+   "اَللّٰھُمَّ اِنَّہٗ لَا یُوَارِیْ مِنْكَ لَیْلٌ سَاجٍ",
+   "وَلَا سَمَاءٌ ذَاتُ ٲَبْرَاجٍ، وَلَا ٲَرْضٌ ذَاتُ مِہَادٍ",
+   "وَلَا ظُلُمَاتٌ بَعْضُہَا فَوْقَ بَعْضٍ",
+   "وَلَا بَحْرٌ لُجِّیٌّ",
+   "تُدْلِجُ بَیْنَ یَدَیِ الْمُدْلِجِ مِنْ خَلْقِكَ تُدْلِجُ",
+   "الرَّحْمَۃَ عَلٰی مَنْ تَشَاءُ مِنْ خَلْقِك",
+   "تَعْلَمُ خَائِنَۃَ الْاَعْیُنِ وَمَا تُخْفِی الصُّدُوْرُ",
+   "غَارَتِ النُّجُوْمُ وَنَامَتِ الْعُیُوْنُ",
+   "وَٲَنْتَ الْحَیُّ الْقَیُّوْمُ، لَا تَٲْخُذُكَ سِنَۃٌ وَلَا نَوْمٌ",
+   "سُبْحَانَ ﷲِ رَبِّ الْعَالَمِیْنَ وَاِلٰہِ الْمُرْسَلِیْنَ",
+   "وَالْحَمْدُ لِلّٰہِ رَبِّ الْعَالَمِیْنَ۔",
+   "وَاخْتِلَافِ اللَّیْلِ وَالنَّہَارِ لَاٰیَاتٍ لِّاُولِی الْاَلْبَابِ۔"
+  ]
+ },
+ "368": {
+  "name": "Dua for dawn and dusk",
+  "slug": "fajr-to-sunrise-amaal",
+  "ours": 0.929,
+  "page": 0.313,
+  "missing_lines": [
+   "اَللّٰھُمَّ ٲَنْتَ صَاحِبُنَا فَصَلِّ عَلٰی مُحَمَّدٍ وَاٰلِہٖ",
+   "وَٲَفْضِلْ عَلَیْنَا اَللّٰھُمَّ بِنِعْمَتِكَ تَتِمُّ الصَّالِحَات",
+   "ُ فَصَلِّ عَلٰی مُحَمَّدٍ وَاٰلِہٖ وَٲَتْمِمْھَا عَلَیْنَا",
+   "عَائِذًا بِاللّٰهِ مِن النَّارِ، عَائِذًا بِاللّٰهِ مِنَ النَّارِ",
+   "عَائِذًا بِاللّٰهِ مِنَ النَّارِ۔",
+   "یَا فَالِقَہٗ مِنْ حَیْثُ لَا ٲَرٰی",
+   "وَمُخْرِجَہٗ مِنْ حَیْثُ ٲَرٰی",
+   "صَلِّ عَلٰی مُحَمَّدٍ وَاٰلِہٖ",
+   "وَاجْعَلْ ٲَوَّلَ یَوْمِنَا ھٰذَا صَلَاحًا",
+   "وَٲَوْسَطَہٗ فَلَاحًا، وَاٰخِرَہٗ نَجَاحًا"
+  ]
+ },
+ "369": {
+  "name": "Dua when in the washroom",
+  "slug": "toilet-adaab",
+  "ours": 0.88,
+  "page": 0.88,
+  "missing_lines": [
+   "لَا یُقَدِّرُ الْقَادِرُوْنَ قَدْرَھَا۔"
+  ]
+ },
+ "378": {
+  "name": "Dua  1 when leaving home",
+  "slug": "duas-leaving-home",
+  "ours": 0.889,
+  "page": 0.696,
+  "missing_lines": [
+   "بِسْمِ ﷲِ الرَّحْمٰنِ الرَّحِیْم"
+  ]
+ },
+ "380": {
+  "name": "Dua in the evening",
+  "slug": "fajr-to-sunrise-amaal",
+  "ours": 0.893,
+  "page": 0.301,
+  "missing_lines": [
+   "اَللّٰھُمَّ ٲَنْتَ صَاحِبُنَا فَصَلِّ عَلٰی مُحَمَّدٍ وَاٰلِہٖ",
+   "وَٲَفْضِلْ عَلَیْنَا اَللّٰھُمَّ بِنِعْمَتِكَ تَتِمُّ الصَّالِحَات",
+   "ُ فَصَلِّ عَلٰی مُحَمَّدٍ وَاٰلِہٖ وَٲَتْمِمْھَا عَلَیْنَا",
+   "عَائِذًا بِاللّٰهِ مِن النَّارِ، عَائِذًا بِاللّٰهِ مِنَ النَّارِ",
+   "عَائِذًا بِاللّٰهِ مِنَ النَّارِ۔",
+   "یَا فَالِقَہٗ مِنْ حَیْثُ لَا ٲَرٰی",
+   "وَمُخْرِجَہٗ مِنْ حَیْثُ ٲَرٰی",
+   "صَلِّ عَلٰی مُحَمَّدٍ وَاٰلِہٖ",
+   "وَاجْعَلْ ٲَوَّلَ یَوْمِنَا ھٰذَا صَلَاحًا",
+   "وَٲَوْسَطَہٗ فَلَاحًا، وَاٰخِرَہٗ نَجَاحًا"
+  ]
+ },
+ "388": {
+  "name": "Wudhu - when rinsing the nose",
+  "slug": "wuzu-miswak",
+  "ours": 1.0,
+  "page": 0.375,
+  "missing_lines": [
+   "اَللّٰھُمَّ لَقِّنِیْ حُجَّتِیْ یَوْمَ ٲَلْقَاكَ، وَٲَطْلِقْ لِسَانِیْ بِذِكْرِكَ",
+   ":اَللّٰھُمَّ بَیِّضْ وَجْھِیْ یَوْمَ تَسْوَدُّ الْوُجُوْھُ",
+   "وَلَا تُسَوِّدْ وَجْھِیْ یَوْمَ تَبْیَضُّ الْوُجُوْھُ۔"
+  ]
+ },
+ "389": {
+  "name": "Wudhu - when washing the face",
+  "slug": "wuzu-miswak",
+  "ours": 1.0,
+  "page": 0.375,
+  "missing_lines": [
+   "اَللّٰھُمَّ لَقِّنِیْ حُجَّتِیْ یَوْمَ ٲَلْقَاكَ، وَٲَطْلِقْ لِسَانِیْ بِذِكْرِكَ",
+   "اَللّٰھُمَّ لَا تُحَرِّمْ عَلَیَّ رِیْحَ الْجَنَّۃِ",
+   "وَاجْعَلْنِیْ مِمَّنْ یَشَمُّ رِیْحَھَا وَرَوْحَھَا وَطِیْبَہَا۔"
+  ]
+ },
+ "390": {
+  "name": "Wudhu - when wiping the right hand",
+  "slug": "wuzu-miswak",
+  "ours": 1.0,
+  "page": 0.367,
+  "missing_lines": [
+   "اَللّٰھُمَّ لَا تُعْطِنِیْ كِتَابِیْ بِشِمَالِیْ وَلَا مِنْ وَرَاءِ ظَھْرِیْ",
+   "وَلَا تَجْعَلْہَا مَغْلُوْلَۃً اِلٰی عُنُقِیْ",
+   "وَٲَعُوْذُ بِكَ مِنْ مُقَطَّعَاتِ النِّیْرَانِ"
+  ]
+ },
+ "391": {
+  "name": "Wudhu - when wiping the left hand",
+  "slug": "wuzu-miswak",
+  "ours": 1.0,
+  "page": 0.633,
+  "missing_lines": [
+   "اَللّٰھُمَّ ٲَعْطِنِیْ كِتَابِیْ بِیَمِیْنِیْ",
+   "وَالْخُلْدَ فِی الْجِنَانِ بِیَسَارِیْ",
+   "وَحَاسِبْنِیْ حِسَابًا یَسِیْرًا۔"
+  ]
+ },
+ "393": {
+  "name": "Wudhu - when doing masah of the feet",
+  "slug": "wuzu-miswak",
+  "ours": 0.824,
+  "page": 0.467,
+  "missing_lines": [
+   "الّھُمَّ اِنِّیْ ٲَسْٲَلُكَ تَمَامَ الْوُضُوْءِ",
+   "وَتَمَامَ الصَّلَاۃِ وَتَمَامَ رِضْوَانِكَ وَالْجَنَّۃَ۔",
+   "الْحَمْدُ لِلّٰہِ رَبِّ الْعَالَمِیْنَ۔"
+  ]
+ },
+ "394": {
+  "name": "Wudhu - after completion",
+  "slug": "wuzu-miswak",
+  "ours": 0.7,
+  "page": 0.0,
+  "missing_lines": []
+ },
+ "396": {
+  "name": "Dua when hearing the Adhan",
+  "slug": "fajr-to-sunrise-amaal",
+  "ours": 0.962,
+  "page": 0.434,
+  "missing_lines": [
+   "لَا اِلٰہَ اِلَّا ﷲُ وَحْدَھٗ لَا شَرِیْكَ لَہٗ",
+   "لَہُ الْمُلْكُ وَلَہُ الْحَمْدُ یُحْیِ وَیُمِیْتُ وَیُمِیْتُ وَیُحْیِیْ",
+   "وَھُوَ حَیٌّ لَا یَمُوْتُ، بِیَدِھِ الْخَیْرُ",
+   "وَھُوَ عَلٰی كُلِّ شَیْءٍ قَدِْیْرٌ۔"
+  ]
+ },
+ "397": {
+  "name": "Dua between Adhan and Iqamah",
+  "slug": "adaab-namaz",
+  "ours": 0.9,
+  "page": 0.947,
+  "missing_lines": []
+ },
+ "398": {
+  "name": "Dua in Sajdah after Adhan",
+  "slug": "namaz-rasoolullah",
+  "ours": 0.652,
+  "page": 0.0,
+  "missing_lines": []
+ },
+ "400": {
+  "name": "Dua 2 after Iqamah",
+  "slug": "aqeeqa",
+  "ours": 0.964,
+  "page": 0.36,
+  "missing_lines": [
+   "بِسْمِ ﷲِ وَبِاللّٰهِ اَللّٰهُمَّ عَقِیْقَةٌ عَنْ فُلَانٍ",
+   "لَحْمُہَا بِلَحْمِهٖ وَدَمُہَا بِدَمِهٖ وَعَظْمُہَا بِعَظْمِهِا",
+   "اَللّٰهُمَّ اجْعَلْہَا وِقَاءً لِاٰلِ مُحَمَّدٍ عَلَیْهِ وَاٰلِهِ السَّلَام",
+   "یَا قَوْمِ اِنِّیْ بَرِیْءٌ مِمَّا تُشْرِكُوْنَ",
+   "اَللّٰهُمَّ مِنْكَ وَلَكَ بِسْمِ ﷲِ وَبِاللّٰهِ وَاللّهُ أَكْبَرُ",
+   "اَللّٰهُمَّ صَلِّ عَلٰی مُحَمَّدٍ وَاٰلِ مُحَمَّدٍ",
+   "وَتَقَبَّلْ مِنْ فُلَانِ ابْنِ فُلَان"
+  ]
+ },
+ "401": {
+  "name": "Dhikr of Ruku",
+  "slug": "adaab-namaz",
+  "ours": 0.774,
+  "page": 0.774,
+  "missing_lines": []
+ },
+ "403": {
+  "name": "Dhikr of Sajdah",
+  "slug": "adaab-namaz",
+  "ours": 0.962,
+  "page": 0.731,
+  "missing_lines": [
+   "اَللّٰھُمَّ لَكَ سَجَدْتُ وَبِكَ اٰمَنْتُ"
+  ]
+ },
+ "404": {
+  "name": "Dua between two Sajdahs",
+  "slug": "adaab-namaz",
+  "ours": 0.88,
+  "page": 0.957,
+  "missing_lines": []
+ },
+ "405": {
+  "name": "Dua in Qunoot",
+  "slug": "adaab-namaz",
+  "ours": 0.75,
+  "page": 0.29,
+  "missing_lines": [
+   "اَللّٰھُمَّ اغْفِرْ لَنَا وَارْحَمْنَا",
+   "وَعَافِنَا وَاعْفُ عَنَّا فِی الدُّنْیَا وَالْاٰخِرَۃِ",
+   "اِنَّكَ عَلٰی كُلِّ شَیْءٍ قَدِیْرٌ۔",
+   "صَلِّ عَلٰی مُحَمَّدٍ وَاٰلِ مُحَمَّدٍ",
+   "وَامْنُنْ عَلَیَّ بِالْجَنَّۃِ طَوْلًا مِنْك",
+   "وَفُكَّ رَقَبَتِیْ مِنَ النَّارِ",
+   "وعَاَفِنِیْ نَفْسِیْ وَفِیْ جَمِیْع اُمُوْرِیْ",
+   "بِرَحْمَتِكَ یَا ٲَرْحَمَ الرَّاحِمِیْنَ۔"
+  ]
+ },
+ "407": {
+  "name": "Dua after Salaat - 6",
+  "slug": "taqibat-after-salam",
+  "ours": 0.903,
+  "page": 0.0,
+  "missing_lines": []
+ },
+ "408": {
+  "name": "Dua before reciting the Quran",
+  "slug": "ramadan-night1",
+  "ours": 0.693,
+  "page": 0.536,
+  "missing_lines": [
+   "وَاجْعَلْنِیْ مِمَّنْ اتَّعَظَ بِبَیَانِ مَوَاعِظِكَ فِیْہِ",
+   "وَلَا تَطْبَعْ عِنْدَ قِرَائَتِیْ عَلٰی سَمْعِیْ",
+   "وَلَا تَجْعَلْ عَلٰی بَصَرِیْ غِشَاوَۃً",
+   "اٰخِذًا بِشَرَائِعِ دِیْنِكَ",
+   "وَلَا تَجْعَلْ نَظَرِیْ فِیْہِ غَفْلَۃً وَلَا قِرَائَتِیْ ھَذَرًا"
+  ]
+ },
+ "409": {
+  "name": "Dua after reciting the Quran",
+  "slug": "ramadan-day-last",
+  "ours": 1.0,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "410": {
+  "name": "Dua of Maqatil bin Sulayman",
+  "slug": "dua-maqatil",
+  "ours": 0.947,
+  "page": 0.986,
+  "missing_lines": []
+ },
+ "411": {
+  "name": "Dua for the betterment of society",
+  "slug": "dua-faraj-hujjat2",
+  "ours": 0.355,
+  "page": 0.508,
+  "missing_lines": [
+   "وَصِدْقَ النِّیَّۃِ، وَعِرْفَانَ الْحُرْمَۃِ",
+   "وَٲَكْرِمْنَا بِالْھُدٰی وَالْاِسْتِقَامَۃِ",
+   "وَبَارِكْ لِلْحُجَّاجِ وَالزُّوَّارِ فِی الزَّادِ وَالنَّفَقَۃِ"
+  ]
+ },
+ "412": {
+  "name": "Duas day of Arafah",
+  "slug": "duas-sunset-sunrise",
+  "ours": 1.0,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "413": {
+  "name": "Duas day of Arafah",
+  "slug": "amaal-roz-arafa",
+  "ours": 0.897,
+  "page": 0.318,
+  "missing_lines": [
+   "لَا اِلٰہَ اِلَّا ﷲُ وَحْدَہٗ، لَا شَرِیْكَ لَہٗ",
+   "لَہُ الْمُلْكُ وَلَہُ الْحَمْدُ",
+   "یُحْیِیْ وَیُمِیْتُ وَیُمِیْتُ وَیُحْیِیْ",
+   "وَھُوَ حَیُّ لَا یَمُوْتُ، بِیَدِہِ الْخَیْرُ",
+   "وَھُوَ عَلٰی كُلِّ شَئْیٍ قَدِیْرُ",
+   "اَللّٰھُمَّ اِنّیِ اَسْئَلُكَ یَا مَنْ ھُوَ اَقْرَبُ اِلَیَّ مِنْ حَبْلِ الْوَرِیْد",
+   "یَا مَنْ یَحُوْلُ بَیْنَ الْمَرْءِ وَقَلْبِہٖ",
+   "یَا مَنْ ھُوَ بِالْمَنْظَرِ الْاَعْلٰی وَبِالْاُفُقِ الْمُبِیْنِ",
+   "یَا مَنْ ھُوَ الْرَّحْمٰنُ عَلَی الْعَرْشِ اسْتَوٰی",
+   "یَا مَنْ لَیْسَ كَمِثْلِہٖ شَیْءٌ وَھُوَ السَّمِیْعُ الْبَصِیْرُ",
+   "اَسْئَلُكَ اَنْ تُصَلِّیَ عَلٰی مُحَمَّدٍ وَاٰلِ مُحَمَّدٍ"
+  ]
+ },
+ "416": {
+  "name": "Dua Bahaa",
+  "slug": "dua-sahar-baha",
+  "ours": 0.953,
+  "page": 0.973,
+  "missing_lines": []
+ },
+ "417": {
+  "name": "Ziarat for the nights of Qadr",
+  "slug": "ziarat-qadr",
+  "ours": 0.862,
+  "page": 0.979,
+  "missing_lines": []
+ },
+ "418": {
+  "name": "Ghusl Dua for Ziarat",
+  "slug": "ziarat-warisa",
+  "ours": 1.0,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "419": {
+  "name": "Before Leaving for Ziarat of Imam Hussain",
+  "slug": "ziarat-imam-hussain-adaab",
+  "ours": 0.827,
+  "page": 0.86,
+  "missing_lines": []
+ },
+ "420": {
+  "name": "Entrance - Ziarat of Imam Hussain",
+  "slug": "ziarat-warisa",
+  "ours": 0.915,
+  "page": 0.937,
+  "missing_lines": []
+ },
+ "421": {
+  "name": "Ziarat of Imam Hussain in Karbala",
+  "slug": "ziarat-warisa",
+  "ours": 0.942,
+  "page": 0.97,
+  "missing_lines": []
+ },
+ "422": {
+  "name": "Ziarat [contd.] of Imam Hussain",
+  "slug": "ziarat-warisa",
+  "ours": 0.932,
+  "page": 0.951,
+  "missing_lines": []
+ },
+ "423": {
+  "name": "Ziarat of Shuhada in Karbala",
+  "slug": "ziarat-warisa",
+  "ours": 0.959,
+  "page": 0.973,
+  "missing_lines": []
+ },
+ "424": {
+  "name": "Ziarat Wida of Imam Hussain in Karbala",
+  "slug": "karbala-haram-amaal",
+  "ours": 1.0,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "425": {
+  "name": "Ziarat of Hazrat Abbas in Karbala",
+  "slug": "ziarat-abbas",
+  "ours": 0.968,
+  "page": 0.993,
+  "missing_lines": []
+ },
+ "426": {
+  "name": "Ziarat of Hazrat Abbas [contd.]",
+  "slug": "ziarat-abbas",
+  "ours": 0.943,
+  "page": 0.966,
+  "missing_lines": []
+ },
+ "427": {
+  "name": "Ziarat Wida of Hazrat Abbas in Karbala",
+  "slug": "ziarat-abbas",
+  "ours": 0.911,
+  "page": 0.943,
+  "missing_lines": []
+ },
+ "428": {
+  "name": "Before Leaving for Ziarat of Imam Rida",
+  "slug": "ziarat-imam-reza",
+  "ours": 0.878,
+  "page": 0.963,
+  "missing_lines": []
+ },
+ "429": {
+  "name": "After Ghusl in Mashhad",
+  "slug": "ziarat-imam-reza",
+  "ours": 1.0,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "430": {
+  "name": "Courtyard - Ziarat of Imam Rida",
+  "slug": "ziarat-imam-ali",
+  "ours": 0.645,
+  "page": 0.0,
+  "missing_lines": []
+ },
+ "431": {
+  "name": "Entrance - Ziarat of Imam Rida",
+  "slug": "izn-dukhool-common",
+  "ours": 0.708,
+  "page": 0.807,
+  "missing_lines": [
+   "وَیَسْمَعُوْنَ كَلَامِیْ، وَیَرُدُّوْنَ سَلَامِیْ"
+  ]
+ },
+ "432": {
+  "name": "Ziarat of Imam Rida in Mashhad",
+  "slug": "ziarat-imam-reza",
+  "ours": 0.98,
+  "page": 0.989,
+  "missing_lines": []
+ },
+ "433": {
+  "name": "Dua after Ziarat Imam Rida in Mashhad",
+  "slug": "dua-ziarat-imam-reza",
+  "ours": 0.961,
+  "page": 0.976,
+  "missing_lines": []
+ },
+ "434": {
+  "name": "Farewell Dua in Mashhad",
+  "slug": "ziarat-wida-imam-reza",
+  "ours": 0.98,
+  "page": 0.877,
+  "missing_lines": [
+   "لَا جَعَلَہُ ﷲُ اٰخِرَ تَسْلِیْمِیْ عَلَیْكَ"
+  ]
+ },
+ "436": {
+  "name": "Ziarat of Bibi Masumah in Qom",
+  "slug": "ziarat-bibi-masooma",
+  "ours": 0.958,
+  "page": 0.989,
+  "missing_lines": []
+ },
+ "437": {
+  "name": "Dua al-Hajj",
+  "slug": "ramadan-common",
+  "ours": 0.95,
+  "page": 0.964,
+  "missing_lines": []
+ },
+ "438": {
+  "name": "Dua Allahumma Adhkil 'Ala",
+  "slug": "ramadan-common",
+  "ours": 0.92,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "439": {
+  "name": "Dua Allahumma Arzukni",
+  "slug": "ramadan-common",
+  "ours": 0.918,
+  "page": 0.533,
+  "missing_lines": [
+   "یَا عَلِیُّ یَا عَظِیْمُ، یَا غَفُوْرُ یَا رَحِیْمُ",
+   "ٲَنْتَ الرَّبُّ الْعَظِیْمُ الَّذِیْ لَیْسَ كَمِثْلِہٖ شَیْءٌ",
+   "وَھُوَ السَّمِیْعُ الْبَصِیْرُ",
+   "وَھٰذَا شَھْرٌ عَظَّمْتَہٗ وَكَرَّمْتَہٗ",
+   "وَشَرَّفْتَہٗ وَفَضَّلْتَہٗ عَلَی الشُّھُوْرِ",
+   "وَھُوَ الشَّھْرُ الَّذِیْ فَرَضْتَ صِیَامَہٗ عَلَیَّ",
+   "وَھُوَ شَھْرُ رَمَضَانَ الَّذِیْ ٲَنْزَلْتَ فِیْہِ الْقُرْاٰنَ",
+   "ھُدًى لِلنَّاسِ وَبَیِّنَاتٍ مِنَ الْھُدٰی وَالْفُرْقَانِ",
+   "وَجَعَلْتَ فِیْہِ لَیْلَۃَ الْقَدْرِ",
+   "وَجَعَلْتَہَا خَیْرًا مِنْ ٲَلْفِ شَھْرٍ",
+   "فَیَا ذَا الْمَنِّ وَلَا یُمَنُّ عَلَیْكَ",
+   "مُنَّ عَلَیَّ بِفَكَاكِ رَقَبَتِیْ مِنَ النَّارِ",
+   "فِیْ مَنْ تَمُنُّ عَلَیْہِ",
+   "وَٲَدْخِلْنِی الْجَنَّۃَ بِرَحْمَتِكَ یَا ٲَرْحَمَ الرَّاحِمِیْنَ۔"
+  ]
+ },
+ "440": {
+  "name": "Dua Raf' al-Masahif",
+  "slug": "shabe-qadr",
+  "ours": 0.647,
+  "page": 0.892,
+  "missing_lines": [
+   "وَمَا یُخَافُ وَیُرْجٰی"
+  ]
+ },
+ "441": {
+  "name": "Du'a Arafah",
+  "slug": "dua-arafa",
+  "ours": 0.966,
+  "page": 0.991,
+  "missing_lines": []
+ },
+ "443": {
+  "name": "Takbeeraat",
+  "slug": "shawal-night1",
+  "ours": 1.0,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "444": {
+  "name": " Dua al-Iftaar",
+  "slug": "ramadan-iftar",
+  "ours": 0.475,
+  "page": 0.903,
+  "missing_lines": []
+ },
+ "445": {
+  "name": "Dua al-Iftitah",
+  "slug": "dua-iftatah",
+  "ours": 0.871,
+  "page": 0.929,
+  "missing_lines": [
+   "وَتَجَاوُزَكَ عَنْ خَطِیْئَتِیْ",
+   "عَبْدِكَ وَوَلِیِّكَ وَٲَخِیْ رَسُوْلِكَ",
+   "وَاٰیَتِكَ الْكُبْرٰی، وَالنَّبَاِ الْعَظِیْمِ",
+   "الْمُؤَمَّلِ، وَالْعَدْلِ الْمُنْتَظَرِ",
+   "وَانْصُرْھُ وَانْتَصِرْ بِہٖ"
+  ]
+ },
+ "446": {
+  "name": "Munajat at-Tayibin",
+  "slug": "munajat-taaibeen",
+  "ours": 0.973,
+  "page": 0.996,
+  "missing_lines": []
+ },
+ "449": {
+  "name": "Qunut Salat al-Eid",
+  "slug": "shawal-day1",
+  "ours": 1.0,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "450": {
+  "name": "Tasbih Sahur",
+  "slug": "ramadan-sahar-tasbihat",
+  "ours": 0.99,
+  "page": 0.99,
+  "missing_lines": []
+ },
+ "451": {
+  "name": "Dua Ya Aliyyu Ya Azim",
+  "slug": "ramadan-common",
+  "ours": 0.884,
+  "page": 0.455,
+  "missing_lines": [
+   "اَللّٰھُمَّ ارْزُقْنِیْ حَجَّ بَیْتِكَ الْحَرَامِ",
+   "فِیْ عَامِیْ ہٰذَا وَفِیْ كُلِّ عَامٍ",
+   "مَا ٲَبْقَیْتَنِیْ فِیْ یُسْرٍ مِنْكَ وَعَافِیَۃٍ وَسَعَۃِ رِزْقٍ",
+   "وَلَا تُخْلِنِیْ مِنْ تِلْكَ الْمَوَاقِفِ الْكَرِیْمَۃِ وَالْمَشَاھِدِ الشَّرِیْفَۃِ",
+   "وَزِیَارَۃِ قَبْرِ نَبِیِّكَ صَلَوَاتُكَ عَلَیْہِ وَاٰلِہٖ",
+   "وَفِیْ جَمِیْعِ حَوَائِجِ الدُّنْیَا وَالْاٰخِرَۃِ",
+   "فَكُنْ لِیْ اَللّٰھُمَّ اِنِّیْ ٲَسْٲَلُكَ فِیْمَا تَقْضِیْ وَتُقَدِّرُ",
+   "مِنْ الْاَمْرِ الْمَحْتُوْمِ فِیْ لَیْلَۃِ الْقَدْرِ",
+   "مِنَ الْقَضَاءِ الَّذِیْ لَا یُرَدُّ وَلَا یُبَدَّلُ",
+   "ٲَنْ تَكْتُبَنِیْ مِنْ حُجَّاجِ بَیْتِكَ الْحَرَامِ",
+   "الْمَبْرُوْرِ حَجُّھُمُ، الْمَشْكُوْرِ سَعْیُھُمُ",
+   "الْمَغْفُوْرِ ذُنُوْبُھُمُ، الْمُكَفَّرِ عَنْھُمْ سَیِّئَاتُھُمْ",
+   "وَاجْعَلْ فِیْمَا تَقْضِیْ وَتُقَدِّرُ",
+   "ٲَنْ تُطِیْلَ عُمْرِیْ، وَتُوَسِّعَ عَلَیَّ رِزْقِیْ",
+   "وَتُؤَدِّیَ عَنِّیْ ٲَمَانَتِیْ وَدَیْنِیْ",
+   "اٰمِیْنَ رَبَّ الْعَالَمِیْنَ"
+  ]
+ },
+ "452": {
+  "name": "Dua Ya Mafza'i",
+  "slug": "dua-sahar-mafza",
+  "ours": 0.979,
+  "page": 0.99,
+  "missing_lines": []
+ },
+ "453": {
+  "name": "Dua Ya Uddati",
+  "slug": "dua-sahar-uddat",
+  "ours": 0.993,
+  "page": 0.992,
+  "missing_lines": []
+ },
+ "454": {
+  "name": "Ziyarat as-Sayyida Fatima az-Zahra",
+  "slug": "ziarat-bibi-fatima",
+  "ours": 1.0,
+  "page": 1.0,
+  "missing_lines": []
+ },
+ "455": {
+  "name": "Ziarat of the Imams of Baqi",
+  "slug": "ziarat-imams-baqee",
+  "ours": 0.991,
+  "page": 0.994,
+  "missing_lines": []
+ },
+ "456": {
+  "name": "Salawat Zarrab Isfahani",
+  "slug": "salawat-isfahani",
+  "ours": 0.996,
+  "page": 0.994,
+  "missing_lines": []
+ },
+ "457": {
+  "name": "Ziarat Rajabiyya",
+  "slug": "ziarat-rajabiya",
+  "ours": 0.972,
+  "page": 0.962,
+  "missing_lines": []
+ },
+ "458": {
+  "name": "Dua in the Occultation of Imam al-Asr (Allahumma Arrifni Nafsak)",
+  "slug": "dua-in-ghaibat-hujjat",
+  "ours": 0.932,
+  "page": 0.963,
+  "missing_lines": [
+   "ٲَمِیْرَ الْمُؤْمِنِیْنَ عَلِیَّ بْنَ ٲَبِیْ طَالِبٍ"
+  ]
+ },
+ "459": {
+  "name": "12th Imam Ziarat in the Sardab",
+  "slug": "ziarat-hujjat-2",
+  "ours": 0.973,
+  "page": 0.982,
+  "missing_lines": [
+   "وَعَرَّفَنَا ٲَوْلِیَائَہٗ وَٲَعْدَآئَہٗ"
+  ]
+ }
+}

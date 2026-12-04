@@ -391,42 +391,53 @@ class _PrayerRow extends StatelessWidget {
                 : FontWeight.w400,
           ),
         ),
-        trailing: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              fmtTime(time),
-              style: theme.textTheme.titleMedium?.copyWith(
-                color: isPast && !isNext ? muted : null,
-                fontWeight: isNext ? FontWeight.w800 : null,
-                fontFeatures: const [FontFeature.tabularFigures()],
-              ),
-            ),
-            if (obligatory)
-              Obx(() {
-                final on =
-                    svc.alarmsEnabled.value && svc.alarmPrayers.contains(name);
-                return IconButton(
-                  tooltip: on ? 'Azan alert on'.tr : 'Azan alert off'.tr,
-                  icon: Icon(
-                    on
-                        ? Icons.notifications_active_rounded
-                        : Icons.notifications_off_outlined,
-                    color: on ? AppColors.accent : muted,
+        // Bounded: at large text sizes on small phones the time shrinks
+        // instead of the trailing row taking the whole tile.
+        trailing: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 170),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    fmtTime(time),
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      color: isPast && !isNext ? muted : null,
+                      fontWeight: isNext ? FontWeight.w800 : null,
+                      fontFeatures: const [FontFeature.tabularFigures()],
+                    ),
                   ),
-                  onPressed: () async {
-                    if (!svc.alarmsEnabled.value) {
-                      await svc.setAlarmsEnabled(true);
-                      await svc.togglePrayerAlarm(name, true);
-                    } else {
-                      await svc.togglePrayerAlarm(name, !on);
-                    }
-                  },
-                );
-              })
-            else
-              const SizedBox(width: 48),
-          ],
+                ),
+              ),
+              if (obligatory)
+                Obx(() {
+                  final on =
+                      svc.alarmsEnabled.value &&
+                      svc.alarmPrayers.contains(name);
+                  return IconButton(
+                    tooltip: on ? 'Azan alert on'.tr : 'Azan alert off'.tr,
+                    icon: Icon(
+                      on
+                          ? Icons.notifications_active_rounded
+                          : Icons.notifications_off_outlined,
+                      color: on ? AppColors.accent : muted,
+                    ),
+                    onPressed: () async {
+                      if (!svc.alarmsEnabled.value) {
+                        await svc.setAlarmsEnabled(true);
+                        await svc.togglePrayerAlarm(name, true);
+                      } else {
+                        await svc.togglePrayerAlarm(name, !on);
+                      }
+                    },
+                  );
+                })
+              else
+                const SizedBox(width: 48),
+            ],
+          ),
         ),
       ),
     );
@@ -594,6 +605,8 @@ class _LocationPickerPageState extends State<LocationPickerPage> {
     Get.dialog(
       AlertDialog(
         title: Text('Enter coordinates'.tr),
+        // Scrolls on short screens / large text instead of overflowing.
+        scrollable: true,
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
