@@ -21,8 +21,10 @@ class ContinueReadingCard extends GetView<QuranController> {
           borderRadius: BorderRadius.circular(20),
           onTap: () => pos == null
               ? Get.toNamed(AppRoutes.surahList)
-              : Get.toNamed(AppRoutes.surahReader,
-                  arguments: {'surahId': pos.surahId, 'ayahId': pos.ayahId}),
+              : Get.toNamed(
+                  AppRoutes.surahReader,
+                  arguments: {'surahId': pos.surahId, 'ayahId': pos.ayahId},
+                ),
           child: Padding(
             padding: const EdgeInsets.all(18),
             child: Row(
@@ -34,24 +36,36 @@ class ContinueReadingCard extends GetView<QuranController> {
                     color: theme.colorScheme.primary.withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(16),
                   ),
-                  child: Icon(Icons.menu_book_rounded,
-                      color: theme.colorScheme.primary, size: 28),
+                  child: Icon(
+                    Icons.menu_book_rounded,
+                    color: theme.colorScheme.primary,
+                    size: 28,
+                  ),
                 ),
                 const SizedBox(width: 14),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(pos == null ? 'Start reading' : 'Continue reading',
-                          style: theme.textTheme.labelLarge?.copyWith(
-                              color: theme.colorScheme.primary)),
+                      Text(
+                        pos == null
+                            ? 'Start reading'.tr
+                            : 'Continue reading'.tr,
+                        style: theme.textTheme.labelLarge?.copyWith(
+                          color: theme.colorScheme.primary,
+                        ),
+                      ),
                       const SizedBox(height: 2),
                       Text(
                         surah == null
-                            ? 'Open the Holy Quran'
-                            : '${surah.transliteration} • Ayah ${pos!.ayahId}',
-                        style: theme.textTheme.titleMedium
-                            ?.copyWith(fontWeight: FontWeight.w600),
+                            ? 'Open the Holy Quran'.tr
+                            : '@surah • Ayah @n'.trParams({
+                                'surah': surah.transliteration,
+                                'n': '${pos!.ayahId}',
+                              }),
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                       if (pos != null) ...[
                         const SizedBox(height: 8),
@@ -66,7 +80,9 @@ class ContinueReadingCard extends GetView<QuranController> {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          '${(progress * 100).toStringAsFixed(1)}% of the Quran',
+                          '@p% of the Quran'.trParams({
+                            'p': (progress * 100).toStringAsFixed(1),
+                          }),
                           style: theme.textTheme.bodySmall,
                         ),
                       ],
@@ -76,12 +92,15 @@ class ContinueReadingCard extends GetView<QuranController> {
                 if (surah != null)
                   Padding(
                     padding: const EdgeInsets.only(left: 8),
-                    child: Text(surah.nameArabic,
-                        textDirection: TextDirection.rtl,
-                        style: TextStyle(
-                            fontFamily: AppFonts.arabic,
-                            fontSize: 22,
-                            color: theme.colorScheme.primary)),
+                    child: Text(
+                      surah.nameArabic,
+                      textDirection: TextDirection.rtl,
+                      style: TextStyle(
+                        fontFamily: AppFonts.arabic,
+                        fontSize: 22,
+                        color: theme.colorScheme.primary,
+                      ),
+                    ),
                   ),
               ],
             ),

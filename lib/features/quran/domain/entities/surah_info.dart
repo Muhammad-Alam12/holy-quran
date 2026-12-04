@@ -1,3 +1,5 @@
+import 'package:get/get.dart';
+
 /// Metadata of one surah, as given by surahs_index.json.
 class SurahInfo {
   const SurahInfo({
@@ -21,17 +23,17 @@ class SurahInfo {
   final String? translatedName;
 
   bool get isMeccan => revelationType == 'meccan';
-  String get revelationLabel => isMeccan ? 'Meccan' : 'Medinan';
+  String get revelationLabel => isMeccan ? 'Meccan'.tr : 'Medinan'.tr;
 
   /// Surah 1 already contains Bismillah as ayah 1; Surah 9 has none.
   bool get showsBismillahHeader => id != 1 && id != 9;
 
   SurahInfo copyWith({String? translatedName}) => SurahInfo(
-        id: id,
-        nameArabic: nameArabic,
-        transliteration: transliteration,
-        revelationType: revelationType,
-        totalVerses: totalVerses,
-        translatedName: translatedName ?? this.translatedName,
-      );
+    id: id,
+    nameArabic: nameArabic,
+    transliteration: transliteration,
+    revelationType: revelationType,
+    totalVerses: totalVerses,
+    translatedName: translatedName ?? this.translatedName,
+  );
 }

@@ -24,8 +24,7 @@ class ArabicUtils {
         .trim();
   }
 
-  static bool containsArabic(String s) =>
-      RegExp('[\u0600-\u06FF]').hasMatch(s);
+  static bool containsArabic(String s) => RegExp('[\u0600-\u06FF]').hasMatch(s);
 
   /// Western digits -> Arabic-Indic digits (for ayah markers).
   static String toArabicDigits(int n) {

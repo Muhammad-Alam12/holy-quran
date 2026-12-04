@@ -11,17 +11,34 @@ import '../../core/services/settings_service.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_fonts.dart';
 import '../duas/presentation/controllers/duas_controller.dart';
+import '../../core/widgets/ui_kit.dart';
 import '../duas/presentation/widgets/dua_settings_sheet.dart';
 
 // ---------------------------------------------------------------- models --
 
 class NahjPara {
-  NahjPara(this.arabic, this.english, this.englishIsAi, this.urdu, this.url);
+  NahjPara(
+    this.arabic,
+    this.english,
+    this.englishIsAi,
+    this.urdu,
+    this.url, {
+    this.urduIsAi = true,
+    this.englishBy,
+    this.urduBy,
+  });
+
+  /// Translator names when the data gives them ('et' / 'ut').
+  final String? englishBy;
+  final String? urduBy;
   final String arabic;
   final String? english;
   final bool englishIsAi;
   final String? urdu;
   final String? url;
+
+  /// Urdu is machine translated unless the data marks it human ('us': 'h').
+  final bool urduIsAi;
 }
 
 class NahjItem {
@@ -34,8 +51,18 @@ class NahjItem {
 }
 
 class Hadith {
-  Hadith(this.chapterRef, this.number, this.arabic, this.english,
-      this.translator, this.gradings, this.isnad, this.urdu);
+  Hadith(
+    this.chapterRef,
+    this.number,
+    this.arabic,
+    this.english,
+    this.translator,
+    this.gradings,
+    this.isnad,
+    this.urdu, {
+    this.urduIsAi = true,
+  });
+  final bool urduIsAi;
   final String chapterRef; // vol:book:chapter
   final int number;
   final String arabic;
@@ -68,6 +95,7 @@ Map<String, dynamic> _decode(String raw) =>
 class LibraryService extends GetxService {
   static const _bmKey = 'library_bookmarks';
   static const parts = {'1': 'Sermons', '2': 'Letters', '3': 'Sayings'};
+  static String partName(String k) => (parts[k] ?? '').tr;
 
   final RxList<String> bookmarks = <String>[].obs;
   Map<String, List<NahjItem>>? _nahj;
@@ -75,7 +103,8 @@ class LibraryService extends GetxService {
 
   LibraryService init() {
     bookmarks.assignAll(
-        Get.find<SettingsService>().prefs.getStringList(_bmKey) ?? const []);
+      Get.find<SettingsService>().prefs.getStringList(_bmKey) ?? const [],
+    );
     return this;
   }
 
@@ -83,9 +112,10 @@ class LibraryService extends GetxService {
 
   Future<void> toggleBookmark(String key) async {
     bookmarks.contains(key) ? bookmarks.remove(key) : bookmarks.insert(0, key);
-    await Get.find<SettingsService>()
-        .prefs
-        .setStringList(_bmKey, bookmarks.toList());
+    await Get.find<SettingsService>().prefs.setStringList(
+      _bmKey,
+      bookmarks.toList(),
+    );
   }
 
   Future<Map<String, List<NahjItem>>> nahj() async {
@@ -105,6 +135,9 @@ class LibraryService extends GetxService {
                 para['es'] == 'ai',
                 para['u'] as String?,
                 para['url'] as String?,
+                urduIsAi: para['us'] != 'h',
+                englishBy: para['et'] is String ? para['et'] as String : null,
+                urduBy: para['ut'] is String ? para['ut'] as String : null,
               ),
           ]),
       ];
@@ -137,10 +170,11 @@ class LibraryService extends GetxService {
                     ((h['g'] as List?) ?? const []).cast<String>(),
                     h['i'] as String?,
                     h['u'] as String?,
+                    urduIsAi: h['us'] != 'h',
                   ),
               ],
             ),
-        ]
+        ],
       ));
     }
     return _kafi = out;
@@ -155,62 +189,114 @@ class _ArabicBlock extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = Get.find<SettingsService>();
-    return Obx(() => SelectableText(
-          text,
-          textAlign: TextAlign.right,
-          textDirection: TextDirection.rtl,
-          style: TextStyle(
-              fontFamily: AppFonts.arabic,
-              fontSize: s.arabicFontSize.value * 0.85,
-              height: 1.9),
-        ));
+    return Obx(
+      () => !s.showArabic.value
+          ? const SizedBox.shrink()
+          : SelectableText(
+              text,
+              textAlign: TextAlign.right,
+              textDirection: TextDirection.rtl,
+              style: TextStyle(
+                fontFamily: AppFonts.arabic,
+                fontSize: s.arabicFontSize.value * 0.85,
+                height: 1.9,
+              ),
+            ),
+    );
   }
 }
 
 class _TranslationBlock extends StatelessWidget {
-  const _TranslationBlock(
-      {this.english, this.englishNote, this.urdu, this.urduNote});
+  const _TranslationBlock({
+    this.english,
+    this.englishNote,
+    this.englishIsAi = false,
+    this.urdu,
+    this.urduIsAi = true,
+    this.urduBy,
+  });
+  final String? urduBy;
   final String? english;
   final String? englishNote;
+  final bool englishIsAi;
   final String? urdu;
-  final String? urduNote;
+  final bool urduIsAi;
 
   @override
   Widget build(BuildContext context) {
     final s = Get.find<SettingsService>();
-    final theme = Theme.of(context);
-    Widget tag(String t) => Container(
-          margin: const EdgeInsets.only(top: 4),
-          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-          decoration: BoxDecoration(
-            color: AppColors.accent.withValues(alpha: 0.15),
-            borderRadius: BorderRadius.circular(6),
-          ),
-          child: Text(t, style: theme.textTheme.labelSmall),
-        );
     return Obx(() {
-      final mode = s.duaTranslation.value;
-      if (!s.showTranslation.value) return const SizedBox.shrink();
       final size = s.translationFontSize.value;
-      final showUr = mode != 'en' && urdu != null;
-      final showEn = english != null && (mode != 'ur' || urdu == null);
+      final wantUr = s.showUrduTr;
+      final wantEn = s.showEnglishTr;
+      final showUr = wantUr && urdu != null;
+      // Fall back to English when Urdu is wanted but missing.
+      final showEn = english != null && (wantEn || (wantUr && urdu == null));
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (showEn) ...[
             const SizedBox(height: 10),
-            SelectableText(english!, style: TextStyle(fontSize: size, height: 1.5)),
-            if (englishNote != null) Align(alignment: Alignment.centerLeft, child: tag(englishNote!)),
+            SelectableText(
+              english!,
+              style: TextStyle(fontSize: size, height: 1.5),
+            ),
+            const SizedBox(height: 4),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: englishIsAi
+                  ? InfoBadge(
+                      'Machine translation · needs review'.tr,
+                      icon: Icons.smart_toy_outlined,
+                    )
+                  : englishNote == null
+                  ? const SizedBox.shrink()
+                  : InfoBadge(
+                      englishNote!,
+                      color: AppColors.primary,
+                      icon: Icons.verified_outlined,
+                    ),
+            ),
+            if (wantUr && urdu == null && !wantEn) ...[
+              const SizedBox(height: 4),
+              Text(
+                'No Urdu for this paragraph yet; English shown (needs review)'
+                    .tr,
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  fontStyle: FontStyle.italic,
+                  color: AppColors.accent,
+                ),
+              ),
+            ],
           ],
           if (showUr) ...[
             const SizedBox(height: 10),
-            SelectableText(urdu!,
-                textAlign: TextAlign.right,
-                textDirection: TextDirection.rtl,
-                style: TextStyle(
-                    fontFamily: AppFonts.urdu, fontSize: size + 1, height: 1.9)),
-            if (urduNote != null)
-              Align(alignment: Alignment.centerRight, child: tag(urduNote!)),
+            SelectableText(
+              urdu!,
+              textAlign: TextAlign.right,
+              textDirection: TextDirection.rtl,
+              style: TextStyle(
+                fontFamily: AppFonts.urdu,
+                fontSize: size + 1,
+                height: 1.9,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: urduIsAi
+                  ? InfoBadge(
+                      'Urdu: machine translation, needs review'.tr,
+                      icon: Icons.smart_toy_outlined,
+                    )
+                  : InfoBadge(
+                      urduBy == null
+                          ? 'Urdu: human translation'.tr
+                          : '${'Urdu: human translation'.tr} · $urduBy',
+                      color: AppColors.primary,
+                      icon: Icons.verified_outlined,
+                    ),
+            ),
           ],
         ],
       );
@@ -219,17 +305,17 @@ class _TranslationBlock extends StatelessWidget {
 }
 
 Widget _loading<T>(Future<T> f, Widget Function(T) builder) => FutureBuilder<T>(
-      future: f,
-      builder: (_, snap) {
-        if (snap.hasError) {
-          return const Center(child: Text('Could not load this book.'));
-        }
-        if (!snap.hasData) {
-          return const Center(child: CircularProgressIndicator());
-        }
-        return builder(snap.data as T);
-      },
-    );
+  future: f,
+  builder: (_, snap) {
+    if (snap.hasError) {
+      return Center(child: Text('Could not load this book.'.tr));
+    }
+    if (!snap.hasData) {
+      return const Center(child: CircularProgressIndicator());
+    }
+    return builder(snap.data as T);
+  },
+);
 
 // ----------------------------------------------------------- home page ---
 
@@ -239,54 +325,83 @@ class LibraryHomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    Widget tile(IconData icon, String title, String sub, String ar,
-            VoidCallback onTap) =>
-        Card(
-          margin: const EdgeInsets.only(bottom: 10),
-          child: ListTile(
-            contentPadding:
-                const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            leading: CircleAvatar(
-              backgroundColor: AppColors.primary.withValues(alpha: 0.12),
-              child: Icon(icon, color: AppColors.primary),
-            ),
-            title: Text(title,
-                style: const TextStyle(fontWeight: FontWeight.w700)),
-            subtitle: Text(sub),
-            trailing: Text(ar,
-                style: const TextStyle(fontFamily: AppFonts.arabic, fontSize: 16)),
-            onTap: onTap,
-          ),
-        );
+    Widget tile(
+      IconData icon,
+      String title,
+      String sub,
+      String ar,
+      VoidCallback onTap,
+    ) => Card(
+      margin: const EdgeInsets.only(bottom: 10),
+      child: ListTile(
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        leading: CircleAvatar(
+          backgroundColor: AppColors.primary.withValues(alpha: 0.12),
+          child: Icon(icon, color: AppColors.primary),
+        ),
+        title: Text(title, style: const TextStyle(fontWeight: FontWeight.w700)),
+        subtitle: Text(sub),
+        trailing: Text(
+          ar,
+          style: const TextStyle(fontFamily: AppFonts.arabic, fontSize: 16),
+        ),
+        onTap: onTap,
+      ),
+    );
     return Scaffold(
-      appBar: AppBar(title: const Text('Islamic Library')),
+      appBar: AppBar(title: Text('Islamic Library'.tr)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          tile(Icons.auto_stories_rounded, 'Nahj al-Balagha',
-              'Sermons, letters and sayings of Imam Ali (a)', 'نهج البلاغة',
-              () => Get.toNamed(AppRoutes.nahj)),
-          tile(Icons.format_quote_rounded, 'Hadith — Al-Kafi',
-              'Shaykh al-Kulayni, with scholars\' gradings', 'الكافي',
-              () => Get.toNamed(AppRoutes.kafi)),
-          tile(Icons.import_contacts_rounded, 'Sahifa Sajjadiya',
-              'Supplications of Imam Zayn al-Abidin (a)', 'الصحيفة السجادية',
-              () => Get.toNamed(AppRoutes.duaList,
-                  arguments: {'category': 'sahifa'})),
-          tile(Icons.star_rounded, 'The 14 Masumeen',
-              'Lives of the Prophet (s), Lady Fatima (a) and the Imams',
-              'المعصومون', () => Get.toNamed(AppRoutes.masumeen)),
-          tile(Icons.calendar_month_rounded, 'Islamic history by date',
-              'Births, martyrdoms and occasions', 'التقويم',
-              () => Get.toNamed(AppRoutes.calendar)),
-          tile(Icons.bookmarks_rounded, 'My saved items',
-              'Bookmarked hadith, sermons and favourite duas', 'المحفوظات',
-              () => Get.toNamed(AppRoutes.librarySaved)),
+          tile(
+            Icons.auto_stories_rounded,
+            'Nahj al-Balagha'.tr,
+            'Sermons, letters and sayings of Imam Ali (a)'.tr,
+            'نهج البلاغة',
+            () => Get.toNamed(AppRoutes.nahj),
+          ),
+          tile(
+            Icons.format_quote_rounded,
+            'Hadith — Al-Kafi'.tr,
+            'Shaykh al-Kulayni, with scholars\' gradings'.tr,
+            'الكافي',
+            () => Get.toNamed(AppRoutes.kafi),
+          ),
+          tile(
+            Icons.import_contacts_rounded,
+            'Sahifa Sajjadiya'.tr,
+            'Supplications of Imam Zayn al-Abidin (a)'.tr,
+            'الصحيفة السجادية',
+            () => Get.toNamed(
+              AppRoutes.duaList,
+              arguments: {'category': 'sahifa'},
+            ),
+          ),
+          tile(
+            Icons.star_rounded,
+            'The 14 Masumeen'.tr,
+            'Lives of the Prophet (s), Lady Fatima (a) and the Imams'.tr,
+            'المعصومون',
+            () => Get.toNamed(AppRoutes.masumeen),
+          ),
+          tile(
+            Icons.calendar_month_rounded,
+            'Islamic history by date'.tr,
+            'Births, martyrdoms and occasions'.tr,
+            'التقويم',
+            () => Get.toNamed(AppRoutes.calendar),
+          ),
+          tile(
+            Icons.bookmarks_rounded,
+            'My saved items'.tr,
+            'Bookmarked hadith, sermons and favourite duas'.tr,
+            'المحفوظات',
+            () => Get.toNamed(AppRoutes.librarySaved),
+          ),
           const SizedBox(height: 8),
           Text(
-            'Texts are bundled and work offline. Nahj al-Balagha and Al-Kafi '
-            'come from ThaqalaynData (CC0, from thaqalayn.net). Machine '
-            'translations are labelled.',
+            'Texts are bundled and work offline. Nahj al-Balagha and Al-Kafi come from ThaqalaynData (CC0, from thaqalayn.net); Nahj al-Balagha translations are matched from nahjulbalagha.app (Sayed Ali Reza; Mufti Jafar Husain / Zeeshan Haider Jawadi). Machine translations are labelled.'
+                .tr,
             style: theme.textTheme.bodySmall,
           ),
         ],
@@ -307,18 +422,22 @@ class NahjPage extends StatelessWidget {
       length: 3,
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('Nahj al-Balagha'),
-          bottom: const TabBar(tabs: [
-            Tab(text: 'Sermons'),
-            Tab(text: 'Letters'),
-            Tab(text: 'Sayings'),
-          ]),
+          title: Text('Nahj al-Balagha'.tr),
+          bottom: TabBar(
+            tabs: [
+              Tab(text: 'Sermons'.tr),
+              Tab(text: 'Letters'.tr),
+              Tab(text: 'Sayings'.tr),
+            ],
+          ),
         ),
         body: _loading<Map<String, List<NahjItem>>>(
           lib.nahj(),
-          (data) => TabBarView(children: [
-            for (final k in ['1', '2', '3']) _NahjList(items: data[k] ?? []),
-          ]),
+          (data) => TabBarView(
+            children: [
+              for (final k in ['1', '2', '3']) _NahjList(items: data[k] ?? []),
+            ],
+          ),
         ),
       ),
     );
@@ -339,38 +458,50 @@ class _NahjListState extends State<_NahjList> {
     final items = q.isEmpty
         ? widget.items
         : widget.items
-            .where((i) =>
-                i.title.toLowerCase().contains(q) ||
-                '${i.number}' == q ||
-                i.paras.any((p) =>
-                    (p.english ?? '').toLowerCase().contains(q) ||
-                    p.arabic.contains(q)))
-            .toList();
-    return Column(children: [
-      Padding(
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-        child: TextField(
-          decoration: const InputDecoration(
-              prefixIcon: Icon(Icons.search), hintText: 'Search or number'),
-          onChanged: (v) => setState(() => q = v.trim().toLowerCase()),
+              .where(
+                (i) =>
+                    i.title.toLowerCase().contains(q) ||
+                    '${i.number}' == q ||
+                    i.paras.any(
+                      (p) =>
+                          (p.english ?? '').toLowerCase().contains(q) ||
+                          p.arabic.contains(q),
+                    ),
+              )
+              .toList();
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+          child: TextField(
+            decoration: InputDecoration(
+              prefixIcon: Icon(Icons.search),
+              hintText: 'Search or number'.tr,
+            ),
+            onChanged: (v) => setState(() => q = v.trim().toLowerCase()),
+          ),
         ),
-      ),
-      Expanded(
-        child: ListView.builder(
-          itemCount: items.length,
-          itemBuilder: (_, i) {
-            final it = items[i];
-            return ListTile(
-              leading: CircleAvatar(child: Text('${it.number}')),
-              title: Text(it.title.isEmpty
-                  ? '${LibraryService.parts[it.part]} ${it.number}'
-                  : it.title, maxLines: 2, overflow: TextOverflow.ellipsis),
-              onTap: () => Get.to(() => NahjItemPage(item: it)),
-            );
-          },
+        Expanded(
+          child: ListView.builder(
+            itemCount: items.length,
+            itemBuilder: (_, i) {
+              final it = items[i];
+              return ListTile(
+                leading: CircleAvatar(child: Text('${it.number}')),
+                title: Text(
+                  it.title.isEmpty
+                      ? '${LibraryService.partName(it.part)} ${it.number}'
+                      : it.title,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                onTap: () => Get.to(() => NahjItemPage(item: it)),
+              );
+            },
+          ),
         ),
-      ),
-    ]);
+      ],
+    );
   }
 }
 
@@ -378,10 +509,25 @@ class NahjItemPage extends StatelessWidget {
   const NahjItemPage({super.key, required this.item});
   final NahjItem item;
 
-  String _plain() => [
-        'Nahj al-Balagha — ${LibraryService.parts[item.part]} ${item.number}: ${item.title}',
-        for (final p in item.paras) [p.arabic, p.english].whereType<String>().join('\n'),
-      ].join('\n\n');
+  String _plain() {
+    final s = Get.find<SettingsService>();
+    return [
+      '${'Nahj al-Balagha'.tr} — ${LibraryService.partName(item.part)} ${item.number}: ${item.title}',
+      for (final p in item.paras)
+        [
+          if (s.showArabic.value) p.arabic,
+          if (s.showEnglishTr) p.english,
+          if (s.showUrduTr) p.urdu,
+        ].whereType<String>().join('\n'),
+      [
+        'Source: @src'.trParams({
+          'src': item.paras.first.url ?? 'thaqalayn.net',
+        }),
+        if (s.showUrduTr && item.paras.any((p) => p.urdu != null && p.urduIsAi))
+          'Urdu: machine translation, needs review'.tr,
+      ].join('\n'),
+    ].join('\n\n');
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -389,25 +535,27 @@ class NahjItemPage extends StatelessWidget {
     final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: Text('${LibraryService.parts[item.part]} ${item.number}'),
+        title: Text('${LibraryService.partName(item.part)} ${item.number}'),
         actions: [
           Obx(() {
             final on = lib.isBookmarked(item.key);
             return IconButton(
-              tooltip: 'Bookmark',
-              icon: Icon(on ? Icons.bookmark_rounded : Icons.bookmark_border,
-                  color: on ? AppColors.accent : null),
+              tooltip: 'Bookmark'.tr,
+              icon: Icon(
+                on ? Icons.bookmark_rounded : Icons.bookmark_border,
+                color: on ? AppColors.accent : null,
+              ),
               onPressed: () => lib.toggleBookmark(item.key),
             );
           }),
           IconButton(
-            tooltip: 'Share',
+            tooltip: 'Share'.tr,
             icon: const Icon(Icons.share_outlined),
             onPressed: () =>
                 SharePlus.instance.share(ShareParams(text: _plain())),
           ),
-          const IconButton(
-            tooltip: 'Reading settings',
+          IconButton(
+            tooltip: 'Reading settings'.tr,
             icon: Icon(Icons.tune_rounded),
             onPressed: DuaSettingsSheet.show,
           ),
@@ -428,19 +576,23 @@ class NahjItemPage extends StatelessWidget {
                     _ArabicBlock(p.arabic),
                     _TranslationBlock(
                       english: p.english,
-                      englishNote: p.englishIsAi
-                          ? 'Machine translation, unreviewed'
-                          : 'Tr. Sayed Ali Raza',
+                      englishIsAi: p.englishIsAi,
+                      englishNote: 'Tr. ${p.englishBy ?? 'Sayed Ali Raza'}',
                       urdu: p.urdu,
-                      urduNote: 'مشینی ترجمہ — Machine translation, unreviewed',
+                      urduIsAi: p.urduIsAi,
+                      urduBy: p.urduBy,
                     ),
                   ],
                 ),
               ),
             ),
           const SizedBox(height: 8),
-          Text('Source: ${item.paras.first.url ?? 'thaqalayn.net'}',
-              style: theme.textTheme.bodySmall),
+          Text(
+            'Source: @src'.trParams({
+              'src': item.paras.first.url ?? 'thaqalayn.net',
+            }),
+            style: theme.textTheme.bodySmall,
+          ),
         ],
       ),
     );
@@ -457,7 +609,7 @@ class KafiPage extends StatelessWidget {
     final lib = Get.find<LibraryService>();
     final theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Al-Kafi')),
+      appBar: AppBar(title: Text('Al-Kafi'.tr)),
       body: _loading<List<(int, List<KafiChapter>)>>(
         lib.kafi(),
         (vols) => ListView(
@@ -466,19 +618,22 @@ class KafiPage extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.all(4),
               child: Text(
-                'Hadith with a human English translation (HubeAli.com, '
-                'Shaykh Muhammad Sarwar). Each shows the gradings given by '
-                'Allamah al-Majlisi and Shaykh al-Behbudi where available; '
-                'the app adds no grading of its own.',
+                'Hadith with a human English translation (HubeAli.com, Shaykh Muhammad Sarwar). Each shows the gradings given by Allamah al-Majlisi and Shaykh al-Behbudi where available; the app adds no grading of its own.'
+                    .tr,
                 style: theme.textTheme.bodySmall,
               ),
             ),
             for (final (v, chapters) in vols)
               Card(
                 child: ExpansionTile(
-                  title: Text('Volume $v'),
+                  title: Text('Volume @v'.trParams({'v': '$v'})),
                   subtitle: Text(
-                      '${chapters.length} chapters • ${chapters.fold<int>(0, (a, c) => a + c.hadith.length)} hadith'),
+                    '@c chapters • @h hadith'.trParams({
+                      'c': '${chapters.length}',
+                      'h':
+                          '${chapters.fold<int>(0, (a, c) => a + c.hadith.length)}',
+                    }),
+                  ),
                   children: [
                     for (final c in chapters)
                       ListTile(
@@ -486,10 +641,13 @@ class KafiPage extends StatelessWidget {
                         title: Text(c.title),
                         subtitle: c.titleAr == null
                             ? null
-                            : Text(c.titleAr!,
+                            : Text(
+                                c.titleAr!,
                                 textDirection: TextDirection.rtl,
                                 style: const TextStyle(
-                                    fontFamily: AppFonts.arabic)),
+                                  fontFamily: AppFonts.arabic,
+                                ),
+                              ),
                         trailing: Text('${c.hadith.length}'),
                         onTap: () => Get.to(() => KafiChapterPage(chapter: c)),
                       ),
@@ -511,10 +669,14 @@ class KafiChapterPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(chapter.title, maxLines: 1, overflow: TextOverflow.ellipsis),
-        actions: const [
+        title: Text(
+          chapter.title,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
+        actions: [
           IconButton(
-            tooltip: 'Reading settings',
+            tooltip: 'Reading settings'.tr,
             icon: Icon(Icons.tune_rounded),
             onPressed: DuaSettingsSheet.show,
           ),
@@ -543,42 +705,51 @@ class HadithCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Row(children: [
-              Expanded(
-                  child: Text(h.reference, style: theme.textTheme.labelLarge)),
-              Obx(() {
-                final on = lib.isBookmarked(h.key);
-                return IconButton(
-                  tooltip: 'Bookmark',
-                  icon: Icon(
+            Row(
+              children: [
+                Expanded(
+                  child: Text(h.reference, style: theme.textTheme.labelLarge),
+                ),
+                Obx(() {
+                  final on = lib.isBookmarked(h.key);
+                  return IconButton(
+                    tooltip: 'Bookmark'.tr,
+                    icon: Icon(
                       on ? Icons.bookmark_rounded : Icons.bookmark_border,
-                      color: on ? AppColors.accent : null),
-                  onPressed: () => lib.toggleBookmark(h.key),
-                );
-              }),
-              IconButton(
-                tooltip: 'Share',
-                icon: const Icon(Icons.share_outlined),
-                onPressed: () => SharePlus.instance.share(ShareParams(
-                    text: '${h.arabic}\n\n${h.english}\n\n${h.reference}')),
-              ),
-            ]),
+                      color: on ? AppColors.accent : null,
+                    ),
+                    onPressed: () => lib.toggleBookmark(h.key),
+                  );
+                }),
+                IconButton(
+                  tooltip: 'Share'.tr,
+                  icon: const Icon(Icons.share_outlined),
+                  onPressed: () => SharePlus.instance.share(
+                    ShareParams(
+                      text: '${h.arabic}\n\n${h.english}\n\n${h.reference}',
+                    ),
+                  ),
+                ),
+              ],
+            ),
             _ArabicBlock(h.arabic),
             _TranslationBlock(
               english: h.english,
               englishNote: 'Tr. ${h.translator}',
               urdu: h.urdu,
-              urduNote: 'مشینی ترجمہ — Machine translation, unreviewed',
+              urduIsAi: h.urduIsAi,
             ),
             if (h.gradings.isNotEmpty) ...[
               const SizedBox(height: 10),
-              Text('Grading', style: theme.textTheme.labelLarge),
+              Text('Grading'.tr, style: theme.textTheme.labelLarge),
               for (final g in h.gradings)
                 Text('• $g', style: theme.textTheme.bodySmall),
             ] else ...[
               const SizedBox(height: 10),
-              Text('No grading recorded in the source.',
-                  style: theme.textTheme.bodySmall),
+              Text(
+                'No grading recorded in the source.'.tr,
+                style: theme.textTheme.bodySmall,
+              ),
             ],
           ],
         ),
@@ -597,33 +768,38 @@ class LibrarySavedPage extends StatelessWidget {
     final lib = Get.find<LibraryService>();
     final duas = Get.find<DuasController>();
     return Scaffold(
-      appBar: AppBar(title: const Text('My saved items')),
+      appBar: AppBar(title: Text('My saved items'.tr)),
       body: Obx(() {
         final favs = duas.favourites.toList();
         final bms = lib.bookmarks.toList();
         if (favs.isEmpty && bms.isEmpty) {
-          return const Center(
-              child: Padding(
-            padding: EdgeInsets.all(32),
-            child: Text(
-                'Nothing saved yet. Tap the star on a dua or the bookmark on '
-                'a sermon or hadith.',
-                textAlign: TextAlign.center),
-          ));
+          return Center(
+            child: Padding(
+              padding: const EdgeInsets.all(32),
+              child: Text(
+                'Nothing saved yet. Tap the star on a dua or the bookmark on a sermon or hadith.'
+                    .tr,
+                textAlign: TextAlign.center,
+              ),
+            ),
+          );
         }
         return ListView(
           padding: const EdgeInsets.all(12),
           children: [
-            if (favs.isNotEmpty) const _Header('Favourite duas & ziyarat'),
+            if (favs.isNotEmpty) _Header('Favourite duas & ziyarat'.tr),
             for (final id in favs)
               if (duas.byId(id) case final d?)
                 ListTile(
-                  leading: const Icon(Icons.star_rounded, color: AppColors.accent),
+                  leading: const Icon(
+                    Icons.star_rounded,
+                    color: AppColors.accent,
+                  ),
                   title: Text(d.name),
                   onTap: () =>
                       Get.toNamed(AppRoutes.duaReader, arguments: {'id': id}),
                 ),
-            if (bms.isNotEmpty) const _Header('Nahj al-Balagha & Hadith'),
+            if (bms.isNotEmpty) _Header('Nahj al-Balagha & Hadith'.tr),
             for (final k in bms) _BookmarkTile(keyStr: k),
           ],
         );
@@ -637,13 +813,13 @@ class _Header extends StatelessWidget {
   final String text;
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.fromLTRB(8, 12, 8, 4),
-        child: Text(text,
-            style: Theme.of(context)
-                .textTheme
-                .titleSmall
-                ?.copyWith(fontWeight: FontWeight.w700)),
-      );
+    padding: const EdgeInsets.fromLTRB(8, 12, 8, 4),
+    child: Text(
+      text,
+      style: Theme.of(context).textTheme.titleSmall
+          ?.copyWith(fontWeight: FontWeight.w700),
+    ),
+  );
 }
 
 class _BookmarkTile extends StatelessWidget {
@@ -657,7 +833,9 @@ class _BookmarkTile extends StatelessWidget {
     if (p.first == 'nahj' && p.length == 3) {
       return ListTile(
         leading: const Icon(Icons.auto_stories_rounded),
-        title: Text('Nahj al-Balagha — ${LibraryService.parts[p[1]]} ${p[2]}'),
+        title: Text(
+          '${'Nahj al-Balagha'.tr} — ${LibraryService.partName(p[1])} ${p[2]}',
+        ),
         onTap: () async {
           final data = await lib.nahj();
           final it = data[p[1]]?.firstWhereOrNull((i) => '${i.number}' == p[2]);
@@ -668,21 +846,25 @@ class _BookmarkTile extends StatelessWidget {
     if (p.first == 'kafi' && p.length == 5) {
       return ListTile(
         leading: const Icon(Icons.format_quote_rounded),
-        title: Text('Al-Kafi ${p[1]}:${p[2]}:${p[3]} no. ${p[4]}'),
+        title: Text('${'Al-Kafi'.tr} ${p[1]}:${p[2]}:${p[3]} #${p[4]}'),
         onTap: () async {
           final vols = await lib.kafi();
           for (final (_, chapters) in vols) {
             for (final c in chapters) {
               if (c.ref == '${p[1]}:${p[2]}:${p[3]}') {
-                final h = c.hadith.firstWhereOrNull((x) => '${x.number}' == p[4]);
+                final h = c.hadith.firstWhereOrNull(
+                  (x) => '${x.number}' == p[4],
+                );
                 if (h != null) {
-                  Get.to(() => Scaffold(
-                        appBar: AppBar(title: Text(h.reference)),
-                        body: ListView(
-                          padding: const EdgeInsets.all(12),
-                          children: [HadithCard(hadith: h)],
-                        ),
-                      ));
+                  Get.to(
+                    () => Scaffold(
+                      appBar: AppBar(title: Text(h.reference)),
+                      body: ListView(
+                        padding: const EdgeInsets.all(12),
+                        children: [HadithCard(hadith: h)],
+                      ),
+                    ),
+                  );
                 }
                 return;
               }

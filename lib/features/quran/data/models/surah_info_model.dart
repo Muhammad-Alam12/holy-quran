@@ -34,11 +34,11 @@ class SurahInfoModel {
   }
 
   SurahInfo toEntity({String? translatedName}) => SurahInfo(
-        id: id,
-        nameArabic: name,
-        transliteration: transliteration,
-        revelationType: type,
-        totalVerses: totalVerses,
-        translatedName: translatedName ?? translation,
-      );
+    id: id,
+    nameArabic: name,
+    transliteration: transliteration,
+    revelationType: type,
+    totalVerses: totalVerses,
+    translatedName: translatedName ?? translation,
+  );
 }

@@ -56,10 +56,11 @@ class QuranController extends GetxController {
       isLoading.value = true;
       error.value = null;
       surahs.assignAll(
-          await _repo.getSurahList(lang: settings.translationLang.value));
+        await _repo.getSurahList(lang: settings.translationLang.value),
+      );
       totalAyahs.value = await _repo.totalAyahCount();
     } catch (e) {
-      error.value = 'Could not load the Quran data: $e';
+      error.value = '${'Could not load the Quran data.'.tr} $e';
     } finally {
       isLoading.value = false;
     }
@@ -102,7 +103,10 @@ class QuranController extends GetxController {
     }
     await _repo.saveLastRead(surahId, ayahId);
     lastRead.value = ReadingPosition(
-        surahId: surahId, ayahId: ayahId, updatedAt: DateTime.now());
+      surahId: surahId,
+      ayahId: ayahId,
+      updatedAt: DateTime.now(),
+    );
     await _updateProgress();
   }
 

@@ -72,6 +72,7 @@ jobs:
             adb shell am force-stop com.shiacompanion.shia_companion
             adb shell monkey -p com.shiacompanion.shia_companion -c android.intent.category.LAUNCHER 1
             sleep 10
+            adb logcat -d > logcat-relaunch.txt
             adb shell pidof com.shiacompanion.shia_companion
             adb uninstall com.shiacompanion.shia_companion
             flutter test integration_test/app_test.dart -d emulator-5554
@@ -83,11 +84,12 @@ jobs:
           path: |
             launch.png
             logcat.txt
+            logcat-relaunch.txt
 
       - uses: actions/upload-artifact@v4
         with:
           name: shia-companion-release-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+          path: build/app/outputs/flutter-apk/*.apk
 
       - name: Publish GitHub release
         env:
@@ -99,7 +101,16 @@ jobs:
           cp $D/app-arm64-v8a-release.apk shia-companion-$TAG-arm64.apk
           cp $D/app-armeabi-v7a-release.apk shia-companion-$TAG-armv7.apk
           sha256sum shia-companion-$TAG-*.apk > SHA256SUMS.txt
-          gh release create "$TAG" shia-companion-$TAG-*.apk SHA256SUMS.txt \
+          PRE=""
+          if [ "${{ github.ref_name }}" != "main" ]; then
+            TAG="$TAG-${{ github.ref_name }}"
+            PRE="--prerelease"
+            for f in shia-companion-v0.2.${{ github.run_number }}-*.apk; do
+              mv "$f" "${f/v0.2.${{ github.run_number }}/$TAG}"
+            done
+            sha256sum shia-companion-$TAG-*.apk > SHA256SUMS.txt
+          fi
+          gh release create "$TAG" shia-companion-$TAG-*.apk SHA256SUMS.txt $PRE \
             --target "${{ github.sha }}" \
             --title "Shia Islamic Companion $TAG" \
             --notes "Release APK built by CI from ${{ github.sha }}. Passed analyzer, unit/widget tests, install + launch on an Android 14 emulator, and the integration test."

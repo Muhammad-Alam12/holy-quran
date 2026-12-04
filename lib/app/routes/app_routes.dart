@@ -6,7 +6,6 @@ abstract class AppRoutes {
   static const String surahReader = '/quran/reader';
   static const String quranSearch = '/quran/search';
   static const String quranBookmarks = '/quran/bookmarks';
-  static const String comingSoon = '/coming-soon';
   static const String duas = '/duas';
   static const String duaList = '/duas/list';
   static const String duaReader = '/duas/reader';

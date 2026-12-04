@@ -12,12 +12,27 @@ class DateHeader extends GetView<HomeController> {
   const DateHeader({super.key});
 
   static const _months = [
-    'January', 'February', 'March', 'April', 'May', 'June', 'July',
-    'August', 'September', 'October', 'November', 'December'
+    'January',
+    'February',
+    'March',
+    'April',
+    'May',
+    'June',
+    'July',
+    'August',
+    'September',
+    'October',
+    'November',
+    'December',
   ];
   static const _weekdays = [
-    'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday',
-    'Sunday'
+    'Monday',
+    'Tuesday',
+    'Wednesday',
+    'Thursday',
+    'Friday',
+    'Saturday',
+    'Sunday',
   ];
 
   @override
@@ -38,20 +53,26 @@ class DateHeader extends GetView<HomeController> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('السَّلَامُ عَلَيْكُمْ',
-                          textDirection: TextDirection.rtl,
-                          style: const TextStyle(
-                              fontFamily: AppFonts.arabic,
-                              fontSize: 22,
-                              color: AppColors.accent)),
-                      Text(controller.greeting,
-                          style: theme.textTheme.titleMedium
-                              ?.copyWith(color: Colors.white70)),
+                      Text(
+                        'السَّلَامُ عَلَيْكُمْ',
+                        textDirection: TextDirection.rtl,
+                        style: const TextStyle(
+                          fontFamily: AppFonts.arabic,
+                          fontSize: 22,
+                          color: AppColors.accent,
+                        ),
+                      ),
+                      Text(
+                        controller.greeting,
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          color: Colors.white70,
+                        ),
+                      ),
                     ],
                   ),
                 ),
                 IconButton(
-                  tooltip: 'Adjust Hijri date',
+                  tooltip: 'Adjust Hijri date'.tr,
                   onPressed: () => _showAdjustSheet(context),
                   icon: const Icon(Icons.tune_rounded, color: Colors.white),
                 ),
@@ -62,21 +83,26 @@ class DateHeader extends GetView<HomeController> {
               HijriUtils.formatArabic(h),
               textDirection: TextDirection.rtl,
               style: const TextStyle(
-                  fontFamily: AppFonts.arabic,
-                  fontSize: 28,
-                  color: Colors.white,
-                  height: 1.3),
+                fontFamily: AppFonts.arabic,
+                fontSize: 28,
+                color: Colors.white,
+                height: 1.3,
+              ),
             ),
             Text(
               HijriUtils.formatEnglish(h),
               style: theme.textTheme.titleLarge?.copyWith(
-                  color: Colors.white, fontWeight: FontWeight.w700),
+                color: Colors.white,
+                fontWeight: FontWeight.w700,
+              ),
             ),
             const SizedBox(height: 6),
             Text(
-              '${_weekdays[d.weekday - 1]}, ${d.day} ${_months[d.month - 1]} ${d.year}'
-              '${adj == 0 ? '' : '   •   Hijri ${adj > 0 ? '+' : ''}$adj day${adj.abs() == 1 ? '' : 's'}'}',
-              style: theme.textTheme.bodyMedium?.copyWith(color: Colors.white70),
+              '${_weekdays[d.weekday - 1].tr}, ${d.day} ${_months[d.month - 1].tr} ${d.year}'
+              '${adj == 0 ? '' : '   •   ${'Hijri @n days'.trParams({'n': '${adj > 0 ? '+' : ''}$adj'})}'}',
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: Colors.white70,
+              ),
             ),
           ],
         );
@@ -95,34 +121,37 @@ class DateHeader extends GetView<HomeController> {
         ),
         child: SafeArea(
           top: false,
-          child: Obx(() => Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('Hijri date adjustment',
-                      style: Theme.of(context).textTheme.titleLarge),
-                  const SizedBox(height: 8),
-                  const Text(
-                    'The Hijri date is calculated (Umm al-Qura). Actual dates '
-                    'depend on moon sighting in your region and your marja. '
-                    'Shift it to match your local announcement.',
+          child: Obx(
+            () => Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Hijri date adjustment'.tr,
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  'The Hijri date is calculated (Umm al-Qura). Actual dates depend on moon sighting in your region and your marja. Shift it to match your local announcement.'
+                      .tr,
+                ),
+                const SizedBox(height: 16),
+                Center(
+                  child: SegmentedButton<int>(
+                    segments: const [
+                      ButtonSegment(value: -2, label: Text('-2')),
+                      ButtonSegment(value: -1, label: Text('-1')),
+                      ButtonSegment(value: 0, label: Text('0')),
+                      ButtonSegment(value: 1, label: Text('+1')),
+                      ButtonSegment(value: 2, label: Text('+2')),
+                    ],
+                    selected: {s.hijriAdjustment.value},
+                    onSelectionChanged: (v) => s.setHijriAdjustment(v.first),
                   ),
-                  const SizedBox(height: 16),
-                  Center(
-                    child: SegmentedButton<int>(
-                      segments: const [
-                        ButtonSegment(value: -2, label: Text('-2')),
-                        ButtonSegment(value: -1, label: Text('-1')),
-                        ButtonSegment(value: 0, label: Text('0')),
-                        ButtonSegment(value: 1, label: Text('+1')),
-                        ButtonSegment(value: 2, label: Text('+2')),
-                      ],
-                      selected: {s.hijriAdjustment.value},
-                      onSelectionChanged: (v) => s.setHijriAdjustment(v.first),
-                    ),
-                  ),
-                ],
-              )),
+                ),
+              ],
+            ),
+          ),
         ),
       ),
     );

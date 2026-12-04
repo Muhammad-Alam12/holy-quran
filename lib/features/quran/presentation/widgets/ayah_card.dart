@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_fonts.dart';
@@ -67,28 +68,36 @@ class AyahCard extends StatelessWidget {
                     ? Icons.bookmark_rounded
                     : Icons.bookmark_border_rounded,
                 color: isBookmarked ? AppColors.accent : null,
-                tooltip: 'Bookmark',
+                tooltip: 'Bookmark'.tr,
                 onTap: onBookmark,
               ),
               _Action(
-                  icon: Icons.copy_rounded, tooltip: 'Copy', onTap: onCopy),
+                icon: Icons.copy_rounded,
+                tooltip: 'Copy'.tr,
+                onTap: onCopy,
+              ),
               _Action(
-                  icon: Icons.share_rounded, tooltip: 'Share', onTap: onShare),
+                icon: Icons.share_rounded,
+                tooltip: 'Share'.tr,
+                onTap: onShare,
+              ),
             ],
           ),
           const SizedBox(height: 10),
           // Quranic text exactly as provided; ayah-end marker is UI only.
           Text.rich(
-            TextSpan(children: [
-              TextSpan(text: ayah.arabic),
-              TextSpan(
-                text: ' \u06DD${ArabicUtils.toArabicDigits(ayah.number)}',
-                style: TextStyle(
-                  color: theme.colorScheme.primary,
-                  fontSize: arabicFontSize * 0.8,
+            TextSpan(
+              children: [
+                TextSpan(text: ayah.arabic),
+                TextSpan(
+                  text: ' \u06DD${ArabicUtils.toArabicDigits(ayah.number)}',
+                  style: TextStyle(
+                    color: theme.colorScheme.primary,
+                    fontSize: arabicFontSize * 0.8,
+                  ),
                 ),
-              ),
-            ]),
+              ],
+            ),
             textDirection: TextDirection.rtl,
             textAlign: TextAlign.right,
             style: TextStyle(
@@ -116,10 +125,10 @@ class AyahCard extends StatelessWidget {
             if (ayah.translation?.isNotEmpty ?? false)
               Text(
                 ayah.translation!,
-                textDirection:
-                    translationIsRtl ? TextDirection.rtl : TextDirection.ltr,
-                textAlign:
-                    translationIsRtl ? TextAlign.right : TextAlign.left,
+                textDirection: translationIsRtl
+                    ? TextDirection.rtl
+                    : TextDirection.ltr,
+                textAlign: translationIsRtl ? TextAlign.right : TextAlign.left,
                 style: TextStyle(
                   fontFamily: translationIsRtl ? AppFonts.urdu : null,
                   fontSize: translationFontSize,
@@ -129,7 +138,8 @@ class AyahCard extends StatelessWidget {
               )
             else
               Text(
-                'Translation not available for this ayah in the selected language.',
+                'Translation not available for this ayah in the selected language.'
+                    .tr,
                 style: TextStyle(
                   fontSize: 12,
                   fontStyle: FontStyle.italic,
@@ -144,8 +154,12 @@ class AyahCard extends StatelessWidget {
 }
 
 class _Action extends StatelessWidget {
-  const _Action(
-      {required this.icon, required this.tooltip, required this.onTap, this.color});
+  const _Action({
+    required this.icon,
+    required this.tooltip,
+    required this.onTap,
+    this.color,
+  });
 
   final IconData icon;
   final String tooltip;
@@ -158,7 +172,8 @@ class _Action extends StatelessWidget {
       tooltip: tooltip,
       visualDensity: VisualDensity.compact,
       iconSize: 20,
-      color: color ??
+      color:
+          color ??
           Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6),
       onPressed: onTap,
       icon: Icon(icon),
