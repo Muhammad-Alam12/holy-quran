@@ -102,6 +102,47 @@ void main() {
       await wait(t, 1500);
       expect(find.text('تسبیح'), findsWidgets);
       Get.back();
+      await wait(t, 800);
+      // Urdu mode on device: duas and ziyarat open right-to-left with their
+      // Urdu lines (Ziyarat Aal-Yasin's restored closing dua, Ashura,
+      // Kumayl, Arafah tasbihat), and Qibla / prayer times / calendar render.
+      for (final name in [
+        'Ziarat Ale Yasin',
+        'Ziarat Ashura',
+        'Dua Kumayl',
+        'Arafah Tasbeehat',
+      ]) {
+        final id = c.all.firstWhere((d) => d.name == name).id;
+        Get.toNamed(AppRoutes.duaReader, arguments: {'id': id});
+        await wait(t, 2500);
+        expect(
+          // Urdu lines use letters the Arabic text never does (ے ہ).
+          find.byWidgetPredicate(
+            (w) => w is Text && RegExp('[ےہ]').hasMatch(w.data ?? ''),
+          ),
+          findsWidgets,
+          reason: name,
+        );
+        expect(
+          Directionality.of(t.element(find.byType(Scaffold).last)),
+          TextDirection.rtl,
+          reason: name,
+        );
+        Get.back();
+        await wait(t, 800);
+      }
+      for (final route in [
+        AppRoutes.qibla,
+        AppRoutes.prayerTimes,
+        AppRoutes.calendar,
+      ]) {
+        Get.toNamed(route);
+        await wait(t, 2500);
+        expect(find.byType(Scaffold), findsWidgets, reason: route);
+        expect(t.takeException(), isNull, reason: route);
+        Get.back();
+        await wait(t, 800);
+      }
       final toEnglish = settings.setLanguage('en');
       await wait(t);
       await toEnglish;

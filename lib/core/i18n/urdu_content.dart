@@ -116,6 +116,7 @@ const Map<String, String> urduContent = {
   'According to the 75-day narration, Lady Fatima al-Zahra (a) was martyred on 13 Jumada al-Ula 11 AH.': '۷۵ دن والی روایت کے مطابق حضرت فاطمہ زہراؑ ۱۳ جمادی الاول ۱۱ ہجری کو شہید ہوئیں۔',
   'According to the 95-day narration (followed by wikishia), Lady Fatima al-Zahra (a) was martyred on 3 Jumada al-Thani 11 AH in Medina; the location of her grave is unknown.': '۹۵ دن والی روایت (جسے وکی شیعہ اختیار کرتی ہے) کے مطابق حضرت فاطمہ زہراؑ ۳ جمادی الثانی ۱۱ ہجری کو مدینہ میں شہید ہوئیں؛ آپؑ کی قبر کا مقام نامعلوم ہے۔',
   'According to the Shi\'a view, the Prophet Muhammad (s) was born in Mecca on 17 Rabi al-Awwal. Recommended acts include ghusl, fasting, almsgiving and the ziyarah of the Prophet (s) and of Imam Ali (a).': 'شیعہ نظریے کے مطابق رسولِ اکرمؐ ۱۷ ربیع الاول کو مکہ میں پیدا ہوئے۔ اس دن غسل، روزہ، صدقہ اور رسولِ اکرمؐ و امام علیؑ کی زیارت مستحب ہے۔',
+  'According to the narration mentioned by Shaykh al-Tusi, it is recommended to prostrate after the Maghrib and `Isha\' Prayers and then say the following supplication:': 'شیخ طوسی کی روایت کے مطابق نمازِ مغرب و عشاء کے بعد سجدہ کرنا اور یہ دعا پڑھنا مستحب ہے:',
   'Addressed to all the Imams, so masum=general; issued by Imam al-Hadi (a).':
       'تمام ائمہؑ سے خطاب ہے؛ امام علی نقیؑ سے صادر۔',
   'Addressed to the Fourteen Infallibles; wikishia gives no issuing Imam.':
@@ -615,6 +616,8 @@ const Map<String, String> urduContent = {
   'Imam al-Husayn (a)\'s last supplication on the Day of Ashura; Imam al-Sadiq (a) recited it on 3rd Sha\'ban': 'روزِ عاشور امام حسینؑ کی آخری دعا؛ امام جعفر صادقؑ نے اسے تین شعبان کو پڑھا',
   'Imam al-Husayn (a); narrated by Bishr and Bashir, sons of Ghalib al-Asadi':
       'امام حسینؑ؛ راوی: غالب اسدی کے بیٹے بشر اور بشیر',
+  'Imam al-Husayn (peace be upon him) then raised his head and sight to the sky with teary eyes and said with an audible voice:': 'پھر امام حسینؑ نے اشک بار آنکھوں سے سر اور نگاہ آسمان کی طرف اٹھائی اور بلند آواز سے فرمایا:',
+  'Imam al-Husayn (peace be upon him) then repeated ya-rabbi so frequently and effectively that he attracted the attentions of all the others who, instead of praying for granting their needs, surrounded Imam al-Husayn (peace be upon him) to listen to him and pray for the response of his supplication. Then, they wept with him. At sunset, they left Mount `Arafat with him. This is the end of Imam al-Husayn’s supplicatory prayer on the `Arafat Day according to the narrations of al-Kaf`ami in his book of al-Balad al-Amin and `Allamah al-Majlisi in his book of Zad al-Ma`ad. As for Sayyid Ibn Tawus, he, in his book of Iqbal al-A`mal, adds the following statements to the supplicatory prayer:': 'پھر امام حسینؑ نے اتنی کثرت اور اتنے سوز سے یا ربّ کہا کہ تمام حاضرین آپؑ کی طرف متوجہ ہو گئے اور اپنی حاجات کی دعا چھوڑ کر آپؑ کے گرد جمع ہو گئے تاکہ آپؑ کی دعا سنیں اور اس کی قبولیت کے لیے آمین کہیں، پھر وہ آپؑ کے ساتھ روئے۔ سورج ڈوبنے پر وہ آپؑ کے ساتھ عرفات سے روانہ ہوئے۔ کفعمی کی البلد الامین اور علامہ مجلسی کی زاد المعاد کی روایت کے مطابق امام حسینؑ کی روزِ عرفہ کی دعا یہاں ختم ہوتی ہے۔ سید ابن طاؤس نے اقبال الاعمال میں اس دعا میں یہ کلمات زیادہ نقل کیے ہیں:',
   'Imam al-Husayn [peace be upon him] then raised his head and sight to the sky with teary eyes and said with an audible voice': 'پھر امام حسینؑ نے اشکبار آنکھوں کے ساتھ سر اور نگاہ آسمان کی طرف اٹھائی اور بلند آواز سے فرمایا',
   'Imam al-Husayn [peace be upon him] then repeated ya-rabbi so frequently and effectively that he attracted the attentions of all the others who, instead of praying for granting their needs, surrounded Imam al-Husayn [peace be upon him] to listen to him and pray for the response of his supplication. Then, they wept with him. At sunset, they left Mount `Arafat with him.': 'پھر امام حسینؑ نے اتنی کثرت اور اثر سے «یا ربّ» دہرایا کہ سب لوگ اپنی حاجات کی دعا چھوڑ کر آپؑ کے گرد جمع ہو گئے، آپؑ کی دعا سنتے اور اس کی قبولیت کی دعا کرتے رہے، پھر آپؑ کے ساتھ روئے۔ غروبِ آفتاب کے وقت وہ آپؑ کے ساتھ میدانِ عرفات سے روانہ ہوئے۔',
   'Imam al-Husayn ibn Ali': 'امام حسین بن علیؑ',
@@ -650,6 +653,8 @@ const Map<String, String> urduContent = {
   'Iqbal al-A\'mal (Ibn Tawus); Zad al-Ma\'ad (al-Majlisi); Mafatih al-Jinan':
       'اقبال الاعمال (ابن طاؤس)؛ زاد المعاد (مجلسی)؛ مفاتیح الجنان',
   'Issued by Imam al-Baqir (a) and Imam al-Sadiq (a); narrated by Muhammad ibn Isa ibn Ubayd': 'امام محمد باقرؑ اور امام جعفر صادقؑ سے صادر؛ راوی: محمد بن عیسیٰ بن عبید',
+  'It is recommended to say the following at the first bite of the food with which the fasting is broken:':
+      'روزہ افطار کرنے کے پہلے لقمے پر یہ کہنا مستحب ہے:',
   'Izne Dukhool Bibi Masuma': 'حرمِ حضرت معصومہؑ میں داخلے کا اذن',
   'Jafare Tayyar': 'نمازِ جعفرِ طیار',
   'Jamal al-Usbu\' (Ibn Tawus)': 'جمال الاسبوع (ابن طاؤس)',
@@ -799,6 +804,7 @@ const Map<String, String> urduContent = {
       'شبہائے قدر (قرآن سر پر رکھنا)',
   'No issuing Infallible named.': 'صادر کرنے والے معصومؑ کا نام درج نہیں۔',
   'Now enter whilst saying:': 'اب یہ کہتے ہوئے داخل ہوں:',
+  'Now, you may mention the name of your enemy': 'اب اپنے دشمن کا نام لیں',
   'Occasion from wikishia \'Sha\'ban\' page (recitation is a common act of the month).': 'موقع وکی شیعہ کے «شعبان» کے صفحے سے (اس کا پڑھنا اس مہینے کا عام عمل ہے)۔',
   'Occasions from wikishia Rajab and Dahw al-Ard pages.':
       'مواقع وکی شیعہ کے «رجب» اور «دحو الارض» کے صفحات سے لیے گئے ہیں۔',
@@ -806,12 +812,15 @@ const Map<String, String> urduContent = {
   'On 19 Ramadan 40 AH Imam Ali (a) was struck with a sword by Ibn Muljam while leading the morning prayer in the Mosque of Kufa; he died two days later.': '۱۹ رمضان ۴۰ ہجری کو مسجدِ کوفہ میں نمازِ صبح پڑھاتے ہوئے ابنِ ملجم نے امام علیؑ پر تلوار سے وار کیا؛ دو دن بعد آپؑ شہید ہو گئے۔',
   'On the night of 1 Rabi al-Awwal the Prophet (s) began his emigration from Mecca to Medina while Imam Ali (a) slept in his bed so the Quraysh assassins would not notice; Qur\'an 2:207 was revealed about this sacrifice.': 'یکم ربیع الاول کی رات رسولِ اکرمؐ نے مکہ سے مدینہ ہجرت کا آغاز فرمایا اور امام علیؑ آپؐ کے بستر پر سوئے تاکہ قریش کے قاتلوں کو خبر نہ ہو؛ اس قربانی کے بارے میں سورۂ بقرہ کی آیت ۲۰۷ نازل ہوئی۔',
   'One tradition (WOFIS, duas.org) places the martyrdom of Imam Ali al-Rida (a) on 17 Safar 203 AH in Tus.': 'ایک روایت (وفیس، duas.org) کے مطابق امام علی رضاؑ ۱۷ صفر ۲۰۳ ہجری کو طوس میں شہید ہوئے۔',
+  'Open the Holy Qur\'an and hold it in front of your face. Then recite the following:':
+      'قرآن مجید کھولیں اور اسے اپنے چہرے کے سامنے رکھیں، پھر یہ پڑھیں:',
   'Page cites Misbah al-Mutahajjid for the ziyarah etiquette; exact text not matched line-by-line.': 'صفحہ آدابِ زیارت کے لیے مصباح المتہجد کا حوالہ دیتا ہے؛ متن کو سطر بہ سطر نہیں ملایا گیا۔',
   'Perform Ghusl before you leave your house and say the following words:':
       'گھر سے نکلنے سے پہلے غسل کریں اور یہ کلمات کہیں:',
   'Permission to enter': 'اذنِ دخول',
   'Popularly named after Alqama though wikishia gives Safwan ibn Mihran as narrator.': 'عام طور پر علقمہ کے نام سے مشہور ہے، اگرچہ وکی شیعہ میں راوی صفوان بن مہران ہیں۔',
   'Praising Allah': 'اللہ کی حمد',
+  'Pray to Allah (swt) for any of your needs, then place the Holy Qur\'an on your head and recite the following:': 'اللہ تعالیٰ سے اپنی حاجات طلب کریں، پھر قرآن مجید کو سر پر رکھیں اور یہ پڑھیں:',
   'Prayer 1 - Unit 1': 'پہلی نماز — پہلی رکعت',
   'Prayer 1 - Unit 2': 'پہلی نماز — دوسری رکعت',
   'Prayer 2 - Unit 1': 'دوسری نماز — پہلی رکعت',
@@ -945,6 +954,7 @@ const Map<String, String> urduContent = {
   'Saturdays': 'ہفتے کو',
   'Say as many times as possible in one breath':
       'ایک سانس میں جتنی بار ممکن ہو کہیں',
+  'Say the following 100 times in Sajdah:': 'سجدے میں یہ ۱۰۰ بار کہیں:',
   'Say the following as you leave your house:': 'گھر سے نکلتے وقت یہ کہیں:',
   'Say the name of the deceased': 'میت کا نام لیں',
   'Sayyid Ibn Baqi in al-Misbah advises to say the following:':
@@ -1128,6 +1138,7 @@ const Map<String, String> urduContent = {
   'The 21st is also reported; the 24th is the more famous account.':
       '۲۱ تاریخ بھی نقل ہوئی ہے؛ ۲۴ تاریخ زیادہ مشہور ہے۔',
   'The Day of Arafah, 9 Dhu al-Hijjah, is one of the most important days of the year; prayer and seeking forgiveness are its best acts, and Imam al-Husayn\'s (a) Supplication of Arafah and his ziyarah are highly recommended.': 'روزِ عرفہ (۹ ذی الحجہ) سال کے اہم ترین دنوں میں سے ہے؛ اس کے بہترین اعمال دعا اور استغفار ہیں، اور امام حسینؑ کی دعائے عرفہ اور آپؑ کی زیارت کی بہت تاکید ہے۔',
+  'The Imam (peace be upon him) then besought Almighty Allah so earnestly that his eyes shed tears. He then said:': 'پھر امامؑ نے ایسی گریہ و زاری سے اللہ تعالیٰ سے دعا کی کہ آپؑ کی آنکھوں سے آنسو جاری ہو گئے، پھر فرمایا:',
   'The Prophet (s) taught it to Imam Ali (a)':
       'رسولِ اکرمؐ نے امام علیؑ کو تعلیم فرمائی',
   'The Prophet Muhammad (s) passed away on 28 Safar 11 AH in Medina at the age of 63 and was buried in al-Masjid al-Nabawi.': 'رسولِ اکرم حضرت محمدؐ نے ۲۸ صفر ۱۱ ہجری کو ۶۳ برس کی عمر میں مدینہ میں رحلت فرمائی اور مسجدِ نبوی میں دفن ہوئے۔',
@@ -1229,6 +1240,8 @@ const Map<String, String> urduContent = {
   'You should then come near the door of the dome from the side of the Imam’s head and say these words:': 'پھر امامؑ کے سرہانے کی طرف سے گنبد کے دروازے کے قریب آئیں اور یہ کلمات کہیں:',
   'You should then enter, throw yourself on the tomb, and say the following words:':
       'پھر داخل ہوں، خود کو ضریح سے لپٹا دیں اور یہ کلمات کہیں:',
+  'You should then prostrate yourself and say the following:':
+      'پھر سجدہ کریں اور یہ کہیں:',
   'You should then say the following:': 'پھر یہ کہیں:',
   'You should then say these words:': 'پھر یہ کلمات کہیں:',
   'You should then throw yourself on the tomb, kiss it, and say the following words:':
@@ -1305,6 +1318,9 @@ const Map<String, String> urduContent = {
   'Ziyarat Ta\'ziya (after Asr)': 'زیارتِ تعزیت (عصر کے بعد)',
   'Ziyarat Warith': 'زیارتِ وارثہ',
   'Ziyarat as-Sayyida Fatima az-Zahra': 'زیارتِ حضرت فاطمہ زہراؑ',
+  'Ziyarat of All Martyrs of Karbala': 'زیارت تمام شہدائے کربلا',
+  'Ziyarat of Hazrat Abbas ibn Ali (a)': 'زیارت حضرت عباس بن علیؑ',
+  'Ziyarat of Hazrat Ali Akbar ibn Hussain (a)': 'زیارت حضرت علی اکبر بن حسینؑ',
   'Ziyarat of Imam Ali for al-Mab\'ath': 'روزِ مبعث کی زیارتِ امام علیؑ',
   'Ziyarat of Imam Husayn for the Day of Eid': 'روزِ عید کی زیارتِ امام حسینؑ',
   'Ziyarat of Imam Husayn for the Night of Eid': 'شبِ عید کی زیارتِ امام حسینؑ',

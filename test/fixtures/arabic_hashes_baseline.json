@@ -1,5 +1,5 @@
 {
- "fields": 34507,
+ "fields": 34494,
  "files": {
   "data/masumeen.json": {
    "fields": 14,
@@ -583,7 +583,7 @@
   },
   "duas/texts/230.json": {
    "fields": 8,
-   "sha256": "b81191ada6762b87eff13028645e0d10b2df0b79c712f769c9eb2b8615366697"
+   "sha256": "dedd19ecebf486dfad1543455a72e38ec9facb7bd919d2d41258e41cfafb37e5"
   },
   "duas/texts/231.json": {
    "fields": 7,
@@ -1026,8 +1026,8 @@
    "sha256": "c9813f6af062b840559d56fb467d2af9202353f9b08c6dbdc46ae100fecafc01"
   },
   "duas/texts/360.json": {
-   "fields": 386,
-   "sha256": "e42a3b2e07daa5e771dbb15f8e396b0de3e259d6a3776b827081a0c3a21a9e9f"
+   "fields": 384,
+   "sha256": "047b5aad3e8a5073192143e0df434dc1599f5cbb5b691f90fe6b1c4c0b1091eb"
   },
   "duas/texts/361.json": {
    "fields": 54,
@@ -1262,8 +1262,8 @@
    "sha256": "a1234e5f7aa89407d3f28674e256b1ccafcfced3dd7ff78de9cfbd05b3642b02"
   },
   "duas/texts/417.json": {
-   "fields": 49,
-   "sha256": "074bcef51841ba325713129cc800d762ddbe762cbb4aec028acb25d03e702eab"
+   "fields": 46,
+   "sha256": "e2521ae9bac12f58412edca2ef16264d9be2138d3cf1262939d5ff908db50092"
   },
   "duas/texts/418.json": {
    "fields": 5,
@@ -1366,16 +1366,16 @@
    "sha256": "daa3b4d1dbcb8a0b1ddcc8141a32f64c535fee58485342a10698588856ef567c"
   },
   "duas/texts/440.json": {
-   "fields": 25,
-   "sha256": "8352cfe8c21c13dc53ed9ce21e61452c5870122cf4ce8bf5ae691e6bcf537590"
+   "fields": 23,
+   "sha256": "c48e66322aad73d81792639c87acdc621d718e75b283aa627fe58e9b197f9605"
   },
   "duas/texts/441.json": {
-   "fields": 610,
-   "sha256": "0abecf2653f8666ad3d83c7884ad1d0f0f4ef5cdf8d263b63cdd08aa2be555a7"
+   "fields": 607,
+   "sha256": "821f03afcb45f2cc80848617e1a8fa49ad6d60b6a600c2bc4915fdd585aca707"
   },
   "duas/texts/442.json": {
-   "fields": 15,
-   "sha256": "051e6a17b47c744fc8ca61908fd2064911ee5aa104ddcc454d67e4eec6f67c3e"
+   "fields": 13,
+   "sha256": "24cae3adfffb81604aa7e8f909c2f8ab12577c947e3e1a00f46e0b366de144c8"
   },
   "duas/texts/443.json": {
    "fields": 4,
@@ -1398,8 +1398,8 @@
    "sha256": "917c921c7171cd3cf0993a2f271debf5e7832d7d5eb4f2509175b6f16884ab9f"
   },
   "duas/texts/448.json": {
-   "fields": 9,
-   "sha256": "fd97386d2c5c26d769507130fa13c98dbfd5326ca7759914bc4c4dbf0b223a11"
+   "fields": 8,
+   "sha256": "e5934280b636472ca466198ea19b13966d4e1cc45ac06760eb63927cb5519279"
   },
   "duas/texts/449.json": {
    "fields": 12,

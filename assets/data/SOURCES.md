@@ -89,3 +89,17 @@ Checked and not usable: GitHub search (sahifa/mafatih/dua Urdu) found no open Ur
 Rows in `assets/duas/texts/{id}.json`: `us` on every row with Urdu (`mdc` | `quran` | `duas.pro`).
 
 `assets/library/nahj.json` paragraphs: `es`/`us` = `h` (human) or `ai` (machine, unreviewed); `et`/`ut` = translator name. `kafi.json` hadith: `es: "h"` (translator in `tr`), `us: "ai"` on the 258 machine-Urdu hadith.
+
+# Completion pass (2026-12-04, branch urdu-l10n-rtl)
+
+## Urdu on every recited line
+- 713 recited lines had no Urdu after the Mafatih and fzic passes. 32 now take the published Urdu of the same Arabic line elsewhere in the library (Mafatih/Najafi or fzic), 19 take Maududi's Urdu of the same Qur'an verse, and 662 were translated for this app (`us: "hark"`, tool/urdu/hark_lines.txt).
+- The 825 lines whose only Urdu was duas.pro (unattributed, machine-assisted) were re-translated for this app (`us: "hark"`, tool/urdu/review_duaspro_lines.txt); 31 more lines were switched to the published Mafatih Urdu where the same Arabic is on a Mafatih page (tool/urdu/mdc_exact.py).
+- App-written Urdu follows the idiom of the Najafi Mafatih translation (اے معبود، سلام ہو آپ پر، ...), line by line from the Arabic, checked against the English and the neighbouring published Urdu. It is not from a published translation and the app says so: texts that contain such lines have `ur_status: "complete"`, `src_ur` lists `hark`, and the reader shows "Urdu: some lines newly translated for this app". `verified` texts contain only published Urdu. No duas.pro Urdu remains.
+- 13 rows that duas.pro had stored as recited Arabic were instructions or headings it had rendered into Arabic from English (e.g. the al-Kaf'ami note at the end of Dua Arafah); they are now rubric/heading rows with app Urdu.
+
+## Arabic cross-check against Mafatih al-Jinan (tool/urdu/completeness.py)
+- 299 texts that have a Mafatih page were aligned word by word with it. Page lines missing from our text between lines we do have were reviewed; 147 were restored with Mafatih's Arabic and Urdu (`src: "mafatih"` on the row), English written for the app: the closing dua of Ziyarat Aal-Yasin (52 lines), the two-rak'ah ziyarat prayer dua in Ziyarat Waritha, Ziyarat of the night of Eid and Ziyarat of Imam Husayn on Arafah, lines in Dua Nudba (6), Ziyarat of Lady Fatima (7), Ziyarat Ashura (3, plus "ممن أسس أساس ذلك" now read as Mafatih reads it), Ziyarat Jamia Kabira (2), Dua Iftitah, Dua Makarim al-Akhlaq, Dua Tawassul, Dua Asharat, Jawshan Saghir, Sahifa 31 and others (full list: tool/urdu/mafatih_additions.json).
+- Arafah Tasbeehat: the base data repeated the tasbih wording in the tahmid, tahlil and takbir sections; now as Mafatih (hamdan yafdulu hamd al-hamidin / hamdan kathiran; tahlilan ... tahlil al-muhallilin; takbiran ... takbir al-mukabbirin).
+- Sahifa 29: a stray Latin "MIN" inside the Arabic was corrected to مِنْ.
+- Flagged but left as is: page lines outside the span our text covers (most pages hold several duas), and recension differences (e.g. Jawshan Kabir section endings). Results per text: tool/urdu/completeness.json.

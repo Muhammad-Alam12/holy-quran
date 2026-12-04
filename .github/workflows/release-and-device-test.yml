@@ -36,6 +36,9 @@ jobs:
           flutter build apk --release --split-per-abi
           cp universal.apk build/app/outputs/flutter-apk/app-release.apk
 
+      - name: Build Android App Bundle (Play Store)
+        run: flutter build appbundle --release && ls -la build/app/outputs/bundle/release/
+
       - name: Verify APK signature and SDK levels
         run: |
           BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
@@ -90,6 +93,11 @@ jobs:
         with:
           name: shia-companion-release-apk
           path: build/app/outputs/flutter-apk/*.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shia-companion-release-aab
+          path: build/app/outputs/bundle/release/*.aab
 
       - name: Publish GitHub release
         env:
