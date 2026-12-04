@@ -89,3 +89,8 @@ flutter:
     - family: NotoNaskhArabic
       fonts:
         - asset: assets/fonts/NotoNaskhArabic.ttf
+    # Noto Nastaliq Urdu (SIL OFL 1.1, assets/fonts/OFL-NotoNastaliqUrdu.txt):
+    # Urdu reading text (translations, summaries). Variable font, wght 400-700.
+    - family: NotoNastaliqUrdu
+      fonts:
+        - asset: assets/fonts/NotoNastaliqUrdu.ttf

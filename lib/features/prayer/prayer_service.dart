@@ -13,6 +13,7 @@ import '../calendar/calendar.dart';
 import '../duas/presentation/controllers/duas_controller.dart';
 import '../home/daily_recommendation.dart';
 import 'location_service.dart';
+import '../../core/i18n/l10n.dart';
 
 /// Next prayer and the time left until it.
 class NextPrayer {
@@ -152,6 +153,7 @@ class PrayerService extends GetxService with WidgetsBindingObserver {
     // Notification texts follow the UI language; dates follow the Hijri
     // adjustment.
     everAll([_s.language, _s.hijriAdjustment], (_) => scheduleSoon());
+    ever(_s.language, (_) => _n?.refreshChannels());
     return this;
   }
 
@@ -356,7 +358,7 @@ class PrayerService extends GetxService with WidgetsBindingObserver {
           sound: sound.value,
           title: (p) => 'Time for @prayer prayer'.trParams({'prayer': p.tr}),
           body: (p) => '@place • @prayer'.trParams({
-            'place': _loc.label.value,
+            'place': L10n.place(_loc.label.value),
             'prayer': p.tr,
           }),
           beforeTitle: (p, m) =>
@@ -424,8 +426,8 @@ class PrayerService extends GetxService with WidgetsBindingObserver {
           when: day,
           title: 'Today\'s dua & ziyarat'.tr,
           body: [
-            rec.dua?.name,
-            rec.ziyarat?.name,
+            rec.dua?.title,
+            rec.ziyarat?.title,
           ].whereType<String>().join(' • '),
           channel: NotificationService.chReminders,
         ),

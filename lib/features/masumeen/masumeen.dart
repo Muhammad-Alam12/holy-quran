@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 
 import '../../app/routes/app_routes.dart';
 import '../../core/constants/asset_paths.dart';
+import '../../core/i18n/l10n.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_fonts.dart';
 
@@ -17,16 +18,25 @@ class Masum {
   int get order => j['order'] as int;
   String get nameEn => j['name_en'] as String;
 
-  /// Name in the UI language when the data has an Urdu name.
-  String get name => Get.locale?.languageCode == 'ur' && j['name_ur'] is String
-      ? j['name_ur'] as String
-      : nameEn;
+  /// Name in the UI language.
+  String get name => L10n.data(nameEn);
   String get nameAr => (j['name_ar'] as String?) ?? '';
-  String? s(String k) {
+
+  /// Field value as in the data (English).
+  String? raw(String k) {
     final v = j[k];
     if (v == null) return null;
     final str = '$v'.trim();
     return str.isEmpty ? null : str;
+  }
+
+  /// Field value in the UI language.
+  String? s(String k) => L10n.maybe(raw(k));
+
+  /// A number of years, e.g. "63 years" / "63 سال".
+  String? years(String k) {
+    final v = raw(k);
+    return v == null ? null : '@n years'.trParams({'n': v});
   }
 }
 
@@ -130,8 +140,8 @@ class MasumDetailPage extends StatelessWidget {
       ('Birthplace'.tr, m.s('birth_place')),
       ('Martyrdom / demise'.tr, m.s('death_hijri')),
       ('Resting place'.tr, m.s('burial_place')),
-      ('Age'.tr, m.s('age_at_death')),
-      ('Years of Imamate'.tr, m.s('imamate_years')),
+      ('Age'.tr, m.years('age_at_death')),
+      ('Years of Imamate'.tr, m.years('imamate_years')),
     ];
     return Scaffold(
       appBar: AppBar(title: Text(m.name)),
@@ -158,7 +168,7 @@ class MasumDetailPage extends StatelessWidget {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  m.nameEn,
+                  m.name,
                   textAlign: TextAlign.center,
                   style: const TextStyle(
                     color: Colors.white70,
@@ -198,7 +208,9 @@ class MasumDetailPage extends StatelessWidget {
             const SizedBox(height: 6),
             Text(
               m.s('summary_en')!,
-              style: theme.textTheme.bodyLarge?.copyWith(height: 1.55),
+              style: L10n.isUrdu
+                  ? AppFonts.urduReadingStyle(16)
+                  : theme.textTheme.bodyLarge?.copyWith(height: 1.55),
             ),
           ],
           if (m.s('notes') != null) ...[
@@ -210,7 +222,7 @@ class MasumDetailPage extends StatelessWidget {
           if (m.s('source_url') != null) ...[
             const SizedBox(height: 12),
             SelectableText(
-              'Source: @src'.trParams({'src': m.s('source_url')!}),
+              'Source: @src'.trParams({'src': m.raw('source_url')!}),
               style: theme.textTheme.bodySmall,
             ),
           ],

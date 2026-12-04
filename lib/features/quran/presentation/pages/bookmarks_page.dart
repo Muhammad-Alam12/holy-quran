@@ -38,8 +38,8 @@ class BookmarksPage extends GetView<BookmarksController> {
               key: ValueKey(item.bookmark.key),
               direction: DismissDirection.endToStart,
               background: Container(
-                alignment: Alignment.centerRight,
-                padding: const EdgeInsets.only(right: 24),
+                alignment: AlignmentDirectional.centerEnd,
+                padding: const EdgeInsetsDirectional.only(end: 24),
                 color: theme.colorScheme.error.withValues(alpha: 0.15),
                 child: Icon(
                   Icons.delete_outline_rounded,
@@ -55,7 +55,7 @@ class BookmarksPage extends GetView<BookmarksController> {
                     vertical: 8,
                   ),
                   title: Text(
-                    '${item.surah.transliteration} ${item.ayah.key}',
+                    '${item.surah.displayName} ${item.ayah.key}',
                     style: theme.textTheme.labelLarge?.copyWith(
                       color: theme.colorScheme.primary,
                     ),

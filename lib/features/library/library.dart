@@ -7,6 +7,7 @@ import 'package:get/get.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../app/routes/app_routes.dart';
+import '../../core/i18n/l10n.dart';
 import '../../core/services/settings_service.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_fonts.dart';
@@ -48,6 +49,16 @@ class NahjItem {
   final String title;
   final List<NahjPara> paras;
   String get key => 'nahj:$part:$number';
+
+  /// Start of the first Urdu paragraph, used as the list subtitle with the
+  /// Urdu UI (the titles in the data are English only).
+  String? get urduSnippet {
+    for (final p in paras) {
+      final u = p.urdu?.trim();
+      if (u != null && u.isNotEmpty) return u;
+    }
+    return null;
+  }
 }
 
 class Hadith {
@@ -74,7 +85,7 @@ class Hadith {
   String get key => 'kafi:$chapterRef:$number';
   String get reference {
     final p = chapterRef.split(':');
-    return 'Al-Kafi, vol. ${p[0]}, book ${p[1]}, ch. ${p[2]}, no. $number';
+    return L10n.kafiReference(p[0], p[1], p[2], number);
   }
 }
 
@@ -84,6 +95,11 @@ class KafiChapter {
   final String title;
   final String? titleAr;
   final List<Hadith> hadith;
+
+  /// English title with the English UI; the Arabic chapter title (from the
+  /// source) with the Urdu UI, since the data has no Urdu titles.
+  String get displayTitle =>
+      L10n.isUrdu && (titleAr?.isNotEmpty ?? false) ? titleAr! : title;
 }
 
 Map<String, dynamic> _decode(String raw) =>
@@ -96,6 +112,11 @@ class LibraryService extends GetxService {
   static const _bmKey = 'library_bookmarks';
   static const parts = {'1': 'Sermons', '2': 'Letters', '3': 'Sayings'};
   static String partName(String k) => (parts[k] ?? '').tr;
+  static const _singular = {'1': 'Sermon', '2': 'Letter', '3': 'Saying'};
+
+  /// "Sermon 12" / "خطبہ 12".
+  static String itemLabel(String part, int number) =>
+      '@part @n'.trParams({'part': (_singular[part] ?? '').tr, 'n': '$number'});
 
   final RxList<String> bookmarks = <String>[].obs;
   Map<String, List<NahjItem>>? _nahj;
@@ -230,8 +251,12 @@ class _TranslationBlock extends StatelessWidget {
       final wantUr = s.showUrduTr;
       final wantEn = s.showEnglishTr;
       final showUr = wantUr && urdu != null;
-      // Fall back to English when Urdu is wanted but missing.
-      final showEn = english != null && (wantEn || (wantUr && urdu == null));
+      final urduUi = L10n.isUrdu;
+      // English UI falls back to English when Urdu is wanted but missing;
+      // the Urdu UI says the Urdu is missing instead of showing English.
+      final showEn =
+          english != null && (wantEn || (wantUr && urdu == null && !urduUi));
+      final urduMissing = wantUr && urdu == null && urduUi && !wantEn;
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -269,17 +294,21 @@ class _TranslationBlock extends StatelessWidget {
               ),
             ],
           ],
+          if (urduMissing) ...[
+            const SizedBox(height: 8),
+            Text(
+              'Urdu translation of this paragraph is not available yet'.tr,
+              style: Theme.of(context).textTheme.bodySmall
+                  ?.copyWith(color: AppColors.accent),
+            ),
+          ],
           if (showUr) ...[
             const SizedBox(height: 10),
             SelectableText(
               urdu!,
-              textAlign: TextAlign.right,
+              textAlign: TextAlign.start,
               textDirection: TextDirection.rtl,
-              style: TextStyle(
-                fontFamily: AppFonts.urdu,
-                fontSize: size + 1,
-                height: 1.9,
-              ),
+              style: AppFonts.urduReadingStyle(size),
             ),
             const SizedBox(height: 4),
             Align(
@@ -292,7 +321,7 @@ class _TranslationBlock extends StatelessWidget {
                   : InfoBadge(
                       urduBy == null
                           ? 'Urdu: human translation'.tr
-                          : '${'Urdu: human translation'.tr} · $urduBy',
+                          : '${'Urdu: human translation'.tr} · ${L10n.person(urduBy!)}',
                       color: AppColors.primary,
                       icon: Icons.verified_outlined,
                     ),
@@ -465,6 +494,7 @@ class _NahjListState extends State<_NahjList> {
                     i.paras.any(
                       (p) =>
                           (p.english ?? '').toLowerCase().contains(q) ||
+                          (p.urdu ?? '').contains(q) ||
                           p.arabic.contains(q),
                     ),
               )
@@ -486,15 +516,24 @@ class _NahjListState extends State<_NahjList> {
             itemCount: items.length,
             itemBuilder: (_, i) {
               final it = items[i];
+              final urduUi = L10n.isUrdu;
+              final snippet = urduUi ? it.urduSnippet : null;
               return ListTile(
                 leading: CircleAvatar(child: Text('${it.number}')),
                 title: Text(
-                  it.title.isEmpty
-                      ? '${LibraryService.partName(it.part)} ${it.number}'
+                  it.title.isEmpty || urduUi
+                      ? LibraryService.itemLabel(it.part, it.number)
                       : it.title,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                 ),
+                subtitle: snippet == null
+                    ? null
+                    : Text(
+                        snippet,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                 onTap: () => Get.to(() => NahjItemPage(item: it)),
               );
             },
@@ -512,11 +551,15 @@ class NahjItemPage extends StatelessWidget {
   String _plain() {
     final s = Get.find<SettingsService>();
     return [
-      '${'Nahj al-Balagha'.tr} — ${LibraryService.partName(item.part)} ${item.number}: ${item.title}',
+      L10n.isUrdu
+          ? '${'Nahj al-Balagha'.tr} — ${LibraryService.itemLabel(item.part, item.number)}'
+          : '${'Nahj al-Balagha'.tr} — ${LibraryService.partName(item.part)} ${item.number}: ${item.title}',
       for (final p in item.paras)
         [
           if (s.showArabic.value) p.arabic,
-          if (s.showEnglishTr) p.english,
+          if (s.showEnglishTr ||
+              (s.showUrduTr && p.urdu == null && !L10n.isUrdu))
+            p.english,
           if (s.showUrduTr) p.urdu,
         ].whereType<String>().join('\n'),
       [
@@ -535,7 +578,7 @@ class NahjItemPage extends StatelessWidget {
     final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: Text('${LibraryService.partName(item.part)} ${item.number}'),
+        title: Text(LibraryService.itemLabel(item.part, item.number)),
         actions: [
           Obx(() {
             final on = lib.isBookmarked(item.key);
@@ -564,8 +607,10 @@ class NahjItemPage extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
         children: [
-          Text(item.title, style: theme.textTheme.titleLarge),
-          const SizedBox(height: 12),
+          if (!L10n.isUrdu && item.title.isNotEmpty) ...[
+            Text(item.title, style: theme.textTheme.titleLarge),
+            const SizedBox(height: 12),
+          ],
           for (final p in item.paras)
             Card(
               child: Padding(
@@ -577,7 +622,9 @@ class NahjItemPage extends StatelessWidget {
                     _TranslationBlock(
                       english: p.english,
                       englishIsAi: p.englishIsAi,
-                      englishNote: 'Tr. ${p.englishBy ?? 'Sayed Ali Raza'}',
+                      englishNote: 'Tr. @name'.trParams({
+                        'name': L10n.person(p.englishBy ?? 'Sayed Ali Reza'),
+                      }),
                       urdu: p.urdu,
                       urduIsAi: p.urduIsAi,
                       urduBy: p.urduBy,
@@ -638,8 +685,8 @@ class KafiPage extends StatelessWidget {
                     for (final c in chapters)
                       ListTile(
                         dense: true,
-                        title: Text(c.title),
-                        subtitle: c.titleAr == null
+                        title: Text(c.displayTitle),
+                        subtitle: c.titleAr == null || L10n.isUrdu
                             ? null
                             : Text(
                                 c.titleAr!,
@@ -670,7 +717,7 @@ class KafiChapterPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          chapter.title,
+          chapter.displayTitle,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
         ),
@@ -726,7 +773,9 @@ class HadithCard extends StatelessWidget {
                   icon: const Icon(Icons.share_outlined),
                   onPressed: () => SharePlus.instance.share(
                     ShareParams(
-                      text: '${h.arabic}\n\n${h.english}\n\n${h.reference}',
+                      text: L10n.isUrdu && h.urdu != null
+                          ? '${h.arabic}\n\n${h.urdu}\n\n${h.reference}'
+                          : '${h.arabic}\n\n${h.english}\n\n${h.reference}',
                     ),
                   ),
                 ),
@@ -735,7 +784,9 @@ class HadithCard extends StatelessWidget {
             _ArabicBlock(h.arabic),
             _TranslationBlock(
               english: h.english,
-              englishNote: 'Tr. ${h.translator}',
+              englishNote: 'Tr. @name'.trParams({
+                'name': L10n.person(h.translator),
+              }),
               urdu: h.urdu,
               urduIsAi: h.urduIsAi,
             ),
@@ -743,7 +794,10 @@ class HadithCard extends StatelessWidget {
               const SizedBox(height: 10),
               Text('Grading'.tr, style: theme.textTheme.labelLarge),
               for (final g in h.gradings)
-                Text('• $g', style: theme.textTheme.bodySmall),
+                Text(
+                  '• ${L10n.kafiGrading(g)}',
+                  style: theme.textTheme.bodySmall,
+                ),
             ] else ...[
               const SizedBox(height: 10),
               Text(
@@ -795,7 +849,7 @@ class LibrarySavedPage extends StatelessWidget {
                     Icons.star_rounded,
                     color: AppColors.accent,
                   ),
-                  title: Text(d.name),
+                  title: Text(d.title),
                   onTap: () =>
                       Get.toNamed(AppRoutes.duaReader, arguments: {'id': id}),
                 ),
@@ -834,7 +888,7 @@ class _BookmarkTile extends StatelessWidget {
       return ListTile(
         leading: const Icon(Icons.auto_stories_rounded),
         title: Text(
-          '${'Nahj al-Balagha'.tr} — ${LibraryService.partName(p[1])} ${p[2]}',
+          '${'Nahj al-Balagha'.tr} — ${LibraryService.itemLabel(p[1], int.tryParse(p[2]) ?? 0)}',
         ),
         onTap: () async {
           final data = await lib.nahj();

@@ -113,7 +113,7 @@ class DuasHomePage extends GetView<DuasController> {
                         for (final d in recent.skip(1).take(6))
                           ActionChip(
                             avatar: const Icon(Icons.history_rounded, size: 18),
-                            label: Text(d.name),
+                            label: Text(d.title),
                             onPressed: () => Get.toNamed(
                               AppRoutes.duaReader,
                               arguments: {'id': d.id},
@@ -161,7 +161,7 @@ class _ContinueCard extends StatelessWidget {
           style: Theme.of(context).textTheme.labelMedium,
         ),
         subtitle: Text(
-          dua.name,
+          dua.title,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: const TextStyle(fontWeight: FontWeight.w700),

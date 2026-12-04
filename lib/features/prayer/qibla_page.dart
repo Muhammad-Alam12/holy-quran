@@ -10,6 +10,8 @@ import '../../core/theme/app_colors.dart';
 import '../../core/utils/prayer_calc.dart';
 import 'location_service.dart';
 import 'prayer_pages.dart' show showLocationDialog, showLocateResult;
+import '../../core/i18n/l10n.dart';
+import '../../core/theme/app_fonts.dart';
 
 /// Qibla compass: tilt-compensated magnetometer heading, corrected to true
 /// north with the device's geomagnetic model, with a sun-based fallback.
@@ -190,14 +192,14 @@ class _QiblaPageState extends State<QiblaPage> {
                 const SizedBox(width: 10),
                 _Metric(
                   label: 'Distance'.tr,
-                  value: '${dist.toStringAsFixed(0)} km',
+                  value: '@n km'.trParams({'n': dist.toStringAsFixed(0)}),
                   sub: 'to the Kaaba'.tr,
                 ),
               ],
             ),
             const SizedBox(height: 6),
             Text(
-              loc.label.value,
+              L10n.place(loc.label.value),
               textAlign: TextAlign.center,
               style: theme.textTheme.bodySmall,
             ),
@@ -576,6 +578,7 @@ class _DialPainter extends CustomPainter {
             color: color,
             fontSize: size,
             fontWeight: FontWeight.w800,
+            fontFamilyFallback: const [AppFonts.urdu],
           ),
         ),
         textDirection: TextDirection.ltr,
@@ -588,10 +591,12 @@ class _DialPainter extends CustomPainter {
       canvas.restore();
     }
 
-    label('N', 0, Colors.red, 18);
-    label('E', 90, ink, 16);
-    label('S', 180, ink, 16);
-    label('W', 270, ink, 16);
+    // Cardinal points name physical directions: never mirrored in RTL.
+    final urdu = L10n.isUrdu;
+    label('compass.N'.tr, 0, Colors.red, urdu ? 14 : 18);
+    label('compass.E'.tr, 90, ink, urdu ? 12 : 16);
+    label('compass.S'.tr, 180, ink, urdu ? 12 : 16);
+    label('compass.W'.tr, 270, ink, urdu ? 12 : 16);
     for (final d in [30, 60, 120, 150, 210, 240, 300, 330]) {
       label('$d', d.toDouble(), ink.withValues(alpha: 0.5), 10);
     }

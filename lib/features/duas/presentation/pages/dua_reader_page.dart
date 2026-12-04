@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../../../core/i18n/l10n.dart';
 import '../../../../core/services/settings_service.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/ui_kit.dart';
@@ -20,19 +21,22 @@ class DuaReaderPage extends GetView<DuaReaderController> {
     final s = Get.find<SettingsService>();
     final m = info?.meta;
     return [
-      t.name,
+      info?.title ?? t.name,
       for (final l in t.lines)
         [
           if (s.showArabic.value) l.arabic,
           if (s.showTransliteration.value) l.transliteration,
           if (s.showEnglishTr ||
-              (s.showUrduTr && l.isRecited && (l.urdu?.isEmpty ?? true)))
+              (s.showUrduTr &&
+                  !L10n.isUrdu &&
+                  l.isRecited &&
+                  (l.urdu?.isEmpty ?? true)))
             l.english,
           if (s.showUrduTr) l.urdu,
         ].whereType<String>().join('\n'),
       [
         '${'Source'.tr}: ${info?.sourceLabel ?? ''}',
-        if (m?.sourceBook != null) m!.sourceBook!,
+        if (m?.sourceBook != null) m!.sourceBookText!,
         if (m?.sourceUrl != null) m!.sourceUrl!,
         if (s.showUrduTr && info?.urduBadge != null) info!.urduBadge!.tr,
         '— ${'Shared from Shia Companion'.tr}',
@@ -47,7 +51,7 @@ class DuaReaderPage extends GetView<DuaReaderController> {
     final info = lib.byId(controller.duaId);
     return Scaffold(
       appBar: AppBar(
-        title: Text(info?.name ?? 'Dua'.tr),
+        title: Text(info?.title ?? 'Dua'.tr),
         actions: [
           Obx(() {
             final fav = lib.isFavourite(controller.duaId);
@@ -68,7 +72,7 @@ class DuaReaderPage extends GetView<DuaReaderController> {
                 await Clipboard.setData(ClipboardData(text: _plain(t, info)));
                 Get.snackbar(
                   'Copied'.tr,
-                  t.name,
+                  info?.title ?? t.name,
                   snackPosition: SnackPosition.BOTTOM,
                 );
               } else if (v == 'share') {
@@ -104,6 +108,8 @@ class DuaReaderPage extends GetView<DuaReaderController> {
         }
         final mode = s.duaTranslation.value;
         final urduMissing = s.showUrduTr && !t.hasUrdu;
+        // Urdu UI never falls back to English on its own (see DuaLineView).
+        final urduUi = L10n.isUrdu;
         return ListView.builder(
           padding: const EdgeInsets.only(top: 4, bottom: 32),
           itemCount: t.lines.length + 1,
@@ -122,8 +128,9 @@ class DuaReaderPage extends GetView<DuaReaderController> {
               translationSize: s.translationFontSize.value,
               showTransliteration: s.showTransliteration.value,
               showTranslation: s.showTranslation.value,
-              translationMode: urduMissing ? 'en' : mode,
+              translationMode: urduMissing && !urduUi ? 'en' : mode,
               showArabic: s.showArabic.value,
+              showMissingNote: !urduMissing,
             );
           },
         );
@@ -179,17 +186,17 @@ class _AboutCard extends StatelessWidget {
       child: ExpansionTile(
         shape: const Border(),
         leading: const Icon(Icons.menu_book_outlined),
-        title: Text(
-          i.nameUrdu != null ? '${i.name} • ${i.nameUrdu}' : i.name,
-          style: theme.textTheme.titleSmall,
-        ),
+        title: Text(i.title, style: theme.textTheme.titleSmall),
         subtitle: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              urduMissing
-                  ? 'Urdu not available for this text yet; showing English'.tr
-                  : 'Source & details'.tr,
+              !urduMissing
+                  ? 'Source & details'.tr
+                  : L10n.isUrdu
+                  ? 'Urdu translation of this text is not available yet. English can be turned on in Reading settings.'
+                        .tr
+                  : 'Urdu not available for this text yet; showing English'.tr,
               style: theme.textTheme.bodySmall,
             ),
             if (urduShown && i.urduBadge != null)
@@ -209,12 +216,12 @@ class _AboutCard extends StatelessWidget {
           row(
             Icons.record_voice_over_outlined,
             'Attribution'.tr,
-            m.attributedTo,
+            m.attributedToText,
           ),
-          row(Icons.event_outlined, 'When to recite'.tr, m.occasion),
-          row(Icons.library_books_outlined, 'Source book'.tr, m.sourceBook),
+          row(Icons.event_outlined, 'When to recite'.tr, m.occasionText),
+          row(Icons.library_books_outlined, 'Source book'.tr, m.sourceBookText),
           row(Icons.link_rounded, 'Reference'.tr, m.sourceUrl),
-          if (m.note != null) row(Icons.info_outline, 'Note'.tr, m.note),
+          if (m.note != null) row(Icons.info_outline, 'Note'.tr, m.noteText),
           row(Icons.dataset_outlined, 'Text'.tr, i.sourceLabel),
           if (i.urduNote != null)
             row(Icons.translate_rounded, 'Urdu'.tr, i.urduNote),

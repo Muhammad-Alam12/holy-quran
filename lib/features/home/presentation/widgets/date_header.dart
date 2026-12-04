@@ -6,6 +6,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_fonts.dart';
 import '../../../../core/utils/hijri_utils.dart';
 import '../../../../core/widgets/islamic_pattern.dart';
+import '../../../../core/widgets/ui_kit.dart';
 import '../controllers/home_controller.dart';
 
 class DateHeader extends GetView<HomeController> {
@@ -98,7 +99,7 @@ class DateHeader extends GetView<HomeController> {
             ),
             const SizedBox(height: 6),
             Text(
-              '${_weekdays[d.weekday - 1].tr}, ${d.day} ${_months[d.month - 1].tr} ${d.year}'
+              '${_weekdays[d.weekday - 1].tr}${'list.comma'.tr} ${d.day} ${_months[d.month - 1].tr} ${d.year}'
               '${adj == 0 ? '' : '   •   ${'Hijri @n days'.trParams({'n': '${adj > 0 ? '+' : ''}$adj'})}'}',
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: Colors.white70,
@@ -113,44 +114,37 @@ class DateHeader extends GetView<HomeController> {
   void _showAdjustSheet(BuildContext context) {
     final s = Get.find<SettingsService>();
     Get.bottomSheet(
-      Container(
+      SheetSurface(
         padding: const EdgeInsets.fromLTRB(20, 20, 20, 32),
-        decoration: BoxDecoration(
-          color: Theme.of(context).scaffoldBackgroundColor,
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
-        ),
-        child: SafeArea(
-          top: false,
-          child: Obx(
-            () => Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Hijri date adjustment'.tr,
-                  style: Theme.of(context).textTheme.titleLarge,
+        child: Obx(
+          () => Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Hijri date adjustment'.tr,
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+              const SizedBox(height: 8),
+              Text(
+                'The Hijri date is calculated (Umm al-Qura). Actual dates depend on moon sighting in your region and your marja. Shift it to match your local announcement.'
+                    .tr,
+              ),
+              const SizedBox(height: 16),
+              Center(
+                child: SegmentedButton<int>(
+                  segments: const [
+                    ButtonSegment(value: -2, label: Text('-2')),
+                    ButtonSegment(value: -1, label: Text('-1')),
+                    ButtonSegment(value: 0, label: Text('0')),
+                    ButtonSegment(value: 1, label: Text('+1')),
+                    ButtonSegment(value: 2, label: Text('+2')),
+                  ],
+                  selected: {s.hijriAdjustment.value},
+                  onSelectionChanged: (v) => s.setHijriAdjustment(v.first),
                 ),
-                const SizedBox(height: 8),
-                Text(
-                  'The Hijri date is calculated (Umm al-Qura). Actual dates depend on moon sighting in your region and your marja. Shift it to match your local announcement.'
-                      .tr,
-                ),
-                const SizedBox(height: 16),
-                Center(
-                  child: SegmentedButton<int>(
-                    segments: const [
-                      ButtonSegment(value: -2, label: Text('-2')),
-                      ButtonSegment(value: -1, label: Text('-1')),
-                      ButtonSegment(value: 0, label: Text('0')),
-                      ButtonSegment(value: 1, label: Text('+1')),
-                      ButtonSegment(value: 2, label: Text('+2')),
-                    ],
-                    selected: {s.hijriAdjustment.value},
-                    onSelectionChanged: (v) => s.setHijriAdjustment(v.first),
-                  ),
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),

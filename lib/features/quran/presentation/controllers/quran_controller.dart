@@ -32,6 +32,7 @@ class QuranController extends GetxController {
               .replaceAll(RegExp(r"[-'\s]"), '')
               .contains(q.replaceAll(RegExp(r"[-'\s]"), '')) ||
           s.nameArabic.contains(surahQuery.value.trim()) ||
+          s.displayName.contains(surahQuery.value.trim()) ||
           (s.translatedName?.toLowerCase().contains(q) ?? false);
     }).toList();
   }

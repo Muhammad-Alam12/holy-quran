@@ -24,13 +24,9 @@ class SettingsPage extends StatelessWidget {
             Card(
               child: Padding(
                 padding: const EdgeInsets.all(12),
-                child: SegmentedButton<String>(
-                  segments: [
-                    ButtonSegment(value: 'en', label: Text('English'.tr)),
-                    ButtonSegment(value: 'ur', label: Text('اردو')),
-                  ],
-                  selected: {s.language.value},
-                  onSelectionChanged: (v) => s.setLanguage(v.first),
+                child: LanguageSelector(
+                  selected: s.language.value,
+                  onChanged: s.setLanguage,
                 ),
               ),
             ),

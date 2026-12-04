@@ -39,7 +39,7 @@ class SurahTile extends StatelessWidget {
                     children: [
                       Flexible(
                         child: Text(
-                          surah.transliteration,
+                          surah.displayName,
                           overflow: TextOverflow.ellipsis,
                           style: theme.textTheme.titleMedium?.copyWith(
                             fontWeight: FontWeight.w600,
@@ -59,7 +59,7 @@ class SurahTile extends StatelessWidget {
                   const SizedBox(height: 2),
                   Text(
                     [
-                      if (surah.translatedName != null) surah.translatedName!,
+                      if (surah.displayMeaning != null) surah.displayMeaning!,
                       surah.revelationLabel,
                       '@count ayahs'.trParams({
                         'count': '${surah.totalVerses}',

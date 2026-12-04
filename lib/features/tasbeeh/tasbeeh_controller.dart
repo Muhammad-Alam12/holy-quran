@@ -410,7 +410,7 @@ class TasbeehController extends GetxController {
   ) async {
     final p = TasbeehPreset(
       'custom_${DateTime.now().millisecondsSinceEpoch}',
-      name.trim().isEmpty ? 'My tasbeeh' : name.trim(),
+      name.trim().isEmpty ? 'My tasbeeh'.tr : name.trim(),
       [Dhikr(arabic.trim(), name.trim(), '', '', target)],
       custom: true,
     );

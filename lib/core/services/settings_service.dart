@@ -47,9 +47,15 @@ class SettingsService extends GetxService {
     showTransliteration.value =
         _prefs.getBool(StorageKeys.showTransliteration) ?? false;
     hijriAdjustment.value = _prefs.getInt(StorageKeys.hijriAdjustment) ?? 0;
-    duaTranslation.value =
-        _prefs.getString(StorageKeys.duaTranslation) ?? 'both';
     language.value = _prefs.getString(StorageKeys.language) ?? 'en';
+    // Without a saved choice the translations follow the UI language.
+    duaTranslation.value =
+        _prefs.getString(StorageKeys.duaTranslation) ??
+        (language.value == 'ur' ? 'ur' : 'both');
+    if (language.value == 'ur' &&
+        _prefs.getString(StorageKeys.translationLang) == null) {
+      translationLang.value = 'ur';
+    }
     showArabic.value = _prefs.getBool(StorageKeys.showArabic) ?? true;
     return this;
   }
@@ -61,8 +67,23 @@ class SettingsService extends GetxService {
   Locale get locale =>
       isUrdu ? const Locale('ur', 'PK') : const Locale('en', 'US');
 
+  /// Switches the interface language at once (no restart) and saves it.
+  /// The Quran and dua translations follow: Urdu UI reads the Urdu
+  /// translation, English UI the English one. A reader who wants both can
+  /// still turn them on in Reading settings afterwards.
   Future<void> setLanguage(String code) async {
-    language.value = code == 'ur' ? 'ur' : 'en';
+    final next = code == 'ur' ? 'ur' : 'en';
+    if (next != language.value) {
+      if (next == 'ur') {
+        if (duaTranslation.value != 'ur') await setDuaTranslation('ur');
+        await setShowTranslation(true);
+        if (translationLang.value == 'en') await setTranslationLang('ur');
+      } else {
+        if (duaTranslation.value == 'ur') await setDuaTranslation('both');
+        if (translationLang.value == 'ur') await setTranslationLang('en');
+      }
+    }
+    language.value = next;
     await _prefs.setString(StorageKeys.language, language.value);
     await Get.updateLocale(locale);
   }

@@ -60,7 +60,7 @@ class ContinueReadingCard extends GetView<QuranController> {
                         surah == null
                             ? 'Open the Holy Quran'.tr
                             : '@surah • Ayah @n'.trParams({
-                                'surah': surah.transliteration,
+                                'surah': surah.displayName,
                                 'n': '${pos!.ayahId}',
                               }),
                         style: theme.textTheme.titleMedium?.copyWith(
@@ -91,7 +91,7 @@ class ContinueReadingCard extends GetView<QuranController> {
                 ),
                 if (surah != null)
                   Padding(
-                    padding: const EdgeInsets.only(left: 8),
+                    padding: const EdgeInsetsDirectional.only(start: 8),
                     child: Text(
                       surah.nameArabic,
                       textDirection: TextDirection.rtl,

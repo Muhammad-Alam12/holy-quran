@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+import '../../../core/i18n/l10n.dart';
 
 /// How the library's categories are grouped into clear sections. Category
 /// keys come from the data; any unknown key goes to "More".
@@ -204,11 +207,15 @@ class DuaInfo {
   bool get hasUrdu =>
       urStatus == null ? src == 'duas.pro' : urStatus != 'needs_review';
 
+  /// Title in the UI language (curated Urdu titles; the data's own
+  /// `name_ur` is kept but not shown because many are section headings).
+  String get title => L10n.data(name);
+
   String get sourceLabel => switch (src) {
     'duas.pro' =>
-      'Arabic, English, transliteration and Urdu: duas.pro Shia Duas API',
-    'duas.org' => 'Arabic, transliteration and English: duas.org',
-    _ => 'Arabic, transliteration and English: Ahlul Bayt Treasures (MIT)',
+      'Arabic, English, transliteration and Urdu: duas.pro Shia Duas API'.tr,
+    'duas.org' => 'Arabic, transliteration and English: duas.org'.tr,
+    _ => 'Arabic, transliteration and English: Ahlul Bayt Treasures (MIT)'.tr,
   };
 
   /// Where the Urdu comes from, for the details card.
@@ -216,16 +223,20 @@ class DuaInfo {
     if (!hasUrdu) return null;
     final parts = <String>[
       if (urSources.contains('mafatih-najafi'))
-        'Mafatih al-Jinan, tr. Riaz Hussain Najafi et al. (mafatih.duas.co)',
+        'Mafatih al-Jinan, tr. Riaz Hussain Najafi et al. (mafatih.duas.co)'.tr,
       if (urSources.contains('fzic'))
-        'fzic.org library (Mafatih Urdu; Sahifa: tr. Mufti Jafar Husain)',
+        'fzic.org library (Mafatih Urdu; Sahifa: tr. Mufti Jafar Husain)'.tr,
       if (urSources.contains('quran-maududi'))
-        'Qur\'an verses: tr. Abul A\'la Maududi (Tanzil)',
+        'Qur\'an verses: tr. Abul A\'la Maududi (Tanzil)'.tr,
       if (urSources.contains('duas.pro'))
-        'duas.pro (unattributed, reads as machine-assisted; not reviewed)',
+        'duas.pro (unattributed, reads as machine-assisted; not reviewed)'.tr,
     ];
-    final s = parts.isEmpty ? 'duas.pro' : parts.join('; ');
-    return urStatus == 'partial' ? '$s. Some lines have no Urdu yet.' : s;
+    final s = parts.isEmpty
+        ? 'duas.pro'
+        : parts.join(L10n.isUrdu ? '؛ ' : '; ');
+    return urStatus == 'partial'
+        ? '@s. Some lines have no Urdu yet.'.trParams({'s': s})
+        : s;
   }
 
   factory DuaInfo.fromJson(Map<String, dynamic> j) => DuaInfo(
@@ -285,7 +296,12 @@ class DuaMeta {
     'mahdi': 'Imam al-Mahdi (aj)',
   };
 
-  String? get masumName => masumNames[masum];
+  String? get masumName => L10n.maybe(masumNames[masum]);
+
+  String? get attributedToText => L10n.maybe(attributedTo);
+  String? get occasionText => L10n.maybe(occasion);
+  String? get sourceBookText => L10n.maybe(sourceBook);
+  String? get noteText => L10n.maybe(note);
 
   factory DuaMeta.fromJson(Map<String, dynamic> j) => DuaMeta(
     masum: j['masum'] as String?,
@@ -324,6 +340,11 @@ class DuaLine {
   final String? heading;
 
   bool get isRecited => arabic != null;
+
+  /// Heading / rubric in the UI language (app-curated Urdu for the
+  /// English rubrics of the source; never the recited text).
+  String? get headingText => L10n.maybe(heading);
+  String? get instructionText => L10n.maybe(instruction);
 
   factory DuaLine.fromJson(Map<String, dynamic> j) => DuaLine(
     number: j['n'] as String?,

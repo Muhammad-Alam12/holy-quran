@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../../core/i18n/l10n.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_fonts.dart';
 import '../../data/dua_models.dart';
@@ -16,7 +17,11 @@ class DuaLineView extends StatelessWidget {
     required this.showTranslation,
     required this.translationMode,
     this.showArabic = true,
+    this.showMissingNote = true,
   });
+
+  /// Off when the whole text has no Urdu (the reader says so once).
+  final bool showMissingNote;
 
   final bool showArabic;
 
@@ -30,14 +35,20 @@ class DuaLineView extends StatelessWidget {
   static const urduFallbackNote =
       'No Urdu for this line yet; English shown (needs review)';
 
+  /// With the Urdu interface no English is shown in Urdu-only reading: a
+  /// line whose Urdu is not available yet says so instead. (English stays
+  /// one switch away in Reading settings; nothing is machine translated.)
+  static const urduMissingNote =
+      'Urdu translation of this line is not available yet';
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final onSurface = theme.colorScheme.onSurface;
 
     if (!line.isRecited) {
-      final heading = line.heading;
-      final note = line.instruction;
+      final heading = line.headingText;
+      final note = line.instructionText;
       return Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         child: Column(
@@ -70,7 +81,9 @@ class DuaLineView extends StatelessWidget {
                   ),
                 ),
               ),
-            if (line.english != null && showTranslation)
+            if (line.english != null &&
+                showTranslation &&
+                !(L10n.isUrdu && translationMode == 'ur'))
               Padding(
                 padding: const EdgeInsets.only(top: 6),
                 child: Text(
@@ -90,8 +103,19 @@ class DuaLineView extends StatelessWidget {
     final hasUr = line.urdu?.isNotEmpty ?? false;
     // Urdu-only reading: a line without Urdu shows its English with a note
     // instead of leaving the translation blank.
+    final urduUi = L10n.isUrdu;
     final urduFallback =
-        showTranslation && translationMode == 'ur' && !hasUr && hasEn;
+        showTranslation &&
+        translationMode == 'ur' &&
+        !hasUr &&
+        hasEn &&
+        !urduUi;
+    final urduMissing =
+        showTranslation &&
+        translationMode == 'ur' &&
+        !hasUr &&
+        urduUi &&
+        showMissingNote;
     final showEn =
         showTranslation && (translationMode != 'ur' || urduFallback) && hasEn;
     final showUr = showTranslation && translationMode != 'en' && hasUr;
@@ -111,7 +135,7 @@ class DuaLineView extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(bottom: 6),
               child: Text(
-                line.heading!,
+                line.headingText!,
                 style: theme.textTheme.titleSmall?.copyWith(
                   color: theme.colorScheme.primary,
                   fontWeight: FontWeight.w700,
@@ -181,16 +205,24 @@ class DuaLineView extends StatelessWidget {
               ),
             ),
           ],
+          if (urduMissing) ...[
+            const SizedBox(height: 6),
+            Text(
+              urduMissingNote.tr,
+              key: const Key('urdu-missing-note'),
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: AppColors.accent,
+              ),
+            ),
+          ],
           if (showUr) ...[
             const SizedBox(height: 8),
             Text(
               line.urdu!,
               textDirection: TextDirection.rtl,
-              textAlign: TextAlign.right,
-              style: TextStyle(
-                fontFamily: AppFonts.urdu,
-                fontSize: translationSize + 1,
-                height: 1.9,
+              textAlign: TextAlign.start,
+              style: AppFonts.urduReadingStyle(
+                translationSize,
                 color: onSurface.withValues(alpha: 0.85),
               ),
             ),
@@ -198,7 +230,7 @@ class DuaLineView extends StatelessWidget {
           if (line.instruction != null) ...[
             const SizedBox(height: 6),
             Text(
-              line.instruction!,
+              line.instructionText!,
               style: theme.textTheme.bodySmall?.copyWith(
                 fontStyle: FontStyle.italic,
                 color: AppColors.accent,

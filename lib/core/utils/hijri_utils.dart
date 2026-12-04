@@ -43,6 +43,25 @@ class HijriUtils {
         'year': '${h.hYear}',
       });
 
+  static const List<String> gregorianMonths = [
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'May',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sep',
+    'Oct',
+    'Nov',
+    'Dec',
+  ];
+
+  /// e.g. "4 Dec 2026" / "4 دسمبر 2026".
+  static String formatGregorian(DateTime d) =>
+      '${d.day} ${gregorianMonths[d.month - 1].tr} ${d.year}';
+
   static const List<String> arabicMonths = [
     'مُحَرَّم',
     'صَفَر',

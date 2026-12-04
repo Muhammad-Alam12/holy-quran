@@ -162,7 +162,10 @@ class SurahReaderController extends GetxController {
     buffer
       ..writeln()
       ..write(
-        '— Surah ${s.info.transliteration} (${s.info.id}:${ayah.number})',
+        '— @surah (@ref)'.trParams({
+          'surah': '${'Surah'.tr} ${s.info.displayName}',
+          'ref': '${s.info.id}:${ayah.number}',
+        }),
       );
     return buffer.toString();
   }

@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import 'package:hijri/hijri_calendar.dart';
 
 import '../../core/constants/asset_paths.dart';
+import '../../core/i18n/l10n.dart';
 import '../../core/services/settings_service.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_fonts.dart';
@@ -18,7 +19,7 @@ class ShiaEvent {
   const ShiaEvent(
     this.month,
     this.day,
-    this.title,
+    this.titleEn,
     this.type,
     this.source, {
     this.masum,
@@ -30,7 +31,12 @@ class ShiaEvent {
   });
   final int month;
   final int day;
-  final String title;
+
+  /// Title as in the data (English); [title] is in the UI language.
+  final String titleEn;
+  String get title => L10n.data(titleEn);
+  String? get explanationText => L10n.maybe(explanation);
+  String? get disputedText => L10n.maybe(disputed);
   final String type; // birth | martyrdom | eid | occasion | night
   final String? source;
   final String? masum;
@@ -242,6 +248,7 @@ class _CalendarPageState extends State<CalendarPage> {
               for (var d = 1; d <= days; d++)
                 _DayCell(
                   hDay: d,
+                  hMonth: month,
                   greg: first.add(Duration(days: d - 1)),
                   isToday:
                       year == today.hYear &&
@@ -333,12 +340,14 @@ class _CalendarPageState extends State<CalendarPage> {
 class _DayCell extends StatelessWidget {
   const _DayCell({
     required this.hDay,
+    required this.hMonth,
     required this.greg,
     required this.isToday,
     required this.events,
   });
 
   final int hDay;
+  final int hMonth;
   final DateTime greg;
   final bool isToday;
   final List<ShiaEvent> events;
@@ -353,7 +362,12 @@ class _DayCell extends StatelessWidget {
           ? null
           : () => Get.dialog(
               AlertDialog(
-                title: Text('$hDay — ${greg.day}/${greg.month}/${greg.year}'),
+                title: Text(
+                  '@hijri — @greg'.trParams({
+                    'hijri': '$hDay ${HijriUtils.monthNames[hMonth - 1].tr}',
+                    'greg': HijriUtils.formatGregorian(greg),
+                  }),
+                ),
                 content: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -443,7 +457,7 @@ class _EventCard extends StatelessWidget {
     final gText = g == null
         ? ''
         : ' • ${g.day} ${_months[g.month - 1].tr} ${g.year}';
-    final masumName = DuaMeta.masumNames[e.masum];
+    final masumName = L10n.maybe(DuaMeta.masumNames[e.masum]);
     final lib = Get.isRegistered<DuasController>()
         ? Get.find<DuasController>()
         : null;
@@ -470,7 +484,11 @@ class _EventCard extends StatelessWidget {
                 ),
               ),
             ),
-          if (e.explanation != null) Text(e.explanation!),
+          if (e.explanation != null)
+            Text(
+              e.explanationText!,
+              style: L10n.isUrdu ? AppFonts.urduReadingStyle(14) : null,
+            ),
           if (e.recommended.isNotEmpty) ...[
             const SizedBox(height: 10),
             Text('Recommended'.tr, style: theme.textTheme.labelLarge),
@@ -488,7 +506,7 @@ class _EventCard extends StatelessWidget {
                           : null;
                       final match = id == null ? null : lib?.byId(id);
                       return ActionChip(
-                        label: Text(r),
+                        label: Text(match?.title ?? L10n.data(r)),
                         avatar: Icon(
                           match != null
                               ? Icons.menu_book_rounded
@@ -510,7 +528,7 @@ class _EventCard extends StatelessWidget {
           if (e.disputed != null) ...[
             const SizedBox(height: 10),
             Text(
-              'Note on dates: @note'.trParams({'note': e.disputed!}),
+              'Note on dates: @note'.trParams({'note': e.disputedText!}),
               style: theme.textTheme.bodySmall?.copyWith(
                 fontStyle: FontStyle.italic,
               ),

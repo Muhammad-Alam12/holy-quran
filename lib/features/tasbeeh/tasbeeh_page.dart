@@ -126,7 +126,9 @@ class TasbeehPage extends StatelessWidget {
                           fontWeight: FontWeight.w700,
                         ),
                       ),
-                    if (d.transliteration.isNotEmpty &&
+                    // Transliteration is Latin script: English UI only.
+                    if (!urdu &&
+                        d.transliteration.isNotEmpty &&
                         d.transliteration != p.name)
                       Text(
                         d.transliteration,
@@ -143,10 +145,8 @@ class TasbeehPage extends StatelessWidget {
                           d.urdu,
                           textAlign: TextAlign.center,
                           textDirection: TextDirection.rtl,
-                          style: const TextStyle(
-                            fontFamily: AppFonts.urdu,
-                            fontSize: 16,
-                            height: 1.7,
+                          style: AppFonts.urduReadingStyle(
+                            15,
                             color: Colors.white,
                           ),
                         ),

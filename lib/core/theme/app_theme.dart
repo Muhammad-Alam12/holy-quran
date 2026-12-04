@@ -6,7 +6,7 @@ import 'app_fonts.dart';
 class AppTheme {
   AppTheme._();
 
-  static ThemeData get light {
+  static ThemeData light({bool urdu = false}) {
     final scheme =
         ColorScheme.fromSeed(
           seedColor: AppColors.primary,
@@ -18,7 +18,7 @@ class AppTheme {
           surface: AppColors.card,
           onSurface: AppColors.text,
         );
-    return _base(scheme).copyWith(
+    return _base(scheme, urdu).copyWith(
       scaffoldBackgroundColor: AppColors.background,
       dividerColor: AppColors.divider,
       cardTheme: CardThemeData(
@@ -33,7 +33,7 @@ class AppTheme {
     );
   }
 
-  static ThemeData get dark {
+  static ThemeData dark({bool urdu = false}) {
     final scheme =
         ColorScheme.fromSeed(
           seedColor: AppColors.primary,
@@ -45,7 +45,7 @@ class AppTheme {
           surface: AppColors.darkCard,
           onSurface: AppColors.lightText,
         );
-    return _base(scheme).copyWith(
+    return _base(scheme, urdu).copyWith(
       scaffoldBackgroundColor: AppColors.darkBackground,
       dividerColor: AppColors.darkDivider,
       cardTheme: CardThemeData(
@@ -60,12 +60,15 @@ class AppTheme {
     );
   }
 
-  static ThemeData _base(ColorScheme scheme) {
+  static ThemeData _base(ColorScheme scheme, bool urdu) {
     final dark = scheme.brightness == Brightness.dark;
-    return ThemeData(
+    final base = ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
-      // Urdu / Arabic UI text falls back to the bundled Naskh font.
+      // Urdu UI: Noto Naskh Arabic is the primary face, so line boxes use
+      // its (taller) metrics and nothing clips; Latin digits come from it
+      // too. English UI keeps the platform font with Naskh as fallback.
+      fontFamily: urdu ? AppFonts.urdu : null,
       fontFamilyFallback: const [AppFonts.urdu],
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: dark ? AppColors.darkCard : AppColors.card,
@@ -134,6 +137,26 @@ class AppTheme {
           vertical: 14,
         ),
       ),
+    );
+    if (!urdu) return base;
+    // Naskh needs a little more line height than Roboto for Urdu marks.
+    return base.copyWith(
+      textTheme: base.textTheme
+          .apply(fontFamily: AppFonts.urdu)
+          .copyWith(
+            bodyLarge: base.textTheme.bodyLarge?.copyWith(
+              fontFamily: AppFonts.urdu,
+              height: 1.7,
+            ),
+            bodyMedium: base.textTheme.bodyMedium?.copyWith(
+              fontFamily: AppFonts.urdu,
+              height: 1.7,
+            ),
+            bodySmall: base.textTheme.bodySmall?.copyWith(
+              fontFamily: AppFonts.urdu,
+              height: 1.7,
+            ),
+          ),
     );
   }
 }

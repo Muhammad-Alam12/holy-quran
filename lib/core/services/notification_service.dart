@@ -140,6 +140,15 @@ class NotificationService extends GetxService {
     return exactAllowed.value;
   }
 
+  /// Re-creates the channels so their names follow the UI language
+  /// (Android updates the name and description of an existing channel).
+  Future<void> refreshChannels() async {
+    if (!ready.value) return;
+    try {
+      await _ensureChannels();
+    } catch (_) {}
+  }
+
   Future<void> _ensureChannels() async {
     final a = _android;
     if (a == null) return;

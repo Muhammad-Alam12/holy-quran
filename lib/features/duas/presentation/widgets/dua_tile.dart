@@ -22,7 +22,7 @@ class DuaTile extends StatelessWidget {
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
       onTap: () => Get.toNamed(AppRoutes.duaReader, arguments: {'id': dua.id}),
       title: Text(
-        dua.name,
+        dua.title,
         style: theme.textTheme.titleMedium?.copyWith(
           fontWeight: FontWeight.w600,
         ),

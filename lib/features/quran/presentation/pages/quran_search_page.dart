@@ -28,7 +28,7 @@ class QuranSearchPage extends GetView<QuranSearchController> {
               textInputAction: TextInputAction.search,
               decoration: InputDecoration(
                 hintText: 'Arabic, @lang, transliteration or 2:255'.trParams({
-                  'lang': lang.label.split(' ').first,
+                  'lang': 'language.${lang.code}'.tr,
                 }),
                 prefixIcon: const Icon(Icons.search_rounded),
               ),
@@ -126,7 +126,7 @@ class _ResultTile extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                '${result.surah.transliteration} ${result.ayah.key}',
+                '${result.surah.displayName} ${result.ayah.key}',
                 style: theme.textTheme.labelLarge?.copyWith(
                   color: theme.colorScheme.primary,
                 ),
@@ -155,6 +155,7 @@ class _ResultTile extends StatelessWidget {
                       : TextDirection.ltr,
                   style: TextStyle(
                     fontFamily: translationRtl ? AppFonts.urdu : null,
+                    height: translationRtl ? 1.8 : null,
                     color: theme.colorScheme.onSurface.withValues(alpha: 0.75),
                   ),
                 ),

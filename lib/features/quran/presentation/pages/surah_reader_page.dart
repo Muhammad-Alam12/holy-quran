@@ -22,7 +22,7 @@ class SurahReaderPage extends GetView<SurahReaderController> {
           return Text(
             surah == null
                 ? 'Holy Quran'.tr
-                : '${surah.info.id}. ${surah.info.transliteration}',
+                : '${surah.info.id}. ${surah.info.displayName}',
           );
         }),
         actions: [

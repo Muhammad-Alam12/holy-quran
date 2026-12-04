@@ -52,7 +52,7 @@ class DailyAyahCard extends GetView<HomeController> {
                           ),
                           const Spacer(),
                           Text(
-                            '${surah.transliteration} ${ayah.key}',
+                            '${surah.displayName} ${ayah.key}',
                             style: theme.textTheme.labelMedium?.copyWith(
                               color: theme.colorScheme.primary,
                             ),
@@ -78,13 +78,19 @@ class DailyAyahCard extends GetView<HomeController> {
                           textDirection: lang.isRtl
                               ? TextDirection.rtl
                               : TextDirection.ltr,
-                          style: TextStyle(
-                            fontFamily: lang.isRtl ? AppFonts.urdu : null,
-                            height: lang.isRtl ? 1.9 : 1.5,
-                            color: theme.colorScheme.onSurface.withValues(
-                              alpha: 0.8,
-                            ),
-                          ),
+                          style: lang.isRtl
+                              ? AppFonts.urduReadingStyle(
+                                  14,
+                                  color: theme.colorScheme.onSurface.withValues(
+                                    alpha: 0.8,
+                                  ),
+                                )
+                              : TextStyle(
+                                  height: 1.5,
+                                  color: theme.colorScheme.onSurface.withValues(
+                                    alpha: 0.8,
+                                  ),
+                                ),
                         ),
                       ],
                     ],

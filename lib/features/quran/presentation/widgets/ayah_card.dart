@@ -128,13 +128,17 @@ class AyahCard extends StatelessWidget {
                 textDirection: translationIsRtl
                     ? TextDirection.rtl
                     : TextDirection.ltr,
-                textAlign: translationIsRtl ? TextAlign.right : TextAlign.left,
-                style: TextStyle(
-                  fontFamily: translationIsRtl ? AppFonts.urdu : null,
-                  fontSize: translationFontSize,
-                  height: translationIsRtl ? 1.9 : 1.55,
-                  color: onSurface.withValues(alpha: 0.85),
-                ),
+                textAlign: TextAlign.start,
+                style: translationIsRtl
+                    ? AppFonts.urduReadingStyle(
+                        translationFontSize,
+                        color: onSurface.withValues(alpha: 0.85),
+                      )
+                    : TextStyle(
+                        fontSize: translationFontSize,
+                        height: 1.55,
+                        color: onSurface.withValues(alpha: 0.85),
+                      ),
               )
             else
               Text(

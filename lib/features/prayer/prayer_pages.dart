@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../app/routes/app_routes.dart';
+import '../../core/i18n/l10n.dart';
 import '../../core/services/notification_service.dart';
 import '../../core/services/settings_service.dart';
 import '../../core/theme/app_colors.dart';
+import '../../core/utils/hijri_utils.dart';
 import '../../core/utils/prayer_calc.dart';
 import '../../core/widgets/islamic_pattern.dart';
 import '../../core/widgets/ui_kit.dart';
@@ -24,12 +26,8 @@ NotificationService? notificationService() =>
     ? Get.find<NotificationService>()
     : null;
 
-String fmtTime(DateTime? t) {
-  if (t == null) return '--:--';
-  final h = t.hour % 12 == 0 ? 12 : t.hour % 12;
-  final m = t.minute.toString().padLeft(2, '0');
-  return '$h:$m ${(t.hour < 12 ? 'AM' : 'PM').tr}';
-}
+/// "4:35 PM" / "4:35 شام" (Urdu names the part of the day).
+String fmtTime(DateTime? t) => t == null ? '--:--' : L10n.time(t);
 
 /// h:mm without AM/PM.
 String fmtTimeShort(DateTime? t) {
@@ -128,7 +126,11 @@ class _PrayerTimesPageState extends State<PrayerTimesPage> {
         return ListView(
           padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
           children: [
-            _NextPrayerHero(next: next, now: now, label: loc.label.value),
+            _NextPrayerHero(
+              next: next,
+              now: now,
+              label: L10n.place(loc.label.value),
+            ),
             const _AlertStatusBanner(),
             const SizedBox(height: 6),
             Row(
@@ -144,9 +146,7 @@ class _PrayerTimesPageState extends State<PrayerTimesPage> {
                 TextButton(
                   onPressed: () => setState(() => day = DateTime.now()),
                   child: Text(
-                    isToday
-                        ? 'Today'.tr
-                        : '${day.day}/${day.month}/${day.year}',
+                    isToday ? 'Today'.tr : HijriUtils.formatGregorian(day),
                   ),
                 ),
                 IconButton(
@@ -471,7 +471,7 @@ class _AlertStatusBanner extends StatelessWidget {
         child: Card(
           color: AppColors.accent.withValues(alpha: 0.12),
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(14, 10, 8, 10),
+            padding: const EdgeInsetsDirectional.fromSTEB(14, 10, 8, 10),
             child: Row(
               children: [
                 const Icon(Icons.notifications_paused_rounded),
@@ -569,7 +569,7 @@ class _LocationPickerPageState extends State<LocationPickerPage> {
                 final c = cities[i];
                 return ListTile(
                   title: Text(urdu ? c.urdu : c.name),
-                  subtitle: Text(urdu ? c.name : c.country.tr),
+                  subtitle: Text(c.country.tr),
                   trailing: loc.label.value == c.name
                       ? const Icon(Icons.check_rounded)
                       : null,
@@ -678,7 +678,9 @@ class PrayerSettingsPage extends StatelessWidget {
                   SwitchListTile(
                     title: Text('Detect location automatically'.tr),
                     subtitle: Text(
-                      loc.label.value.isEmpty ? 'Not set'.tr : loc.label.value,
+                      loc.label.value.isEmpty
+                          ? 'Not set'.tr
+                          : L10n.place(loc.label.value),
                     ),
                     value: loc.auto.value,
                     onChanged: (v) async {

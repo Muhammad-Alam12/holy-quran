@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 
+import '../../../../core/i18n/urdu_content.dart';
 import '../../../../core/utils/arabic_utils.dart';
 import '../../data/dua_models.dart';
 import '../../data/dua_repository.dart';
@@ -73,7 +74,8 @@ class DuasController extends GetxController {
             (d) =>
                 ArabicUtils.searchKey(d.opening).contains(key) ||
                 ArabicUtils.searchKey(d.nameArabic ?? '').contains(key) ||
-                (d.nameUrdu ?? '').contains(s),
+                (d.nameUrdu ?? '').contains(s) ||
+                (urduContent[d.name] ?? '').contains(s),
           )
           .toList();
     }

@@ -40,17 +40,17 @@ class SurahHeader extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  info.transliteration,
+                  info.displayName,
                   style: theme.textTheme.titleLarge?.copyWith(
                     color: Colors.white,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
-                if (info.translatedName != null)
+                if (info.displayMeaning != null)
                   Padding(
                     padding: const EdgeInsets.only(top: 2),
                     child: Text(
-                      info.translatedName!,
+                      info.displayMeaning!,
                       style: theme.textTheme.bodyMedium?.copyWith(
                         color: Colors.white70,
                       ),

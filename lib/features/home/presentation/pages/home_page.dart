@@ -21,6 +21,7 @@ import '../controllers/home_controller.dart';
 import '../widgets/continue_reading_card.dart';
 import '../widgets/daily_ayah_card.dart';
 import '../widgets/date_header.dart';
+import '../../../../core/i18n/l10n.dart';
 
 /// Root of the app: bottom navigation between the main sections.
 class HomePage extends StatefulWidget {
@@ -117,13 +118,9 @@ class HomeDashboard extends GetView<HomeController> {
         title: Text('Shia Companion'.tr),
         actions: [
           Obx(
-            () => TextButton(
-              onPressed: () =>
-                  settings.setLanguage(settings.isUrdu ? 'en' : 'ur'),
-              child: Text(
-                settings.isUrdu ? 'English' : 'اردو',
-                style: const TextStyle(fontWeight: FontWeight.w700),
-              ),
+            () => LanguageToggle(
+              urdu: settings.isUrdu,
+              onChanged: settings.setLanguage,
             ),
           ),
           Obx(() {
@@ -501,7 +498,10 @@ class PrayerDashboardCard extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 4),
-                Text(loc.label.value, style: theme.textTheme.bodySmall),
+                Text(
+                  L10n.place(loc.label.value),
+                  style: theme.textTheme.bodySmall,
+                ),
                 const SizedBox(height: 10),
                 Row(
                   children: [
@@ -576,7 +576,7 @@ class TodayCard extends StatelessWidget {
         contentPadding: EdgeInsets.zero,
         leading: Icon(icon, color: theme.colorScheme.primary),
         title: Text(
-          d.name,
+          d.title,
           style: const TextStyle(fontWeight: FontWeight.w600),
         ),
         subtitle: Text(label),
@@ -585,7 +585,7 @@ class TodayCard extends StatelessWidget {
       );
       return Card(
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 12, 6),
+          padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 12, 6),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

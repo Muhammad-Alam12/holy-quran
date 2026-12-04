@@ -236,3 +236,225 @@ class FeatureTile extends StatelessWidget {
     );
   }
 }
+
+/// English / اردو switch: two equal options, each written in its own
+/// language and script, with a clear selected state (filled tint, accent
+/// border and check). Switching applies at once; no restart, no new screen.
+class LanguageSelector extends StatelessWidget {
+  const LanguageSelector({
+    super.key,
+    required this.selected,
+    required this.onChanged,
+  });
+
+  /// 'en' or 'ur'.
+  final String selected;
+  final ValueChanged<String> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Expanded(
+          child: _LanguageOption(
+            key: const Key('lang-en'),
+            label: 'English',
+            selected: selected == 'en',
+            onTap: () => onChanged('en'),
+            textDirection: TextDirection.ltr,
+          ),
+        ),
+        const SizedBox(width: 10),
+        Expanded(
+          child: _LanguageOption(
+            key: const Key('lang-ur'),
+            label: 'اردو',
+            selected: selected == 'ur',
+            onTap: () => onChanged('ur'),
+            textDirection: TextDirection.rtl,
+            fontFamily: 'NotoNaskhArabic',
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _LanguageOption extends StatelessWidget {
+  const _LanguageOption({
+    super.key,
+    required this.label,
+    required this.selected,
+    required this.onTap,
+    required this.textDirection,
+    this.fontFamily,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+  final TextDirection textDirection;
+  final String? fontFamily;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final primary = theme.colorScheme.primary;
+    return Semantics(
+      selected: selected,
+      button: true,
+      label: label,
+      excludeSemantics: true,
+      child: Material(
+        color: selected
+            ? primary.withValues(alpha: 0.12)
+            : theme.colorScheme.surface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+          side: BorderSide(
+            color: selected ? AppColors.accent : theme.dividerColor,
+            width: selected ? 2 : 1,
+          ),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: selected ? null : onTap,
+          child: Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(14, 12, 10, 12),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    label,
+                    textDirection: textDirection,
+                    maxLines: 1,
+                    style: TextStyle(
+                      fontFamily: fontFamily,
+                      fontSize: 18,
+                      fontWeight: FontWeight.w700,
+                      color: selected ? primary : theme.colorScheme.onSurface,
+                    ),
+                  ),
+                ),
+                AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 180),
+                  child: selected
+                      ? Icon(
+                          Icons.check_circle_rounded,
+                          key: const ValueKey('on'),
+                          color: primary,
+                          size: 22,
+                        )
+                      : Icon(
+                          Icons.radio_button_unchecked_rounded,
+                          key: const ValueKey('off'),
+                          color: theme.dividerColor,
+                          size: 22,
+                        ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Compact app-bar pill "EN | اردو" with the current language filled.
+class LanguageToggle extends StatelessWidget {
+  const LanguageToggle({
+    super.key,
+    required this.urdu,
+    required this.onChanged,
+  });
+
+  final bool urdu;
+  final ValueChanged<String> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final primary = theme.colorScheme.primary;
+    Widget part(String code, String text, bool on, TextDirection dir) =>
+        Semantics(
+          button: true,
+          selected: on,
+          label: code == 'en' ? 'English' : 'اردو',
+          excludeSemantics: true,
+          child: GestureDetector(
+            key: Key('toggle-$code'),
+            behavior: HitTestBehavior.opaque,
+            onTap: on ? null : () => onChanged(code),
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 180),
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+              decoration: BoxDecoration(
+                color: on ? primary : Colors.transparent,
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: Text(
+                text,
+                textDirection: dir,
+                style: TextStyle(
+                  fontFamily: code == 'ur' ? 'NotoNaskhArabic' : null,
+                  fontSize: 13,
+                  height: code == 'ur' ? 1.3 : 1.2,
+                  fontWeight: FontWeight.w700,
+                  color: on ? Colors.white : theme.colorScheme.onSurface,
+                ),
+              ),
+            ),
+          ),
+        );
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(end: 4),
+      child: Container(
+        padding: const EdgeInsets.all(2),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: primary.withValues(alpha: 0.35)),
+        ),
+        // Always English first, like the selector in Settings.
+        child: Directionality(
+          textDirection: TextDirection.ltr,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              part('en', 'EN', !urdu, TextDirection.ltr),
+              part('ur', 'اردو', urdu, TextDirection.rtl),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Surface for bottom sheets: a real Material (so list tiles and switches
+/// show their ink) with the app's rounded top, scrolling when the content
+/// is taller than the sheet (large text, Urdu line heights).
+class SheetSurface extends StatelessWidget {
+  const SheetSurface({super.key, required this.child, this.padding});
+  final Widget child;
+  final EdgeInsetsGeometry? padding;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Material(
+      color: theme.scaffoldBackgroundColor,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: SafeArea(
+        top: false,
+        child: SingleChildScrollView(
+          padding: padding ?? const EdgeInsets.fromLTRB(20, 16, 20, 28),
+          child: child,
+        ),
+      ),
+    );
+  }
+}
