@@ -75,6 +75,9 @@ void mockPlatform() {
 Future<void> bootAll({String lang = 'ur', bool withLocation = true}) async {
   Get.reset();
   Get.testMode = true;
+  // Cached asset futures from an earlier test's fake-async zone never
+  // complete in the next test.
+  rootBundle.clear();
   SharedPreferences.setMockInitialValues({'app_language': lang});
   await Get.putAsync<SettingsService>(() => SettingsService().init());
   final s = Get.find<SettingsService>();

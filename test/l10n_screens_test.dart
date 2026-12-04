@@ -25,6 +25,8 @@ typedef Step = Future<void> Function(WidgetTester t);
 Future<void> expandAll(WidgetTester t) async {
   final n = find.byType(ExpansionTile).evaluate().length;
   for (var i = 0; i < n; i++) {
+    // Lazy lists drop tiles that scrolled away.
+    if (i >= find.byType(ExpansionTile).evaluate().length) break;
     final tile = find
         .descendant(
           of: find.byType(ExpansionTile).at(i),
@@ -125,10 +127,15 @@ List<(String, Step)> screens() => [
     (
       'masum/$i',
       (t) async {
-        await openRoute(t, AppRoutes.masumeen);
-        final c = Get.find<MasumeenController>();
-        await settleFor(t);
-        await openRoute(t, AppRoutes.masumDetail, c.items[i]);
+        final raw = await t.runAsync(
+          () => File('assets/data/masumeen.json').readAsString(),
+        );
+        final items = (jsonDecode(raw!) as List)
+            .map((e) => Masum(e as Map<String, dynamic>))
+            .toList()
+          ..sort((a, b) => a.order.compareTo(b.order));
+        expect(items, hasLength(14));
+        await openRoute(t, AppRoutes.masumDetail, items[i]);
       },
     ),
   (
