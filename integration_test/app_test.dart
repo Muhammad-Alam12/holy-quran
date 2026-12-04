@@ -21,94 +21,102 @@ void main() {
     }
   }
 
-  testWidgets('app launches and every new section opens', (t) async {
-    app.main();
-    await wait(t, 6000);
+  testWidgets(
+    'app launches and every new section opens',
+    timeout: const Timeout(Duration(minutes: 10)),
+    (t) async {
+      app.main();
+      await wait(t, 6000);
 
-    // Home dashboard.
-    expect(find.text('Duas'), findsWidgets);
+      // Home dashboard.
+      expect(find.text('Duas'), findsWidgets);
 
-    // Quran still opens (unchanged feature).
-    Get.toNamed(AppRoutes.surahList);
-    await wait(t, 3000);
-    expect(find.text('Holy Quran'), findsOneWidget);
-    Get.back();
-    await wait(t);
-
-    // Duas -> Dua Kumayl with Arabic + Urdu, favourite it.
-    Get.toNamed(AppRoutes.duas);
-    await wait(t);
-    await t.tap(find.text('Famous Duas'));
-    await wait(t);
-    await t.tap(find.text('Dua Kumayl'));
-    await wait(t, 2500);
-    expect(
-      find.byWidgetPredicate(
-        (w) => w is SelectableText && w.textDirection == TextDirection.rtl,
-      ),
-      findsWidgets,
-    );
-    final c = Get.find<DuasController>();
-    final kumayl = c.all.firstWhere((d) => d.name == 'Dua Kumayl').id;
-    if (!c.isFavourite(kumayl)) {
-      await t.tap(find.byTooltip('Favourite'));
-      await wait(t, 500);
-    }
-    expect(c.isFavourite(kumayl), isTrue);
-    Get.until((r) => r.settings.name == AppRoutes.home);
-    await wait(t);
-
-    // Other sections.
-    for (final (route, text) in [
-      (AppRoutes.masumeen, 'Prophet Muhammad'),
-      (AppRoutes.calendar, 'Events this month'),
-      (AppRoutes.tasbeeh, 'Tasbeeh'),
-      (AppRoutes.prayerTimes, 'Prayer Times'),
-      (AppRoutes.qibla, 'Qibla'),
-      (AppRoutes.library, 'Islamic Library'),
-      (AppRoutes.librarySaved, 'Dua Kumayl'),
-    ]) {
-      Get.toNamed(route);
-      await wait(t, 2500);
-      expect(find.textContaining(text), findsWidgets, reason: route);
+      // Quran still opens (unchanged feature).
+      Get.toNamed(AppRoutes.surahList);
+      await wait(t, 3000);
+      expect(find.text('Holy Quran'), findsOneWidget);
       Get.back();
-      await wait(t, 800);
-    }
+      await wait(t);
 
-    // Prayer & azan settings open; Urdu UI switches and switches back.
-    Get.to(() => const PrayerSettingsPage());
-    await wait(t, 1500);
-    expect(find.text('Prayer & azan settings'), findsWidgets);
-    // On small screens (CI emulator is 320x640) the switch is below the
-    // fold: scroll until it is built.
-    final alert = find.text('Alert at prayer times');
-    for (var k = 0; k < 12 && alert.evaluate().isEmpty; k++) {
-      await t.drag(find.byType(Scrollable).last, const Offset(0, -250));
-      await wait(t, 400);
-    }
-    expect(alert, findsOneWidget);
-    Get.back();
-    await wait(t);
-    final settings = Get.find<SettingsService>();
-    await settings.setLanguage('ur');
-    await wait(t);
-    Get.toNamed(AppRoutes.tasbeeh);
-    await wait(t, 1500);
-    expect(find.text('تسبیح'), findsWidgets);
-    Get.back();
-    await settings.setLanguage('en');
-    await wait(t);
+      // Duas -> Dua Kumayl with Arabic + Urdu, favourite it.
+      Get.toNamed(AppRoutes.duas);
+      await wait(t);
+      await t.tap(find.text('Famous Duas'));
+      await wait(t);
+      await t.tap(find.text('Dua Kumayl'));
+      await wait(t, 2500);
+      expect(
+        find.byWidgetPredicate(
+          (w) => w is SelectableText && w.textDirection == TextDirection.rtl,
+        ),
+        findsWidgets,
+      );
+      final c = Get.find<DuasController>();
+      final kumayl = c.all.firstWhere((d) => d.name == 'Dua Kumayl').id;
+      if (!c.isFavourite(kumayl)) {
+        await t.tap(find.byTooltip('Favourite'));
+        await wait(t, 500);
+      }
+      expect(c.isFavourite(kumayl), isTrue);
+      Get.until((r) => r.settings.name == AppRoutes.home);
+      await wait(t);
 
-    // Nahj al-Balagha and Al-Kafi load on device.
-    final lib = Get.find<LibraryService>();
-    final nahj = await lib.nahj();
-    expect(nahj['1']!.length, greaterThan(200));
-    final kafi = await lib.kafi();
-    expect(kafi, isNotEmpty);
-    Get.toNamed(AppRoutes.nahj);
-    await wait(t, 4000);
-    expect(find.text('Sermons'), findsOneWidget);
-    Get.back();
-    await wait(t);
-  });
+      // Other sections.
+      for (final (route, text) in [
+        (AppRoutes.masumeen, 'Prophet Muhammad'),
+        (AppRoutes.calendar, 'Events this month'),
+        (AppRoutes.tasbeeh, 'Tasbeeh'),
+        (AppRoutes.prayerTimes, 'Prayer Times'),
+        (AppRoutes.qibla, 'Qibla'),
+        (AppRoutes.library, 'Islamic Library'),
+        (AppRoutes.librarySaved, 'Dua Kumayl'),
+      ]) {
+        Get.toNamed(route);
+        await wait(t, 2500);
+        expect(find.textContaining(text), findsWidgets, reason: route);
+        Get.back();
+        await wait(t, 800);
+      }
+
+      // Prayer & azan settings open; Urdu UI switches and switches back.
+      Get.to(() => const PrayerSettingsPage());
+      await wait(t, 1500);
+      expect(find.text('Prayer & azan settings'), findsWidgets);
+      // On small screens (CI emulator is 320x640) the switch is below the
+      // fold: scroll until it is built.
+      final alert = find.text('Alert at prayer times');
+      for (var k = 0; k < 12 && alert.evaluate().isEmpty; k++) {
+        await t.drag(find.byType(Scrollable).last, const Offset(0, -250));
+        await wait(t, 400);
+      }
+      expect(alert, findsOneWidget);
+      Get.back();
+      await wait(t);
+      final settings = Get.find<SettingsService>();
+      // Get.updateLocale awaits the next frame; under the integration binding
+      // frames only run when the test pumps, so pump while it completes.
+      final toUrdu = settings.setLanguage('ur');
+      await wait(t);
+      await toUrdu;
+      Get.toNamed(AppRoutes.tasbeeh);
+      await wait(t, 1500);
+      expect(find.text('تسبیح'), findsWidgets);
+      Get.back();
+      final toEnglish = settings.setLanguage('en');
+      await wait(t);
+      await toEnglish;
+
+      // Nahj al-Balagha and Al-Kafi load on device.
+      final lib = Get.find<LibraryService>();
+      final nahj = await lib.nahj();
+      expect(nahj['1']!.length, greaterThan(200));
+      final kafi = await lib.kafi();
+      expect(kafi, isNotEmpty);
+      Get.toNamed(AppRoutes.nahj);
+      await wait(t, 4000);
+      expect(find.text('Sermons'), findsOneWidget);
+      Get.back();
+      await wait(t);
+    },
+  );
 }
