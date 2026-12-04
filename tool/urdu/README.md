@@ -26,3 +26,5 @@ Work dir layout expected by the scripts (paths are absolute in the scripts):
    data (English: Sayed Ali Reza; Urdu: Mufti Jafar Husain, else Zeeshan Haider Jawadi).
 
 Field reference: see `assets/data/SOURCES.md` (section "Duas, ziyarat and library translations").
+
+8. fzic.org pass (2026-12-04): `fetch1.py` (fetch + parse fzic.org library pages listed in its sitemap into Arabic/translit/English/Urdu blocks), `fz_match.py` (shingle match of lines still lacking Urdu), `fz_apply.py` / `fz_apply2.py` (same Arabic alignment, >=0.85/0.88 similarity, only fills rows with no Urdu; rows tagged `us: "fzic"`). Then re-run the status step with `fzic` counted as a published source.

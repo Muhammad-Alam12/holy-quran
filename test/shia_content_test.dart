@@ -64,7 +64,7 @@ void main() {
       const statuses = {
         'verified', 'mixed', 'partial', 'unverified', 'needs_review'
       };
-      const rowSources = {'mdc', 'quran', 'duas.pro'};
+      const rowSources = {'mdc', 'fzic', 'quran', 'duas.pro'};
       for (final e in index.cast<Map<String, dynamic>>()) {
         final name = e['name'] as String;
         expect((e['src_ref'] as String?)?.isNotEmpty ?? false, isTrue,
@@ -186,6 +186,27 @@ void main() {
       expect((parts[0]['items'] as List).length, greaterThan(200));
       expect((parts[1]['items'] as List).length, greaterThan(70));
       expect((parts[2]['items'] as List).length, greaterThan(400));
+      // Numbering follows the standard (Subhi Salih / thaqalayn.net) order:
+      // item n matches the source number in its paragraph URLs, items are
+      // sorted, and Sermon 1 is the creation sermon.
+      for (final part in parts) {
+        var prev = 0;
+        for (final it in part['items'] as List) {
+          final n = it['n'] as int;
+          expect(n, greaterThan(prev));
+          prev = n;
+          for (final p in it['p'] as List) {
+            final url = p['url'] as String?;
+            if (url == null) continue;
+            final m = RegExp(r'/hadith/32/\d/(\d+)/').firstMatch(url);
+            expect(int.parse(m!.group(1)!), n, reason: url);
+          }
+        }
+      }
+      final s1 = (parts[0]['items'] as List).first;
+      expect(s1['n'], 1);
+      expect((s1['p'] as List).any((p) =>
+          (p['a'] as String).contains('لاَ يَبْلُغُ مِدْحَتَهُ')), isTrue);
     });
 
     test('Nahj al-Balagha translations are labelled by provenance', () {

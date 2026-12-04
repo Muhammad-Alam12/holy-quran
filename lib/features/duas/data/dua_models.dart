@@ -66,7 +66,8 @@ class DuaInfo {
   /// 'unverified' (all Urdu from duas.pro) or 'needs_review' (no Urdu).
   final String? urStatus;
 
-  /// `src_ur` in index.json: 'mafatih-najafi', 'quran-maududi', 'duas.pro'.
+  /// `src_ur` in index.json: 'mafatih-najafi', 'fzic', 'quran-maududi',
+  /// 'duas.pro'.
   final List<String> urSources;
   final DuaMeta meta;
 
@@ -86,6 +87,8 @@ class DuaInfo {
     final parts = <String>[
       if (urSources.contains('mafatih-najafi'))
         'Mafatih al-Jinan, tr. Riaz Hussain Najafi et al. (mafatih.duas.co)',
+      if (urSources.contains('fzic'))
+        'fzic.org library (Mafatih Urdu; Sahifa: tr. Mufti Jafar Husain)',
       if (urSources.contains('quran-maududi'))
         'Qur\'an verses: tr. Abul A\'la Maududi (Tanzil)',
       if (urSources.contains('duas.pro'))
@@ -184,7 +187,8 @@ class DuaLine {
   final String? english;
   final String? urdu;
 
-  /// `us`: 'mdc' (Mafatih, Najafi), 'quran' (Maududi) or 'duas.pro'.
+  /// `us`: 'mdc' (Mafatih, Najafi), 'fzic' (fzic.org library), 'quran'
+  /// (Maududi) or 'duas.pro'.
   final String? urduSource;
   final String? instruction;
   final String? heading;
