@@ -163,20 +163,20 @@ class DuaInfo {
     this.nameArabic,
     this.nameUrdu,
     this.src = 'abt',
-    this.meta = const DuaMeta(),
     this.urStatus,
+    this.urSources = const [],
+    this.meta = const DuaMeta(),
   });
 
-  /// Review status of the Urdu translation, when the data provides it:
-  /// 'verified', 'partial' or 'needs_review'.
-  final String? urStatus;
-
-  /// Badge text for the Urdu translation, or null when verified.
+  /// Badge text for the Urdu translation, or null when every line has
+  /// Urdu from a named published translation.
   String? get urduBadge => switch (urStatus) {
     'verified' => null,
-    'partial' => 'Urdu: partly reviewed',
-    'needs_review' => 'Urdu: machine translation, needs review',
-    _ => hasUrdu ? 'Urdu: machine translation, needs review' : null,
+    'mixed' => 'Urdu: some lines unattributed, needs review',
+    'partial' => 'Urdu: some lines not translated yet',
+    'unverified' => 'Urdu: unattributed translation, needs review',
+    'needs_review' => 'Urdu: not available yet',
+    _ => hasUrdu ? 'Urdu: unattributed translation, needs review' : null,
   };
 
   final int id;
@@ -187,15 +187,46 @@ class DuaInfo {
   final String? nameArabic;
   final String? nameUrdu;
 
-  /// Text source: 'abt' (Ahlul Bayt Treasures) or 'duas.pro' (with Urdu).
+  /// Text source: 'abt' (Ahlul Bayt Treasures), 'duas.pro' or 'duas.org'.
   final String src;
+
+  /// `ur_status` in index.json: 'verified' (every line has Urdu from a
+  /// published translation), 'mixed' (every line has Urdu, some of it from
+  /// duas.pro, unattributed), 'partial' (some lines lack Urdu),
+  /// 'unverified' (all Urdu from duas.pro) or 'needs_review' (no Urdu).
+  final String? urStatus;
+
+  /// `src_ur` in index.json: 'mafatih-najafi', 'fzic', 'quran-maududi',
+  /// 'duas.pro'.
+  final List<String> urSources;
   final DuaMeta meta;
 
-  bool get hasUrdu => src == 'duas.pro';
+  bool get hasUrdu =>
+      urStatus == null ? src == 'duas.pro' : urStatus != 'needs_review';
 
-  String get sourceLabel => src == 'duas.pro'
-      ? 'Arabic, English, transliteration and Urdu: duas.pro Shia Duas API'
-      : 'Arabic, transliteration and English: Ahlul Bayt Treasures (MIT)';
+  String get sourceLabel => switch (src) {
+    'duas.pro' =>
+      'Arabic, English, transliteration and Urdu: duas.pro Shia Duas API',
+    'duas.org' => 'Arabic, transliteration and English: duas.org',
+    _ => 'Arabic, transliteration and English: Ahlul Bayt Treasures (MIT)',
+  };
+
+  /// Where the Urdu comes from, for the details card.
+  String? get urduNote {
+    if (!hasUrdu) return null;
+    final parts = <String>[
+      if (urSources.contains('mafatih-najafi'))
+        'Mafatih al-Jinan, tr. Riaz Hussain Najafi et al. (mafatih.duas.co)',
+      if (urSources.contains('fzic'))
+        'fzic.org library (Mafatih Urdu; Sahifa: tr. Mufti Jafar Husain)',
+      if (urSources.contains('quran-maududi'))
+        'Qur\'an verses: tr. Abul A\'la Maududi (Tanzil)',
+      if (urSources.contains('duas.pro'))
+        'duas.pro (unattributed, reads as machine-assisted; not reviewed)',
+    ];
+    final s = parts.isEmpty ? 'duas.pro' : parts.join('; ');
+    return urStatus == 'partial' ? '$s. Some lines have no Urdu yet.' : s;
+  }
 
   factory DuaInfo.fromJson(Map<String, dynamic> j) => DuaInfo(
     id: j['id'] as int,
@@ -206,10 +237,11 @@ class DuaInfo {
     nameArabic: j['name_ar'] as String?,
     nameUrdu: j['name_ur'] as String?,
     src: (j['src'] as String?) ?? 'abt',
+    urStatus: j['ur_status'] as String?,
+    urSources: ((j['src_ur'] as List?) ?? const []).cast<String>(),
     meta: j['meta'] is Map<String, dynamic>
         ? DuaMeta.fromJson(j['meta'] as Map<String, dynamic>)
         : const DuaMeta(),
-    urStatus: j['ur_status'] is String ? j['ur_status'] as String : null,
   );
 }
 
@@ -274,6 +306,7 @@ class DuaLine {
     this.transliteration,
     this.english,
     this.urdu,
+    this.urduSource,
     this.instruction,
     this.heading,
   });
@@ -283,6 +316,10 @@ class DuaLine {
   final String? transliteration;
   final String? english;
   final String? urdu;
+
+  /// `us`: 'mdc' (Mafatih, Najafi), 'fzic' (fzic.org library), 'quran'
+  /// (Maududi) or 'duas.pro'.
+  final String? urduSource;
   final String? instruction;
   final String? heading;
 
@@ -294,6 +331,7 @@ class DuaLine {
     transliteration: j['t'] as String?,
     english: j['e'] as String?,
     urdu: j['u'] as String?,
+    urduSource: j['us'] as String?,
     instruction: j['i'] as String?,
     heading: j['h'] as String?,
   );

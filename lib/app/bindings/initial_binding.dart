@@ -34,9 +34,13 @@ class InitialBinding extends Bindings {
     // Shared by Home, Surah list, Reader and Bookmarks.
     Get.put<QuranController>(QuranController(), permanent: true);
 
-    Get.put<DuaRepository>(DuaRepository(prefs: settings.prefs),
-        permanent: true);
-    Get.put<DuasController>(DuasController(Get.find<DuaRepository>()),
-        permanent: true);
+    Get.put<DuaRepository>(
+      DuaRepository(prefs: settings.prefs),
+      permanent: true,
+    );
+    Get.put<DuasController>(
+      DuasController(Get.find<DuaRepository>()),
+      permanent: true,
+    );
   }
 }

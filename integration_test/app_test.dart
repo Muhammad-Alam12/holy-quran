@@ -43,9 +43,11 @@ void main() {
     await t.tap(find.text('Dua Kumayl'));
     await wait(t, 2500);
     expect(
-        find.byWidgetPredicate((w) =>
-            w is SelectableText && w.textDirection == TextDirection.rtl),
-        findsWidgets);
+      find.byWidgetPredicate(
+        (w) => w is SelectableText && w.textDirection == TextDirection.rtl,
+      ),
+      findsWidgets,
+    );
     final c = Get.find<DuasController>();
     final kumayl = c.all.firstWhere((d) => d.name == 'Dua Kumayl').id;
     if (!c.isFavourite(kumayl)) {
@@ -76,7 +78,15 @@ void main() {
     // Prayer & azan settings open; Urdu UI switches and switches back.
     Get.to(() => const PrayerSettingsPage());
     await wait(t, 1500);
-    expect(find.text('Alert at prayer times'), findsOneWidget);
+    expect(find.text('Prayer & azan settings'), findsWidgets);
+    // On small screens (CI emulator is 320x640) the switch is below the
+    // fold: scroll until it is built.
+    final alert = find.text('Alert at prayer times');
+    for (var k = 0; k < 12 && alert.evaluate().isEmpty; k++) {
+      await t.drag(find.byType(Scrollable).last, const Offset(0, -250));
+      await wait(t, 400);
+    }
+    expect(alert, findsOneWidget);
     Get.back();
     await wait(t);
     final settings = Get.find<SettingsService>();

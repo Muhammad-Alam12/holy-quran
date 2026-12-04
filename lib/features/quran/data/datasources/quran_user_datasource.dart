@@ -21,25 +21,24 @@ class QuranUserDataSource {
       orderBy: 'created_at DESC',
     );
     return rows
-        .map((r) => AyahBookmark(
-              surahId: r['surah_id'] as int,
-              ayahId: r['ayah_id'] as int,
-              createdAt:
-                  DateTime.fromMillisecondsSinceEpoch(r['created_at'] as int),
-            ))
+        .map(
+          (r) => AyahBookmark(
+            surahId: r['surah_id'] as int,
+            ayahId: r['ayah_id'] as int,
+            createdAt: DateTime.fromMillisecondsSinceEpoch(
+              r['created_at'] as int,
+            ),
+          ),
+        )
         .toList();
   }
 
   Future<void> addBookmark(int surahId, int ayahId) async {
-    await _db.insert(
-      DatabaseService.tableAyahBookmarks,
-      {
-        'surah_id': surahId,
-        'ayah_id': ayahId,
-        'created_at': DateTime.now().millisecondsSinceEpoch,
-      },
-      conflictAlgorithm: ConflictAlgorithm.ignore,
-    );
+    await _db.insert(DatabaseService.tableAyahBookmarks, {
+      'surah_id': surahId,
+      'ayah_id': ayahId,
+      'created_at': DateTime.now().millisecondsSinceEpoch,
+    }, conflictAlgorithm: ConflictAlgorithm.ignore);
   }
 
   Future<void> removeBookmark(int surahId, int ayahId) async {
@@ -66,6 +65,8 @@ class QuranUserDataSource {
     await prefs.setInt(StorageKeys.lastReadSurah, surahId);
     await prefs.setInt(StorageKeys.lastReadAyah, ayahId);
     await prefs.setInt(
-        StorageKeys.lastReadAt, DateTime.now().millisecondsSinceEpoch);
+      StorageKeys.lastReadAt,
+      DateTime.now().millisecondsSinceEpoch,
+    );
   }
 }

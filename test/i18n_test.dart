@@ -5,6 +5,7 @@ import 'package:shia_companion/core/i18n/urdu_strings.dart';
 import 'package:shia_companion/core/utils/hijri_utils.dart';
 import 'package:shia_companion/core/utils/prayer_calc.dart';
 import 'package:shia_companion/features/duas/data/dua_models.dart';
+import 'package:shia_companion/features/duas/presentation/widgets/dua_line_view.dart';
 import 'package:shia_companion/features/prayer/cities.dart';
 import 'package:shia_companion/features/tasbeeh/tasbeeh_controller.dart';
 
@@ -45,6 +46,11 @@ Set<String> dynamicKeys() => {
   ...HijriUtils.monthNames,
   'Urdu: partly reviewed',
   'Urdu: machine translation, needs review',
+  'Urdu: some lines unattributed, needs review',
+  'Urdu: some lines not translated yet',
+  'Urdu: unattributed translation, needs review',
+  'Urdu: not available yet',
+  DuaLineView.urduFallbackNote,
   'Sermons',
   'Letters',
   'Sayings',

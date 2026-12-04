@@ -25,7 +25,9 @@ class DuaReaderPage extends GetView<DuaReaderController> {
         [
           if (s.showArabic.value) l.arabic,
           if (s.showTransliteration.value) l.transliteration,
-          if (s.showEnglishTr) l.english,
+          if (s.showEnglishTr ||
+              (s.showUrduTr && l.isRecited && (l.urdu?.isEmpty ?? true)))
+            l.english,
           if (s.showUrduTr) l.urdu,
         ].whereType<String>().join('\n'),
       [
@@ -214,15 +216,8 @@ class _AboutCard extends StatelessWidget {
           row(Icons.link_rounded, 'Reference'.tr, m.sourceUrl),
           if (m.note != null) row(Icons.info_outline, 'Note'.tr, m.note),
           row(Icons.dataset_outlined, 'Text'.tr, i.sourceLabel),
-          if (i.hasUrdu)
-            row(Icons.translate_rounded, 'Urdu'.tr, switch (i.urStatus) {
-              'verified' => 'Reviewed Urdu translation.'.tr,
-              'partial' =>
-                'Partly reviewed; some lines are still machine translation.'.tr,
-              _ =>
-                'Taken from duas.pro as published; it reads as a machine-assisted translation and has not been reviewed by a scholar.'
-                    .tr,
-            }),
+          if (i.urduNote != null)
+            row(Icons.translate_rounded, 'Urdu'.tr, i.urduNote),
           if (m.isEmpty)
             row(
               Icons.help_outline,

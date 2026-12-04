@@ -27,10 +27,7 @@ class AppPages {
       page: () => const HomePage(),
       binding: HomeBinding(),
     ),
-    GetPage(
-      name: AppRoutes.surahList,
-      page: () => const SurahListPage(),
-    ),
+    GetPage(name: AppRoutes.surahList, page: () => const SurahListPage()),
     GetPage(
       name: AppRoutes.surahReader,
       page: () => const SurahReaderPage(),
@@ -62,7 +59,6 @@ class AppPages {
     GetPage(name: AppRoutes.library, page: () => const LibraryHomePage()),
     GetPage(name: AppRoutes.nahj, page: () => const NahjPage()),
     GetPage(name: AppRoutes.kafi, page: () => const KafiPage()),
-    GetPage(
-        name: AppRoutes.librarySaved, page: () => const LibrarySavedPage()),
+    GetPage(name: AppRoutes.librarySaved, page: () => const LibrarySavedPage()),
   ];
 }

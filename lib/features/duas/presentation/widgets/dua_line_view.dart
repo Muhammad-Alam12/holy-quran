@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_fonts.dart';
@@ -25,6 +26,9 @@ class DuaLineView extends StatelessWidget {
   final bool showTransliteration;
   final bool showTranslation;
   final String translationMode; // en | ur | both
+
+  static const urduFallbackNote =
+      'No Urdu for this line yet; English shown (needs review)';
 
   @override
   Widget build(BuildContext context) {
@@ -82,14 +86,15 @@ class DuaLineView extends StatelessWidget {
       );
     }
 
+    final hasEn = line.english?.isNotEmpty ?? false;
+    final hasUr = line.urdu?.isNotEmpty ?? false;
+    // Urdu-only reading: a line without Urdu shows its English with a note
+    // instead of leaving the translation blank.
+    final urduFallback =
+        showTranslation && translationMode == 'ur' && !hasUr && hasEn;
     final showEn =
-        showTranslation &&
-        translationMode != 'ur' &&
-        (line.english?.isNotEmpty ?? false);
-    final showUr =
-        showTranslation &&
-        translationMode != 'en' &&
-        (line.urdu?.isNotEmpty ?? false);
+        showTranslation && (translationMode != 'ur' || urduFallback) && hasEn;
+    final showUr = showTranslation && translationMode != 'en' && hasUr;
 
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
@@ -162,6 +167,17 @@ class DuaLineView extends StatelessWidget {
                 fontSize: translationSize,
                 height: 1.5,
                 color: onSurface.withValues(alpha: 0.85),
+              ),
+            ),
+          ],
+          if (urduFallback) ...[
+            const SizedBox(height: 4),
+            Text(
+              urduFallbackNote.tr,
+              key: const Key('urdu-fallback-note'),
+              style: theme.textTheme.bodySmall?.copyWith(
+                fontStyle: FontStyle.italic,
+                color: AppColors.accent,
               ),
             ),
           ],

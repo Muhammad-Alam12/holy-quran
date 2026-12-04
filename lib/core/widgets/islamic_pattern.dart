@@ -64,7 +64,8 @@ class PatternedPanel extends StatelessWidget {
       borderRadius: BorderRadius.circular(borderRadius),
       child: DecoratedBox(
         decoration: BoxDecoration(
-          gradient: gradient ??
+          gradient:
+              gradient ??
               const LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,

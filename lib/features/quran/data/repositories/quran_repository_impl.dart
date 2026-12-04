@@ -21,8 +21,9 @@ class QuranRepositoryImpl implements QuranRepository {
   Future<List<SurahInfo>> getSurahList({required String lang}) async {
     final index = await local.loadIndex();
     final names = await local.loadTranslatedNames(lang);
-    final fallback =
-        names.isEmpty ? await local.loadTranslatedNames('en') : names;
+    final fallback = names.isEmpty
+        ? await local.loadTranslatedNames('en')
+        : names;
     return index
         .map((m) => m.toEntity(translatedName: fallback[m.id]))
         .toList(growable: false);
@@ -39,20 +40,21 @@ class QuranRepositoryImpl implements QuranRepository {
     final tr = await local.loadTranslation(lang, surahId);
     final info = await _info(surahId, lang);
     final ayahs = chapter.verses
-        .map((v) => Ayah(
-              surahId: surahId,
-              number: v.id,
-              arabic: v.text,
-              transliteration: v.transliteration,
-              translation: tr[v.id],
-            ))
+        .map(
+          (v) => Ayah(
+            surahId: surahId,
+            number: v.id,
+            arabic: v.text,
+            transliteration: v.transliteration,
+            translation: tr[v.id],
+          ),
+        )
         .toList(growable: false);
     return Surah(info: info, ayahs: ayahs, translationLang: lang);
   }
 
   @override
-  Future<Ayah?> getAyah(int surahId, int ayahId,
-      {required String lang}) async {
+  Future<Ayah?> getAyah(int surahId, int ayahId, {required String lang}) async {
     if (surahId < 1 || surahId > 114) return null;
     final chapter = await local.loadChapter(surahId);
     if (ayahId < 1 || ayahId > chapter.verses.length) return null;
@@ -92,7 +94,10 @@ class QuranRepositoryImpl implements QuranRepository {
       if (ayah == null) return const [];
       return [
         AyahSearchResult(
-            surah: surahs[s - 1], ayah: ayah, field: AyahMatchField.reference)
+          surah: surahs[s - 1],
+          ayah: ayah,
+          field: AyahMatchField.reference,
+        ),
       ];
     }
 
@@ -125,8 +130,13 @@ class QuranRepositoryImpl implements QuranRepository {
     for (final (e, field) in hits) {
       final ayah = await getAyah(e.surahId, e.ayahId, lang: lang);
       if (ayah != null) {
-        results.add(AyahSearchResult(
-            surah: surahs[e.surahId - 1], ayah: ayah, field: field));
+        results.add(
+          AyahSearchResult(
+            surah: surahs[e.surahId - 1],
+            ayah: ayah,
+            field: field,
+          ),
+        );
       }
     }
     return results;

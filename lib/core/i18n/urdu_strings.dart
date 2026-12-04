@@ -117,6 +117,15 @@ const Map<String, String> urduStrings = {
   'Urdu: machine translation, needs review':
       'اردو: مشینی ترجمہ، نظرِ ثانی درکار',
   'Urdu: human translation': 'اردو: انسانی ترجمہ',
+  'No Urdu for this line yet; English shown (needs review)': 'اس سطر کا اردو ترجمہ ابھی دستیاب نہیں؛ انگریزی دکھائی گئی ہے (نظرِ ثانی درکار)',
+  'Urdu: some lines unattributed, needs review':
+      'اردو: کچھ سطروں کا مترجم نامعلوم، نظرِ ثانی درکار',
+  'Urdu: some lines not translated yet':
+      'اردو: کچھ سطروں کا ترجمہ ابھی باقی ہے',
+  'Urdu: unattributed translation, needs review':
+      'اردو: نامعلوم مترجم، نظرِ ثانی درکار',
+  'Urdu: not available yet': 'اردو: ابھی دستیاب نہیں',
+  'No Urdu for this paragraph yet; English shown (needs review)': 'اس پیراگراف کا اردو ترجمہ ابھی دستیاب نہیں؛ انگریزی دکھائی گئی ہے (نظرِ ثانی درکار)',
   'Urdu: partly reviewed': 'اردو: جزوی نظرِ ثانی شدہ',
   'Could not load this book.': 'یہ کتاب لوڈ نہیں ہو سکی۔',
   'Islamic Library': 'اسلامی لائبریری',
@@ -136,7 +145,7 @@ const Map<String, String> urduStrings = {
   'My saved items': 'میری محفوظ چیزیں',
   'Bookmarked hadith, sermons and favourite duas':
       'محفوظ احادیث، خطبات اور پسندیدہ دعائیں',
-  'Texts are bundled and work offline. Nahj al-Balagha and Al-Kafi come from ThaqalaynData (CC0, from thaqalayn.net). Machine translations are labelled.': 'تمام متون ایپ میں شامل ہیں اور انٹرنیٹ کے بغیر چلتے ہیں۔ نہج البلاغہ اور الکافی ThaqalaynData (CC0، thaqalayn.net سے) سے لیے گئے ہیں۔ مشینی تراجم پر نشان لگا ہے۔',
+  'Texts are bundled and work offline. Nahj al-Balagha and Al-Kafi come from ThaqalaynData (CC0, from thaqalayn.net); Nahj al-Balagha translations are matched from nahjulbalagha.app (Sayed Ali Reza; Mufti Jafar Husain / Zeeshan Haider Jawadi). Machine translations are labelled.': 'تمام متون ایپ میں شامل ہیں اور انٹرنیٹ کے بغیر چلتے ہیں۔ نہج البلاغہ اور الکافی ThaqalaynData (CC0، thaqalayn.net سے) سے لیے گئے ہیں؛ نہج البلاغہ کے تراجم nahjulbalagha.app سے ملائے گئے ہیں (سید علی رضا؛ مفتی جعفر حسین / ذیشان حیدر جوادی)۔ مشینی تراجم پر نشان لگا ہے۔',
   'Sermons': 'خطبات',
   'Letters': 'خطوط',
   'Sayings': 'اقوال',

@@ -257,6 +257,17 @@ class _TranslationBlock extends StatelessWidget {
                       icon: Icons.verified_outlined,
                     ),
             ),
+            if (wantUr && urdu == null && !wantEn) ...[
+              const SizedBox(height: 4),
+              Text(
+                'No Urdu for this paragraph yet; English shown (needs review)'
+                    .tr,
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  fontStyle: FontStyle.italic,
+                  color: AppColors.accent,
+                ),
+              ),
+            ],
           ],
           if (showUr) ...[
             const SizedBox(height: 10),
@@ -389,7 +400,7 @@ class LibraryHomePage extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            'Texts are bundled and work offline. Nahj al-Balagha and Al-Kafi come from ThaqalaynData (CC0, from thaqalayn.net). Machine translations are labelled.'
+            'Texts are bundled and work offline. Nahj al-Balagha and Al-Kafi come from ThaqalaynData (CC0, from thaqalayn.net); Nahj al-Balagha translations are matched from nahjulbalagha.app (Sayed Ali Reza; Mufti Jafar Husain / Zeeshan Haider Jawadi). Machine translations are labelled.'
                 .tr,
             style: theme.textTheme.bodySmall,
           ),
