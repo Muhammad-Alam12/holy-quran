@@ -226,7 +226,9 @@ void main() {
 
   for (final (name, step) in screens()) {
     testWidgets('UR screen: $name', (t) async {
-      t.view.physicalSize = const Size(1080, 2400);
+      // A very tall view so lazy lists build (and the probe reads) every
+      // row a user would scroll to, not just the first screen.
+      t.view.physicalSize = const Size(1080, 2400 * 8);
       t.view.devicePixelRatio = 2.75;
       addTearDown(t.view.reset);
       mockPlatform();

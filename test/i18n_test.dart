@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shia_companion/core/constants/quran_languages.dart';
 import 'package:shia_companion/core/i18n/urdu_strings.dart';
 import 'package:shia_companion/core/utils/hijri_utils.dart';
 import 'package:shia_companion/core/utils/prayer_calc.dart';
@@ -26,7 +27,8 @@ Set<String> sourceKeys() {
       final k = (m.group(1) ?? m.group(2)!)
           .replaceAll(r"\'", "'")
           .replaceAll(r'\"', '"');
-      keys.add(k);
+      // Interpolated keys are covered by dynamicKeys().
+      if (!k.contains(r'$')) keys.add(k);
     }
   }
   return keys;
@@ -54,6 +56,7 @@ Set<String> dynamicKeys() => {
   'Sermons',
   'Letters',
   'Sayings',
+  for (final l in QuranLanguages.all) 'language.${l.code}',
 };
 
 void main() {

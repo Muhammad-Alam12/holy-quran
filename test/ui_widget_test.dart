@@ -132,7 +132,7 @@ void main() {
     await t.pumpWidget(app(const TasbeehPage(), lang: 'ur'));
     await settle(t);
     expect(find.text('تسبیح'), findsOneWidget);
-    expect(find.text('واپس'), findsWidgets); // Undo
+    expect(find.text('واپس لیں'), findsWidgets); // Undo
     final dir = Directionality.of(t.element(find.text('تسبیح')));
     expect(dir, TextDirection.rtl);
   });
