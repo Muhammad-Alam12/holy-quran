@@ -191,26 +191,27 @@ void main() {
       // the Quran preview keeps its font. Then reset.
       Get.to(() => const TypographyPage());
       await wait(t, 1500);
-      final quranFamily = t
-          .widget<Text>(find.byKey(const Key('preview-arabic')))
-          .style
-          ?.fontFamily;
+      final scroller = find.byType(Scrollable).first;
+      final quranFont = settings.quranFont.value;
+      final englishFont = settings.englishFont.value;
       final gulzar = find.byKey(const Key('font-urdu-Gulzar'));
       await t.ensureVisible(gulzar);
       await wait(t, 300);
       await t.tap(gulzar);
       await wait(t, 800);
       expect(settings.urduFont.value, 'Gulzar');
+      // Changing the Urdu font leaves the Quran and English fonts alone.
+      expect(settings.quranFont.value, quranFont);
+      expect(settings.englishFont.value, englishFont);
+      await t.scrollUntilVisible(
+        find.byKey(const Key('preview-urdu')),
+        -300,
+        scrollable: scroller,
+      );
+      await wait(t, 300);
       expect(
         t.widget<Text>(find.byKey(const Key('preview-urdu'))).style?.fontFamily,
         'Gulzar',
-      );
-      expect(
-        t
-            .widget<Text>(find.byKey(const Key('preview-arabic')))
-            .style
-            ?.fontFamily,
-        quranFamily,
       );
       final reset = find.byKey(const Key('typography-reset'));
       await t.ensureVisible(reset);
