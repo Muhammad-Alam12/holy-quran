@@ -680,7 +680,7 @@ class _TasbeehFocusPageState extends State<TasbeehFocusPage> {
     final c = _controller();
     final size = MediaQuery.sizeOf(context);
     return Scaffold(
-      backgroundColor: const Color(0xFF04140F),
+      backgroundColor: AppColors.darkBackground,
       body: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: c.increment,

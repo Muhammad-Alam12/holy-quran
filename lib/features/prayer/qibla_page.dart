@@ -222,11 +222,11 @@ class _QiblaPageState extends State<QiblaPage> {
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
                 color: aligned
-                    ? Colors.green.withValues(alpha: 0.15)
+                    ? AppColors.success.withValues(alpha: 0.15)
                     : theme.cardTheme.color,
                 borderRadius: BorderRadius.circular(18),
                 border: Border.all(
-                  color: aligned ? Colors.green : theme.dividerColor,
+                  color: aligned ? AppColors.success : theme.dividerColor,
                 ),
               ),
               child: Text(
@@ -426,7 +426,7 @@ class _SunGuide extends StatelessWidget {
     }
     return _InfoCard(
       icon: Icons.wb_sunny_rounded,
-      color: emphasise ? AppColors.accent : Colors.orange,
+      color: emphasise ? AppColors.accent : AppColors.warning,
       title: 'Without a compass'.tr,
       body: body,
     );
@@ -458,9 +458,8 @@ class _Compass extends StatelessWidget {
             shape: BoxShape.circle,
             boxShadow: [
               BoxShadow(
-                color: (aligned ? Colors.green : AppColors.primary).withValues(
-                  alpha: aligned ? 0.45 : 0.18,
-                ),
+                color: (aligned ? AppColors.success : AppColors.primary)
+                    .withValues(alpha: aligned ? 0.45 : 0.18),
                 blurRadius: aligned ? 40 : 24,
                 spreadRadius: aligned ? 4 : 0,
               ),
@@ -490,7 +489,7 @@ class _Compass extends StatelessWidget {
           child: Icon(
             Icons.arrow_drop_down_rounded,
             size: 40,
-            color: aligned ? Colors.green : theme.colorScheme.onSurface,
+            color: aligned ? AppColors.success : theme.colorScheme.onSurface,
           ),
         ),
         // Centre medallion.
@@ -501,7 +500,7 @@ class _Compass extends StatelessWidget {
             shape: BoxShape.circle,
             gradient: aligned
                 ? const LinearGradient(
-                    colors: [Color(0xFF16A34A), Color(0xFF14532D)],
+                    colors: [AppColors.success, AppColors.secondary],
                   )
                 : AppColors.headerGradient,
           ),
@@ -593,7 +592,7 @@ class _DialPainter extends CustomPainter {
 
     // Cardinal points name physical directions: never mirrored in RTL.
     final urdu = L10n.isUrdu;
-    label('compass.N'.tr, 0, Colors.red, urdu ? 14 : 18);
+    label('compass.N'.tr, 0, AppColors.danger, urdu ? 14 : 18);
     label('compass.E'.tr, 90, ink, urdu ? 12 : 16);
     label('compass.S'.tr, 180, ink, urdu ? 12 : 16);
     label('compass.W'.tr, 270, ink, urdu ? 12 : 16);

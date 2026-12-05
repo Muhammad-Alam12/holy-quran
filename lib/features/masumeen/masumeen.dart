@@ -9,6 +9,7 @@ import '../../core/constants/asset_paths.dart';
 import '../../core/i18n/l10n.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_fonts.dart';
+import '../../core/widgets/ui_kit.dart';
 
 /// One of the 14 Masumeen (a). All values come from the sourced JSON.
 class Masum {
@@ -76,7 +77,7 @@ class MasumeenPage extends StatelessWidget {
       appBar: AppBar(title: Text('14 Masumeen (a)'.tr)),
       body: Obx(() {
         if (c.isLoading.value) {
-          return const Center(child: CircularProgressIndicator());
+          return const LoadingView();
         }
         return ListView.separated(
           padding: const EdgeInsets.fromLTRB(12, 4, 12, 24),

@@ -46,15 +46,26 @@ class DailyAyahCard extends GetView<HomeController> {
                             size: 18,
                           ),
                           const SizedBox(width: 6),
-                          Text(
-                            'Ayah of the day'.tr,
-                            style: theme.textTheme.labelLarge,
+                          Flexible(
+                            child: Text(
+                              'Ayah of the day'.tr,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: theme.textTheme.labelLarge,
+                            ),
                           ),
-                          const Spacer(),
-                          Text(
-                            '${surah.displayName} ${ayah.key}',
-                            style: theme.textTheme.labelMedium?.copyWith(
-                              color: theme.colorScheme.primary,
+                          const SizedBox(width: 8),
+                          // A long surah name (changes daily) shrinks with
+                          // an ellipsis instead of overflowing the row.
+                          Expanded(
+                            child: Text(
+                              '${surah.displayName} ${ayah.key}',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              textAlign: TextAlign.end,
+                              style: theme.textTheme.labelMedium?.copyWith(
+                                color: theme.colorScheme.primary,
+                              ),
                             ),
                           ),
                         ],
@@ -64,9 +75,8 @@ class DailyAyahCard extends GetView<HomeController> {
                         ayah.arabic,
                         textDirection: TextDirection.rtl,
                         textAlign: TextAlign.right,
-                        style: TextStyle(
-                          fontFamily: AppFonts.quran,
-                          fontSize: 22,
+                        style: AppFonts.quranStyle(
+                          size: 22,
                           height: 2,
                           color: theme.colorScheme.onSurface,
                         ),
@@ -85,8 +95,8 @@ class DailyAyahCard extends GetView<HomeController> {
                                     alpha: 0.8,
                                   ),
                                 )
-                              : TextStyle(
-                                  height: 1.5,
+                              : AppFonts.englishReadingStyle(
+                                  size: 14,
                                   color: theme.colorScheme.onSurface.withValues(
                                     alpha: 0.8,
                                   ),

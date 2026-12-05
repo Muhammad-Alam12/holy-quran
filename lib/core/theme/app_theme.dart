@@ -2,161 +2,420 @@ import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
 import 'app_fonts.dart';
+import 'app_typography.dart';
 
+/// The app's single design system: one colour scheme, one type scale and
+/// one set of component shapes, for the light and the dark theme. Screens
+/// take their look from here (and from the shared widgets in ui_kit.dart)
+/// instead of styling themselves.
 class AppTheme {
   AppTheme._();
 
-  static ThemeData light({bool urdu = false}) {
-    final scheme =
-        ColorScheme.fromSeed(
-          seedColor: AppColors.primary,
-          brightness: Brightness.light,
-        ).copyWith(
-          primary: AppColors.primary,
-          secondary: AppColors.secondary,
-          tertiary: AppColors.accent,
-          surface: AppColors.card,
-          onSurface: AppColors.text,
-        );
-    return _base(scheme, urdu).copyWith(
-      scaffoldBackgroundColor: AppColors.background,
-      dividerColor: AppColors.divider,
-      cardTheme: CardThemeData(
-        color: AppColors.card,
-        elevation: 0,
-        margin: EdgeInsets.zero,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
-          side: const BorderSide(color: AppColors.divider),
-        ),
-      ),
+  /// Corner radii used across the app.
+  static const double radiusSm = 12;
+  static const double radiusMd = 16;
+  static const double radiusLg = 20;
+  static const double radiusXl = 28;
+
+  static ThemeData light({bool urdu = false, AppTypography? typography}) {
+    const scheme = ColorScheme(
+      brightness: Brightness.light,
+      primary: AppColors.primary,
+      onPrimary: Colors.white,
+      primaryContainer: Color(0xFFD4EDE3),
+      onPrimaryContainer: AppColors.secondary,
+      secondary: AppColors.secondary,
+      onSecondary: Colors.white,
+      secondaryContainer: Color(0xFFDDE8E1),
+      onSecondaryContainer: AppColors.secondary,
+      tertiary: AppColors.accent,
+      onTertiary: AppColors.secondary,
+      tertiaryContainer: Color(0xFFF5E9CF),
+      onTertiaryContainer: Color(0xFF5A4316),
+      error: AppColors.danger,
+      onError: Colors.white,
+      surface: AppColors.card,
+      onSurface: AppColors.text,
+      onSurfaceVariant: AppColors.mutedText,
+      surfaceContainerLowest: Colors.white,
+      surfaceContainerLow: Color(0xFFFBFAF5),
+      surfaceContainer: AppColors.surfaceTint,
+      surfaceContainerHigh: Color(0xFFEAEFE7),
+      surfaceContainerHighest: Color(0xFFE3EAE2),
+      outline: Color(0xFFCBC3AE),
+      outlineVariant: AppColors.divider,
+      shadow: Colors.black,
+      inverseSurface: AppColors.secondary,
+      onInverseSurface: AppColors.lightText,
+      inversePrimary: AppColors.darkPrimary,
+    );
+    return _build(
+      scheme,
+      urdu: urdu,
+      typography: typography,
+      background: AppColors.background,
+      card: AppColors.card,
+      divider: AppColors.divider,
     );
   }
 
-  static ThemeData dark({bool urdu = false}) {
-    final scheme =
-        ColorScheme.fromSeed(
-          seedColor: AppColors.primary,
-          brightness: Brightness.dark,
-        ).copyWith(
-          primary: const Color(0xFF34D399),
-          secondary: AppColors.secondary,
-          tertiary: AppColors.accent,
-          surface: AppColors.darkCard,
-          onSurface: AppColors.lightText,
-        );
-    return _base(scheme, urdu).copyWith(
-      scaffoldBackgroundColor: AppColors.darkBackground,
-      dividerColor: AppColors.darkDivider,
-      cardTheme: CardThemeData(
-        color: AppColors.darkCard,
-        elevation: 0,
-        margin: EdgeInsets.zero,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
-          side: const BorderSide(color: AppColors.darkDivider),
-        ),
-      ),
+  static ThemeData dark({bool urdu = false, AppTypography? typography}) {
+    const scheme = ColorScheme(
+      brightness: Brightness.dark,
+      primary: AppColors.darkPrimary,
+      onPrimary: Color(0xFF03261C),
+      primaryContainer: Color(0xFF1C4A3C),
+      onPrimaryContainer: Color(0xFFCDEFE1),
+      secondary: Color(0xFF9FD7C0),
+      onSecondary: Color(0xFF03261C),
+      secondaryContainer: AppColors.darkSurfaceHigh,
+      onSecondaryContainer: AppColors.lightText,
+      tertiary: AppColors.accent,
+      onTertiary: Color(0xFF2B1F05),
+      tertiaryContainer: Color(0xFF4A3A18),
+      onTertiaryContainer: Color(0xFFF5E9CF),
+      error: Color(0xFFF0A08F),
+      onError: Color(0xFF4A0F05),
+      surface: AppColors.darkCard,
+      onSurface: AppColors.lightText,
+      onSurfaceVariant: AppColors.darkMutedText,
+      surfaceContainerLowest: Color(0xFF041511),
+      surfaceContainerLow: Color(0xFF0A231C),
+      surfaceContainer: Color(0xFF112F27),
+      surfaceContainerHigh: AppColors.darkSurfaceHigh,
+      surfaceContainerHighest: Color(0xFF1A3F34),
+      outline: Color(0xFF3D6356),
+      outlineVariant: AppColors.darkDivider,
+      shadow: Colors.black,
+      inverseSurface: AppColors.lightText,
+      onInverseSurface: AppColors.secondary,
+      inversePrimary: AppColors.primary,
+    );
+    return _build(
+      scheme,
+      urdu: urdu,
+      typography: typography,
+      background: AppColors.darkBackground,
+      card: AppColors.darkCard,
+      divider: AppColors.darkDivider,
     );
   }
 
-  static ThemeData _base(ColorScheme scheme, bool urdu) {
+  static ThemeData _build(
+    ColorScheme scheme, {
+    required bool urdu,
+    required AppTypography? typography,
+    required Color background,
+    required Color card,
+    required Color divider,
+  }) {
+    final typo = typography ?? AppTypography.fromSettings();
     final dark = scheme.brightness == Brightness.dark;
+    // Urdu UI: Noto Naskh Arabic is the primary face, so line boxes use
+    // its (taller) metrics and nothing clips; Latin comes from the English
+    // font. English UI uses the chosen English font with Naskh as fallback
+    // for any Urdu/Arabic word inside it.
+    final family = urdu ? AppFonts.urdu : typo.englishFont.family;
+    final fallback = urdu ? [typo.englishFont.family] : const [AppFonts.urdu];
     final base = ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
-      // Urdu UI: Noto Naskh Arabic is the primary face, so line boxes use
-      // its (taller) metrics and nothing clips; Latin digits come from it
-      // too. English UI keeps the platform font with Naskh as fallback.
-      fontFamily: urdu ? AppFonts.urdu : null,
-      fontFamilyFallback: const [AppFonts.urdu],
+      brightness: scheme.brightness,
+      fontFamily: family,
+      fontFamilyFallback: fallback,
+      scaffoldBackgroundColor: background,
+      canvasColor: background,
+      dividerColor: divider,
+      splashFactory: InkSparkle.splashFactory,
+      visualDensity: VisualDensity.standard,
+    );
+    final text = _textTheme(base.textTheme, scheme, urdu);
+    final shape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(radiusMd),
+    );
+    return base.copyWith(
+      textTheme: text,
+      primaryTextTheme: text,
+      extensions: [typo],
+      dividerTheme: DividerThemeData(color: divider, thickness: 1, space: 1),
+      cardTheme: CardThemeData(
+        color: card,
+        elevation: 0,
+        margin: EdgeInsets.zero,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(radiusLg),
+          side: BorderSide(color: divider),
+        ),
+      ),
+      appBarTheme: AppBarTheme(
+        backgroundColor: background,
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        centerTitle: false,
+        foregroundColor: scheme.onSurface,
+        iconTheme: IconThemeData(color: scheme.onSurface),
+        actionsIconTheme: IconThemeData(color: scheme.primary),
+        titleTextStyle: text.titleLarge?.copyWith(
+          fontWeight: FontWeight.w700,
+          color: scheme.onSurface,
+        ),
+      ),
       navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: dark ? AppColors.darkCard : AppColors.card,
-        indicatorColor: AppColors.accent.withValues(alpha: 0.28),
-        elevation: 2,
+        backgroundColor: card,
+        surfaceTintColor: Colors.transparent,
+        indicatorColor: AppColors.accent.withValues(alpha: dark ? 0.30 : 0.26),
+        elevation: 0,
         height: 68,
+        shadowColor: Colors.black26,
+        iconTheme: WidgetStateProperty.resolveWith(
+          (states) => IconThemeData(
+            color: states.contains(WidgetState.selected)
+                ? scheme.primary
+                : scheme.onSurfaceVariant,
+          ),
+        ),
         labelTextStyle: WidgetStateProperty.resolveWith(
           (states) => TextStyle(
             fontSize: 12,
+            color: states.contains(WidgetState.selected)
+                ? scheme.primary
+                : scheme.onSurfaceVariant,
             fontWeight: states.contains(WidgetState.selected)
                 ? FontWeight.w700
                 : FontWeight.w500,
           ),
         ),
       ),
+      tabBarTheme: TabBarThemeData(
+        labelColor: scheme.primary,
+        unselectedLabelColor: scheme.onSurfaceVariant,
+        indicatorColor: AppColors.accent,
+        indicatorSize: TabBarIndicatorSize.label,
+        dividerColor: divider,
+        labelStyle: text.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+        unselectedLabelStyle: text.titleSmall,
+      ),
       chipTheme: ChipThemeData(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        selectedColor: scheme.primary.withValues(alpha: 0.18),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(radiusSm),
+        ),
+        backgroundColor: card,
+        selectedColor: scheme.primary.withValues(alpha: dark ? 0.30 : 0.14),
         side: BorderSide(color: scheme.primary.withValues(alpha: 0.25)),
+        labelStyle: text.labelLarge,
+        checkmarkColor: scheme.primary,
+      ),
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: ButtonStyle(
+          shape: WidgetStatePropertyAll(shape),
+          side: WidgetStatePropertyAll(
+            BorderSide(color: scheme.primary.withValues(alpha: 0.35)),
+          ),
+          backgroundColor: WidgetStateProperty.resolveWith(
+            (s) => s.contains(WidgetState.selected)
+                ? scheme.primary.withValues(alpha: dark ? 0.30 : 0.12)
+                : Colors.transparent,
+          ),
+          foregroundColor: WidgetStateProperty.resolveWith(
+            (s) => s.contains(WidgetState.selected)
+                ? scheme.primary
+                : scheme.onSurface,
+          ),
+        ),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
+          backgroundColor: scheme.primary,
+          foregroundColor: scheme.onPrimary,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(radiusMd),
           ),
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+          textStyle: text.labelLarge?.copyWith(fontWeight: FontWeight.w700),
+        ),
+      ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          elevation: 0,
+          backgroundColor: scheme.primary,
+          foregroundColor: scheme.onPrimary,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(radiusMd),
+          ),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
+          foregroundColor: scheme.primary,
+          side: BorderSide(color: scheme.primary.withValues(alpha: 0.45)),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(radiusMd),
           ),
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         ),
       ),
-      listTileTheme: const ListTileThemeData(
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          foregroundColor: scheme.primary,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(radiusSm),
+          ),
+        ),
+      ),
+      iconButtonTheme: IconButtonThemeData(
+        style: IconButton.styleFrom(foregroundColor: scheme.primary),
+      ),
+      floatingActionButtonTheme: FloatingActionButtonThemeData(
+        backgroundColor: scheme.primary,
+        foregroundColor: scheme.onPrimary,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(16)),
+          borderRadius: BorderRadius.circular(radiusLg),
         ),
       ),
-      snackBarTheme: const SnackBarThemeData(
-        behavior: SnackBarBehavior.floating,
-      ),
-      appBarTheme: AppBarTheme(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        scrolledUnderElevation: 0,
-        centerTitle: false,
-        foregroundColor: scheme.onSurface,
-        titleTextStyle: TextStyle(
-          fontSize: 20,
-          fontWeight: FontWeight.w700,
-          color: scheme.onSurface,
+      listTileTheme: ListTileThemeData(
+        shape: shape,
+        iconColor: scheme.primary,
+        textColor: scheme.onSurface,
+        subtitleTextStyle: text.bodySmall?.copyWith(
+          color: scheme.onSurfaceVariant,
         ),
+      ),
+      expansionTileTheme: ExpansionTileThemeData(
+        shape: shape,
+        collapsedShape: shape,
+        iconColor: scheme.primary,
+        collapsedIconColor: scheme.onSurfaceVariant,
+      ),
+      switchTheme: SwitchThemeData(
+        thumbColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected)
+              ? (dark ? scheme.onPrimary : Colors.white)
+              : null,
+        ),
+        trackColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected) ? scheme.primary : null,
+        ),
+      ),
+      checkboxTheme: CheckboxThemeData(
+        fillColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected) ? scheme.primary : null,
+        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
+      ),
+      radioTheme: RadioThemeData(
+        fillColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected) ? scheme.primary : null,
+        ),
+      ),
+      sliderTheme: SliderThemeData(
+        activeTrackColor: scheme.primary,
+        inactiveTrackColor: scheme.primary.withValues(alpha: 0.18),
+        thumbColor: scheme.primary,
+        overlayColor: scheme.primary.withValues(alpha: 0.12),
+        valueIndicatorColor: scheme.primary,
+      ),
+      progressIndicatorTheme: ProgressIndicatorThemeData(
+        color: scheme.primary,
+        linearTrackColor: scheme.primary.withValues(alpha: 0.12),
+        circularTrackColor: Colors.transparent,
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: scheme.surface,
+        fillColor: card,
+        prefixIconColor: scheme.onSurfaceVariant,
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide.none,
+          borderRadius: BorderRadius.circular(radiusMd),
+          borderSide: BorderSide(color: divider),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(radiusMd),
+          borderSide: BorderSide(color: divider),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(radiusMd),
+          borderSide: BorderSide(color: scheme.primary, width: 1.5),
         ),
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 16,
           vertical: 14,
         ),
       ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: card,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(radiusXl),
+        ),
+        titleTextStyle: text.titleLarge?.copyWith(
+          fontWeight: FontWeight.w700,
+          color: scheme.onSurface,
+        ),
+        contentTextStyle: text.bodyMedium?.copyWith(color: scheme.onSurface),
+      ),
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: background,
+        surfaceTintColor: Colors.transparent,
+        showDragHandle: false,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(radiusXl)),
+        ),
+      ),
+      popupMenuTheme: PopupMenuThemeData(
+        color: card,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(radiusMd),
+          side: BorderSide(color: divider),
+        ),
+      ),
+      snackBarTheme: SnackBarThemeData(
+        behavior: SnackBarBehavior.floating,
+        backgroundColor: dark ? AppColors.darkSurfaceHigh : AppColors.secondary,
+        contentTextStyle: text.bodyMedium?.copyWith(color: AppColors.lightText),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(radiusMd),
+        ),
+      ),
+      tooltipTheme: TooltipThemeData(
+        decoration: BoxDecoration(
+          color: AppColors.secondary.withValues(alpha: 0.92),
+          borderRadius: BorderRadius.circular(8),
+        ),
+        textStyle: const TextStyle(color: AppColors.lightText, fontSize: 12),
+      ),
     );
-    if (!urdu) return base;
-    // Naskh needs a little more line height than Roboto for Urdu marks.
-    return base.copyWith(
-      textTheme: base.textTheme
-          .apply(fontFamily: AppFonts.urdu)
-          .copyWith(
-            bodyLarge: base.textTheme.bodyLarge?.copyWith(
-              fontFamily: AppFonts.urdu,
-              height: 1.7,
-            ),
-            bodyMedium: base.textTheme.bodyMedium?.copyWith(
-              fontFamily: AppFonts.urdu,
-              height: 1.7,
-            ),
-            bodySmall: base.textTheme.bodySmall?.copyWith(
-              fontFamily: AppFonts.urdu,
-              height: 1.7,
-            ),
+  }
+
+  static TextTheme _textTheme(TextTheme t, ColorScheme scheme, bool urdu) {
+    final c = scheme.onSurface;
+    var text = t
+        .apply(bodyColor: c, displayColor: c)
+        .copyWith(
+          headlineSmall: t.headlineSmall?.copyWith(
+            fontWeight: FontWeight.w700,
+            color: c,
           ),
+          titleLarge: t.titleLarge?.copyWith(
+            fontWeight: FontWeight.w700,
+            color: c,
+          ),
+          titleMedium: t.titleMedium?.copyWith(
+            fontWeight: FontWeight.w600,
+            color: c,
+          ),
+          bodySmall: t.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+          labelSmall: t.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
+        );
+    if (!urdu) return text;
+    // Naskh needs a little more line height than Latin faces for Urdu
+    // marks.
+    text = text.copyWith(
+      bodyLarge: text.bodyLarge?.copyWith(height: 1.7),
+      bodyMedium: text.bodyMedium?.copyWith(height: 1.7),
+      bodySmall: text.bodySmall?.copyWith(height: 1.7),
     );
+    return text;
   }
 }

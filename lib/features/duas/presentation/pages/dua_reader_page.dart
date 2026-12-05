@@ -98,7 +98,7 @@ class DuaReaderPage extends GetView<DuaReaderController> {
       ),
       body: Obx(() {
         if (controller.isLoading.value) {
-          return const Center(child: CircularProgressIndicator());
+          return const LoadingView();
         }
         final t = controller.text.value;
         if (t == null) {

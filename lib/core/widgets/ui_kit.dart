@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import 'package:get/get.dart';
+
 import '../theme/app_colors.dart';
 
 /// Section title with an optional trailing action.
@@ -473,4 +475,235 @@ class SheetSurface extends StatelessWidget {
       ),
     );
   }
+}
+
+/// The app's standard card: surface colour, hairline border, rounded
+/// corners from the theme; optional tap with ink.
+class AppCard extends StatelessWidget {
+  const AppCard({
+    super.key,
+    required this.child,
+    this.padding = const EdgeInsets.all(16),
+    this.onTap,
+    this.color,
+    this.margin = EdgeInsets.zero,
+  });
+
+  final Widget child;
+  final EdgeInsetsGeometry padding;
+  final EdgeInsetsGeometry margin;
+  final VoidCallback? onTap;
+  final Color? color;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: margin,
+      child: Material(
+        color: color ?? theme.cardTheme.color,
+        shape: theme.cardTheme.shape,
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(padding: padding, child: child),
+        ),
+      ),
+    );
+  }
+}
+
+/// A titled group of settings or links: [SectionTitle] over one card
+/// holding [children] (list tiles, switches, sliders).
+class SectionCard extends StatelessWidget {
+  const SectionCard({
+    super.key,
+    required this.title,
+    required this.children,
+    this.icon,
+    this.padding,
+  });
+
+  final String title;
+  final IconData? icon;
+  final List<Widget> children;
+  final EdgeInsetsGeometry? padding;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SectionTitle(title, icon: icon),
+        Card(
+          child: Padding(
+            padding: padding ?? const EdgeInsets.symmetric(vertical: 4),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: children,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Centred progress indicator for screens that are loading data.
+class LoadingView extends StatelessWidget {
+  const LoadingView({super.key, this.message});
+  final String? message;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            SizedBox(
+              width: 34,
+              height: 34,
+              child: CircularProgressIndicator(
+                strokeWidth: 3,
+                color: theme.colorScheme.primary,
+              ),
+            ),
+            if (message != null) ...[
+              const SizedBox(height: 14),
+              Text(
+                message!,
+                textAlign: TextAlign.center,
+                style: theme.textTheme.bodyMedium,
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Friendly empty / error state: an icon in a soft circle, a message and
+/// an optional action button.
+class EmptyState extends StatelessWidget {
+  const EmptyState({
+    super.key,
+    required this.message,
+    this.icon = Icons.inbox_outlined,
+    this.actionLabel,
+    this.onAction,
+    this.isError = false,
+  });
+
+  /// Same look, for a failure.
+  const EmptyState.error({
+    super.key,
+    required this.message,
+    this.actionLabel,
+    this.onAction,
+  }) : icon = Icons.error_outline_rounded,
+       isError = true;
+
+  final String message;
+  final IconData icon;
+  final String? actionLabel;
+  final VoidCallback? onAction;
+  final bool isError;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final c = isError ? theme.colorScheme.error : theme.colorScheme.primary;
+    return Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(28),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 64,
+              height: 64,
+              decoration: BoxDecoration(
+                color: c.withValues(alpha: 0.10),
+                shape: BoxShape.circle,
+              ),
+              child: Icon(icon, size: 30, color: c),
+            ),
+            const SizedBox(height: 14),
+            Text(
+              message,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodyLarge,
+            ),
+            if (actionLabel != null && onAction != null) ...[
+              const SizedBox(height: 14),
+              FilledButton(onPressed: onAction, child: Text(actionLabel!)),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Full-width primary action (filled) or secondary action (outlined).
+class AppButton extends StatelessWidget {
+  const AppButton({
+    super.key,
+    required this.label,
+    required this.onPressed,
+    this.icon,
+    this.secondary = false,
+  });
+
+  final String label;
+  final VoidCallback? onPressed;
+  final IconData? icon;
+  final bool secondary;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Text(label, textAlign: TextAlign.center);
+    final Widget b = secondary
+        ? (icon == null
+              ? OutlinedButton(onPressed: onPressed, child: text)
+              : OutlinedButton.icon(
+                  onPressed: onPressed,
+                  icon: Icon(icon),
+                  label: text,
+                ))
+        : (icon == null
+              ? FilledButton(onPressed: onPressed, child: text)
+              : FilledButton.icon(
+                  onPressed: onPressed,
+                  icon: Icon(icon),
+                  label: text,
+                ));
+    return SizedBox(width: double.infinity, child: b);
+  }
+}
+
+/// Opens [child] as the app's standard bottom sheet.
+Future<T?> showAppSheet<T>(Widget child) =>
+    Get.bottomSheet<T>(child, isScrollControlled: true);
+
+/// Drag handle shown at the top of bottom sheets.
+class SheetHandle extends StatelessWidget {
+  const SheetHandle({super.key});
+
+  @override
+  Widget build(BuildContext context) => Center(
+    child: Container(
+      width: 40,
+      height: 4,
+      margin: const EdgeInsets.only(bottom: 14),
+      decoration: BoxDecoration(
+        color: Theme.of(context).dividerColor,
+        borderRadius: BorderRadius.circular(2),
+      ),
+    ),
+  );
 }

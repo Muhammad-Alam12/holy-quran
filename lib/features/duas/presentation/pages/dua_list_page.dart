@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import '../../data/dua_models.dart';
 import '../controllers/duas_controller.dart';
 import '../widgets/dua_tile.dart';
+import '../../../../core/widgets/ui_kit.dart';
 
 /// A category of the library, or the favourites list.
 class DuaListPage extends GetView<DuasController> {
@@ -24,7 +25,7 @@ class DuaListPage extends GetView<DuasController> {
       appBar: AppBar(title: Text(title)),
       body: Obx(() {
         if (controller.isLoading.value) {
-          return const Center(child: CircularProgressIndicator());
+          return const LoadingView();
         }
         final items = history
             ? controller.recentItems

@@ -65,10 +65,10 @@ class ShiaEvent {
   );
 
   Color get color => switch (type) {
-    'birth' => const Color(0xFF16A34A),
-    'martyrdom' => const Color(0xFF7F1D1D),
+    'birth' => AppColors.success,
+    'martyrdom' => AppColors.mourning,
     'eid' => AppColors.accent,
-    'night' => const Color(0xFF4338CA),
+    'night' => AppColors.info,
     _ => AppColors.primary,
   };
 

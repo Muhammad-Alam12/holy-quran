@@ -52,7 +52,7 @@ class DuasHomePage extends GetView<DuasController> {
           Expanded(
             child: Obx(() {
               if (controller.isLoading.value) {
-                return const Center(child: CircularProgressIndicator());
+                return const LoadingView();
               }
               if (controller.error.value != null) {
                 return Center(child: Text(controller.error.value!.tr));
@@ -61,7 +61,7 @@ class DuasHomePage extends GetView<DuasController> {
               if (q.trim().isNotEmpty) {
                 final results = controller.search(q);
                 if (results.isEmpty) {
-                  return Center(child: Text('Nothing matches your search.'.tr));
+                  return EmptyState(message: 'Nothing matches your search.'.tr);
                 }
                 return ListView.separated(
                   itemCount: results.length,
