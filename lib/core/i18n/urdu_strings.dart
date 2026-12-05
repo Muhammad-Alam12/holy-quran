@@ -1,9 +1,12 @@
+import 'urdu_legal.dart';
+
 /// Urdu interface strings, keyed by the English text used with `.tr` /
 /// `.trParams` (or by an id key such as `compass.N`). Natural everyday
 /// Pakistani Urdu; Islamic terms as commonly written (نماز، اوقاتِ نماز،
 /// قبلہ، تسبیح، اذکار، زیارت، اہلبیتؑ، معصومینؑ). Interface only: religious
 /// texts are never translated here.
 const Map<String, String> urduStrings = {
+  ...urduLegalStrings,
   'AM': 'صبح',
   'PM': 'شام',
   'Prayer time (notification sound)': 'نماز کا وقت (نوٹیفکیشن کی آواز)',
@@ -503,8 +506,7 @@ const Map<String, String> urduStrings = {
       'عربی، رومن تلفظ اور انگریزی: duas.org',
   'Mafatih al-Jinan, tr. Riaz Hussain Najafi et al. (mafatih.duas.co)':
       'مفاتیح الجنان، ترجمہ: علامہ ریاض حسین نجفی و دیگر (mafatih.duas.co)',
-  'Lines with no published Urdu: translated for this app in the style of the Mafatih Urdu':
-      'جن سطروں کا شائع شدہ اردو ترجمہ نہیں ملا: ان کا ترجمہ اس ایپ کے لیے مفاتیح کے اردو اسلوب میں کیا گیا',
+  'Lines with no published Urdu: translated for this app in the style of the Mafatih Urdu': 'جن سطروں کا شائع شدہ اردو ترجمہ نہیں ملا: ان کا ترجمہ اس ایپ کے لیے مفاتیح کے اردو اسلوب میں کیا گیا',
   'fzic.org library (Mafatih Urdu; Sahifa: tr. Mufti Jafar Husain)': 'fzic.org کا کتب خانہ (مفاتیح کا اردو ترجمہ؛ صحیفہ: ترجمہ مفتی جعفر حسین)',
   'Qur\'an verses: tr. Abul A\'la Maududi (Tanzil)':
       'قرآنی آیات: ترجمہ ابو الاعلیٰ مودودی (تنزیل)',
