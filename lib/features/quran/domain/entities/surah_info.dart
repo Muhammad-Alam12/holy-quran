@@ -27,11 +27,11 @@ class SurahInfo {
   bool get showsBismillahHeader => id != 1 && id != 9;
 
   SurahInfo copyWith({String? translatedName}) => SurahInfo(
-        id: id,
-        nameArabic: nameArabic,
-        transliteration: transliteration,
-        revelationType: revelationType,
-        totalVerses: totalVerses,
-        translatedName: translatedName ?? this.translatedName,
-      );
+    id: id,
+    nameArabic: nameArabic,
+    transliteration: transliteration,
+    revelationType: revelationType,
+    totalVerses: totalVerses,
+    translatedName: translatedName ?? this.translatedName,
+  );
 }

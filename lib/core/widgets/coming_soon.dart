@@ -19,8 +19,11 @@ class ComingSoonPage extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.auto_stories_outlined,
-                  size: 56, color: Theme.of(context).colorScheme.primary),
+              Icon(
+                Icons.auto_stories_outlined,
+                size: 56,
+                color: Theme.of(context).colorScheme.primary,
+              ),
               const SizedBox(height: 16),
               Text(
                 phase == null

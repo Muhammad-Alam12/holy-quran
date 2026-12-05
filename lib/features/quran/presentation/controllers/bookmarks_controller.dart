@@ -8,8 +8,11 @@ import '../../domain/repositories/quran_repository.dart';
 import 'quran_controller.dart';
 
 class BookmarkItem {
-  const BookmarkItem(
-      {required this.bookmark, required this.surah, required this.ayah});
+  const BookmarkItem({
+    required this.bookmark,
+    required this.surah,
+    required this.ayah,
+  });
   final AyahBookmark bookmark;
   final SurahInfo surah;
   final Ayah ayah;
@@ -37,8 +40,9 @@ class BookmarksController extends GetxController {
     for (final b in await _repo.getBookmarks()) {
       final ayah = await _repo.getAyah(b.surahId, b.ayahId, lang: lang);
       if (ayah != null) {
-        out.add(BookmarkItem(
-            bookmark: b, surah: surahs[b.surahId - 1], ayah: ayah));
+        out.add(
+          BookmarkItem(bookmark: b, surah: surahs[b.surahId - 1], ayah: ayah),
+        );
       }
     }
     items.assignAll(out);

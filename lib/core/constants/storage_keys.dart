@@ -19,4 +19,11 @@ class StorageKeys {
   static const String tasbeehCount = 'tasbeeh_count';
   static const String tasbeehTotal = 'tasbeeh_total';
   static const String tasbeehDhikr = 'tasbeeh_dhikr';
+  static const String appLanguage = 'app_language';
+  static const String quranFont = 'font_quran';
+  static const String urduFont = 'font_urdu';
+  static const String englishFont = 'font_english';
+  static const String urduFontSize = 'urdu_font_size';
+  static const String prayerMethod = 'prayer_method';
+  static const String prayerOffset = 'prayer_offset';
 }

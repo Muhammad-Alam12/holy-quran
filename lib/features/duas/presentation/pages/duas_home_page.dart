@@ -2,43 +2,72 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../../app/routes/app_routes.dart';
+import '../../../../core/services/settings_service.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_fonts.dart';
+import '../../../../core/widgets/premium.dart';
 import '../../data/dua_models.dart';
 import '../controllers/duas_controller.dart';
 import '../widgets/dua_tile.dart';
 
-/// Mafatih / Duas library home: search, recent, favourites, categories.
+IconData collectionIcon(String name) => switch (name) {
+  'wb_sunny' => Icons.wb_sunny_rounded,
+  'wb_twilight' => Icons.wb_twilight_rounded,
+  'nights_stay' => Icons.nights_stay_rounded,
+  'mosque' => Icons.mosque_rounded,
+  'water_drop' => Icons.water_drop_rounded,
+  'date_range' => Icons.date_range_rounded,
+  'celebration' => Icons.celebration_rounded,
+  'auto_stories' => Icons.auto_stories_rounded,
+  'location_city' => Icons.location_city_rounded,
+  'star' => Icons.star_rounded,
+  'self_improvement' => Icons.self_improvement_rounded,
+  _ => Icons.menu_book_rounded,
+};
+
+/// Mafatih / Duas library home: search, recent, organised collections,
+/// Imam-wise and month-wise entry points, and the original library sections.
 class DuasHomePage extends GetView<DuasController> {
   const DuasHomePage({super.key});
+
+  static const _groups = [
+    ('time', 'Daily & Weekly'),
+    ('occasion', 'Occasions'),
+    ('ziyarat', 'Ziyarat'),
+    ('books', 'Supplications'),
+    ('amal', 'A\'mal'),
+  ];
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final args = (Get.arguments as Map?) ?? const {};
-    final title = args['title'] as String? ?? 'Duas & Mafatih';
+    final urdu = Get.find<SettingsService>().isUrdu;
     return Scaffold(
       appBar: AppBar(
-        title: Text(title),
+        title: Text('Duas & Ziyarat'.tr),
         actions: [
           IconButton(
-            tooltip: 'Favourites',
+            tooltip: 'Favourites'.tr,
             icon: const Icon(Icons.star_outline_rounded),
-            onPressed: () => Get.toNamed(AppRoutes.duaList,
-                arguments: {'favourites': true}),
+            onPressed: () =>
+                Get.toNamed(AppRoutes.duaList, arguments: {'favourites': true}),
           ),
         ],
       ),
       body: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+            padding: const EdgeInsets.fromLTRB(
+              kPagePadding,
+              4,
+              kPagePadding,
+              8,
+            ),
             child: TextField(
               onChanged: (v) => controller.query.value = v,
               textInputAction: TextInputAction.search,
-              decoration: const InputDecoration(
-                hintText: 'Search duas & ziyarat (e.g. Kumayl, Ashura)',
-                prefixIcon: Icon(Icons.search_rounded),
+              decoration: InputDecoration(
+                hintText: 'Search duas & ziyarat (e.g. Kumayl, Ashura)'.tr,
+                prefixIcon: const Icon(Icons.search_rounded),
               ),
             ),
           ),
@@ -48,62 +77,105 @@ class DuasHomePage extends GetView<DuasController> {
                 return const Center(child: CircularProgressIndicator());
               }
               if (controller.error.value != null) {
-                return Center(child: Text(controller.error.value!));
+                return EmptyState(
+                  icon: Icons.error_outline,
+                  message: controller.error.value!,
+                );
               }
               final q = controller.query.value;
               if (q.trim().isNotEmpty) {
                 final results = controller.search(q);
                 if (results.isEmpty) {
-                  return const Center(child: Text('Nothing matches your search.'));
+                  return const EmptyState(
+                    icon: Icons.search_off_rounded,
+                    message: 'Nothing matches your search.',
+                  );
                 }
-                return ListView.separated(
+                return ListView.builder(
+                  padding: const EdgeInsets.only(bottom: 24),
                   itemCount: results.length,
-                  separatorBuilder: (_, _) => const Divider(height: 1),
                   itemBuilder: (_, i) =>
                       DuaTile(dua: results[i], showCategory: true),
                 );
               }
               final recent = controller.recentItems;
               return ListView(
-                padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
+                padding: const EdgeInsets.fromLTRB(
+                  kPagePadding,
+                  4,
+                  kPagePadding,
+                  32,
+                ),
                 children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: _BigEntry(
+                          icon: Icons.auto_awesome_rounded,
+                          title: '14 Masumeen',
+                          subtitle: 'Imam-wise duas & ziyarat',
+                          onTap: () => Get.toNamed(AppRoutes.masumeen),
+                        ),
+                      ),
+                      const SizedBox(width: kGap),
+                      Expanded(
+                        child: _BigEntry(
+                          icon: Icons.event_note_rounded,
+                          title: 'Monthly A\'mal',
+                          subtitle: 'Month → date → a\'mal',
+                          gold: true,
+                          onTap: () => Get.toNamed(AppRoutes.monthlyAmal),
+                        ),
+                      ),
+                    ],
+                  ),
                   if (recent.isNotEmpty) ...[
-                    Text('Recently read',
-                        style: theme.textTheme.titleSmall
-                            ?.copyWith(fontWeight: FontWeight.w700)),
-                    const SizedBox(height: 8),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: [
-                        for (final d in recent.take(6))
-                          ActionChip(
-                            avatar: const Icon(Icons.history_rounded, size: 18),
-                            label: Text(d.name),
-                            onPressed: () => Get.toNamed(AppRoutes.duaReader,
-                                arguments: {'id': d.id}),
-                          ),
-                      ],
+                    const SizedBox(height: 16),
+                    const SectionHeader('Recently read'),
+                    SizedBox(
+                      height: 40,
+                      child: ListView.separated(
+                        scrollDirection: Axis.horizontal,
+                        itemCount: recent.take(8).length,
+                        separatorBuilder: (_, _) => const SizedBox(width: 8),
+                        itemBuilder: (_, i) {
+                          final d = recent[i];
+                          return ActionChip(
+                            avatar: const Icon(Icons.history_rounded, size: 16),
+                            label: Text(d.title(urdu)),
+                            onPressed: () => Get.toNamed(
+                              AppRoutes.duaReader,
+                              arguments: {'id': d.id},
+                            ),
+                          );
+                        },
+                      ),
                     ),
-                    const SizedBox(height: 18),
                   ],
-                  Text('Collections',
-                      style: theme.textTheme.titleSmall
-                          ?.copyWith(fontWeight: FontWeight.w700)),
-                  const SizedBox(height: 8),
+                  for (final (g, label) in _groups) ...[
+                    const SizedBox(height: 14),
+                    SectionHeader(label),
+                    for (final c in controller.collections.where(
+                      (c) => c.group == g,
+                    ))
+                      _CollectionCard(collection: c, urdu: urdu),
+                  ],
+                  const SizedBox(height: 14),
+                  const SectionHeader(
+                    'Library sections',
+                    subtitle: 'As arranged in the source collections',
+                  ),
                   for (final cat in DuaCategory.all)
                     if (controller.countIn(cat.key) > 0)
-                      _CategoryCard(
-                          category: cat, count: controller.countIn(cat.key)),
+                      _SectionCard(
+                        category: cat,
+                        count: controller.countIn(cat.key),
+                        urdu: urdu,
+                      ),
                   const SizedBox(height: 16),
                   Text(
-                    'Arabic, transliteration and English translation from '
-                    'Ahlul Bayt Treasures (open dataset of the duas in '
-                    'Mafatih al-Jinan and Sahifa Sajjadiya). Urdu appears '
-                    'wherever a verified Urdu translation is bundled.',
-                    style: theme.textTheme.bodySmall?.copyWith(
-                        color: theme.colorScheme.onSurface
-                            .withValues(alpha: 0.55)),
+                    'library_source_note'.tr,
+                    style: theme.textTheme.bodySmall,
                   ),
                 ],
               );
@@ -115,60 +187,163 @@ class DuasHomePage extends GetView<DuasController> {
   }
 }
 
-class _CategoryCard extends StatelessWidget {
-  const _CategoryCard({required this.category, required this.count});
-  final DuaCategory category;
-  final int count;
+class _BigEntry extends StatelessWidget {
+  const _BigEntry({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+    this.gold = false,
+  });
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final VoidCallback onTap;
+  final bool gold;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
-      child: Card(
-        clipBehavior: Clip.antiAlias,
+    return HeroPanel(
+      radius: 22,
+      padding: EdgeInsets.zero,
+      child: Material(
+        color: Colors.transparent,
         child: InkWell(
-          onTap: () => Get.toNamed(AppRoutes.duaList,
-              arguments: {'category': category.key}),
+          onTap: onTap,
           child: Padding(
-            padding: const EdgeInsets.all(14),
-            child: Row(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Container(
-                  width: 44,
-                  height: 44,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    gradient: AppColors.headerGradient,
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                  child: Text('$count',
-                      style: const TextStyle(
-                          color: Colors.white, fontWeight: FontWeight.w700)),
-                ),
-                const SizedBox(width: 14),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(category.title,
-                          style: theme.textTheme.titleMedium
-                              ?.copyWith(fontWeight: FontWeight.w700)),
-                      Text(category.subtitle,
-                          style: theme.textTheme.bodySmall),
-                    ],
+                Icon(icon, color: AppColors.gold, size: 26),
+                const SizedBox(height: 10),
+                Text(
+                  title.tr,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 15,
                   ),
                 ),
-                Text(category.arabic,
-                    textDirection: TextDirection.rtl,
-                    style: TextStyle(
-                        fontFamily: AppFonts.arabic,
-                        fontSize: 16,
-                        color: theme.colorScheme.primary)),
+                const SizedBox(height: 2),
+                Text(
+                  subtitle.tr,
+                  maxLines: 2,
+                  style: const TextStyle(color: Colors.white70, fontSize: 12),
+                ),
               ],
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _CollectionCard extends StatelessWidget {
+  const _CollectionCard({required this.collection, required this.urdu});
+  final DuaCollection collection;
+  final bool urdu;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final gold = collection.group == 'ziyarat' || collection.group == 'amal';
+    return PremiumCard(
+      margin: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.all(14),
+      onTap: () => Get.toNamed(
+        AppRoutes.duaCollection,
+        arguments: {'key': collection.key},
+      ),
+      child: Row(
+        children: [
+          IconBadge(
+            collectionIcon(collection.icon),
+            color: gold ? AppColors.accent : null,
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  collection.title(urdu),
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 15,
+                  ),
+                ),
+                Text(
+                  collection.subtitle(urdu),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.bodySmall,
+                ),
+              ],
+            ),
+          ),
+          Pill('${collection.ids.length}'),
+          const SizedBox(width: 4),
+          Icon(
+            Icons.chevron_right_rounded,
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _SectionCard extends StatelessWidget {
+  const _SectionCard({
+    required this.category,
+    required this.count,
+    required this.urdu,
+  });
+  final DuaCategory category;
+  final int count;
+  final bool urdu;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return PremiumCard(
+      margin: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      onTap: () =>
+          Get.toNamed(AppRoutes.duaList, arguments: {'category': category.key}),
+      child: Row(
+        children: [
+          StarNumber(count, size: 40),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  category.localTitle(urdu),
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w600,
+                    fontSize: 15,
+                  ),
+                ),
+                if (!urdu)
+                  Text(
+                    category.subtitle,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.bodySmall,
+                  ),
+              ],
+            ),
+          ),
+          ArabicText(
+            category.arabic,
+            size: 16,
+            color: theme.colorScheme.primary,
+          ),
+        ],
       ),
     );
   }

@@ -7,8 +7,30 @@ import 'package:sensors_plus/sensors_plus.dart';
 
 import '../../app/routes/app_routes.dart';
 import '../../core/theme/app_colors.dart';
+import '../../core/widgets/premium.dart';
 import '../../core/utils/prayer_calc.dart';
+import '../../core/services/settings_service.dart';
 import 'location_service.dart';
+
+/// Prayer times for [day] using the method and minute adjustments chosen
+/// in Settings, in this phone's time zone.
+Map<String, DateTime?> prayerTimesFor(DateTime day, double lat, double lng) {
+  final s = Get.find<SettingsService>();
+  final m = PrayerMethod.byKey(s.prayerMethod.value);
+  final tz =
+      DateTime(day.year, day.month, day.day, 12).timeZoneOffset.inMinutes /
+      60.0;
+  return PrayerCalc.compute(
+    day,
+    lat,
+    lng,
+    tz,
+    fajrDeg: m.fajr,
+    maghribDeg: m.maghrib,
+    ishaDeg: m.isha,
+    offsets: Map<String, int>.from(s.prayerOffsets),
+  );
+}
 
 String fmtTime(DateTime? t) {
   if (t == null) return '--:--';
@@ -22,61 +44,79 @@ Future<void> showLocationDialog() async {
   final latC = TextEditingController(text: loc.lat.value?.toString() ?? '');
   final lngC = TextEditingController(text: loc.lng.value?.toString() ?? '');
   final nameC = TextEditingController(text: loc.label.value);
-  await Get.dialog(AlertDialog(
-    title: const Text('Set location'),
-    content: Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        FilledButton.icon(
-          icon: const Icon(Icons.my_location_rounded),
-          label: const Text('Use my current location'),
-          onPressed: () async {
-            final err = await loc.detect();
-            Get.back();
-            if (err != null) {
-              Get.snackbar('Location', err,
-                  snackPosition: SnackPosition.BOTTOM);
-            }
-          },
-        ),
-        const SizedBox(height: 12),
-        const Text('or enter coordinates'),
-        TextField(
+  await Get.dialog(
+    AlertDialog(
+      title: Text('Set location'.tr),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          FilledButton.icon(
+            icon: const Icon(Icons.my_location_rounded),
+            label: Text('Use my current location'.tr),
+            onPressed: () async {
+              final err = await loc.detect();
+              Get.back();
+              if (err != null) {
+                Get.snackbar(
+                  'Location',
+                  err,
+                  snackPosition: SnackPosition.BOTTOM,
+                );
+              }
+            },
+          ),
+          const SizedBox(height: 12),
+          Text('or enter coordinates'.tr),
+          TextField(
             controller: nameC,
-            decoration: const InputDecoration(labelText: 'City name')),
-        const SizedBox(height: 8),
-        TextField(
+            decoration: const InputDecoration(labelText: 'City name'),
+          ),
+          const SizedBox(height: 8),
+          TextField(
             controller: latC,
             keyboardType: const TextInputType.numberWithOptions(
-                signed: true, decimal: true),
-            decoration: const InputDecoration(labelText: 'Latitude')),
-        const SizedBox(height: 8),
-        TextField(
+              signed: true,
+              decimal: true,
+            ),
+            decoration: const InputDecoration(labelText: 'Latitude'),
+          ),
+          const SizedBox(height: 8),
+          TextField(
             controller: lngC,
             keyboardType: const TextInputType.numberWithOptions(
-                signed: true, decimal: true),
-            decoration: const InputDecoration(labelText: 'Longitude')),
+              signed: true,
+              decimal: true,
+            ),
+            decoration: const InputDecoration(labelText: 'Longitude'),
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(onPressed: Get.back, child: Text('Cancel'.tr)),
+        FilledButton(
+          onPressed: () async {
+            final la = double.tryParse(latC.text.trim());
+            final lo = double.tryParse(lngC.text.trim());
+            if (la == null || lo == null || la.abs() > 90 || lo.abs() > 180) {
+              Get.snackbar(
+                'Location',
+                'Enter a valid latitude and longitude.',
+                snackPosition: SnackPosition.BOTTOM,
+              );
+              return;
+            }
+            await loc.save(
+              la,
+              lo,
+              nameC.text.trim().isEmpty ? '$la, $lo' : nameC.text.trim(),
+            );
+            Get.back();
+          },
+          child: Text('Save'.tr),
+        ),
       ],
     ),
-    actions: [
-      TextButton(onPressed: Get.back, child: const Text('Cancel')),
-      FilledButton(
-        onPressed: () async {
-          final la = double.tryParse(latC.text.trim());
-          final lo = double.tryParse(lngC.text.trim());
-          if (la == null || lo == null || la.abs() > 90 || lo.abs() > 180) {
-            Get.snackbar('Location', 'Enter a valid latitude and longitude.',
-                snackPosition: SnackPosition.BOTTOM);
-            return;
-          }
-          await loc.save(la, lo,
-              nameC.text.trim().isEmpty ? '$la, $lo' : nameC.text.trim());
-          Get.back();
-        },
-        child: const Text('Save'),
-      ),
-    ],
-  ));
+  );
 }
 
 class PrayerTimesPage extends StatefulWidget {
@@ -110,15 +150,15 @@ class _PrayerTimesPageState extends State<PrayerTimesPage> {
     final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Prayer Times'),
+        title: Text('Prayer Times'.tr),
         actions: [
           IconButton(
-            tooltip: 'Qibla',
+            tooltip: 'Qibla'.tr,
             icon: const Icon(Icons.explore_rounded),
             onPressed: () => Get.toNamed(AppRoutes.qibla),
           ),
           IconButton(
-            tooltip: 'Location',
+            tooltip: 'Location'.tr,
             icon: const Icon(Icons.edit_location_alt_rounded),
             onPressed: showLocationDialog,
           ),
@@ -134,25 +174,27 @@ class _PrayerTimesPageState extends State<PrayerTimesPage> {
                 children: [
                   const Icon(Icons.location_on_outlined, size: 56),
                   const SizedBox(height: 12),
-                  const Text('Set your location to see prayer times.',
-                      textAlign: TextAlign.center),
+                  Text(
+                    'Set your location to see prayer times.'.tr,
+                    textAlign: TextAlign.center,
+                  ),
                   const SizedBox(height: 16),
                   FilledButton(
-                      onPressed: showLocationDialog,
-                      child: const Text('Set location')),
+                    onPressed: showLocationDialog,
+                    child: Text('Set location'.tr),
+                  ),
                 ],
               ),
             ),
           );
         }
-        final tz = DateTime(day.year, day.month, day.day, 12)
-                .timeZoneOffset
-                .inMinutes /
-            60.0;
-        final times =
-            PrayerCalc.compute(day, loc.lat.value!, loc.lng.value!, tz);
+        final s = Get.find<SettingsService>();
+        s.prayerMethod.value;
+        s.prayerOffsets.length;
+        final times = prayerTimesFor(day, loc.lat.value!, loc.lng.value!);
         final now = DateTime.now();
-        final isToday = day.year == now.year &&
+        final isToday =
+            day.year == now.year &&
             day.month == now.month &&
             day.day == now.day;
         String? next;
@@ -168,34 +210,54 @@ class _PrayerTimesPageState extends State<PrayerTimesPage> {
         return ListView(
           padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
           children: [
-            Container(
-              padding: const EdgeInsets.all(18),
-              decoration: BoxDecoration(
-                gradient: AppColors.headerGradient,
-                borderRadius: BorderRadius.circular(22),
-              ),
+            HeroPanel(
+              padding: const EdgeInsets.all(20),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(loc.label.value,
-                      style: const TextStyle(
-                          color: Colors.white, fontWeight: FontWeight.w700)),
+                  Row(
+                    children: [
+                      const Icon(
+                        Icons.location_on_rounded,
+                        color: AppColors.gold,
+                        size: 18,
+                      ),
+                      const SizedBox(width: 4),
+                      Expanded(
+                        child: Text(
+                          loc.label.value,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
                   const SizedBox(height: 4),
                   if (next != null) ...[
-                    Text('Next: $next',
-                        style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 24,
-                            fontWeight: FontWeight.w800)),
                     Text(
-                        '${fmtTime(times[next])} • in ${_until(times[next]!.difference(now))}',
-                        style: const TextStyle(color: Colors.white70)),
+                      '${'Next'.tr}: ${next.tr}',
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 24,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    Text(
+                      '${fmtTime(times[next])} • ${'in'.tr} ${_until(times[next]!.difference(now))}',
+                      style: const TextStyle(color: Colors.white70),
+                    ),
                   ] else
-                    Text('${day.day}/${day.month}/${day.year}',
-                        style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 22,
-                            fontWeight: FontWeight.w800)),
+                    Text(
+                      '${day.day}/${day.month}/${day.year}',
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 22,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
                 ],
               ),
             ),
@@ -204,19 +266,24 @@ class _PrayerTimesPageState extends State<PrayerTimesPage> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 IconButton(
-                    onPressed: () => setState(() =>
-                        day = day.subtract(const Duration(days: 1))),
-                    icon: const Icon(Icons.chevron_left_rounded)),
+                  onPressed: () => setState(
+                    () => day = day.subtract(const Duration(days: 1)),
+                  ),
+                  icon: const Icon(Icons.chevron_left_rounded),
+                ),
                 TextButton(
                   onPressed: () => setState(() => day = DateTime.now()),
-                  child: Text(isToday
-                      ? 'Today'
-                      : '${day.day}/${day.month}/${day.year}'),
+                  child: Text(
+                    isToday
+                        ? 'Today'.tr
+                        : '${day.day}/${day.month}/${day.year}',
+                  ),
                 ),
                 IconButton(
-                    onPressed: () => setState(
-                        () => day = day.add(const Duration(days: 1))),
-                    icon: const Icon(Icons.chevron_right_rounded)),
+                  onPressed: () =>
+                      setState(() => day = day.add(const Duration(days: 1))),
+                  icon: const Icon(Icons.chevron_right_rounded),
+                ),
               ],
             ),
             Card(
@@ -226,23 +293,39 @@ class _PrayerTimesPageState extends State<PrayerTimesPage> {
                     ListTile(
                       selected: e.key == next,
                       leading: Icon(_icon(e.key)),
-                      title: Text(e.key,
-                          style: TextStyle(
-                              fontWeight: e.key == next
-                                  ? FontWeight.w800
-                                  : FontWeight.w500)),
-                      trailing: Text(fmtTime(e.value),
-                          style: theme.textTheme.titleMedium),
+                      leadingAndTrailingTextStyle: theme.textTheme.titleMedium,
+                      title: Text(
+                        e.key.tr,
+                        style: TextStyle(
+                          fontWeight: e.key == next
+                              ? FontWeight.w800
+                              : FontWeight.w500,
+                        ),
+                      ),
+                      trailing: Text(
+                        fmtTime(e.value),
+                        style: theme.textTheme.titleMedium,
+                      ),
                     ),
                 ],
               ),
             ),
             const SizedBox(height: 12),
-            Text(
-              'Method: Shia Ithna-Ashari (Jafari) — Fajr 16°, Maghrib 4°, '
-              'Isha 14°; midnight is halfway between sunset and Fajr. Times '
-              'use this phone\'s time zone. Check with your local centre.',
-              style: theme.textTheme.bodySmall,
+            Builder(
+              builder: (_) {
+                final m = PrayerMethod.byKey(s.prayerMethod.value);
+                return Text(
+                  '${'Method'.tr}: ${m.label} — Fajr ${m.fajr}°, Maghrib ${m.maghrib}°, '
+                  'Isha ${m.isha}°. ${'prayer_note'.tr}',
+                  style: theme.textTheme.bodySmall,
+                );
+              },
+            ),
+            const SizedBox(height: 8),
+            OutlinedButton.icon(
+              onPressed: () => Get.toNamed(AppRoutes.prayerSettings),
+              icon: const Icon(Icons.tune_rounded),
+              label: Text('Prayer settings'.tr),
             ),
           ],
         );
@@ -256,15 +339,15 @@ class _PrayerTimesPageState extends State<PrayerTimesPage> {
   }
 
   static IconData _icon(String k) => switch (k) {
-        'Fajr' => Icons.wb_twilight_rounded,
-        'Sunrise' => Icons.wb_sunny_outlined,
-        'Dhuhr' => Icons.wb_sunny_rounded,
-        'Asr' => Icons.light_mode_outlined,
-        'Sunset' => Icons.wb_twilight_outlined,
-        'Maghrib' => Icons.nights_stay_outlined,
-        'Isha' => Icons.nightlight_round,
-        _ => Icons.dark_mode_rounded,
-      };
+    'Fajr' => Icons.wb_twilight_rounded,
+    'Sunrise' => Icons.wb_sunny_outlined,
+    'Dhuhr' => Icons.wb_sunny_rounded,
+    'Asr' => Icons.light_mode_outlined,
+    'Sunset' => Icons.wb_twilight_outlined,
+    'Maghrib' => Icons.nights_stay_outlined,
+    'Isha' => Icons.nightlight_round,
+    _ => Icons.dark_mode_rounded,
+  };
 }
 
 /// Qibla direction with a tilt-compensated magnetometer compass.
@@ -335,13 +418,14 @@ class _QiblaPageState extends State<QiblaPage> {
     final loc = Get.find<LocationService>();
     final theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Qibla')),
+      appBar: AppBar(title: Text('Qibla'.tr)),
       body: Obx(() {
         if (!loc.hasLocation) {
           return Center(
             child: FilledButton(
-                onPressed: showLocationDialog,
-                child: const Text('Set location first')),
+              onPressed: showLocationDialog,
+              child: Text('Set location first'.tr),
+            ),
           );
         }
         final q = PrayerCalc.qiblaBearing(loc.lat.value!, loc.lng.value!);
@@ -351,12 +435,16 @@ class _QiblaPageState extends State<QiblaPage> {
         return ListView(
           padding: const EdgeInsets.all(24),
           children: [
-            Text('Qibla is ${q.toStringAsFixed(1)}° from north',
-                textAlign: TextAlign.center,
-                style: theme.textTheme.titleLarge),
-            Text(loc.label.value,
-                textAlign: TextAlign.center,
-                style: theme.textTheme.bodySmall),
+            Text(
+              'qibla_from_north'.trParams({'d': q.toStringAsFixed(1)}),
+              textAlign: TextAlign.center,
+              style: theme.textTheme.titleLarge,
+            ),
+            Text(
+              loc.label.value,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodySmall,
+            ),
             const SizedBox(height: 28),
             Center(
               child: SizedBox(
@@ -371,39 +459,47 @@ class _QiblaPageState extends State<QiblaPage> {
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           border: Border.all(
-                              color: theme.colorScheme.primary, width: 3),
+                            color: theme.colorScheme.primary,
+                            width: 3,
+                          ),
                         ),
-                        child: Stack(children: [
-                          for (final (label, a) in [
-                            ('N', 0.0),
-                            ('E', 90.0),
-                            ('S', 180.0),
-                            ('W', 270.0)
-                          ])
-                            Align(
-                              alignment: Alignment(
+                        child: Stack(
+                          children: [
+                            for (final (label, a) in [
+                              ('N', 0.0),
+                              ('E', 90.0),
+                              ('S', 180.0),
+                              ('W', 270.0),
+                            ])
+                              Align(
+                                alignment: Alignment(
                                   math.sin(a * math.pi / 180) * 0.85,
-                                  -math.cos(a * math.pi / 180) * 0.85),
-                              child: Text(label,
+                                  -math.cos(a * math.pi / 180) * 0.85,
+                                ),
+                                child: Text(
+                                  label,
                                   style: TextStyle(
-                                      fontWeight: FontWeight.w800,
-                                      color: label == 'N'
-                                          ? Colors.red
-                                          : theme.colorScheme.onSurface)),
-                            ),
-                        ]),
+                                    fontWeight: FontWeight.w800,
+                                    color: label == 'N'
+                                        ? Colors.red
+                                        : theme.colorScheme.onSurface,
+                                  ),
+                                ),
+                              ),
+                          ],
+                        ),
                       ),
                     ),
                     Transform.rotate(
                       angle: rel * math.pi / 180,
                       child: Column(
                         children: [
-                          Icon(Icons.navigation_rounded,
-                              size: 72,
-                              color: aligned
-                                  ? Colors.green
-                                  : AppColors.accent),
-                          const Text('🕋', style: TextStyle(fontSize: 26)),
+                          Icon(
+                            Icons.navigation_rounded,
+                            size: 72,
+                            color: aligned ? AppColors.birth : AppColors.accent,
+                          ),
+                          Text('🕋'.tr, style: TextStyle(fontSize: 26)),
                           const Spacer(),
                         ],
                       ),
@@ -417,10 +513,10 @@ class _QiblaPageState extends State<QiblaPage> {
               _noSensor
                   ? 'No compass sensor found. Face ${q.toStringAsFixed(0)}° from north using another compass.'
                   : h == null
-                      ? 'Waiting for compass…'
-                      : aligned
-                          ? 'You are facing the Qibla.'
-                          : 'Turn until the arrow points straight up.',
+                  ? 'Waiting for compass…'
+                  : aligned
+                  ? 'You are facing the Qibla.'
+                  : 'Turn until the arrow points straight up.',
               textAlign: TextAlign.center,
               style: theme.textTheme.titleMedium,
             ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_fonts.dart';
 import '../../../../core/widgets/islamic_pattern.dart';
 import '../../domain/entities/surah_info.dart';
@@ -31,7 +32,7 @@ class SurahHeader extends StatelessWidget {
                 Text(
                   info.nameArabic,
                   textDirection: TextDirection.rtl,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontFamily: AppFonts.arabic,
                     fontSize: 34,
                     color: Colors.white,
@@ -41,28 +42,32 @@ class SurahHeader extends StatelessWidget {
                 Text(
                   info.transliteration,
                   style: theme.textTheme.titleLarge?.copyWith(
-                      color: Colors.white, fontWeight: FontWeight.w700),
+                    color: Colors.white,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
                 if (info.translatedName != null)
                   Padding(
                     padding: const EdgeInsets.only(top: 2),
                     child: Text(
                       info.translatedName!,
-                      style: theme.textTheme.bodyMedium
-                          ?.copyWith(color: Colors.white70),
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: Colors.white70,
+                      ),
                     ),
                   ),
                 const SizedBox(height: 12),
                 Container(
                   height: 1,
                   width: 120,
-                  color: const Color(0xFFD4AF37).withValues(alpha: 0.7),
+                  color: AppColors.gold.withValues(alpha: 0.8),
                 ),
                 const SizedBox(height: 12),
                 Text(
                   'Surah ${info.id}  •  ${info.revelationLabel}  •  ${info.totalVerses} ayahs',
-                  style: theme.textTheme.labelLarge
-                      ?.copyWith(color: Colors.white),
+                  style: theme.textTheme.labelLarge?.copyWith(
+                    color: Colors.white,
+                  ),
                 ),
               ],
             ),

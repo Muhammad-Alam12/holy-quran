@@ -35,8 +35,11 @@ class QuranSearchController extends GetxController {
     }
     isSearching.value = true;
     try {
-      final found = await _repo.searchAyahs(q,
-          lang: _settings.translationLang.value, limit: limit);
+      final found = await _repo.searchAyahs(
+        q,
+        lang: _settings.translationLang.value,
+        limit: limit,
+      );
       if (token != _token) return; // a newer query is running
       results.assignAll(found);
       hasSearched.value = true;

@@ -13,6 +13,8 @@ import '../../features/duas/presentation/pages/dua_list_page.dart';
 import '../../features/duas/presentation/pages/dua_reader_page.dart';
 import '../../features/duas/presentation/pages/duas_home_page.dart';
 import '../../features/calendar/calendar.dart';
+import '../../features/calendar/monthly_amal_page.dart';
+import '../../features/settings/settings_pages.dart';
 import '../../features/library/library.dart';
 import '../../features/masumeen/masumeen.dart';
 import '../../features/prayer/prayer_pages.dart';
@@ -28,10 +30,7 @@ class AppPages {
       page: () => const HomePage(),
       binding: HomeBinding(),
     ),
-    GetPage(
-      name: AppRoutes.surahList,
-      page: () => const SurahListPage(),
-    ),
+    GetPage(name: AppRoutes.surahList, page: () => const SurahListPage()),
     GetPage(
       name: AppRoutes.surahReader,
       page: () => const SurahReaderPage(),
@@ -63,11 +62,16 @@ class AppPages {
     GetPage(name: AppRoutes.library, page: () => const LibraryHomePage()),
     GetPage(name: AppRoutes.nahj, page: () => const NahjPage()),
     GetPage(name: AppRoutes.kafi, page: () => const KafiPage()),
+    GetPage(name: AppRoutes.librarySaved, page: () => const LibrarySavedPage()),
+    GetPage(name: AppRoutes.duaCollection, page: () => const DuaListPage()),
+    GetPage(name: AppRoutes.monthlyAmal, page: () => const MonthlyAmalPage()),
+    GetPage(name: AppRoutes.settings, page: () => const SettingsPage()),
+    GetPage(name: AppRoutes.fontSettings, page: () => const FontSettingsPage()),
     GetPage(
-        name: AppRoutes.librarySaved, page: () => const LibrarySavedPage()),
-    GetPage(
-      name: AppRoutes.comingSoon,
-      page: () => const ComingSoonPage(),
+      name: AppRoutes.prayerSettings,
+      page: () => const PrayerSettingsPage(),
     ),
+    GetPage(name: AppRoutes.legal, page: () => const LegalPage()),
+    GetPage(name: AppRoutes.comingSoon, page: () => const ComingSoonPage()),
   ];
 }

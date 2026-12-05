@@ -36,12 +36,18 @@ class _TasbeehPageState extends State<TasbeehPage> {
       _Step('سُبْحَانَ الله', 'Subhan Allah', 33),
     ]),
     _Preset('Salawat (100)', [
-      _Step('اللّٰهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِ مُحَمَّد',
-          'Allahumma salli ala Muhammadin wa ali Muhammad', 100),
+      _Step(
+        'اللّٰهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِ مُحَمَّد',
+        'Allahumma salli ala Muhammadin wa ali Muhammad',
+        100,
+      ),
     ]),
     _Preset('Istighfar (70)', [
-      _Step('أَسْتَغْفِرُ اللهَ رَبِّي وَأَتُوبُ إِلَيْه',
-          'Astaghfirullaha rabbi wa atubu ilayh', 70),
+      _Step(
+        'أَسْتَغْفِرُ اللهَ رَبِّي وَأَتُوبُ إِلَيْه',
+        'Astaghfirullaha rabbi wa atubu ilayh',
+        70,
+      ),
     ]),
     _Preset('Free count', [_Step('', 'Counter', 0)]),
   ];
@@ -76,26 +82,26 @@ class _TasbeehPageState extends State<TasbeehPage> {
   }
 
   void _reset() => setState(() {
-        step = 0;
-        count = 0;
-      });
+    step = 0;
+    count = 0;
+  });
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final p = presets[preset];
     final st = p.steps[step];
-    final done = st.target > 0 &&
-        count >= st.target &&
-        step == p.steps.length - 1;
+    final done =
+        st.target > 0 && count >= st.target && step == p.steps.length - 1;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Tasbeeh'),
+        title: Text('Tasbeeh'.tr),
         actions: [
           IconButton(
-              tooltip: 'Reset',
-              onPressed: _reset,
-              icon: const Icon(Icons.restart_alt_rounded)),
+            tooltip: 'Reset'.tr,
+            onPressed: _reset,
+            icon: const Icon(Icons.restart_alt_rounded),
+          ),
         ],
       ),
       body: Column(
@@ -125,16 +131,23 @@ class _TasbeehPageState extends State<TasbeehPage> {
           if (st.arabic.isNotEmpty)
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24),
-              child: Text(st.arabic,
-                  textAlign: TextAlign.center,
-                  textDirection: TextDirection.rtl,
-                  style:
-                      const TextStyle(fontFamily: AppFonts.arabic, fontSize: 30)),
+              child: Text(
+                st.arabic,
+                textAlign: TextAlign.center,
+                textDirection: TextDirection.rtl,
+                style: TextStyle(
+                  fontFamily: AppFonts.arabic,
+                  fontSize: 30,
+                  color: AppColors.accent,
+                ),
+              ),
             ),
           Text(st.english, style: theme.textTheme.titleMedium),
           if (p.steps.length > 1)
-            Text('Step ${step + 1} of ${p.steps.length}',
-                style: theme.textTheme.bodySmall),
+            Text(
+              'Step ${step + 1} of ${p.steps.length}',
+              style: theme.textTheme.bodySmall,
+            ),
           Expanded(
             child: Center(
               child: GestureDetector(
@@ -145,29 +158,39 @@ class _TasbeehPageState extends State<TasbeehPage> {
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     gradient: AppColors.headerGradient,
+                    border: Border.all(color: AppColors.gold, width: 3),
                     boxShadow: [
                       BoxShadow(
-                          color: AppColors.primary.withValues(alpha: 0.35),
-                          blurRadius: 24,
-                          offset: const Offset(0, 10)),
+                        color: AppColors.primary.withValues(alpha: 0.35),
+                        blurRadius: 24,
+                        offset: const Offset(0, 10),
+                      ),
                     ],
                   ),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text('$count',
-                          style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 64,
-                              fontWeight: FontWeight.w800)),
+                      Text(
+                        '$count',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 64,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
                       if (st.target > 0)
-                        Text('of ${st.target}',
-                            style: const TextStyle(color: Colors.white70)),
+                        Text(
+                          'of ${st.target}',
+                          style: const TextStyle(color: Colors.white70),
+                        ),
                       if (done)
-                        const Text('Completed',
-                            style: TextStyle(
-                                color: AppColors.accent,
-                                fontWeight: FontWeight.w700)),
+                        Text(
+                          'Completed'.tr,
+                          style: TextStyle(
+                            color: AppColors.accent,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
                     ],
                   ),
                 ),
@@ -176,8 +199,10 @@ class _TasbeehPageState extends State<TasbeehPage> {
           ),
           Padding(
             padding: const EdgeInsets.only(bottom: 28),
-            child: Text('Lifetime count: $total',
-                style: theme.textTheme.bodyMedium),
+            child: Text(
+              'Lifetime count: $total',
+              style: theme.textTheme.bodyMedium,
+            ),
           ),
         ],
       ),

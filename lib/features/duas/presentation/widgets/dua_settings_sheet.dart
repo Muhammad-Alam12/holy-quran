@@ -19,7 +19,7 @@ class DuaSettingsSheet extends StatelessWidget {
         color: theme.scaffoldBackgroundColor,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
       ),
-      padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
+      padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
       child: SafeArea(
         top: false,
         child: Obx(
@@ -27,50 +27,67 @@ class DuaSettingsSheet extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Reading settings', style: theme.textTheme.titleLarge),
+              Text('Reading settings'.tr, style: theme.textTheme.titleLarge),
               const SizedBox(height: 12),
-              Row(children: [
-                const SizedBox(width: 120, child: Text('Arabic size')),
-                Expanded(
-                  child: Slider(
-                    value: s.arabicFontSize.value,
-                    min: SettingsService.minArabicSize,
-                    max: SettingsService.maxArabicSize,
-                    onChanged: s.setArabicFontSize,
+              Row(
+                children: [
+                  SizedBox(width: 120, child: Text('Arabic size'.tr)),
+                  Expanded(
+                    child: Slider(
+                      value: s.arabicFontSize.value,
+                      min: SettingsService.minArabicSize,
+                      max: SettingsService.maxArabicSize,
+                      onChanged: s.setArabicFontSize,
+                    ),
                   ),
-                ),
-              ]),
-              Row(children: [
-                const SizedBox(width: 120, child: Text('Translation size')),
-                Expanded(
-                  child: Slider(
-                    value: s.translationFontSize.value,
-                    min: SettingsService.minTranslationSize,
-                    max: SettingsService.maxTranslationSize,
-                    onChanged: s.setTranslationFontSize,
+                ],
+              ),
+              Row(
+                children: [
+                  SizedBox(width: 120, child: Text('English size'.tr)),
+                  Expanded(
+                    child: Slider(
+                      value: s.translationFontSize.value,
+                      min: SettingsService.minTranslationSize,
+                      max: SettingsService.maxTranslationSize,
+                      onChanged: s.setTranslationFontSize,
+                    ),
                   ),
-                ),
-              ]),
+                ],
+              ),
+              Row(
+                children: [
+                  SizedBox(width: 120, child: Text('Urdu size'.tr)),
+                  Expanded(
+                    child: Slider(
+                      value: s.urduFontSize.value,
+                      min: SettingsService.minUrduSize,
+                      max: SettingsService.maxUrduSize,
+                      onChanged: s.setUrduFontSize,
+                    ),
+                  ),
+                ],
+              ),
               SwitchListTile.adaptive(
                 contentPadding: EdgeInsets.zero,
-                title: const Text('Show transliteration'),
+                title: Text('Show transliteration'.tr),
                 value: s.showTransliteration.value,
                 onChanged: s.setShowTransliteration,
               ),
               SwitchListTile.adaptive(
                 contentPadding: EdgeInsets.zero,
-                title: const Text('Show translation'),
+                title: Text('Show translation'.tr),
                 value: s.showTranslation.value,
                 onChanged: s.setShowTranslation,
               ),
               const SizedBox(height: 4),
-              Text('Translation', style: theme.textTheme.labelLarge),
+              Text('Translation'.tr, style: theme.textTheme.labelLarge),
               const SizedBox(height: 8),
               SegmentedButton<String>(
-                segments: const [
-                  ButtonSegment(value: 'en', label: Text('English')),
-                  ButtonSegment(value: 'ur', label: Text('اردو')),
-                  ButtonSegment(value: 'both', label: Text('Both')),
+                segments: [
+                  const ButtonSegment(value: 'en', label: Text('English')),
+                  const ButtonSegment(value: 'ur', label: Text('اردو')),
+                  ButtonSegment(value: 'both', label: Text('Both'.tr)),
                 ],
                 selected: {s.duaTranslation.value},
                 onSelectionChanged: (v) => s.setDuaTranslation(v.first),

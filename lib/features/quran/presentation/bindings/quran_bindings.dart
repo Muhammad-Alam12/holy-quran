@@ -9,10 +9,12 @@ class SurahReaderBinding extends Bindings {
   @override
   void dependencies() {
     final args = (Get.arguments as Map?) ?? const {};
-    Get.put(SurahReaderController(
-      initialSurahId: (args['surahId'] as int?) ?? 1,
-      initialAyahId: args['ayahId'] as int?,
-    ));
+    Get.put(
+      SurahReaderController(
+        initialSurahId: (args['surahId'] as int?) ?? 1,
+        initialAyahId: args['ayahId'] as int?,
+      ),
+    );
   }
 }
 

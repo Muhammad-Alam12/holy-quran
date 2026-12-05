@@ -47,11 +47,15 @@ class LocationService extends GetxService {
         return 'Location permission was not granted.';
       }
       final pos = await Geolocator.getCurrentPosition(
-        locationSettings:
-            const LocationSettings(accuracy: LocationAccuracy.low),
+        locationSettings: const LocationSettings(
+          accuracy: LocationAccuracy.low,
+        ),
       );
-      await save(pos.latitude, pos.longitude,
-          '${pos.latitude.toStringAsFixed(3)}, ${pos.longitude.toStringAsFixed(3)}');
+      await save(
+        pos.latitude,
+        pos.longitude,
+        '${pos.latitude.toStringAsFixed(3)}, ${pos.longitude.toStringAsFixed(3)}',
+      );
       return null;
     } catch (e) {
       return 'Could not get your location.';

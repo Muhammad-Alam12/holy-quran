@@ -9,10 +9,8 @@ import '../../../../core/theme/app_fonts.dart';
 class ReaderSettingsSheet extends StatelessWidget {
   const ReaderSettingsSheet({super.key});
 
-  static Future<void> show() => Get.bottomSheet(
-        const ReaderSettingsSheet(),
-        isScrollControlled: true,
-      );
+  static Future<void> show() =>
+      Get.bottomSheet(const ReaderSettingsSheet(), isScrollControlled: true);
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +40,7 @@ class ReaderSettingsSheet extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 16),
-              Text('Reading settings', style: theme.textTheme.titleLarge),
+              Text('Reading settings'.tr, style: theme.textTheme.titleLarge),
               const SizedBox(height: 16),
               Text(
                 'بِسْمِ اللّٰهِ',
@@ -68,18 +66,18 @@ class ReaderSettingsSheet extends StatelessWidget {
               ),
               SwitchListTile.adaptive(
                 contentPadding: EdgeInsets.zero,
-                title: const Text('Show translation'),
+                title: Text('Show translation'.tr),
                 value: s.showTranslation.value,
                 onChanged: s.setShowTranslation,
               ),
               SwitchListTile.adaptive(
                 contentPadding: EdgeInsets.zero,
-                title: const Text('Show transliteration'),
+                title: Text('Show transliteration'.tr),
                 value: s.showTransliteration.value,
                 onChanged: s.setShowTransliteration,
               ),
               const SizedBox(height: 4),
-              Text('Translation', style: theme.textTheme.labelLarge),
+              Text('Translation'.tr, style: theme.textTheme.labelLarge),
               const SizedBox(height: 8),
               Wrap(
                 spacing: 8,
@@ -92,23 +90,26 @@ class ReaderSettingsSheet extends StatelessWidget {
                     ),
                 ],
               ),
-              const SizedBox(height: 16),
-              Text('Theme', style: theme.textTheme.labelLarge),
-              const SizedBox(height: 8),
+              SizedBox(height: 16),
+              Text('Theme'.tr, style: theme.textTheme.labelLarge),
+              SizedBox(height: 8),
               SegmentedButton<ThemeMode>(
-                segments: const [
+                segments: [
                   ButtonSegment(
-                      value: ThemeMode.light,
-                      icon: Icon(Icons.light_mode_rounded),
-                      label: Text('Light')),
+                    value: ThemeMode.light,
+                    icon: Icon(Icons.light_mode_rounded),
+                    label: Text('Light'.tr),
+                  ),
                   ButtonSegment(
-                      value: ThemeMode.dark,
-                      icon: Icon(Icons.dark_mode_rounded),
-                      label: Text('Dark')),
+                    value: ThemeMode.dark,
+                    icon: Icon(Icons.dark_mode_rounded),
+                    label: Text('Dark'.tr),
+                  ),
                   ButtonSegment(
-                      value: ThemeMode.system,
-                      icon: Icon(Icons.phone_android_rounded),
-                      label: Text('System')),
+                    value: ThemeMode.system,
+                    icon: Icon(Icons.phone_android_rounded),
+                    label: Text('System'.tr),
+                  ),
                 ],
                 selected: {s.themeMode.value},
                 onSelectionChanged: (v) => s.setThemeMode(v.first),
@@ -140,7 +141,7 @@ class _SliderRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        SizedBox(width: 120, child: Text(label)),
+        SizedBox(width: 120, child: Text(label.tr)),
         Expanded(
           child: Slider(
             value: value,

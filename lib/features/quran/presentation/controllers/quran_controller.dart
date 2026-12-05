@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 
+import '../../../../core/constants/storage_keys.dart';
 import '../../../../core/services/settings_service.dart';
 import '../../domain/entities/reading_position.dart';
 import '../../domain/entities/surah_info.dart';
@@ -56,7 +57,8 @@ class QuranController extends GetxController {
       isLoading.value = true;
       error.value = null;
       surahs.assignAll(
-          await _repo.getSurahList(lang: settings.translationLang.value));
+        await _repo.getSurahList(lang: settings.translationLang.value),
+      );
       totalAyahs.value = await _repo.totalAyahCount();
     } catch (e) {
       error.value = 'Could not load the Quran data: $e';
@@ -102,8 +104,24 @@ class QuranController extends GetxController {
     }
     await _repo.saveLastRead(surahId, ayahId);
     lastRead.value = ReadingPosition(
-        surahId: surahId, ayahId: ayahId, updatedAt: DateTime.now());
+      surahId: surahId,
+      ayahId: ayahId,
+      updatedAt: DateTime.now(),
+    );
     await _updateProgress();
+  }
+
+  /// Forgets the saved reading position (Settings → Quran).
+  Future<void> clearLastRead() async {
+    for (final k in [
+      StorageKeys.lastReadSurah,
+      StorageKeys.lastReadAyah,
+      StorageKeys.lastReadAt,
+    ]) {
+      await settings.prefs.remove(k);
+    }
+    lastRead.value = null;
+    quranProgress.value = 0;
   }
 
   Future<void> _updateProgress() async {

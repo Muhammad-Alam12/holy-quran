@@ -19,18 +19,20 @@ class SurahReaderPage extends GetView<SurahReaderController> {
       appBar: AppBar(
         title: Obx(() {
           final surah = controller.surah.value;
-          return Text(surah == null
-              ? 'Holy Quran'
-              : '${surah.info.id}. ${surah.info.transliteration}');
+          return Text(
+            surah == null
+                ? 'Holy Quran'
+                : '${surah.info.id}. ${surah.info.transliteration}',
+          );
         }),
         actions: [
           IconButton(
-            tooltip: 'Go to ayah',
+            tooltip: 'Go to ayah'.tr,
             icon: const Icon(Icons.format_list_numbered_rounded),
             onPressed: () => _showGoToAyah(context),
           ),
           IconButton(
-            tooltip: 'Reading settings',
+            tooltip: 'Reading settings'.tr,
             icon: const Icon(Icons.text_fields_rounded),
             onPressed: ReaderSettingsSheet.show,
           ),
@@ -59,7 +61,9 @@ class SurahReaderPage extends GetView<SurahReaderController> {
         final lang = QuranLanguages.byCode(s.translationLang.value);
         // Read reactive values here so the list rebuilds when they change.
         final arabicSize = s.arabicFontSize.value;
-        final trSize = s.translationFontSize.value;
+        final trSize = lang.isRtl
+            ? s.urduFontSize.value
+            : s.translationFontSize.value;
         final showTr = s.showTranslation.value;
         final showTl = s.showTransliteration.value;
         final bookmarks = controller.quran.bookmarkKeys.toSet();
@@ -107,20 +111,21 @@ class SurahReaderPage extends GetView<SurahReaderController> {
     final textCtrl = TextEditingController();
     final result = await Get.dialog<int>(
       AlertDialog(
-        title: const Text('Go to ayah'),
+        title: Text('Go to ayah'.tr),
         content: TextField(
           controller: textCtrl,
           autofocus: true,
           keyboardType: TextInputType.number,
-          decoration:
-              InputDecoration(hintText: '1 – ${surah.info.totalVerses}'),
+          decoration: InputDecoration(
+            hintText: '1 – ${surah.info.totalVerses}',
+          ),
           onSubmitted: (v) => Get.back(result: int.tryParse(v)),
         ),
         actions: [
-          TextButton(onPressed: Get.back, child: const Text('Cancel')),
+          TextButton(onPressed: Get.back, child: Text('Cancel'.tr)),
           FilledButton(
             onPressed: () => Get.back(result: int.tryParse(textCtrl.text)),
-            child: const Text('Go'),
+            child: Text('Go'.tr),
           ),
         ],
       ),
@@ -147,7 +152,7 @@ class _SurahNavigation extends StatelessWidget {
               child: OutlinedButton.icon(
                 onPressed: controller.previousSurah,
                 icon: const Icon(Icons.chevron_left_rounded),
-                label: const Text('Previous surah'),
+                label: Text('Previous surah'.tr),
               ),
             ),
           if (controller.hasPrevious && controller.hasNext)
@@ -157,7 +162,7 @@ class _SurahNavigation extends StatelessWidget {
               child: FilledButton.icon(
                 onPressed: controller.nextSurah,
                 icon: const Icon(Icons.chevron_right_rounded),
-                label: const Text('Next surah'),
+                label: Text('Next surah'.tr),
               ),
             ),
         ],

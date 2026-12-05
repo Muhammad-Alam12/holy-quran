@@ -64,16 +64,17 @@ class PatternedPanel extends StatelessWidget {
       borderRadius: BorderRadius.circular(borderRadius),
       child: DecoratedBox(
         decoration: BoxDecoration(
-          gradient: gradient ??
+          gradient:
+              gradient ??
               const LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
-                colors: [Color(0xFF0F766E), Color(0xFF14532D)],
+                colors: [Color(0xFF145A46), Color(0xFF0B382E)],
               ),
         ),
         child: CustomPaint(
           painter: IslamicPatternPainter(
-            color: Colors.white.withValues(alpha: 0.07),
+            color: const Color(0xFFD4AF6E).withValues(alpha: 0.13),
           ),
           child: Padding(padding: padding, child: child),
         ),

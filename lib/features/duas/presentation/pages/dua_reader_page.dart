@@ -5,6 +5,7 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../../../core/services/settings_service.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/widgets/premium.dart';
 import '../../data/dua_models.dart';
 import '../controllers/dua_reader_controller.dart';
 import '../controllers/duas_controller.dart';
@@ -15,10 +16,10 @@ class DuaReaderPage extends GetView<DuaReaderController> {
   const DuaReaderPage({super.key});
 
   String _plain(DuaText t) => [
-        t.name,
-        for (final l in t.lines)
-          [l.arabic, l.english, l.urdu].whereType<String>().join('\n'),
-      ].join('\n\n');
+    t.name,
+    for (final l in t.lines)
+      [l.arabic, l.english, l.urdu].whereType<String>().join('\n'),
+  ].join('\n\n');
 
   @override
   Widget build(BuildContext context) {
@@ -27,14 +28,20 @@ class DuaReaderPage extends GetView<DuaReaderController> {
     final info = lib.byId(controller.duaId);
     return Scaffold(
       appBar: AppBar(
-        title: Text(info?.name ?? 'Dua'),
+        title: Text(
+          info?.title(s.isUrdu) ?? 'Dua'.tr,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
         actions: [
           Obx(() {
             final fav = lib.isFavourite(controller.duaId);
             return IconButton(
-              tooltip: 'Favourite',
-              icon: Icon(fav ? Icons.star_rounded : Icons.star_border_rounded,
-                  color: fav ? AppColors.accent : null),
+              tooltip: 'Favourite'.tr,
+              icon: Icon(
+                fav ? Icons.star_rounded : Icons.star_border_rounded,
+                color: fav ? AppColors.accent : null,
+              ),
               onPressed: () => lib.toggleFavourite(controller.duaId),
             );
           }),
@@ -44,19 +51,22 @@ class DuaReaderPage extends GetView<DuaReaderController> {
               if (t == null) return;
               if (v == 'copy') {
                 await Clipboard.setData(ClipboardData(text: _plain(t)));
-                Get.snackbar('Copied', t.name,
-                    snackPosition: SnackPosition.BOTTOM);
+                Get.snackbar(
+                  'Copied'.tr,
+                  t.name,
+                  snackPosition: SnackPosition.BOTTOM,
+                );
               } else if (v == 'share') {
                 await SharePlus.instance.share(ShareParams(text: _plain(t)));
               }
             },
-            itemBuilder: (_) => const [
-              PopupMenuItem(value: 'copy', child: Text('Copy all')),
-              PopupMenuItem(value: 'share', child: Text('Share')),
+            itemBuilder: (_) => [
+              PopupMenuItem(value: 'copy', child: Text('Copy all'.tr)),
+              PopupMenuItem(value: 'share', child: Text('Share'.tr)),
             ],
           ),
           IconButton(
-            tooltip: 'Reading settings',
+            tooltip: 'Reading settings'.tr,
             icon: const Icon(Icons.tune_rounded),
             onPressed: DuaSettingsSheet.show,
           ),
@@ -74,16 +84,18 @@ class DuaReaderPage extends GetView<DuaReaderController> {
         final urduMissing = mode != 'en' && !t.hasUrdu;
         return ListView.builder(
           padding: const EdgeInsets.only(top: 4, bottom: 32),
-          itemCount: t.lines.length + 1,
+          itemCount: t.lines.length + 2,
           itemBuilder: (_, i) {
-            if (i == 0) {
+            if (i == 0) return _ReaderHero(info: info, urdu: s.isUrdu);
+            if (i == 1) {
               return _AboutCard(info: info, urduMissing: urduMissing);
             }
-            final line = t.lines[i - 1];
+            final line = t.lines[i - 2];
             return DuaLineView(
               line: line,
               arabicSize: s.arabicFontSize.value,
               translationSize: s.translationFontSize.value,
+              urduSize: s.urduFontSize.value,
               showTransliteration: s.showTransliteration.value,
               showTranslation: s.showTranslation.value,
               translationMode: urduMissing ? 'en' : mode,
@@ -93,6 +105,85 @@ class DuaReaderPage extends GetView<DuaReaderController> {
       }),
     );
   }
+}
+
+/// Title card at the top of a dua / ziyarat.
+class _ReaderHero extends StatelessWidget {
+  const _ReaderHero({required this.info, required this.urdu});
+  final DuaInfo? info;
+  final bool urdu;
+
+  @override
+  Widget build(BuildContext context) {
+    final i = info;
+    if (i == null) return const SizedBox.shrink();
+    final theme = Theme.of(context);
+    final isZiyarat = i.category == 'ziyarat';
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
+      child: HeroPanel(
+        padding: const EdgeInsets.fromLTRB(20, 22, 20, 20),
+        child: Column(
+          children: [
+            Icon(
+              isZiyarat
+                  ? Icons.mosque_rounded
+                  : Icons.volunteer_activism_rounded,
+              color: AppColors.gold,
+              size: 26,
+            ),
+            const SizedBox(height: 10),
+            if ((i.nameArabic ?? '').trim().isNotEmpty)
+              ArabicText(
+                i.nameArabic!.trim(),
+                size: 26,
+                color: Colors.white,
+                align: TextAlign.center,
+              ),
+            Text(
+              i.title(urdu),
+              textAlign: TextAlign.center,
+              style: theme.textTheme.titleLarge?.copyWith(color: Colors.white),
+            ),
+            if (i.meta.masumName != null) ...[
+              const SizedBox(height: 6),
+              Text(
+                i.meta.masumName!,
+                style: const TextStyle(color: AppColors.gold, fontSize: 13),
+              ),
+            ],
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 8,
+              alignment: WrapAlignment.center,
+              children: [
+                _HeroChip(DuaCategory.byKey(i.category).localTitle(urdu)),
+                _HeroChip('lines_count'.trParams({'n': '${i.lines}'})),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _HeroChip extends StatelessWidget {
+  const _HeroChip(this.text);
+  final String text;
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+    decoration: BoxDecoration(
+      color: Colors.white.withValues(alpha: 0.12),
+      borderRadius: BorderRadius.circular(20),
+      border: Border.all(color: AppColors.gold.withValues(alpha: 0.4)),
+    ),
+    child: Text(
+      text,
+      style: const TextStyle(color: Colors.white, fontSize: 12),
+    ),
+  );
 }
 
 /// Source, attribution and occasion for the open text.
@@ -117,12 +208,17 @@ class _AboutCard extends StatelessWidget {
                 Icon(icon, size: 16, color: theme.colorScheme.primary),
                 const SizedBox(width: 8),
                 Expanded(
-                  child: Text.rich(TextSpan(children: [
+                  child: Text.rich(
                     TextSpan(
-                        text: '$label: ',
-                        style: const TextStyle(fontWeight: FontWeight.w700)),
-                    TextSpan(text: value),
-                  ])),
+                      children: [
+                        TextSpan(
+                          text: '$label: ',
+                          style: const TextStyle(fontWeight: FontWeight.w700),
+                        ),
+                        TextSpan(text: value),
+                      ],
+                    ),
+                  ),
                 ),
               ],
             ),
@@ -133,12 +229,13 @@ class _AboutCard extends StatelessWidget {
         shape: const Border(),
         leading: const Icon(Icons.menu_book_outlined),
         title: Text(
-            i.nameUrdu != null ? '${i.name} • ${i.nameUrdu}' : i.name,
-            style: theme.textTheme.titleSmall),
+          i.nameUrdu != null ? '${i.name} • ${i.nameUrdu}' : i.name,
+          style: theme.textTheme.titleSmall,
+        ),
         subtitle: Text(
           urduMissing
-              ? 'Urdu not available for this text yet; showing English'
-              : 'Source & details',
+              ? 'Urdu not available for this text yet; showing English'.tr
+              : 'Source & details'.tr,
           style: theme.textTheme.bodySmall,
         ),
         childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
@@ -152,13 +249,19 @@ class _AboutCard extends StatelessWidget {
           if (m.note != null) row(Icons.info_outline, 'Note', m.note),
           row(Icons.dataset_outlined, 'Text', i.sourceLabel),
           if (i.hasUrdu)
-            row(Icons.translate_rounded, 'Urdu',
-                'Taken from duas.pro as published; it reads as a '
-                'machine-assisted translation and has not been reviewed by '
-                'a scholar.'),
+            row(
+              Icons.translate_rounded,
+              'Urdu',
+              'Taken from duas.pro as published; it reads as a '
+                  'machine-assisted translation and has not been reviewed by '
+                  'a scholar.',
+            ),
           if (m.isEmpty)
-            row(Icons.help_outline, 'Status',
-                'Attribution and source book not yet verified for this text.'),
+            row(
+              Icons.help_outline,
+              'Status',
+              'Attribution and source book not yet verified for this text.',
+            ),
         ],
       ),
     );

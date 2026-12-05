@@ -1,0 +1,171 @@
+{
+ "note": "Month-wide a'mal (not tied to one date). Date-specific a'mal live in data/shia_events.json.",
+ "months": [
+  {
+   "month": 1,
+   "general_ids": [
+    26,
+    27
+   ],
+   "source": "Mafatih al-Jinan, a'mal of Muharram"
+  },
+  {
+   "month": 2,
+   "general_ids": [
+    45
+   ],
+   "source": "Mafatih al-Jinan, a'mal of Safar"
+  },
+  {
+   "month": 3,
+   "general_ids": [],
+   "source": null
+  },
+  {
+   "month": 4,
+   "general_ids": [],
+   "source": null
+  },
+  {
+   "month": 5,
+   "general_ids": [],
+   "source": null
+  },
+  {
+   "month": 6,
+   "general_ids": [],
+   "source": null
+  },
+  {
+   "month": 7,
+   "general_ids": [
+    144,
+    145,
+    147,
+    148,
+    48,
+    140,
+    141,
+    142,
+    455,
+    456,
+    457,
+    134,
+    138,
+    139,
+    135,
+    136,
+    143
+   ],
+   "source": "Mafatih al-Jinan, common a'mal of Rajab"
+  },
+  {
+   "month": 8,
+   "general_ids": [
+    156,
+    157,
+    158,
+    161
+   ],
+   "source": "Mafatih al-Jinan, common a'mal of Sha'ban"
+  },
+  {
+   "month": 9,
+   "general_ids": [
+    55,
+    4,
+    445,
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    54,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    111,
+    56,
+    450,
+    444,
+    438,
+    439,
+    451,
+    53
+   ],
+   "source": "Mafatih al-Jinan, common a'mal of the month of Ramadan"
+  },
+  {
+   "month": 10,
+   "general_ids": [
+    28,
+    29,
+    30,
+    31,
+    32,
+    35,
+    442,
+    443,
+    449
+   ],
+   "source": "Mafatih al-Jinan, a'mal of Shawwal (Eid al-Fitr)"
+  },
+  {
+   "month": 11,
+   "general_ids": [
+    176
+   ],
+   "source": "Mafatih al-Jinan, a'mal of Dhul Qa'dah"
+  },
+  {
+   "month": 12,
+   "general_ids": [
+    180,
+    177,
+    178,
+    179,
+    437
+   ],
+   "source": "Mafatih al-Jinan, a'mal of the first ten days of Dhul Hijjah"
+  }
+ ]
+}

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:get/get.dart';
 
 import 'app/bindings/initial_binding.dart';
@@ -7,6 +8,7 @@ import 'app/routes/app_pages.dart';
 import 'app/routes/app_routes.dart';
 import 'core/services/database_service.dart';
 import 'core/services/settings_service.dart';
+import 'core/i18n/app_translations.dart';
 import 'core/theme/app_theme.dart';
 import 'features/calendar/calendar.dart';
 import 'features/library/library.dart';
@@ -19,12 +21,18 @@ Future<void> main() async {
     DeviceOrientation.portraitDown,
   ]);
 
-  await Get.putAsync<SettingsService>(() => SettingsService().init(),
-      permanent: true);
-  await Get.putAsync<DatabaseService>(() => DatabaseService().init(),
-      permanent: true);
-  await Get.putAsync<CalendarService>(() => CalendarService().init(),
-      permanent: true);
+  await Get.putAsync<SettingsService>(
+    () => SettingsService().init(),
+    permanent: true,
+  );
+  await Get.putAsync<DatabaseService>(
+    () => DatabaseService().init(),
+    permanent: true,
+  );
+  await Get.putAsync<CalendarService>(
+    () => CalendarService().init(),
+    permanent: true,
+  );
   Get.put<LocationService>(LocationService().init(), permanent: true);
   Get.put<LibraryService>(LibraryService().init(), permanent: true);
 
@@ -37,16 +45,32 @@ class ShiaCompanionApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final settings = Get.find<SettingsService>();
-    return GetMaterialApp(
-      title: 'Shia Islamic Companion',
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.light,
-      darkTheme: AppTheme.dark,
-      themeMode: settings.themeMode.value,
-      initialBinding: InitialBinding(),
-      initialRoute: AppRoutes.home,
-      getPages: AppPages.pages,
-      defaultTransition: Transition.cupertino,
-    );
+    return Obx(() {
+      final urdu = settings.isUrdu;
+      // Read the font selections so the theme rebuilds when they change.
+      settings.englishFont.value;
+      settings.urduFont.value;
+      return GetMaterialApp(
+        title: 'Shia Islamic Companion',
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.build(Brightness.light, urduUi: urdu),
+        darkTheme: AppTheme.build(Brightness.dark, urduUi: urdu),
+        themeMode: settings.themeMode.value,
+        translations: AppTranslations(),
+        locale: settings.locale,
+        fallbackLocale: const Locale('en', 'US'),
+        supportedLocales: const [Locale('en', 'US'), Locale('ur', 'PK')],
+        localizationsDelegates: const [
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        initialBinding: InitialBinding(),
+        initialRoute: AppRoutes.home,
+        getPages: AppPages.pages,
+        defaultTransition: Transition.fadeIn,
+        transitionDuration: const Duration(milliseconds: 260),
+      );
+    });
   }
 }

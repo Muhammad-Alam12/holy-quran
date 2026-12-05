@@ -36,6 +36,8 @@ Widget app(String initial) => GetMaterialApp(
         GetPage(name: AppRoutes.duas, page: () => const DuasHomePage()),
         GetPage(name: AppRoutes.duaList, page: () => const DuaListPage()),
         GetPage(
+            name: AppRoutes.duaCollection, page: () => const DuaListPage()),
+        GetPage(
             name: AppRoutes.duaReader,
             page: () => const DuaReaderPage(),
             binding: DuaReaderBinding()),
@@ -73,9 +75,10 @@ void main() {
     await t.runAsync(boot);
     await t.pumpWidget(app(AppRoutes.duas));
     await settle(t);
-    expect(find.text('Famous Duas'), findsOneWidget);
+    // Shown both as a curated collection and as a library section.
+    expect(find.text('Famous Duas'), findsWidgets);
 
-    await t.tap(find.text('Famous Duas'));
+    await t.tap(find.text('Famous Duas').first);
     await settle(t);
     expect(find.text('Dua Kumayl'), findsOneWidget);
 
@@ -129,7 +132,7 @@ void main() {
     await t.runAsync(boot);
     await t.pumpWidget(app(AppRoutes.calendar));
     await settle(t);
-    expect(find.text('Events this month'), findsOneWidget);
+    expect(find.text('Occasions this month'), findsOneWidget);
     expect(find.text('Sun'), findsOneWidget);
     // Move to Muharram and expect Ashura in the list.
     final cal = Get.find<CalendarService>();

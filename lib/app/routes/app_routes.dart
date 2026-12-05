@@ -20,4 +20,10 @@ abstract class AppRoutes {
   static const nahj = '/library/nahj';
   static const kafi = '/library/kafi';
   static const librarySaved = '/library/saved';
+  static const duaCollection = '/duas/collection';
+  static const monthlyAmal = '/calendar/amal';
+  static const settings = '/settings';
+  static const fontSettings = '/settings/fonts';
+  static const prayerSettings = '/settings/prayer';
+  static const legal = '/settings/legal';
 }

@@ -30,4 +30,6 @@ class AssetPaths {
   static const String dataRoot = 'assets/data';
   static const String masumeen = '$dataRoot/masumeen.json';
   static const String shiaEvents = '$dataRoot/shia_events.json';
+  static const String monthlyAmal = '$dataRoot/monthly_amal.json';
+  static const String duaCollections = '$duaRoot/collections.json';
 }
