@@ -8,16 +8,24 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../../../core/services/settings_service.dart';
 import '../../domain/entities/ayah.dart';
+import '../../domain/entities/juz.dart';
 import '../../domain/entities/surah.dart';
 import '../../domain/repositories/quran_repository.dart';
 import 'quran_controller.dart';
 
 /// Reader state for one surah at a time. Next/previous surah reloads in place.
 class SurahReaderController extends GetxController {
-  SurahReaderController({required this.initialSurahId, this.initialAyahId});
+  SurahReaderController({
+    required this.initialSurahId,
+    this.initialAyahId,
+    this.initialJuz,
+  });
 
   final int initialSurahId;
   final int? initialAyahId;
+
+  /// Opened from the Para tab: the reader shows the para banner.
+  final int? initialJuz;
 
   final QuranRepository _repo = Get.find<QuranRepository>();
   final QuranController quran = Get.find<QuranController>();
@@ -33,6 +41,22 @@ class SurahReaderController extends GetxController {
   final RxnString error = RxnString();
   final RxInt currentAyah = 1.obs;
   final RxInt highlightedAyah = 0.obs;
+
+  /// Para mode (opened from the Para tab): the banner shows the para of
+  /// the ayah being read, with its start and end, and previous/next para.
+  final RxBool paraMode = false.obs;
+
+  /// The para that holds the ayah at the top of the screen.
+  JuzInfo get currentJuz =>
+      QuranJuz.of(surah.value?.info.id ?? initialSurahId, currentAyah.value);
+
+  /// Opens para [n] at its first ayah (in place, like next/previous surah).
+  Future<void> openJuz(int n) async {
+    final j = QuranJuz.byNumber(n);
+    paraMode.value = true;
+    await loadSurah(j.startSurah, ayahId: j.startAyah);
+    quran.saveLastRead(j.startSurah, j.startAyah);
+  }
 
   /// Index 0 in the list is the surah header; ayah n sits at index n.
   int? _pendingJumpAyah;
@@ -56,6 +80,7 @@ class SurahReaderController extends GetxController {
       final id = surah.value?.info.id;
       if (id != null) loadSurah(id, ayahId: currentAyah.value);
     });
+    paraMode.value = initialJuz != null;
     loadSurah(initialSurahId, ayahId: initialAyahId);
   }
 
