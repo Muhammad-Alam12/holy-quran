@@ -74,9 +74,14 @@ void main() {
     await t.runAsync(boot);
     await t.pumpWidget(app(AppRoutes.duas));
     await settle(t);
-    expect(find.text('Famous Duas'), findsOneWidget);
+    // The redesign adds a curated "Famous Duas" collection card above the
+    // original category list; the category card is the last match.
+    expect(find.text('Famous Duas'), findsNWidgets(2));
 
-    await t.tap(find.text('Famous Duas'));
+    final category = find.text('Famous Duas').last;
+    await t.ensureVisible(category);
+    await t.pump();
+    await t.tap(category);
     await settle(t);
     expect(find.text('Dua Kumayl'), findsOneWidget);
 

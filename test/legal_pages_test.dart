@@ -107,6 +107,10 @@ void main() {
     final titles = [
       for (final w in t.widgetList<SectionTitle>(find.byType(SectionTitle)))
         w.text,
+      // Redesign: SectionCard draws its own gold group label instead of a
+      // SectionTitle, so read its title directly.
+      for (final w in t.widgetList<SectionCard>(find.byType(SectionCard)))
+        w.title,
       for (final w in t.widgetList<SettingsGroupHeader>(
         find.byType(SettingsGroupHeader),
       ))
