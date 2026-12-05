@@ -22,6 +22,7 @@ class DuaSettingsSheet extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            const SheetHandle(),
             Text('Reading settings'.tr, style: theme.textTheme.titleLarge),
             const SizedBox(height: 12),
             Row(
@@ -39,13 +40,26 @@ class DuaSettingsSheet extends StatelessWidget {
             ),
             Row(
               children: [
-                SizedBox(width: 110, child: Text('Translation size'.tr)),
+                SizedBox(width: 110, child: Text('English text size'.tr)),
                 Expanded(
                   child: Slider(
                     value: s.translationFontSize.value,
                     min: SettingsService.minTranslationSize,
                     max: SettingsService.maxTranslationSize,
                     onChanged: s.setTranslationFontSize,
+                  ),
+                ),
+              ],
+            ),
+            Row(
+              children: [
+                SizedBox(width: 110, child: Text('Urdu text size'.tr)),
+                Expanded(
+                  child: Slider(
+                    value: s.urduFontSize.value,
+                    min: SettingsService.minUrduSize,
+                    max: SettingsService.maxUrduSize,
+                    onChanged: s.setUrduFontSize,
                   ),
                 ),
               ],

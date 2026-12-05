@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/app_fonts.dart';
 import '../../../../core/widgets/islamic_pattern.dart';
 import '../../domain/entities/surah_info.dart';
+import '../../../../core/theme/app_colors.dart';
 
 /// Surah details panel at the top of the reader. The Bismillah below the
 /// panel is drawn on a plain background (no pattern behind Quranic text).
@@ -60,7 +61,7 @@ class SurahHeader extends StatelessWidget {
                 Container(
                   height: 1,
                   width: 120,
-                  color: const Color(0xFFD4AF37).withValues(alpha: 0.7),
+                  color: AppColors.accent.withValues(alpha: 0.7),
                 ),
                 const SizedBox(height: 12),
                 Text(
@@ -83,9 +84,8 @@ class SurahHeader extends StatelessWidget {
                 bismillah,
                 textDirection: TextDirection.rtl,
                 textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontFamily: AppFonts.quran,
-                  fontSize: arabicFontSize,
+                style: AppFonts.quranStyle(
+                  size: arabicFontSize,
                   height: 2,
                   color: theme.colorScheme.onSurface,
                 ),

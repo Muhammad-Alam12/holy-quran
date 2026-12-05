@@ -100,12 +100,7 @@ class AyahCard extends StatelessWidget {
             ),
             textDirection: TextDirection.rtl,
             textAlign: TextAlign.right,
-            style: TextStyle(
-              fontFamily: AppFonts.quran,
-              fontSize: arabicFontSize,
-              height: 2.1,
-              color: onSurface,
-            ),
+            style: AppFonts.quranStyle(size: arabicFontSize, color: onSurface),
           ),
           if (showTransliteration &&
               (ayah.transliteration?.isNotEmpty ?? false)) ...[
@@ -131,12 +126,11 @@ class AyahCard extends StatelessWidget {
                 textAlign: TextAlign.start,
                 style: translationIsRtl
                     ? AppFonts.urduReadingStyle(
-                        translationFontSize,
+                        null,
                         color: onSurface.withValues(alpha: 0.85),
                       )
-                    : TextStyle(
-                        fontSize: translationFontSize,
-                        height: 1.55,
+                    : AppFonts.englishReadingStyle(
+                        size: translationFontSize,
                         color: onSurface.withValues(alpha: 0.85),
                       ),
               )

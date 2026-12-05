@@ -24,26 +24,13 @@ class ReaderSettingsSheet extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Center(
-              child: Container(
-                width: 40,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: theme.dividerColor,
-                  borderRadius: BorderRadius.circular(2),
-                ),
-              ),
-            ),
-            const SizedBox(height: 16),
+            const SheetHandle(),
             Text('Reading settings'.tr, style: theme.textTheme.titleLarge),
             const SizedBox(height: 16),
             Text(
               'بِسْمِ اللّٰهِ',
               textDirection: TextDirection.rtl,
-              style: TextStyle(
-                fontFamily: AppFonts.quran,
-                fontSize: s.arabicFontSize.value,
-              ),
+              style: AppFonts.quranStyle(size: s.arabicFontSize.value),
             ),
             _SliderRow(
               label: 'Arabic size'.tr,
@@ -53,11 +40,18 @@ class ReaderSettingsSheet extends StatelessWidget {
               onChanged: s.setArabicFontSize,
             ),
             _SliderRow(
-              label: 'Translation size'.tr,
+              label: 'English text size'.tr,
               value: s.translationFontSize.value,
               min: SettingsService.minTranslationSize,
               max: SettingsService.maxTranslationSize,
               onChanged: s.setTranslationFontSize,
+            ),
+            _SliderRow(
+              label: 'Urdu text size'.tr,
+              value: s.urduFontSize.value,
+              min: SettingsService.minUrduSize,
+              max: SettingsService.maxUrduSize,
+              onChanged: s.setUrduFontSize,
             ),
             SwitchListTile.adaptive(
               contentPadding: EdgeInsets.zero,

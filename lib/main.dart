@@ -12,6 +12,7 @@ import 'core/services/database_service.dart';
 import 'core/services/notification_service.dart';
 import 'core/services/settings_service.dart';
 import 'core/theme/app_theme.dart';
+import 'core/theme/app_typography.dart';
 import 'features/calendar/calendar.dart';
 import 'features/library/library.dart';
 import 'features/prayer/location_service.dart';
@@ -66,11 +67,14 @@ class ShiaCompanionApp extends StatelessWidget {
     // metrics; GetX switches the strings and the direction itself.
     return Obx(() {
       final urdu = settings.isUrdu;
+      // Reading the font choices here rebuilds the theme (and with it
+      // every screen) the moment one changes in Settings.
+      final typography = AppTypography.fromSettings();
       return GetMaterialApp(
         onGenerateTitle: (_) => 'Shia Islamic Companion'.tr,
         debugShowCheckedModeBanner: false,
-        theme: AppTheme.light(urdu: urdu),
-        darkTheme: AppTheme.dark(urdu: urdu),
+        theme: AppTheme.light(urdu: urdu, typography: typography),
+        darkTheme: AppTheme.dark(urdu: urdu, typography: typography),
         themeMode: settings.themeMode.value,
         translations: AppTranslations(),
         locale: settings.locale,

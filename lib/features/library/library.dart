@@ -272,7 +272,7 @@ class _TranslationBlock extends StatelessWidget {
             const SizedBox(height: 10),
             SelectableText(
               english!,
-              style: TextStyle(fontSize: size, height: 1.5),
+              style: AppFonts.englishReadingStyle(size: size),
             ),
             const SizedBox(height: 4),
             Align(
@@ -316,7 +316,7 @@ class _TranslationBlock extends StatelessWidget {
               urdu!,
               textAlign: TextAlign.start,
               textDirection: TextDirection.rtl,
-              style: AppFonts.urduReadingStyle(size),
+              style: AppFonts.urduReadingStyle(null),
             ),
             const SizedBox(height: 4),
             Align(
@@ -345,10 +345,10 @@ Widget _loading<T>(Future<T> f, Widget Function(T) builder) => FutureBuilder<T>(
   future: f,
   builder: (_, snap) {
     if (snap.hasError) {
-      return Center(child: Text('Could not load this book.'.tr));
+      return EmptyState.error(message: 'Could not load this book.'.tr);
     }
     if (!snap.hasData) {
-      return const Center(child: CircularProgressIndicator());
+      return const LoadingView();
     }
     return builder(snap.data as T);
   },

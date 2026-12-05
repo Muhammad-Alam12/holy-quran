@@ -187,9 +187,8 @@ class DuaLineView extends StatelessWidget {
             const SizedBox(height: 8),
             Text(
               line.english!,
-              style: TextStyle(
-                fontSize: translationSize,
-                height: 1.5,
+              style: AppFonts.englishReadingStyle(
+                size: translationSize,
                 color: onSurface.withValues(alpha: 0.85),
               ),
             ),
@@ -222,7 +221,7 @@ class DuaLineView extends StatelessWidget {
               textDirection: TextDirection.rtl,
               textAlign: TextAlign.start,
               style: AppFonts.urduReadingStyle(
-                translationSize,
+                null,
                 color: onSurface.withValues(alpha: 0.85),
               ),
             ),

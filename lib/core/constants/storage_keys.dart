@@ -21,4 +21,8 @@ class StorageKeys {
   static const String tasbeehDhikr = 'tasbeeh_dhikr';
   static const String language = 'app_language';
   static const String showArabic = 'show_arabic';
+  static const String urduFont = 'urdu_font';
+  static const String englishFont = 'english_font';
+  static const String quranFont = 'quran_font';
+  static const String urduFontSize = 'urdu_font_size';
 }

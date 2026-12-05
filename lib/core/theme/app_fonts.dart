@@ -1,5 +1,7 @@
 import 'package:flutter/widgets.dart';
 
+import 'app_typography.dart';
+
 /// Font family names declared in pubspec.yaml.
 class AppFonts {
   AppFonts._();
@@ -24,13 +26,28 @@ class AppFonts {
   /// Nastaliq looks about two sizes smaller than Naskh at the same size.
   static const double nastaliqBoost = 2;
 
-  /// Style for a block of Urdu reading text at [size] (the size a Latin
-  /// translation would use).
-  static TextStyle urduReadingStyle(double size, {Color? color}) => TextStyle(
-    fontFamily: urduReading,
-    fontFamilyFallback: const [urdu],
-    fontSize: size + nastaliqBoost,
-    height: nastaliqHeight,
+  /// Style for a block of Urdu reading text in the reader's chosen Urdu
+  /// font. Without [size] it uses the Urdu text size from Settings; a fixed
+  /// [size] (the size a Latin text would use) moves with that slider.
+  static TextStyle urduReadingStyle(double? size, {Color? color}) =>
+      AppTypography.fromSettings().urdu(size: size, color: color);
+
+  /// English reading text (translations) in the chosen English font.
+  static TextStyle englishReadingStyle({
+    double? size,
+    Color? color,
+    FontStyle? fontStyle,
+  }) => AppTypography.fromSettings().english(
+    size: size,
     color: color,
+    fontStyle: fontStyle,
   );
+
+  /// Quranic Arabic in the chosen Quran font.
+  static TextStyle quranStyle({double? size, Color? color, double? height}) =>
+      AppTypography.fromSettings().quran(
+        size: size,
+        color: color,
+        height: height,
+      );
 }

@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import '../../../../app/routes/app_routes.dart';
 import '../../../../core/theme/app_fonts.dart';
 import '../controllers/bookmarks_controller.dart';
+import '../../../../core/widgets/ui_kit.dart';
 
 class BookmarksPage extends GetView<BookmarksController> {
   const BookmarksPage({super.key});
@@ -15,7 +16,7 @@ class BookmarksPage extends GetView<BookmarksController> {
       appBar: AppBar(title: Text('Quran Bookmarks'.tr)),
       body: Obx(() {
         if (controller.isLoading.value) {
-          return const Center(child: CircularProgressIndicator());
+          return const LoadingView();
         }
         if (controller.items.isEmpty) {
           return Center(
@@ -66,9 +67,8 @@ class BookmarksPage extends GetView<BookmarksController> {
                     textAlign: TextAlign.right,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontFamily: AppFonts.quran,
-                      fontSize: 20,
+                    style: AppFonts.quranStyle(
+                      size: 20,
                       height: 1.9,
                       color: theme.colorScheme.onSurface,
                     ),

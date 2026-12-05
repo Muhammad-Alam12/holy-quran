@@ -13,10 +13,31 @@ class SettingsService extends GetxService {
   static const double maxArabicSize = 44;
   static const double minTranslationSize = 12;
   static const double maxTranslationSize = 26;
+  static const double minUrduSize = 12;
+  static const double maxUrduSize = 28;
+  static const double defaultArabicSize = 28;
+  static const double defaultTranslationSize = 16;
+  static const double defaultUrduSize = 16;
+
+  /// Font family keys (see AppFontChoices): pubspec family names.
+  static const String defaultUrduFont = 'NotoNastaliqUrdu';
+  static const String defaultEnglishFont = 'Roboto';
+  static const String defaultQuranFont = 'AmiriQuran';
 
   final Rx<ThemeMode> themeMode = ThemeMode.system.obs;
-  final RxDouble arabicFontSize = 28.0.obs;
-  final RxDouble translationFontSize = 16.0.obs;
+
+  /// Quranic Arabic (and dua Arabic) size.
+  final RxDouble arabicFontSize = defaultArabicSize.obs;
+
+  /// English text size (translations, English reading text).
+  final RxDouble translationFontSize = defaultTranslationSize.obs;
+
+  /// Urdu reading text size (translations, duas, biographies).
+  final RxDouble urduFontSize = defaultUrduSize.obs;
+
+  final RxString urduFont = defaultUrduFont.obs;
+  final RxString englishFont = defaultEnglishFont.obs;
+  final RxString quranFont = defaultQuranFont.obs;
   final RxString translationLang = QuranLanguages.primaryCode.obs;
   final RxBool showTranslation = true.obs;
   final RxBool showTransliteration = false.obs;
@@ -37,9 +58,18 @@ class SettingsService extends GetxService {
     _prefs = await SharedPreferences.getInstance();
     themeMode.value =
         ThemeMode.values[_prefs.getInt(StorageKeys.themeMode) ?? 0];
-    arabicFontSize.value = _prefs.getDouble(StorageKeys.arabicFontSize) ?? 28.0;
+    arabicFontSize.value =
+        _prefs.getDouble(StorageKeys.arabicFontSize) ?? defaultArabicSize;
     translationFontSize.value =
-        _prefs.getDouble(StorageKeys.translationFontSize) ?? 16.0;
+        _prefs.getDouble(StorageKeys.translationFontSize) ??
+        defaultTranslationSize;
+    urduFontSize.value =
+        _prefs.getDouble(StorageKeys.urduFontSize) ?? defaultUrduSize;
+    urduFont.value = _prefs.getString(StorageKeys.urduFont) ?? defaultUrduFont;
+    englishFont.value =
+        _prefs.getString(StorageKeys.englishFont) ?? defaultEnglishFont;
+    quranFont.value =
+        _prefs.getString(StorageKeys.quranFont) ?? defaultQuranFont;
     translationLang.value =
         _prefs.getString(StorageKeys.translationLang) ??
         QuranLanguages.primaryCode;
@@ -108,6 +138,39 @@ class SettingsService extends GetxService {
       StorageKeys.translationFontSize,
       translationFontSize.value,
     );
+  }
+
+  Future<void> setUrduFontSize(double size) async {
+    urduFontSize.value = size.clamp(minUrduSize, maxUrduSize);
+    await _prefs.setDouble(StorageKeys.urduFontSize, urduFontSize.value);
+  }
+
+  /// Urdu reading font; never touches the Quran or English font.
+  Future<void> setUrduFont(String key) async {
+    urduFont.value = key;
+    await _prefs.setString(StorageKeys.urduFont, key);
+  }
+
+  /// English font; never touches the Quran or Urdu font.
+  Future<void> setEnglishFont(String key) async {
+    englishFont.value = key;
+    await _prefs.setString(StorageKeys.englishFont, key);
+  }
+
+  /// Quranic Arabic font; never touches the Urdu or English font.
+  Future<void> setQuranFont(String key) async {
+    quranFont.value = key;
+    await _prefs.setString(StorageKeys.quranFont, key);
+  }
+
+  /// Back to the bundled default fonts and sizes.
+  Future<void> resetTypography() async {
+    await setUrduFont(defaultUrduFont);
+    await setEnglishFont(defaultEnglishFont);
+    await setQuranFont(defaultQuranFont);
+    await setArabicFontSize(defaultArabicSize);
+    await setTranslationFontSize(defaultTranslationSize);
+    await setUrduFontSize(defaultUrduSize);
   }
 
   Future<void> setTranslationLang(String code) async {

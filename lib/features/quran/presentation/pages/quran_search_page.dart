@@ -7,6 +7,7 @@ import '../../../../core/services/settings_service.dart';
 import '../../../../core/theme/app_fonts.dart';
 import '../../domain/entities/ayah_search_result.dart';
 import '../controllers/quran_search_controller.dart';
+import '../../../../core/widgets/ui_kit.dart';
 
 class QuranSearchPage extends GetView<QuranSearchController> {
   const QuranSearchPage({super.key});
@@ -52,7 +53,7 @@ class QuranSearchPage extends GetView<QuranSearchController> {
                 return const _Hint();
               }
               if (controller.results.isEmpty) {
-                return Center(child: Text('No ayah found.'.tr));
+                return EmptyState(message: 'No ayah found.'.tr);
               }
               final count = controller.results.length;
               return ListView.builder(
@@ -138,11 +139,7 @@ class _ResultTile extends StatelessWidget {
                 textAlign: TextAlign.right,
                 maxLines: 3,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  fontFamily: AppFonts.quran,
-                  fontSize: 20,
-                  height: 1.9,
-                ),
+                style: AppFonts.quranStyle(size: 20, height: 1.9),
               ),
               if (result.ayah.translation != null) ...[
                 const SizedBox(height: 4),
@@ -153,11 +150,19 @@ class _ResultTile extends StatelessWidget {
                   textDirection: translationRtl
                       ? TextDirection.rtl
                       : TextDirection.ltr,
-                  style: TextStyle(
-                    fontFamily: translationRtl ? AppFonts.urdu : null,
-                    height: translationRtl ? 1.8 : null,
-                    color: theme.colorScheme.onSurface.withValues(alpha: 0.75),
-                  ),
+                  style: translationRtl
+                      ? AppFonts.urduReadingStyle(
+                          14,
+                          color: theme.colorScheme.onSurface.withValues(
+                            alpha: 0.75,
+                          ),
+                        )
+                      : AppFonts.englishReadingStyle(
+                          size: 14,
+                          color: theme.colorScheme.onSurface.withValues(
+                            alpha: 0.75,
+                          ),
+                        ),
                 ),
               ],
             ],
