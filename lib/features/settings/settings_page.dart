@@ -1,134 +1,298 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../core/constants/quran_languages.dart';
 import '../../core/services/settings_service.dart';
+import '../../core/theme/app_typography.dart';
 import '../../core/widgets/ui_kit.dart';
-import '../duas/presentation/widgets/dua_settings_sheet.dart';
+import '../legal/legal_pages.dart';
 import '../prayer/prayer_pages.dart';
+import 'typography_page.dart';
 
-/// App-wide settings: language, theme, Hijri date, prayer and reading.
+/// App-wide settings in one place, grouped: language, appearance,
+/// typography, Quran & dua reading, notifications, prayer times, location,
+/// and about & legal. Each setting appears once; everything is saved with
+/// SettingsService / the prayer services as before.
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final s = Get.find<SettingsService>();
     final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(title: Text('Settings'.tr)),
-      body: Obx(
-        () => ListView(
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
-          children: [
-            SectionTitle('Language'.tr, icon: Icons.translate_rounded),
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(12),
-                child: LanguageSelector(
-                  selected: s.language.value,
-                  onChanged: s.setLanguage,
-                ),
-              ),
-            ),
-            SectionTitle('Appearance'.tr, icon: Icons.palette_outlined),
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(12),
-                child: SegmentedButton<ThemeMode>(
-                  segments: [
-                    ButtonSegment(
-                      value: ThemeMode.system,
-                      label: Text('System'.tr),
-                      icon: const Icon(Icons.brightness_auto_rounded),
-                    ),
-                    ButtonSegment(
-                      value: ThemeMode.light,
-                      label: Text('Light'.tr),
-                      icon: const Icon(Icons.light_mode_rounded),
-                    ),
-                    ButtonSegment(
-                      value: ThemeMode.dark,
-                      label: Text('Dark'.tr),
-                      icon: const Icon(Icons.dark_mode_rounded),
-                    ),
-                  ],
-                  selected: {s.themeMode.value},
-                  onSelectionChanged: (v) => s.setThemeMode(v.first),
-                ),
-              ),
-            ),
-            SectionTitle(
-              'Hijri date adjustment (moon sighting)'.tr,
-              icon: Icons.nightlight_round,
-            ),
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(12),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Shift the calculated Hijri date to match the moon sighting in your region.'
-                          .tr,
-                      style: theme.textTheme.bodySmall,
-                    ),
-                    const SizedBox(height: 8),
-                    Center(
-                      child: SegmentedButton<int>(
-                        // Five narrow segments: no tick, so the numbers fit
-                        // on a 320 dp phone.
-                        showSelectedIcon: false,
-                        segments: const [
-                          ButtonSegment(value: -2, label: Text('-2')),
-                          ButtonSegment(value: -1, label: Text('-1')),
-                          ButtonSegment(value: 0, label: Text('0')),
-                          ButtonSegment(value: 1, label: Text('+1')),
-                          ButtonSegment(value: 2, label: Text('+2')),
-                        ],
-                        selected: {s.hijriAdjustment.value},
-                        onSelectionChanged: (v) =>
-                            s.setHijriAdjustment(v.first),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            SectionTitle('More settings'.tr, icon: Icons.tune_rounded),
-            Card(
-              child: Column(
-                children: [
-                  ListTile(
-                    leading: const Icon(Icons.access_time_rounded),
-                    title: Text('Prayer & azan settings'.tr),
-                    subtitle: Text(
-                      'Location, method, adjustments, alerts, reminders'.tr,
-                    ),
-                    trailing: const Icon(Icons.chevron_right_rounded),
-                    onTap: () => Get.to(() => const PrayerSettingsPage()),
-                  ),
-                  ListTile(
-                    leading: const Icon(Icons.text_fields_rounded),
-                    title: Text('Reading settings'.tr),
-                    subtitle: Text(
-                      'Font size, transliteration, English and Urdu translation'
-                          .tr,
-                    ),
-                    trailing: const Icon(Icons.chevron_right_rounded),
-                    onTap: DuaSettingsSheet.show,
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 16),
-            Text(
-              'Shia Islamic Companion works offline. Religious texts are shown exactly as in their cited sources; machine translations are labelled.'
-                  .tr,
-              style: theme.textTheme.bodySmall,
-            ),
-          ],
-        ),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
+        children: [
+          const _LanguageSection(),
+          const _AppearanceSection(),
+          const _TypographySection(),
+          const _ReadingSection(),
+          SettingsGroupHeader('Notifications'.tr, Icons.notifications_rounded),
+          const AzanAlertSettings(),
+          const ReminderSettings(),
+          const NotificationPermissionSettings(),
+          SettingsGroupHeader('Prayer times'.tr, Icons.access_time_rounded),
+          const PrayerMethodSettings(),
+          const PrayerAdjustmentSettings(),
+          const _HijriSection(),
+          const PrayerLocationSettings(),
+          const AboutLinks(),
+          const SizedBox(height: 16),
+          Text(
+            'Shia Islamic Companion works offline. Religious texts are shown exactly as in their cited sources; machine translations are labelled.'
+                .tr,
+            style: theme.textTheme.bodySmall,
+          ),
+        ],
       ),
+    );
+  }
+}
+
+/// Heading of a group of several setting cards (Notifications, Prayer
+/// times, Location).
+class SettingsGroupHeader extends StatelessWidget {
+  const SettingsGroupHeader(this.text, this.icon, {super.key});
+  final String text;
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(4, 26, 4, 0),
+      child: Row(
+        children: [
+          Icon(icon, size: 20, color: theme.colorScheme.tertiary),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              text,
+              style: theme.textTheme.titleLarge?.copyWith(
+                color: theme.colorScheme.primary,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _LanguageSection extends StatelessWidget {
+  const _LanguageSection();
+
+  @override
+  Widget build(BuildContext context) {
+    final s = Get.find<SettingsService>();
+    return SectionCard(
+      title: 'Language'.tr,
+      icon: Icons.translate_rounded,
+      padding: const EdgeInsets.all(12),
+      children: [
+        Obx(
+          () => LanguageSelector(
+            selected: s.language.value,
+            onChanged: s.setLanguage,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _AppearanceSection extends StatelessWidget {
+  const _AppearanceSection();
+
+  @override
+  Widget build(BuildContext context) {
+    final s = Get.find<SettingsService>();
+    return SectionCard(
+      title: 'Appearance'.tr,
+      icon: Icons.palette_outlined,
+      padding: const EdgeInsets.all(12),
+      children: [
+        Obx(
+          () => SegmentedButton<ThemeMode>(
+            key: const Key('theme-mode'),
+            segments: [
+              ButtonSegment(
+                value: ThemeMode.light,
+                label: Text('Light'.tr),
+                icon: const Icon(Icons.light_mode_rounded),
+              ),
+              ButtonSegment(
+                value: ThemeMode.dark,
+                label: Text('Dark'.tr),
+                icon: const Icon(Icons.dark_mode_rounded),
+              ),
+              ButtonSegment(
+                value: ThemeMode.system,
+                label: Text('System'.tr),
+                icon: const Icon(Icons.brightness_auto_rounded),
+              ),
+            ],
+            selected: {s.themeMode.value},
+            onSelectionChanged: (v) => s.setThemeMode(v.first),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _TypographySection extends StatelessWidget {
+  const _TypographySection();
+
+  @override
+  Widget build(BuildContext context) {
+    final s = Get.find<SettingsService>();
+    return SectionCard(
+      title: 'Typography'.tr,
+      icon: Icons.font_download_outlined,
+      children: [
+        Obx(() {
+          final urdu = AppFontChoices.urduBy(s.urduFont.value).displayLabel;
+          final english = AppFontChoices.englishBy(s.englishFont.value)
+              .displayLabel;
+          final quran = AppFontChoices.quranBy(s.quranFont.value).displayLabel;
+          return ListTile(
+            key: const Key('open-typography'),
+            leading: const Icon(Icons.text_fields_rounded),
+            title: Text('Fonts & text size'.tr),
+            subtitle: Text(
+              'Urdu: @urdu · English: @english · Quran: @quran'.trParams({
+                'urdu': urdu,
+                'english': english,
+                'quran': quran,
+              }),
+            ),
+            trailing: const Icon(Icons.chevron_right_rounded),
+            onTap: () => Get.to(() => const TypographyPage()),
+          );
+        }),
+      ],
+    );
+  }
+}
+
+class _ReadingSection extends StatelessWidget {
+  const _ReadingSection();
+
+  @override
+  Widget build(BuildContext context) {
+    final s = Get.find<SettingsService>();
+    final theme = Theme.of(context);
+    return SectionCard(
+      title: 'Quran & dua reading'.tr,
+      icon: Icons.menu_book_outlined,
+      children: [
+        Obx(
+          () => Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                child: Text(
+                  'Quran translation'.tr,
+                  style: theme.textTheme.labelLarge,
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 6, 16, 4),
+                child: Wrap(
+                  spacing: 8,
+                  children: [
+                    for (final lang in QuranLanguages.all)
+                      ChoiceChip(
+                        label: Text('language.${lang.code}'.tr),
+                        selected: s.translationLang.value == lang.code,
+                        onSelected: (_) => s.setTranslationLang(lang.code),
+                      ),
+                  ],
+                ),
+              ),
+              SwitchListTile.adaptive(
+                title: Text('Show translation'.tr),
+                value: s.showTranslation.value,
+                onChanged: s.setShowTranslation,
+              ),
+              SwitchListTile.adaptive(
+                title: Text('Show transliteration'.tr),
+                value: s.showTransliteration.value,
+                onChanged: s.setShowTransliteration,
+              ),
+              const Divider(indent: 16, endIndent: 16),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                child: Text(
+                  'Duas, ziyarat and library'.tr,
+                  style: theme.textTheme.labelLarge,
+                ),
+              ),
+              SwitchListTile.adaptive(
+                title: Text('Arabic text'.tr),
+                value: s.showArabic.value,
+                onChanged: s.setShowArabic,
+              ),
+              SwitchListTile.adaptive(
+                title: Text('English translation'.tr),
+                value: s.showEnglishTr,
+                onChanged: (v) =>
+                    s.setTranslations(english: v, urdu: s.showUrduTr),
+              ),
+              SwitchListTile.adaptive(
+                title: Text('Urdu translation'.tr),
+                value: s.showUrduTr,
+                onChanged: (v) =>
+                    s.setTranslations(english: s.showEnglishTr, urdu: v),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _HijriSection extends StatelessWidget {
+  const _HijriSection();
+
+  @override
+  Widget build(BuildContext context) {
+    final s = Get.find<SettingsService>();
+    final theme = Theme.of(context);
+    return SectionCard(
+      title: 'Hijri date adjustment (moon sighting)'.tr,
+      icon: Icons.nightlight_round,
+      padding: const EdgeInsets.all(12),
+      children: [
+        Text(
+          'Shift the calculated Hijri date to match the moon sighting in your region.'
+              .tr,
+          style: theme.textTheme.bodySmall,
+        ),
+        const SizedBox(height: 8),
+        Center(
+          child: Obx(
+            () => SegmentedButton<int>(
+              // Five narrow segments: no tick, so the numbers fit on a
+              // 320 dp phone.
+              showSelectedIcon: false,
+              segments: const [
+                ButtonSegment(value: -2, label: Text('-2')),
+                ButtonSegment(value: -1, label: Text('-1')),
+                ButtonSegment(value: 0, label: Text('0')),
+                ButtonSegment(value: 1, label: Text('+1')),
+                ButtonSegment(value: 2, label: Text('+2')),
+              ],
+              selected: {s.hijriAdjustment.value},
+              onSelectionChanged: (v) => s.setHijriAdjustment(v.first),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

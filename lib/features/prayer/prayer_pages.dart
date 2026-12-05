@@ -674,314 +674,412 @@ class PrayerSettingsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final svc = prayerService();
-    final loc = Get.find<LocationService>();
-    final n = notificationService();
     final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(title: Text('Prayer & azan settings'.tr)),
-      body: Obx(
-        () => ListView(
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
-          children: [
-            SectionTitle('Location'.tr, icon: Icons.place_outlined),
-            Card(
-              child: Column(
-                children: [
-                  SwitchListTile(
-                    title: Text('Detect location automatically'.tr),
-                    subtitle: Text(
-                      loc.label.value.isEmpty
-                          ? 'Not set'.tr
-                          : L10n.place(loc.label.value),
-                    ),
-                    value: loc.auto.value,
-                    onChanged: (v) async {
-                      await loc.setAuto(v);
-                      if (v) showLocateResult(await loc.detect());
-                    },
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
+        children: [
+          const PrayerLocationSettings(),
+          const PrayerMethodSettings(),
+          const PrayerAdjustmentSettings(),
+          const AzanAlertSettings(),
+          const NotificationPermissionSettings(),
+          const ReminderSettings(),
+          const SizedBox(height: 12),
+          Text(
+            'No azan recording is bundled: alerts use your phone\'s notification or alarm sound.'
+                .tr,
+            style: theme.textTheme.bodySmall,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Location: automatic detection or a chosen city / coordinates.
+class PrayerLocationSettings extends StatelessWidget {
+  const PrayerLocationSettings({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final loc = Get.find<LocationService>();
+    return Obx(
+      () => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SectionTitle('Location'.tr, icon: Icons.place_outlined),
+          Card(
+            child: Column(
+              children: [
+                SwitchListTile(
+                  title: Text('Detect location automatically'.tr),
+                  subtitle: Text(
+                    loc.label.value.isEmpty
+                        ? 'Not set'.tr
+                        : L10n.place(loc.label.value),
                   ),
-                  ListTile(
-                    leading: const Icon(Icons.location_city_rounded),
-                    title: Text('Choose city or coordinates'.tr),
-                    trailing: const Icon(Icons.chevron_right_rounded),
-                    onTap: showLocationDialog,
-                  ),
-                ],
-              ),
-            ),
-            SectionTitle(
-              'Calculation method'.tr,
-              icon: Icons.calculate_outlined,
-            ),
-            Card(
-              child: RadioGroup<String>(
-                groupValue: svc.methodKey.value,
-                onChanged: (v) => svc.setMethod(v!),
-                child: Column(
-                  children: [
-                    for (final m in PrayerMethod.all)
-                      RadioListTile<String>(
-                        value: m.key,
-                        title: Text(m.name.tr),
-                        subtitle: m == PrayerMethod.jafari
-                            ? Text('Recommended for Shia Muslims'.tr)
-                            : null,
-                      ),
-                  ],
+                  value: loc.auto.value,
+                  onChanged: (v) async {
+                    await loc.setAuto(v);
+                    if (v) showLocateResult(await loc.detect());
+                  },
                 ),
-              ),
+                ListTile(
+                  leading: const Icon(Icons.location_city_rounded),
+                  title: Text('Choose city or coordinates'.tr),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: showLocationDialog,
+                ),
+              ],
             ),
-            SectionTitle(
-              'Manual adjustments (minutes)'.tr,
-              icon: Icons.tune_rounded,
-            ),
-            Card(
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Prayer time calculation method.
+class PrayerMethodSettings extends StatelessWidget {
+  const PrayerMethodSettings({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final svc = prayerService();
+    return Obx(
+      () => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SectionTitle('Calculation method'.tr, icon: Icons.calculate_outlined),
+          Card(
+            child: RadioGroup<String>(
+              groupValue: svc.methodKey.value,
+              onChanged: (v) => svc.setMethod(v!),
               child: Column(
                 children: [
-                  for (final k in PrayerCalc.names)
-                    if (k != 'Sunset')
-                      ListTile(
-                        dense: true,
-                        title: Text(k.tr),
-                        trailing: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            IconButton(
-                              tooltip: '−1',
-                              icon: const Icon(Icons.remove_circle_outline),
-                              onPressed: () =>
-                                  svc.setOffset(k, (svc.offsets[k] ?? 0) - 1),
-                            ),
-                            SizedBox(
-                              width: 36,
-                              child: Text(
-                                '${(svc.offsets[k] ?? 0) > 0 ? '+' : ''}${svc.offsets[k] ?? 0}',
-                                textAlign: TextAlign.center,
-                              ),
-                            ),
-                            IconButton(
-                              tooltip: '+1',
-                              icon: const Icon(Icons.add_circle_outline),
-                              onPressed: () =>
-                                  svc.setOffset(k, (svc.offsets[k] ?? 0) + 1),
-                            ),
-                          ],
-                        ),
-                      ),
+                  for (final m in PrayerMethod.all)
+                    RadioListTile<String>(
+                      value: m.key,
+                      title: Text(m.name.tr),
+                      subtitle: m == PrayerMethod.jafari
+                          ? Text('Recommended for Shia Muslims'.tr)
+                          : null,
+                    ),
                 ],
               ),
             ),
-            SectionTitle(
-              'Azan alerts'.tr,
-              icon: Icons.notifications_active_outlined,
-            ),
-            Card(
-              child: Column(
-                children: [
-                  SwitchListTile(
-                    title: Text('Alert at prayer times'.tr),
-                    subtitle: Text(
-                      'Scheduled automatically for the next @n days'.trParams({
-                        'n': '${PrayerService.daysAhead}',
-                      }),
-                    ),
-                    value: svc.alarmsEnabled.value,
-                    onChanged: svc.setAlarmsEnabled,
-                  ),
-                  if (svc.alarmsEnabled.value) ...[
-                    for (final k in PrayerCalc.obligatory)
-                      CheckboxListTile(
-                        dense: true,
-                        title: Text(k.tr),
-                        value: svc.alarmPrayers.contains(k),
-                        onChanged: (v) => svc.togglePrayerAlarm(k, v ?? false),
-                      ),
-                    ListTile(
-                      title: Text('Reminder before prayer'.tr),
-                      subtitle: Wrap(
-                        spacing: 6,
-                        children: [
-                          for (final m in const [0, 5, 10, 15, 30])
-                            ChoiceChip(
-                              label: Text(
-                                m == 0
-                                    ? 'Only at time'.tr
-                                    : '@m min'.trParams({'m': '$m'}),
-                              ),
-                              selected: svc.minutesBefore.value == m,
-                              onSelected: (_) => svc.setMinutesBefore(m),
-                            ),
-                        ],
-                      ),
-                    ),
-                    ListTile(
-                      title: Text('Alert sound'.tr),
-                      subtitle: Wrap(
-                        spacing: 6,
-                        children: [
-                          for (final s in NotificationService.sounds)
-                            ChoiceChip(
-                              label: Text(switch (s) {
-                                'alarm' => 'Alarm sound'.tr,
-                                'silent' => 'Vibrate only'.tr,
-                                _ => 'Notification sound'.tr,
-                              }),
-                              selected: svc.sound.value == s,
-                              onSelected: (_) => svc.setSound(s),
-                            ),
-                        ],
-                      ),
-                    ),
-                    ListTile(
-                      leading: const Icon(Icons.play_circle_outline_rounded),
-                      title: Text('Test alert'.tr),
-                      onTap: () async {
-                        await n?.requestNotificationPermission();
-                        await n?.showNow(
-                          'Time for @prayer prayer'.trParams({
-                            'prayer': 'Maghrib'.tr,
-                          }),
-                          'This is how the azan alert will look.'.tr,
-                          NotificationService.channelForSound(svc.sound.value),
-                        );
-                      },
-                    ),
-                  ],
-                ],
-              ),
-            ),
-            if (n != null) ...[
-              SectionTitle(
-                'Permissions'.tr,
-                icon: Icons.verified_user_outlined,
-              ),
-              Card(
-                child: Column(
-                  children: [
-                    ListTile(
-                      leading: Icon(
-                        n.notificationsAllowed.value
-                            ? Icons.check_circle_rounded
-                            : Icons.error_outline_rounded,
-                        color: n.notificationsAllowed.value
-                            ? Colors.green
-                            : AppColors.accent,
-                      ),
-                      title: Text('Notifications'.tr),
-                      subtitle: Text(
-                        'Needed to show azan alerts and reminders.'.tr,
-                      ),
-                      trailing: n.notificationsAllowed.value
-                          ? null
-                          : TextButton(
-                              onPressed: () async {
-                                await n.requestNotificationPermission();
-                                await svc.reschedule();
-                              },
-                              child: Text('Allow'.tr),
-                            ),
-                    ),
-                    ListTile(
-                      leading: Icon(
-                        n.exactAllowed.value
-                            ? Icons.check_circle_rounded
-                            : Icons.error_outline_rounded,
-                        color: n.exactAllowed.value
-                            ? Colors.green
-                            : AppColors.accent,
-                      ),
-                      title: Text('Alarms & reminders'.tr),
-                      subtitle: Text(
-                        'Lets Android ring exactly at prayer time. Without it alerts may come a few minutes late.'
-                            .tr,
-                      ),
-                      trailing: n.exactAllowed.value
-                          ? null
-                          : TextButton(
-                              onPressed: () async {
-                                await n.requestExactAlarmPermission();
-                                await svc.reschedule();
-                              },
-                              child: Text('Allow'.tr),
-                            ),
-                    ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Manual minute adjustments per prayer.
+class PrayerAdjustmentSettings extends StatelessWidget {
+  const PrayerAdjustmentSettings({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final svc = prayerService();
+    return Obx(
+      () => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SectionTitle(
+            'Manual adjustments (minutes)'.tr,
+            icon: Icons.tune_rounded,
+          ),
+          Card(
+            child: Column(
+              children: [
+                for (final k in PrayerCalc.names)
+                  if (k != 'Sunset')
                     ListTile(
                       dense: true,
-                      leading: const Icon(Icons.schedule_rounded),
-                      title: Text(
-                        '@n alerts scheduled'.trParams({
-                          'n': '${n.scheduledCount.value}',
-                        }),
-                      ),
-                      subtitle: Text(
-                        'Alerts survive a restart of the phone. Open the app now and then to plan the following days.'
-                            .tr,
-                      ),
-                      trailing: IconButton(
-                        tooltip: 'Refresh'.tr,
-                        icon: const Icon(Icons.refresh_rounded),
-                        onPressed: () async {
-                          await n.refreshPermissions();
-                          await svc.reschedule();
-                        },
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-            SectionTitle('Reminders'.tr, icon: Icons.event_note_outlined),
-            Card(
-              child: Column(
-                children: [
-                  SwitchListTile(
-                    title: Text('Occasion reminders'.tr),
-                    subtitle: Text(
-                      'Births and martyrdoms of the 14 Masumeen and Eids, at 8 AM on the day'
-                          .tr,
-                    ),
-                    value: svc.occasionReminders.value,
-                    onChanged: svc.setOccasionReminders,
-                  ),
-                  SwitchListTile(
-                    title: Text('Daily dua reminder'.tr),
-                    subtitle: Text(
-                      'Dua and ziyarat of the day at @time'.trParams({
-                        'time': fmtTime(
-                          DateTime(2000, 1, 1, svc.dailyDuaHour.value),
-                        ),
-                      }),
-                    ),
-                    value: svc.dailyDua.value,
-                    onChanged: svc.setDailyDua,
-                  ),
-                  if (svc.dailyDua.value)
-                    ListTile(
-                      title: Text('Reminder time'.tr),
-                      trailing: DropdownButton<int>(
-                        value: svc.dailyDuaHour.value,
-                        items: [
-                          for (var h = 4; h <= 22; h++)
-                            DropdownMenuItem(
-                              value: h,
-                              child: Text(fmtTime(DateTime(2000, 1, 1, h))),
+                      title: Text(k.tr),
+                      trailing: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          IconButton(
+                            tooltip: '−1',
+                            icon: const Icon(Icons.remove_circle_outline),
+                            onPressed: () =>
+                                svc.setOffset(k, (svc.offsets[k] ?? 0) - 1),
+                          ),
+                          SizedBox(
+                            width: 36,
+                            child: Text(
+                              '${(svc.offsets[k] ?? 0) > 0 ? '+' : ''}${svc.offsets[k] ?? 0}',
+                              textAlign: TextAlign.center,
                             ),
+                          ),
+                          IconButton(
+                            tooltip: '+1',
+                            icon: const Icon(Icons.add_circle_outline),
+                            onPressed: () =>
+                                svc.setOffset(k, (svc.offsets[k] ?? 0) + 1),
+                          ),
                         ],
-                        onChanged: (v) => svc.setDailyDuaHour(v ?? 8),
                       ),
                     ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Azan alerts: on/off, prayers, reminder before, sound, test.
+class AzanAlertSettings extends StatelessWidget {
+  const AzanAlertSettings({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final svc = prayerService();
+    final n = notificationService();
+    return Obx(
+      () => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SectionTitle(
+            'Azan alerts'.tr,
+            icon: Icons.notifications_active_outlined,
+          ),
+          Card(
+            child: Column(
+              children: [
+                SwitchListTile(
+                  title: Text('Alert at prayer times'.tr),
+                  subtitle: Text(
+                    'Scheduled automatically for the next @n days'.trParams({
+                      'n': '${PrayerService.daysAhead}',
+                    }),
+                  ),
+                  value: svc.alarmsEnabled.value,
+                  onChanged: svc.setAlarmsEnabled,
+                ),
+                if (svc.alarmsEnabled.value) ...[
+                  for (final k in PrayerCalc.obligatory)
+                    CheckboxListTile(
+                      dense: true,
+                      title: Text(k.tr),
+                      value: svc.alarmPrayers.contains(k),
+                      onChanged: (v) => svc.togglePrayerAlarm(k, v ?? false),
+                    ),
+                  ListTile(
+                    title: Text('Reminder before prayer'.tr),
+                    subtitle: Wrap(
+                      spacing: 6,
+                      children: [
+                        for (final m in const [0, 5, 10, 15, 30])
+                          ChoiceChip(
+                            label: Text(
+                              m == 0
+                                  ? 'Only at time'.tr
+                                  : '@m min'.trParams({'m': '$m'}),
+                            ),
+                            selected: svc.minutesBefore.value == m,
+                            onSelected: (_) => svc.setMinutesBefore(m),
+                          ),
+                      ],
+                    ),
+                  ),
+                  ListTile(
+                    title: Text('Alert sound'.tr),
+                    subtitle: Wrap(
+                      spacing: 6,
+                      children: [
+                        for (final s in NotificationService.sounds)
+                          ChoiceChip(
+                            label: Text(switch (s) {
+                              'alarm' => 'Alarm sound'.tr,
+                              'silent' => 'Vibrate only'.tr,
+                              _ => 'Notification sound'.tr,
+                            }),
+                            selected: svc.sound.value == s,
+                            onSelected: (_) => svc.setSound(s),
+                          ),
+                      ],
+                    ),
+                  ),
+                  ListTile(
+                    leading: const Icon(Icons.play_circle_outline_rounded),
+                    title: Text('Test alert'.tr),
+                    onTap: () async {
+                      await n?.requestNotificationPermission();
+                      await n?.showNow(
+                        'Time for @prayer prayer'.trParams({
+                          'prayer': 'Maghrib'.tr,
+                        }),
+                        'This is how the azan alert will look.'.tr,
+                        NotificationService.channelForSound(svc.sound.value),
+                      );
+                    },
+                  ),
                 ],
-              ),
+              ],
             ),
-            const SizedBox(height: 12),
-            Text(
-              'No azan recording is bundled: alerts use your phone\'s notification or alarm sound.'
-                  .tr,
-              style: theme.textTheme.bodySmall,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Notification and exact-alarm permission status (Android).
+class NotificationPermissionSettings extends StatelessWidget {
+  const NotificationPermissionSettings({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final svc = prayerService();
+    final n = notificationService();
+    if (n == null) return const SizedBox.shrink();
+    return Obx(
+      () => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SectionTitle('Permissions'.tr, icon: Icons.verified_user_outlined),
+          Card(
+            child: Column(
+              children: [
+                ListTile(
+                  leading: Icon(
+                    n.notificationsAllowed.value
+                        ? Icons.check_circle_rounded
+                        : Icons.error_outline_rounded,
+                    color: n.notificationsAllowed.value
+                        ? AppColors.success
+                        : AppColors.accent,
+                  ),
+                  title: Text('Notifications'.tr),
+                  subtitle: Text(
+                    'Needed to show azan alerts and reminders.'.tr,
+                  ),
+                  trailing: n.notificationsAllowed.value
+                      ? null
+                      : TextButton(
+                          onPressed: () async {
+                            await n.requestNotificationPermission();
+                            await svc.reschedule();
+                          },
+                          child: Text('Allow'.tr),
+                        ),
+                ),
+                ListTile(
+                  leading: Icon(
+                    n.exactAllowed.value
+                        ? Icons.check_circle_rounded
+                        : Icons.error_outline_rounded,
+                    color: n.exactAllowed.value
+                        ? AppColors.success
+                        : AppColors.accent,
+                  ),
+                  title: Text('Alarms & reminders'.tr),
+                  subtitle: Text(
+                    'Lets Android ring exactly at prayer time. Without it alerts may come a few minutes late.'
+                        .tr,
+                  ),
+                  trailing: n.exactAllowed.value
+                      ? null
+                      : TextButton(
+                          onPressed: () async {
+                            await n.requestExactAlarmPermission();
+                            await svc.reschedule();
+                          },
+                          child: Text('Allow'.tr),
+                        ),
+                ),
+                ListTile(
+                  dense: true,
+                  leading: const Icon(Icons.schedule_rounded),
+                  title: Text(
+                    '@n alerts scheduled'.trParams({
+                      'n': '${n.scheduledCount.value}',
+                    }),
+                  ),
+                  subtitle: Text(
+                    'Alerts survive a restart of the phone. Open the app now and then to plan the following days.'
+                        .tr,
+                  ),
+                  trailing: IconButton(
+                    tooltip: 'Refresh'.tr,
+                    icon: const Icon(Icons.refresh_rounded),
+                    onPressed: () async {
+                      await n.refreshPermissions();
+                      await svc.reschedule();
+                    },
+                  ),
+                ),
+              ],
             ),
-          ],
-        ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Occasion and daily dua reminders.
+class ReminderSettings extends StatelessWidget {
+  const ReminderSettings({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final svc = prayerService();
+    return Obx(
+      () => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SectionTitle('Reminders'.tr, icon: Icons.event_note_outlined),
+          Card(
+            child: Column(
+              children: [
+                SwitchListTile(
+                  title: Text('Occasion reminders'.tr),
+                  subtitle: Text(
+                    'Births and martyrdoms of the 14 Masumeen and Eids, at 8 AM on the day'
+                        .tr,
+                  ),
+                  value: svc.occasionReminders.value,
+                  onChanged: svc.setOccasionReminders,
+                ),
+                SwitchListTile(
+                  title: Text('Daily dua reminder'.tr),
+                  subtitle: Text(
+                    'Dua and ziyarat of the day at @time'.trParams({
+                      'time': fmtTime(
+                        DateTime(2000, 1, 1, svc.dailyDuaHour.value),
+                      ),
+                    }),
+                  ),
+                  value: svc.dailyDua.value,
+                  onChanged: svc.setDailyDua,
+                ),
+                if (svc.dailyDua.value)
+                  ListTile(
+                    title: Text('Reminder time'.tr),
+                    trailing: DropdownButton<int>(
+                      value: svc.dailyDuaHour.value,
+                      items: [
+                        for (var h = 4; h <= 22; h++)
+                          DropdownMenuItem(
+                            value: h,
+                            child: Text(fmtTime(DateTime(2000, 1, 1, h))),
+                          ),
+                      ],
+                      onChanged: (v) => svc.setDailyDuaHour(v ?? 8),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
