@@ -214,6 +214,8 @@ void main() {
         'Gulzar',
       );
       final reset = find.byKey(const Key('typography-reset'));
+      // The list builds lazily, so scroll down until the button exists.
+      await t.scrollUntilVisible(reset, 300, scrollable: scroller);
       await t.ensureVisible(reset);
       await wait(t, 300);
       await t.tap(reset);
