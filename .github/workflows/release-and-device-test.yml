@@ -45,6 +45,10 @@ jobs:
           for f in build/app/outputs/flutter-apk/*.apk; do
             echo "== $f"; "$BT/apksigner" verify --verbose "$f" | head -6
             "$BT/aapt" dump badging "$f" | grep -E "^package|sdkVersion|native-code"
+            # Permissions in the shipped APK (the privacy policy relies on
+            # there being no INTERNET permission).
+            "$BT/aapt" dump permissions "$f"
+            ! "$BT/aapt" dump permissions "$f" | grep -q "android.permission.INTERNET"
           done
 
       - name: APK size

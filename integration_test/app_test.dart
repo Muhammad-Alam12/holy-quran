@@ -7,6 +7,9 @@ import 'package:shia_companion/core/services/settings_service.dart';
 import 'package:shia_companion/features/prayer/prayer_pages.dart';
 import 'package:shia_companion/features/duas/presentation/controllers/duas_controller.dart';
 import 'package:shia_companion/features/library/library.dart';
+import 'package:shia_companion/features/legal/legal_pages.dart';
+import 'package:shia_companion/features/quran/presentation/controllers/surah_reader_controller.dart';
+import 'package:shia_companion/features/settings/typography_page.dart';
 import 'package:shia_companion/main.dart' as app;
 
 /// Runs on an Android emulator in CI: launches the real app (SQLite Quran,
@@ -146,6 +149,93 @@ void main() {
       final toEnglish = settings.setLanguage('en');
       await wait(t);
       await toEnglish;
+
+      // Redesign: the Quran Para tab opens para 3 mid-surah (2:253).
+      Get.toNamed(AppRoutes.surahList);
+      await wait(t, 2500);
+      await t.tap(find.byKey(const Key('tab-para')));
+      await wait(t, 1500);
+      await t.tap(find.byKey(const Key('juz-3')));
+      await wait(t, 3000);
+      final reader = Get.find<SurahReaderController>();
+      expect(reader.surah.value?.info.id, 2);
+      expect(reader.initialAyahId, 253);
+      expect(reader.currentJuz.number, 3);
+      expect(find.byKey(const Key('para-banner')), findsOneWidget);
+      await t.tap(find.byKey(const Key('next-para')));
+      await wait(t, 3000);
+      expect(reader.surah.value?.info.id, 3);
+      expect(reader.currentJuz.number, 4);
+      Get.back();
+      await wait(t, 800);
+      Get.back();
+      await wait(t, 800);
+
+      // Theme switch: dark, then back to light.
+      final toDark = settings.setThemeMode(ThemeMode.dark);
+      await wait(t);
+      await toDark;
+      expect(
+        Theme.of(t.element(find.byType(Scaffold).first)).brightness,
+        Brightness.dark,
+      );
+      final toLight = settings.setThemeMode(ThemeMode.light);
+      await wait(t);
+      await toLight;
+      expect(
+        Theme.of(t.element(find.byType(Scaffold).first)).brightness,
+        Brightness.light,
+      );
+
+      // Font switch: Settings > Fonts & text size, Urdu font to Gulzar;
+      // the Quran preview keeps its font. Then reset.
+      Get.to(() => const TypographyPage());
+      await wait(t, 1500);
+      final quranFamily = t
+          .widget<Text>(find.byKey(const Key('preview-arabic')))
+          .style
+          ?.fontFamily;
+      final gulzar = find.byKey(const Key('font-urdu-Gulzar'));
+      await t.ensureVisible(gulzar);
+      await wait(t, 300);
+      await t.tap(gulzar);
+      await wait(t, 800);
+      expect(settings.urduFont.value, 'Gulzar');
+      expect(
+        t.widget<Text>(find.byKey(const Key('preview-urdu'))).style?.fontFamily,
+        'Gulzar',
+      );
+      expect(
+        t
+            .widget<Text>(find.byKey(const Key('preview-arabic')))
+            .style
+            ?.fontFamily,
+        quranFamily,
+      );
+      final reset = find.byKey(const Key('typography-reset'));
+      await t.ensureVisible(reset);
+      await wait(t, 300);
+      await t.tap(reset);
+      await wait(t, 800);
+      expect(settings.urduFont.value, 'NotoNastaliqUrdu');
+      Get.back();
+      await wait(t, 800);
+
+      // Legal and information pages.
+      for (final (page, type) in <(Widget Function(), Type)>[
+        (() => const AboutPage(), AboutPage),
+        (() => const PrivacyPolicyPage(), PrivacyPolicyPage),
+        (() => const TermsPage(), TermsPage),
+        (() => const DisclaimerPage(), DisclaimerPage),
+        (() => const ContactPage(), ContactPage),
+      ]) {
+        Get.to(page);
+        await wait(t, 1200);
+        expect(find.byType(type), findsOneWidget);
+        expect(t.takeException(), isNull, reason: '$type');
+        Get.back();
+        await wait(t, 600);
+      }
 
       // Nahj al-Balagha and Al-Kafi load on device.
       final lib = Get.find<LibraryService>();

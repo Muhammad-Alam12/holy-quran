@@ -14,6 +14,19 @@ void main() {
     // English names of the bundled Quran translations; shown via
     // 'language.<code>'.tr, never directly.
     'lib/core/constants/quran_languages.dart': {'English', 'Urdu'},
+    // Font names (brand names) in the font picker; the Urdu UI shows each
+    // one's urduLabel instead.
+    'lib/core/theme/app_typography.dart': {
+      'Roboto',
+      'Inter',
+      'Poppins',
+      'Lato',
+      'Merriweather',
+      'Amiri Quran',
+      'Amiri',
+      'Scheherazade New',
+      'Noto Naskh Arabic',
+    },
   };
   final literal = r"""('(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*")""";
   final patterns = [

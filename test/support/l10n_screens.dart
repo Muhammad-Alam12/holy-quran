@@ -16,7 +16,11 @@ import 'package:shia_companion/features/library/library.dart';
 import 'package:shia_companion/features/masumeen/masumeen.dart';
 import 'package:shia_companion/features/prayer/prayer_pages.dart';
 import 'package:shia_companion/features/quran/presentation/widgets/reader_settings_sheet.dart';
+import 'package:shia_companion/core/services/settings_service.dart';
+import 'package:shia_companion/features/legal/legal_pages.dart';
+import 'package:shia_companion/features/quran/domain/entities/juz.dart';
 import 'package:shia_companion/features/settings/settings_page.dart';
+import 'package:shia_companion/features/settings/typography_page.dart';
 import 'package:shia_companion/features/tasbeeh/tasbeeh_controller.dart';
 import 'package:shia_companion/features/tasbeeh/tasbeeh_page.dart';
 
@@ -539,5 +543,83 @@ List<(String, Step)> screens() => [
       await settleFor(t, frames: 20);
     },
   ),
+  // ------------------------------------- redesign: paras, fonts, legal --
+  (
+    'surah-list/para',
+    (t) async {
+      await openRoute(t, AppRoutes.surahList);
+      await t.tap(find.byKey(const Key('tab-para')));
+      await settleFor(t);
+    },
+  ),
+  for (final n in const [1, 3, 15, 30])
+    (
+      'surah-reader/para-$n',
+      (t) async {
+        final j = QuranJuz.byNumber(n);
+        await openRoute(t, AppRoutes.surahReader, {
+          'surahId': j.startSurah,
+          'ayahId': j.startAyah,
+          'juz': n,
+        });
+      },
+    ),
+  (
+    'typography',
+    (t) async {
+      Get.to(() => const TypographyPage());
+      await settleFor(t);
+    },
+  ),
+  (
+    'typography/max-sizes',
+    (t) async {
+      final s = Get.find<SettingsService>();
+      await t.runAsync(() async {
+        await s.setUrduFont('Gulzar');
+        await s.setEnglishFont('Merriweather');
+        await s.setQuranFont('ScheherazadeNew');
+        await s.setUrduFontSize(SettingsService.maxUrduSize);
+        await s.setTranslationFontSize(SettingsService.maxTranslationSize);
+        await s.setArabicFontSize(SettingsService.maxArabicSize);
+      });
+      Get.to(() => const TypographyPage());
+      await settleFor(t);
+    },
+  ),
+  (
+    'about',
+    (t) async {
+      Get.to(() => const AboutPage());
+      await settleFor(t);
+    },
+  ),
+  (
+    'privacy',
+    (t) async {
+      Get.to(() => const PrivacyPolicyPage());
+      await settleFor(t);
+    },
+  ),
+  (
+    'terms',
+    (t) async {
+      Get.to(() => const TermsPage());
+      await settleFor(t);
+    },
+  ),
+  (
+    'disclaimer',
+    (t) async {
+      Get.to(() => const DisclaimerPage());
+      await settleFor(t);
+    },
+  ),
+  (
+    'contact',
+    (t) async {
+      Get.to(() => const ContactPage());
+      await settleFor(t);
+    },
+  ),
 ];
-

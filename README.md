@@ -79,3 +79,22 @@ built show an honest "arrives in Phase N" screen, never sample religious text.
 Known limits: Urdu provenance is per line (`us`) and per text (`ur_status`); duas.pro Urdu is unattributed and Kafi Urdu is machine translation (labelled). See assets/data/SOURCES.md.
 
 Tests: `flutter test` (data integrity + widget tests), `integration_test/app_test.dart` runs on an Android emulator in CI (`release-and-device-test.yml`), which also publishes the release APK as a GitHub release.
+
+## UI polish, Paras, fonts, legal pages (Dec 2026, branch ui-polish-juz)
+
+- **Design system**: `lib/core/theme/app_theme.dart` (light + dark ColorScheme,
+  type scale, every component theme), palette in `app_colors.dart`
+  (emerald #145A46, deep green #0B382E, gold #D4AF6E, warm #F8F6EF), shared
+  widgets in `lib/core/widgets/ui_kit.dart` (AppCard, SectionCard,
+  SectionTitle, AppButton, LoadingView, EmptyState, SheetSurface, SheetHandle).
+- **Paras**: Quran screen has Surah | Para tabs. `lib/features/quran/domain/entities/juz.dart`
+  holds the 30 Tanzil (Hafs) juz boundaries; a para opens the reader at its
+  first ayah (mid-surah too) with a para banner (range, previous/next) and
+  "Para N begins" markers.
+- **Fonts**: Settings > Typography > Fonts & text size. Independent Urdu,
+  English and Quran fonts and sizes (`lib/core/theme/app_typography.dart`),
+  bundled OFL fonts listed in `assets/fonts/FONTS.md`.
+- **Legal pages**: About, Privacy Policy, Terms, Disclaimer, Contact Us,
+  Share App, App Version (`lib/features/legal/legal_pages.dart`). The version
+  comes from `lib/core/constants/app_info.dart`, generated from pubspec by
+  `python3 tool/gen_app_info.py` (a test fails if they disagree).

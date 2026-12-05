@@ -50,6 +50,17 @@ void main() {
     'kafi/volumes-expanded',
     'kafi/chapter',
     'library-saved/with-items',
+    // Redesign: paras, fonts, legal pages.
+    'surah-list/para',
+    'surah-reader/para-3',
+    'surah-reader/para-30',
+    'typography',
+    'typography/max-sizes',
+    'about',
+    'privacy',
+    'terms',
+    'disclaimer',
+    'contact',
   };
   final all = {for (final (n, s) in screens()) n: s};
   test('layout list names real screens', () {

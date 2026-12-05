@@ -102,7 +102,9 @@ Future<void> bootAll({String lang = 'ur', bool withLocation = true}) async {
   }
 }
 
-Widget probeApp() {
+/// The app's routes on the real themes. [dark] shows the dark theme.
+/// Font choices are read when the theme is built, like the real app.
+Widget probeApp({bool dark = false}) {
   final s = Get.find<SettingsService>();
   return GetMaterialApp(
     translations: AppTranslations(),
@@ -115,6 +117,8 @@ Widget probeApp() {
       GlobalCupertinoLocalizations.delegate,
     ],
     theme: AppTheme.light(urdu: s.isUrdu),
+    darkTheme: AppTheme.dark(urdu: s.isUrdu),
+    themeMode: dark ? ThemeMode.dark : ThemeMode.light,
     initialRoute: AppRoutes.home,
     getPages: AppPages.pages,
   );
@@ -157,6 +161,10 @@ const urduLatinAllow = <String>{
   // Licence / data-set names that are only written in Latin script.
   'CC0',
   'MIT',
+  // Settings > Fonts & text size previews the English font with this
+  // English sentence on purpose (TypographyPreview.english).
+  'In', 'the', 'name', 'of', 'Allah', 'Most', 'Merciful',
+  'Compassionate',
 };
 
 /// Latin words still visible, with the strings they appear in.
@@ -169,6 +177,7 @@ List<String> latinLeaks(
     // URLs and e-mail-like tokens are references, not UI text.
     final cleaned = s
         .replaceAll(RegExp(r'https?://\S+'), '')
+        .replaceAll(RegExp(r'[\w.+-]+@[\w-]+(\.[\w-]+)+'), '')
         .replaceAll(RegExp(r'\b[\w.-]+\.(org|net|com|co|app|pro)\b'), '');
     final words = _latin.allMatches(cleaned).map((m) => m.group(0)!);
     if (words.any((w) => !allow.contains(w))) out.add(s);
