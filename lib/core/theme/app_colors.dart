@@ -22,6 +22,11 @@ class AppColors {
   static const Color mutedText = Color(0xFF5B6F67);
   static const Color divider = Color(0xFFE8E2D3);
 
+  /// Soft emerald and soft gold tints (redesign containers).
+  static const Color emeraldSoft = Color(0xFFE6EFEA);
+  static const Color goldSoft = Color(0xFFF4ECDB);
+  static const Color primaryDark = secondary;
+
   /// Tinted surface for chips, inputs and selected tiles (light theme).
   static const Color surfaceTint = Color(0xFFEFF3EC);
 

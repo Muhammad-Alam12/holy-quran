@@ -382,3 +382,68 @@ class DuaText {
         .toList(),
   );
 }
+
+/// A curated, ordered collection of texts (redesign "collections" idea).
+/// Ids reference the single stored record in assets/duas/index.json, so a
+/// text that belongs to several collections is never duplicated, and every
+/// text also stays in its original library section (category).
+class DuaCollection {
+  const DuaCollection({
+    required this.key,
+    required this.group,
+    required this.titleEn,
+    required this.titleUr,
+    required this.subtitleEn,
+    required this.subtitleUr,
+    required this.icon,
+    required this.ids,
+  });
+
+  final String key;
+  final String group;
+  final String titleEn;
+  final String titleUr;
+  final String subtitleEn;
+  final String subtitleUr;
+  final String icon;
+  final List<int> ids;
+
+  String title(bool urdu) => urdu && titleUr.isNotEmpty ? titleUr : titleEn;
+  String subtitle(bool urdu) =>
+      urdu && subtitleUr.isNotEmpty ? subtitleUr : subtitleEn;
+
+  /// Groups in display order: (group key, English title).
+  static const groups = [
+    ('time', 'Daily & Weekly'),
+    ('occasion', 'Occasions'),
+    ('ziyarat', 'Ziyarat'),
+    ('books', 'Supplications'),
+    ('amal', 'A\'mal'),
+  ];
+
+  static IconData iconFor(String name) => switch (name) {
+    'wb_sunny' => Icons.wb_sunny_rounded,
+    'wb_twilight' => Icons.wb_twilight_rounded,
+    'nights_stay' => Icons.nights_stay_rounded,
+    'mosque' => Icons.mosque_rounded,
+    'water_drop' => Icons.water_drop_rounded,
+    'date_range' => Icons.date_range_rounded,
+    'celebration' => Icons.celebration_rounded,
+    'auto_stories' => Icons.auto_stories_rounded,
+    'location_city' => Icons.location_city_rounded,
+    'star' => Icons.star_rounded,
+    'self_improvement' => Icons.self_improvement_rounded,
+    _ => Icons.menu_book_rounded,
+  };
+
+  factory DuaCollection.fromJson(Map<String, dynamic> j) => DuaCollection(
+    key: j['key'] as String,
+    group: j['group'] as String,
+    titleEn: j['title_en'] as String,
+    titleUr: (j['title_ur'] as String?) ?? '',
+    subtitleEn: (j['subtitle_en'] as String?) ?? '',
+    subtitleUr: (j['subtitle_ur'] as String?) ?? '',
+    icon: (j['icon'] as String?) ?? 'menu_book',
+    ids: (j['ids'] as List).cast<int>(),
+  );
+}

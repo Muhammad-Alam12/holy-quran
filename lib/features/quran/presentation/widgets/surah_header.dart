@@ -2,7 +2,7 @@ import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_fonts.dart';
-import '../../../../core/widgets/islamic_pattern.dart';
+import '../../../../core/widgets/premium.dart';
 import '../../domain/entities/surah_info.dart';
 import '../../../../core/theme/app_colors.dart';
 
@@ -27,7 +27,7 @@ class SurahHeader extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
       child: Column(
         children: [
-          PatternedPanel(
+          HeroPanel(
             child: Column(
               children: [
                 Text(

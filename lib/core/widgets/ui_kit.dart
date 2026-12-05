@@ -5,8 +5,12 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../theme/app_colors.dart';
+import 'premium.dart';
 
-/// Section title with an optional trailing action.
+export 'premium.dart';
+
+/// Section title with an optional trailing action. Emerald & gold
+/// redesign: a small gold diamond ornament before the title.
 class SectionTitle extends StatelessWidget {
   const SectionTitle(this.text, {super.key, this.trailing, this.icon});
   final String text;
@@ -20,14 +24,7 @@ class SectionTitle extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(4, 18, 4, 10),
       child: Row(
         children: [
-          Container(
-            width: 4,
-            height: 18,
-            decoration: BoxDecoration(
-              color: AppColors.accent,
-              borderRadius: BorderRadius.circular(2),
-            ),
-          ),
+          const GoldDiamond(),
           const SizedBox(width: 10),
           if (icon != null) ...[
             Icon(icon, size: 18, color: theme.colorScheme.primary),
@@ -37,7 +34,7 @@ class SectionTitle extends StatelessWidget {
             child: Text(
               text,
               style: theme.textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.w800,
+                fontWeight: FontWeight.w700,
               ),
             ),
           ),
@@ -531,10 +528,43 @@ class SectionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    // Redesign: settings-group look, a small gold icon badge and a gold
+    // label over one rounded card.
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SectionTitle(title, icon: icon),
+        Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(4, 20, 4, 8),
+          child: Row(
+            children: [
+              if (icon != null) ...[
+                IconBadge(
+                  icon!,
+                  color: AppColors.accent,
+                  size: 28,
+                  iconSize: 16,
+                ),
+                const SizedBox(width: 8),
+              ] else ...[
+                const GoldDiamond(),
+                const SizedBox(width: 10),
+              ],
+              Expanded(
+                child: Text(
+                  title,
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    color: theme.brightness == Brightness.dark
+                        ? AppColors.accent
+                        : const Color(0xFF8A6A2E),
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 0.4,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
         Card(
           child: Padding(
             padding: padding ?? const EdgeInsets.symmetric(vertical: 4),

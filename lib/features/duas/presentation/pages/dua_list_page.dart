@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import '../../data/dua_models.dart';
 import '../controllers/duas_controller.dart';
 import '../widgets/dua_tile.dart';
+import '../../../../core/i18n/l10n.dart';
 import '../../../../core/widgets/ui_kit.dart';
 
 /// A category of the library, or the favourites list.
@@ -16,7 +17,13 @@ class DuaListPage extends GetView<DuasController> {
     final favourites = args['favourites'] == true;
     final history = args['history'] == true;
     final category = args['category'] as String? ?? 'famous';
-    final title = history
+    final collectionKey = args['collection'] as String?;
+    final collection = collectionKey == null
+        ? null
+        : controller.collectionByKey(collectionKey);
+    final title = collection != null
+        ? collection.title(L10n.isUrdu)
+        : history
         ? 'Reading history'.tr
         : favourites
         ? 'Favourites'.tr
@@ -27,7 +34,9 @@ class DuaListPage extends GetView<DuasController> {
         if (controller.isLoading.value) {
           return const LoadingView();
         }
-        final items = history
+        final items = collectionKey != null
+            ? controller.inCollection(collectionKey)
+            : history
             ? controller.recentItems
             : favourites
             ? controller.favouriteItems
@@ -46,11 +55,16 @@ class DuaListPage extends GetView<DuasController> {
           );
         }
         return ListView.separated(
-          padding: const EdgeInsets.only(bottom: 24),
+          padding: const EdgeInsets.only(top: 4, bottom: 24),
           itemCount: items.length,
-          separatorBuilder: (_, _) => const Divider(height: 1),
-          itemBuilder: (_, i) =>
-              DuaTile(dua: items[i], showCategory: favourites || history),
+          separatorBuilder: (_, _) => const SizedBox.shrink(),
+          itemBuilder: (_, i) => FadeSlideIn(
+            index: i,
+            child: DuaTile(
+              dua: items[i],
+              showCategory: favourites || history || collectionKey != null,
+            ),
+          ),
         );
       }),
     );

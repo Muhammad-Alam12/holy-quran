@@ -362,27 +362,40 @@ class LibraryHomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    var n = 0;
     Widget tile(
       IconData icon,
       String title,
       String sub,
       String ar,
       VoidCallback onTap,
-    ) => Card(
-      margin: const EdgeInsets.only(bottom: 10),
-      child: ListTile(
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        leading: CircleAvatar(
-          backgroundColor: AppColors.primary.withValues(alpha: 0.12),
-          child: Icon(icon, color: AppColors.primary),
+    ) => FadeSlideIn(
+      index: ++n,
+      child: Card(
+        margin: const EdgeInsets.only(bottom: 10),
+        clipBehavior: Clip.antiAlias,
+        child: ListTile(
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: 14,
+            vertical: 8,
+          ),
+          // Redesign: rounded icon badge instead of a circle.
+          leading: IconBadge(icon),
+          title: Text(
+            title,
+            style: const TextStyle(fontWeight: FontWeight.w700),
+          ),
+          subtitle: Text(sub),
+          trailing: Text(
+            ar,
+            style: TextStyle(
+              fontFamily: AppFonts.arabic,
+              fontSize: 16,
+              color: theme.colorScheme.primary,
+            ),
+          ),
+          onTap: onTap,
         ),
-        title: Text(title, style: const TextStyle(fontWeight: FontWeight.w700)),
-        subtitle: Text(sub),
-        trailing: Text(
-          ar,
-          style: const TextStyle(fontFamily: AppFonts.arabic, fontSize: 16),
-        ),
-        onTap: onTap,
       ),
     );
     return Scaffold(
@@ -527,7 +540,7 @@ class _NahjListState extends State<_NahjList> {
               final urduUi = L10n.isUrdu;
               final snippet = urduUi ? it.urduSnippet : null;
               return ListTile(
-                leading: CircleAvatar(child: Text('${it.number}')),
+                leading: StarNumber(it.number, size: 42),
                 title: Text(
                   it.title.isEmpty || urduUi
                       ? LibraryService.itemLabel(it.part, it.number)

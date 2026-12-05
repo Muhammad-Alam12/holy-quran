@@ -8,7 +8,6 @@ import '../../core/services/settings_service.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/utils/hijri_utils.dart';
 import '../../core/utils/prayer_calc.dart';
-import '../../core/widgets/islamic_pattern.dart';
 import '../../core/widgets/ui_kit.dart';
 import 'cities.dart';
 import 'location_service.dart';
@@ -263,7 +262,7 @@ class _NextPrayerHero extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final loc = Get.find<LocationService>();
-    return PatternedPanel(
+    return HeroPanel(
       padding: const EdgeInsets.fromLTRB(20, 18, 20, 20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

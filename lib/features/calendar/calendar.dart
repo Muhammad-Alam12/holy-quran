@@ -12,6 +12,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_fonts.dart';
 import '../../app/routes/app_routes.dart';
 import '../../core/utils/hijri_utils.dart';
+import '../../core/widgets/ui_kit.dart';
 import '../duas/data/dua_models.dart';
 import '../duas/presentation/controllers/duas_controller.dart';
 
@@ -194,38 +195,55 @@ class _CalendarPageState extends State<CalendarPage> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 0, 12, 32),
         children: [
-          Row(
-            children: [
-              IconButton(
-                onPressed: () => _shift(-1),
-                icon: const Icon(Icons.chevron_left_rounded),
-              ),
-              Expanded(
-                child: Column(
-                  children: [
-                    Text(
-                      HijriUtils.arabicMonths[month - 1],
-                      style: const TextStyle(
-                        fontFamily: AppFonts.arabic,
-                        fontSize: 22,
-                      ),
-                    ),
-                    Text(
-                      '@month @year AH'.trParams({
-                        'month': _monthName(month),
-                        'year': '$year',
-                      }),
-                      style: theme.textTheme.titleSmall,
-                    ),
-                  ],
+          // Redesign: the month switcher sits in the emerald hero panel.
+          const SizedBox(height: 4),
+          HeroPanel(
+            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 12),
+            radius: 22,
+            child: Row(
+              children: [
+                IconButton(
+                  onPressed: () => _shift(-1),
+                  icon: const Icon(
+                    Icons.chevron_left_rounded,
+                    color: Colors.white,
+                  ),
                 ),
-              ),
-              IconButton(
-                onPressed: () => _shift(1),
-                icon: const Icon(Icons.chevron_right_rounded),
-              ),
-            ],
+                Expanded(
+                  child: Column(
+                    children: [
+                      Text(
+                        HijriUtils.arabicMonths[month - 1],
+                        style: const TextStyle(
+                          fontFamily: AppFonts.arabic,
+                          fontSize: 24,
+                          color: AppColors.accent,
+                        ),
+                      ),
+                      Text(
+                        '@month @year AH'.trParams({
+                          'month': _monthName(month),
+                          'year': '$year',
+                        }),
+                        style: theme.textTheme.titleSmall?.copyWith(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                IconButton(
+                  onPressed: () => _shift(1),
+                  icon: const Icon(
+                    Icons.chevron_right_rounded,
+                    color: Colors.white,
+                  ),
+                ),
+              ],
+            ),
           ),
+          const SizedBox(height: 4),
           const SizedBox(height: 8),
           Row(
             children: [
@@ -258,14 +276,8 @@ class _CalendarPageState extends State<CalendarPage> {
                 ),
             ],
           ),
-          const SizedBox(height: 16),
-          Text(
-            'Events this month'.tr,
-            style: theme.textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 4),
+          SectionTitle('Events this month'.tr),
           if (monthEvents.isEmpty)
             Text('No listed events this month.'.tr)
           else
@@ -468,12 +480,11 @@ class _EventCard extends StatelessWidget {
         : null;
     return Card(
       margin: const EdgeInsets.only(bottom: 8),
+      clipBehavior: Clip.antiAlias,
       child: ExpansionTile(
         shape: const Border(),
-        leading: CircleAvatar(
-          backgroundColor: e.color.withValues(alpha: 0.15),
-          child: Icon(e.icon, color: e.color, size: 20),
-        ),
+        // Redesign: rounded icon badge in the occasion's colour.
+        leading: IconBadge(e.icon, color: e.color, size: 40, iconSize: 20),
         title: Text(e.title),
         subtitle: Text('$hijriLabel$gText', style: theme.textTheme.bodySmall),
         childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 14),

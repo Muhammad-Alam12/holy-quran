@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_fonts.dart';
 import '../../../../core/widgets/ayah_number_badge.dart';
+import '../../../../core/widgets/premium.dart';
 import '../../domain/entities/surah_info.dart';
 
 class SurahTile extends StatelessWidget {
@@ -22,14 +23,20 @@ class SurahTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final muted = theme.colorScheme.onSurface.withValues(alpha: 0.6);
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(16),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+    // Redesign: each surah is a rounded card; the last-read surah is
+    // tinted soft emerald.
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: kPagePadding,
+        vertical: 4,
+      ),
+      child: PremiumCard(
+        onTap: onTap,
+        color: isLastRead ? theme.colorScheme.primaryContainer : null,
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
         child: Row(
           children: [
-            AyahNumberBadge(number: surah.id, size: 42),
+            AyahNumberBadge(number: surah.id, size: 44),
             const SizedBox(width: 14),
             Expanded(
               child: Column(

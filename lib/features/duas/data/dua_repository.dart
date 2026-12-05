@@ -37,6 +37,24 @@ class DuaRepository {
     return _index!;
   }
 
+  List<DuaCollection>? _collections;
+
+  /// Curated collections; an empty list if the file is missing or broken
+  /// (the full library sections never depend on it).
+  Future<List<DuaCollection>> loadCollections() async {
+    if (_collections != null) return _collections!;
+    try {
+      final j = jsonDecode(
+        await _bundle.loadString(AssetPaths.duaCollections),
+      ) as Map<String, dynamic>;
+      return _collections = (j['collections'] as List)
+          .map((e) => DuaCollection.fromJson(e as Map<String, dynamic>))
+          .toList();
+    } catch (_) {
+      return _collections = const [];
+    }
+  }
+
   Future<DuaText> loadText(int id) async {
     final cached = _cache[id];
     if (cached != null) return cached;

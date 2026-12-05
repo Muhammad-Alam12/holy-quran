@@ -5,7 +5,6 @@ import '../../../../core/services/settings_service.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_fonts.dart';
 import '../../../../core/utils/hijri_utils.dart';
-import '../../../../core/widgets/islamic_pattern.dart';
 import '../../../../core/widgets/ui_kit.dart';
 import '../controllers/home_controller.dart';
 
@@ -39,71 +38,86 @@ class DateHeader extends GetView<HomeController> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return PatternedPanel(
-      padding: const EdgeInsets.fromLTRB(20, 20, 20, 18),
+    return HeroPanel(
+      padding: const EdgeInsets.fromLTRB(20, 20, 12, 18),
       child: Obx(() {
         final d = controller.today.value;
         final h = controller.hijri.value;
         final adj = controller.settings.hijriAdjustment.value;
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        return Stack(
           children: [
-            Row(
+            PositionedDirectional(
+              end: 4,
+              top: 40,
+              child: ExcludeSemantics(
+                child: Icon(
+                  Icons.nightlight_round,
+                  size: 76,
+                  color: AppColors.accent.withValues(alpha: 0.18),
+                ),
+              ),
+            ),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'السَّلَامُ عَلَيْكُمْ',
-                        textDirection: TextDirection.rtl,
-                        style: const TextStyle(
-                          fontFamily: AppFonts.arabic,
-                          fontSize: 22,
-                          color: AppColors.accent,
-                        ),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'السَّلَامُ عَلَيْكُمْ',
+                            textDirection: TextDirection.rtl,
+                            style: const TextStyle(
+                              fontFamily: AppFonts.arabic,
+                              fontSize: 22,
+                              color: AppColors.accent,
+                            ),
+                          ),
+                          Text(
+                            controller.greeting,
+                            style: theme.textTheme.titleMedium?.copyWith(
+                              color: Colors.white70,
+                            ),
+                          ),
+                        ],
                       ),
-                      Text(
-                        controller.greeting,
-                        style: theme.textTheme.titleMedium?.copyWith(
-                          color: Colors.white70,
-                        ),
-                      ),
-                    ],
+                    ),
+                    IconButton(
+                      tooltip: 'Adjust Hijri date'.tr,
+                      onPressed: () => _showAdjustSheet(context),
+                      icon: const Icon(Icons.tune_rounded, color: Colors.white),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 18),
+                Text(
+                  HijriUtils.formatArabic(h),
+                  textDirection: TextDirection.rtl,
+                  style: const TextStyle(
+                    fontFamily: AppFonts.arabic,
+                    fontSize: 28,
+                    color: Colors.white,
+                    height: 1.3,
                   ),
                 ),
-                IconButton(
-                  tooltip: 'Adjust Hijri date'.tr,
-                  onPressed: () => _showAdjustSheet(context),
-                  icon: const Icon(Icons.tune_rounded, color: Colors.white),
+                Text(
+                  HijriUtils.formatEnglish(h),
+                  style: theme.textTheme.titleLarge?.copyWith(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  '${_weekdays[d.weekday - 1].tr}${'list.comma'.tr} ${d.day} ${_months[d.month - 1].tr} ${d.year}'
+                  '${adj == 0 ? '' : '   •   ${'Hijri @n days'.trParams({'n': '${adj > 0 ? '+' : ''}$adj'})}'}',
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: Colors.white70,
+                  ),
                 ),
               ],
-            ),
-            const SizedBox(height: 18),
-            Text(
-              HijriUtils.formatArabic(h),
-              textDirection: TextDirection.rtl,
-              style: const TextStyle(
-                fontFamily: AppFonts.arabic,
-                fontSize: 28,
-                color: Colors.white,
-                height: 1.3,
-              ),
-            ),
-            Text(
-              HijriUtils.formatEnglish(h),
-              style: theme.textTheme.titleLarge?.copyWith(
-                color: Colors.white,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-            const SizedBox(height: 6),
-            Text(
-              '${_weekdays[d.weekday - 1].tr}${'list.comma'.tr} ${d.day} ${_months[d.month - 1].tr} ${d.year}'
-              '${adj == 0 ? '' : '   •   ${'Hijri @n days'.trParams({'n': '${adj > 0 ? '+' : ''}$adj'})}'}',
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: Colors.white70,
-              ),
             ),
           ],
         );

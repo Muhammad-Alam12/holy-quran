@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import '../../../../app/routes/app_routes.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_fonts.dart';
+import '../../../../core/i18n/l10n.dart';
 import '../../data/dua_models.dart';
 import '../controllers/duas_controller.dart';
 import '../../../../core/widgets/ui_kit.dart';
@@ -65,7 +66,7 @@ class DuasHomePage extends GetView<DuasController> {
                 }
                 return ListView.separated(
                   itemCount: results.length,
-                  separatorBuilder: (_, _) => const Divider(height: 1),
+                  separatorBuilder: (_, _) => const SizedBox.shrink(),
                   itemBuilder: (_, i) =>
                       DuaTile(dua: results[i], showCategory: true),
                 );
@@ -83,7 +84,16 @@ class DuasHomePage extends GetView<DuasController> {
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    SectionTitle(title.tr),
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(4, 10, 4, 8),
+                      child: Text(
+                        title.tr,
+                        style: theme.textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w700,
+                          color: theme.colorScheme.primary,
+                        ),
+                      ),
+                    ),
                     for (final k in present)
                       _CategoryCard(
                         category: DuaCategory.byKey(k),
@@ -93,11 +103,39 @@ class DuasHomePage extends GetView<DuasController> {
                 );
               }
 
+              final urdu = L10n.isUrdu;
+              var n = 0;
+              Widget anim(Widget w) => FadeSlideIn(index: n++, child: w);
               return ListView(
                 padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
                 children: [
+                  // Redesign: two emerald entry panels.
+                  anim(
+                    Row(
+                      children: [
+                        Expanded(
+                          child: _BigEntry(
+                            icon: Icons.auto_awesome_rounded,
+                            title: '14 Masumeen'.tr,
+                            subtitle: 'Lives of the Fourteen Infallibles'.tr,
+                            onTap: () => Get.toNamed(AppRoutes.masumeen),
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: _BigEntry(
+                            icon: Icons.event_note_rounded,
+                            title: 'Islamic Calendar'.tr,
+                            subtitle: 'Occasions and a\'maal by date'.tr,
+                            onTap: () => Get.toNamed(AppRoutes.calendar),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                   if (recent.isNotEmpty) ...[
-                    _ContinueCard(dua: recent.first),
+                    const SizedBox(height: 14),
+                    anim(_ContinueCard(dua: recent.first)),
                     const SizedBox(height: 10),
                     Text(
                       'Recently read'.tr,
@@ -122,6 +160,26 @@ class DuasHomePage extends GetView<DuasController> {
                       ],
                     ),
                   ],
+                  // Curated collections (organised, ordered views; every
+                  // text also stays in its library section below).
+                  for (final (g, label) in DuaCollection.groups)
+                    if (controller.collections.any((c) => c.group == g)) ...[
+                      SectionTitle(label.tr),
+                      for (final c in controller.collections.where(
+                        (c) => c.group == g,
+                      ))
+                        anim(_CollectionCard(collection: c, urdu: urdu)),
+                    ],
+                  // The complete library, exactly as in v0.2.8.
+                  SectionTitle('Library sections'.tr),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
+                    child: Text(
+                      'Every text, in the sections of the source collections'
+                          .tr,
+                      style: theme.textTheme.bodySmall,
+                    ),
+                  ),
                   for (final (title, keys) in DuaSections.groups)
                     group(title, keys),
                   if (extra.isNotEmpty) group('More', extra),
@@ -184,8 +242,8 @@ class _CategoryCard extends StatelessWidget {
     final theme = Theme.of(context);
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
-      child: Card(
-        clipBehavior: Clip.antiAlias,
+      child: PremiumCard(
+        padding: EdgeInsets.zero,
         child: InkWell(
           onTap: () => Get.toNamed(
             AppRoutes.duaList,
@@ -195,22 +253,7 @@ class _CategoryCard extends StatelessWidget {
             padding: const EdgeInsets.all(14),
             child: Row(
               children: [
-                Container(
-                  width: 44,
-                  height: 44,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    gradient: AppColors.headerGradient,
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                  child: Text(
-                    '$count',
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
+                StarNumber(count, size: 44),
                 const SizedBox(width: 14),
                 Expanded(
                   flex: 3,
@@ -251,6 +294,116 @@ class _CategoryCard extends StatelessWidget {
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _BigEntry extends StatelessWidget {
+  const _BigEntry({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+  });
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return HeroPanel(
+      radius: 22,
+      padding: EdgeInsets.zero,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(icon, color: AppColors.accent, size: 26),
+                const SizedBox(height: 10),
+                Text(
+                  title,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 15,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  subtitle,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(color: Colors.white70, fontSize: 12),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _CollectionCard extends StatelessWidget {
+  const _CollectionCard({required this.collection, required this.urdu});
+  final DuaCollection collection;
+  final bool urdu;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final gold = collection.group == 'ziyarat' || collection.group == 'amal';
+    return PremiumCard(
+      key: Key('collection-${collection.key}'),
+      margin: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.all(14),
+      onTap: () => Get.toNamed(
+        AppRoutes.duaList,
+        arguments: {'collection': collection.key},
+      ),
+      child: Row(
+        children: [
+          IconBadge(
+            DuaCollection.iconFor(collection.icon),
+            color: gold ? AppColors.accent : null,
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  collection.title(urdu),
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                if (collection.subtitle(urdu).isNotEmpty)
+                  Text(
+                    collection.subtitle(urdu),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.bodySmall,
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 6),
+          Pill('${collection.ids.length}'),
+          Icon(
+            Icons.chevron_right_rounded,
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
+        ],
       ),
     );
   }

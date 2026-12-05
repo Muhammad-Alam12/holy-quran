@@ -24,6 +24,9 @@ class AssetPaths {
   /// Dua library index: id, name, category, lines, opening.
   static const String duaIndex = '$duaRoot/index.json';
 
+  /// Curated collections (ordered dua ids) shown on the Duas home.
+  static const String duaCollections = '$duaRoot/collections.json';
+
   /// One dua / ziyarat text.
   static String duaText(int id) => '$duaRoot/texts/$id.json';
 

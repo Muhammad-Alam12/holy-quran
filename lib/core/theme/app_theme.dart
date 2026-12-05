@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart' show CupertinoPageTransitionsBuilder;
 import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
@@ -22,7 +23,7 @@ class AppTheme {
       brightness: Brightness.light,
       primary: AppColors.primary,
       onPrimary: Colors.white,
-      primaryContainer: Color(0xFFD4EDE3),
+      primaryContainer: AppColors.emeraldSoft,
       onPrimaryContainer: AppColors.secondary,
       secondary: AppColors.secondary,
       onSecondary: Colors.white,
@@ -30,7 +31,7 @@ class AppTheme {
       onSecondaryContainer: AppColors.secondary,
       tertiary: AppColors.accent,
       onTertiary: AppColors.secondary,
-      tertiaryContainer: Color(0xFFF5E9CF),
+      tertiaryContainer: AppColors.goldSoft,
       onTertiaryContainer: Color(0xFF5A4316),
       error: AppColors.danger,
       onError: Colors.white,
@@ -128,6 +129,13 @@ class AppTheme {
       dividerColor: divider,
       splashFactory: InkSparkle.splashFactory,
       visualDensity: VisualDensity.standard,
+      // Redesign: soft fade-forward page transitions on Android.
+      pageTransitionsTheme: const PageTransitionsTheme(
+        builders: {
+          TargetPlatform.android: FadeForwardsPageTransitionsBuilder(),
+          TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
+        },
+      ),
     );
     final text = _textTheme(base.textTheme, scheme, urdu);
     final shape = RoundedRectangleBorder(
@@ -152,8 +160,9 @@ class AppTheme {
         backgroundColor: background,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
-        scrolledUnderElevation: 0,
-        centerTitle: false,
+        scrolledUnderElevation: 0.5,
+        shadowColor: Colors.black26,
+        centerTitle: true,
         foregroundColor: scheme.onSurface,
         iconTheme: IconThemeData(color: scheme.onSurface),
         actionsIconTheme: IconThemeData(color: scheme.primary),
@@ -165,7 +174,7 @@ class AppTheme {
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: card,
         surfaceTintColor: Colors.transparent,
-        indicatorColor: AppColors.accent.withValues(alpha: dark ? 0.30 : 0.26),
+        indicatorColor: scheme.primaryContainer,
         elevation: 0,
         height: 68,
         shadowColor: Colors.black26,
@@ -178,7 +187,7 @@ class AppTheme {
         ),
         labelTextStyle: WidgetStateProperty.resolveWith(
           (states) => TextStyle(
-            fontSize: 12,
+            fontSize: 11.5,
             color: states.contains(WidgetState.selected)
                 ? scheme.primary
                 : scheme.onSurfaceVariant,
@@ -198,12 +207,10 @@ class AppTheme {
         unselectedLabelStyle: text.titleSmall,
       ),
       chipTheme: ChipThemeData(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(radiusSm),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
         backgroundColor: card,
         selectedColor: scheme.primary.withValues(alpha: dark ? 0.30 : 0.14),
-        side: BorderSide(color: scheme.primary.withValues(alpha: 0.25)),
+        side: BorderSide(color: divider),
         labelStyle: text.labelLarge,
         checkmarkColor: scheme.primary,
       ),
@@ -232,7 +239,7 @@ class AppTheme {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(radiusMd),
           ),
-          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
           textStyle: text.labelLarge?.copyWith(fontWeight: FontWeight.w700),
         ),
       ),
@@ -283,8 +290,8 @@ class AppTheme {
         ),
       ),
       expansionTileTheme: ExpansionTileThemeData(
-        shape: shape,
-        collapsedShape: shape,
+        shape: const Border(),
+        collapsedShape: const Border(),
         iconColor: scheme.primary,
         collapsedIconColor: scheme.onSurfaceVariant,
       ),
@@ -312,7 +319,7 @@ class AppTheme {
       sliderTheme: SliderThemeData(
         activeTrackColor: scheme.primary,
         inactiveTrackColor: scheme.primary.withValues(alpha: 0.18),
-        thumbColor: scheme.primary,
+        thumbColor: AppColors.accent,
         overlayColor: scheme.primary.withValues(alpha: 0.12),
         valueIndicatorColor: scheme.primary,
       ),

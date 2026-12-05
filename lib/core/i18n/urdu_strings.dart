@@ -551,4 +551,14 @@ const Map<String, String> urduStrings = {
   'Imam Ali al-Hadi (a)': 'امام علی نقیؑ',
   'Imam Hasan al-Askari (a)': 'امام حسن عسکریؑ',
   'Imam al-Mahdi (aj)': 'امام مہدیؑ',
+  // Redesign (emerald & gold) additions.
+  'Daily & Weekly': 'روزانہ اور ہفتہ وار',
+  'Occasions': 'خاص مواقع',
+  'Supplications': 'ادعیہ',
+  "A'mal": 'اعمال',
+  'Library sections': 'ذخیرے کے حصے',
+  'Every text, in the sections of the source collections':
+      'تمام متون، ماخذ مجموعوں کی ترتیب کے مطابق',
+  'Lives of the Fourteen Infallibles': 'چہاردہ معصومینؑ کی سیرت',
+  "Occasions and a'maal by date": 'تاریخ کے مطابق اہم ایام اور اعمال',
 };

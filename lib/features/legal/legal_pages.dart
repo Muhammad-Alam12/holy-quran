@@ -4,7 +4,6 @@ import 'package:get/get.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../core/constants/app_info.dart';
-import '../../core/widgets/islamic_pattern.dart';
 import '../../core/widgets/ui_kit.dart';
 
 /// A heading and its paragraphs on an information page.
@@ -307,7 +306,7 @@ class AboutPage extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
         children: [
-          PatternedPanel(
+          HeroPanel(
             padding: const EdgeInsets.all(20),
             child: Column(
               children: [

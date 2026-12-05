@@ -153,7 +153,7 @@ class HomeDashboard extends GetView<HomeController> {
             constraints: const BoxConstraints(maxWidth: 720),
             child: ListView(
               padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
-              children: [
+              children: _staggered([
                 const DateHeader(),
                 const SetupCard(),
                 const SizedBox(height: 12),
@@ -294,7 +294,7 @@ class HomeDashboard extends GetView<HomeController> {
                 const UpcomingOccasionsCard(),
                 const SizedBox(height: 12),
                 const DailyAyahCard(),
-              ],
+              ]),
             ),
           ),
         ),
@@ -682,4 +682,13 @@ class UpcomingOccasionsCard extends StatelessWidget {
       );
     });
   }
+}
+
+/// Redesign entrance: each dashboard block fades and slides in, staggered.
+List<Widget> _staggered(List<Widget> children) {
+  var i = 0;
+  return [
+    for (final c in children)
+      c is SizedBox ? c : FadeSlideIn(index: i++, child: c),
+  ];
 }

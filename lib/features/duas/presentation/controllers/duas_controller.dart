@@ -17,6 +17,7 @@ class DuasController extends GetxController {
   final RxString query = ''.obs;
   final RxSet<int> favourites = <int>{}.obs;
   final RxList<int> recent = <int>[].obs;
+  final RxList<DuaCollection> collections = <DuaCollection>[].obs;
 
   @override
   void onInit() {
@@ -30,6 +31,12 @@ class DuasController extends GetxController {
     try {
       isLoading.value = true;
       all.assignAll(await repo.loadIndex());
+      final ids = {for (final d in all) d.id};
+      // Only ids that exist in the library index are shown.
+      collections.assignAll([
+        for (final c in await repo.loadCollections())
+          if (c.ids.any(ids.contains)) c,
+      ]);
       error.value = null;
     } catch (e) {
       error.value = 'Could not load the dua library.'.tr;
@@ -59,6 +66,16 @@ class DuasController extends GetxController {
   List<DuaInfo> get recentItems => [
     for (final id in recent) ...all.where((d) => d.id == id),
   ];
+
+  DuaCollection? collectionByKey(String key) =>
+      collections.firstWhereOrNull((c) => c.key == key);
+
+  /// Texts of a curated collection, in the collection's order.
+  List<DuaInfo> inCollection(String key) {
+    final c = collectionByKey(key);
+    if (c == null) return const [];
+    return [for (final id in c.ids) ?byId(id)];
+  }
 
   DuaInfo? byId(int id) => all.firstWhereOrNull((d) => d.id == id);
 

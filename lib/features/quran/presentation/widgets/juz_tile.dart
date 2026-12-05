@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import '../../../../core/i18n/l10n.dart';
 import '../../../../core/theme/app_fonts.dart';
 import '../../../../core/widgets/ayah_number_badge.dart';
+import '../../../../core/widgets/premium.dart';
 import '../../domain/entities/juz.dart';
 import '../controllers/quran_controller.dart';
 
@@ -27,15 +28,19 @@ class JuzTile extends StatelessWidget {
     final theme = Theme.of(context);
     final muted = theme.colorScheme.onSurface.withValues(alpha: 0.6);
     final urdu = L10n.isUrdu;
-    return InkWell(
+    // Redesign: each para is a rounded card.
+    return Padding(
       key: Key('juz-${juz.number}'),
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(16),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      padding: const EdgeInsets.symmetric(
+        horizontal: kPagePadding,
+        vertical: 4,
+      ),
+      child: PremiumCard(
+        onTap: onTap,
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
         child: Row(
           children: [
-            AyahNumberBadge(number: juz.number, size: 42),
+            AyahNumberBadge(number: juz.number, size: 44),
             const SizedBox(width: 14),
             Expanded(
               child: Column(

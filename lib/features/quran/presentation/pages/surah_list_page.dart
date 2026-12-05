@@ -92,8 +92,8 @@ class _SurahTab extends StatelessWidget {
             return ListView.separated(
               padding: const EdgeInsets.only(bottom: 24),
               itemCount: list.length,
-              separatorBuilder: (_, _) =>
-                  const Divider(height: 1, indent: 72, endIndent: 16),
+              // Redesign: each surah is its own card (spacing from the card).
+              separatorBuilder: (_, _) => const SizedBox.shrink(),
               itemBuilder: (_, i) {
                 final s = list[i];
                 return SurahTile(
@@ -131,8 +131,7 @@ class _ParaTab extends StatelessWidget {
       key: const Key('para-list'),
       padding: const EdgeInsets.only(top: 6, bottom: 24),
       itemCount: QuranJuz.all.length,
-      separatorBuilder: (_, _) =>
-          const Divider(height: 1, indent: 72, endIndent: 16),
+      separatorBuilder: (_, _) => const SizedBox.shrink(),
       itemBuilder: (_, i) {
         final j = QuranJuz.all[i];
         return JuzTile(juz: j, onTap: () => SurahListPage.openJuz(j));

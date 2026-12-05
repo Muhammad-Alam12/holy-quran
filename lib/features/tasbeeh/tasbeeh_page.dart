@@ -5,7 +5,6 @@ import 'package:get/get.dart';
 import '../../core/services/settings_service.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_fonts.dart';
-import '../../core/widgets/islamic_pattern.dart';
 import '../../core/widgets/ui_kit.dart';
 import 'tasbeeh_controller.dart';
 
@@ -101,7 +100,7 @@ class TasbeehPage extends StatelessWidget {
             const SizedBox(height: 12),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: PatternedPanel(
+              child: HeroPanel(
                 padding: const EdgeInsets.fromLTRB(18, 18, 18, 16),
                 child: Column(
                   children: [
