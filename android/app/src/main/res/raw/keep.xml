@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Keep the notification icon from resource shrinking (used by name). -->
+<!-- Keep the notification icon and the bundled adhan sounds from resource
+     shrinking (used by name from Dart). -->
 <resources xmlns:tools="http://schemas.android.com/tools"
-    tools:keep="@drawable/ic_stat_notify,@mipmap/ic_launcher" />
+    tools:keep="@drawable/ic_stat_notify,@mipmap/ic_launcher,@raw/adhan_sobhdel,@raw/adhan_sobhdel_short" />

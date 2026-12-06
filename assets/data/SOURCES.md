@@ -103,3 +103,18 @@ Rows in `assets/duas/texts/{id}.json`: `us` on every row with Urdu (`mdc` | `qur
 - Arafah Tasbeehat: the base data repeated the tasbih wording in the tahmid, tahlil and takbir sections; now as Mafatih (hamdan yafdulu hamd al-hamidin / hamdan kathiran; tahlilan ... tahlil al-muhallilin; takbiran ... takbir al-mukabbirin).
 - Sahifa 29: a stray Latin "MIN" inside the Arabic was corrected to مِنْ.
 - Flagged but left as is: page lines outside the span our text covers (most pages hold several duas), and recension differences (e.g. Jawshan Kabir section endings). Results per text: tool/urdu/completeness.json.
+
+# Adhan recording (added 2026-12-06, v1.3.0)
+
+| File | What it is |
+|---|---|
+| `assets/audio/adhan_sobhdel.ogg`, `android/app/src/main/res/raw/adhan_sobhdel.ogg` (identical) | Full adhan, 4 min 52.6 s, mono 44.1 kHz Ogg Vorbis |
+| `assets/audio/adhan_sobhdel_short.ogg`, `android/app/src/main/res/raw/adhan_sobhdel_short.ogg` (identical) | Opening takbirs only, 37.3 s, mono 44.1 kHz Ogg Vorbis |
+
+- **Title:** "Adhan of Master Hussein Sobhdel" (اذان حسین صبحدل; embedded title "اذان کامل استاد مؤذن حاج حسین صبحدل")
+- **Author:** Hussein (Hossein) Sobhdel (حسین صبحدل), as listed on the Commons page
+- **Uploader:** Koorosh Orooj, 8 November 2020 (original source given there: http://vphotobrush.com/free_licenses_40.html)
+- **Source:** Wikimedia Commons, https://commons.wikimedia.org/wiki/File:اذان_حسین_صبحدل.webm (permission confirmed by the Wikimedia VRT, ticket #2020110810007063)
+- **Licence:** Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0), https://creativecommons.org/licenses/by-sa/4.0/
+- **Changes made for this app:** audio taken from the Commons 480p WebM transcode (Opus, 8 min 30 s), trimmed to the adhan itself (source 1:56.3 to 6:48.9 for the full file, 1:56.3 to 2:33.6 for the short one, which drops the opening and closing parts of the video), down-mixed to mono, loudness-normalised (peak about -1 dBTP) and encoded as Ogg Vorbis. The modified files are shared under the same licence (CC BY-SA 4.0).
+- **Attribution shown in the app:** About/Disclaimer page and the prayer-settings sound section: "Adhan recording: Hossein Sobhdel, uploaded to Wikimedia Commons by Koorosh Orooj, CC BY-SA 4.0".
