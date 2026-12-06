@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../app/routes/app_routes.dart';
 import '../../core/constants/quran_languages.dart';
+import '../../core/i18n/l10n.dart';
 import '../../core/services/settings_service.dart';
 import '../../core/theme/app_typography.dart';
 import '../../core/widgets/ui_kit.dart';
@@ -43,11 +45,12 @@ class SettingsPage extends StatelessWidget {
           const PrayerAdjustmentSettings(),
           const _HijriSection(),
           const PrayerLocationSettings(),
+          const _IntroSection(),
           const AboutLinks(),
           const SizedBox(height: 16),
           Text(
-            'Shia Islamic Companion works offline. Religious texts are shown exactly as in their cited sources; machine translations are labelled.'
-                .tr,
+            '@app works offline. Religious texts are shown exactly as in their cited sources; machine translations are labelled.'
+                .trParams({'app': L10n.appName}),
             style: theme.textTheme.bodySmall,
           ),
         ],
@@ -324,6 +327,31 @@ class _HijriSection extends StatelessWidget {
               onSelectionChanged: (v) => s.setHijriAdjustment(v.first),
             ),
           ),
+        ),
+      ],
+    );
+  }
+}
+
+/// v1.3.1: opens the introduction again (it never asks for permissions;
+/// those stay in the Notifications and Location settings above).
+class _IntroSection extends StatelessWidget {
+  const _IntroSection();
+
+  @override
+  Widget build(BuildContext context) {
+    return SectionCard(
+      title: 'Introduction'.tr,
+      icon: Icons.auto_awesome_outlined,
+      children: [
+        ListTile(
+          key: const Key('open-introduction'),
+          leading: const Icon(Icons.slideshow_rounded),
+          title: Text('View introduction again'.tr),
+          subtitle: Text('A short tour of what the app offers.'.tr),
+          trailing: const Icon(Icons.chevron_right_rounded),
+          onTap: () =>
+              Get.toNamed(AppRoutes.onboarding, arguments: {'replay': true}),
         ),
       ],
     );

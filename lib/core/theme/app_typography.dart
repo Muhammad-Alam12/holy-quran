@@ -186,15 +186,34 @@ class AppTypography extends ThemeExtension<AppTypography> {
   factory AppTypography.fromSettings() {
     if (!Get.isRegistered<SettingsService>()) return defaults;
     final s = Get.find<SettingsService>();
-    return AppTypography(
-      quranFont: AppFontChoices.quranBy(s.quranFont.value),
-      urduFont: AppFontChoices.urduBy(s.urduFont.value),
-      englishFont: AppFontChoices.englishBy(s.englishFont.value),
-      quranSize: s.arabicFontSize.value,
-      urduSize: s.urduFontSize.value,
-      englishSize: s.translationFontSize.value,
+    // Every value is read on each call (so an Obx around the caller still
+    // rebuilds when one changes); v1.3.1 reuses the last instance while
+    // they are unchanged instead of rebuilding it for every ayah / line.
+    final key = (
+      s.quranFont.value,
+      s.urduFont.value,
+      s.englishFont.value,
+      s.arabicFontSize.value,
+      s.urduFontSize.value,
+      s.translationFontSize.value,
     );
+    final cached = _cache;
+    if (cached != null && _cacheKey == key) return cached;
+    final t = AppTypography(
+      quranFont: AppFontChoices.quranBy(key.$1),
+      urduFont: AppFontChoices.urduBy(key.$2),
+      englishFont: AppFontChoices.englishBy(key.$3),
+      quranSize: key.$4,
+      urduSize: key.$5,
+      englishSize: key.$6,
+    );
+    _cache = t;
+    _cacheKey = key;
+    return t;
   }
+
+  static AppTypography? _cache;
+  static Object? _cacheKey;
 
   static AppTypography of(BuildContext context) =>
       Theme.of(context).extension<AppTypography>() ??

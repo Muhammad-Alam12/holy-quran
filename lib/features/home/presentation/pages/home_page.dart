@@ -137,7 +137,7 @@ class HomeDashboard extends GetView<HomeController> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('Shia Companion'.tr),
+        title: Text(L10n.appName),
         actions: [
           Obx(
             () => LanguageToggle(

@@ -229,14 +229,20 @@ void main() {
 
   group('Adhan sounds and channels', () {
     test('bundled adhan files exist for notifications and preview', () {
+      // v1.3.1: one copy in res/raw serves the notification channels and
+      // the in-app preview (MainActivity "shia_companion/sound"); the
+      // duplicate under assets/audio was removed to save space.
       for (final s in AlarmSounds.all.where((s) => s.bundled)) {
         final raw = File('android/app/src/main/res/raw/${s.rawName}.ogg');
-        final asset = File('assets/${s.asset}');
         expect(raw.existsSync(), isTrue, reason: raw.path);
-        expect(asset.existsSync(), isTrue, reason: asset.path);
-        expect(raw.lengthSync(), asset.lengthSync());
         expect(raw.readAsBytesSync().sublist(0, 4), utf8.encode('OggS'));
+        expect(File('assets/audio/${s.rawName}.ogg').existsSync(), isFalse);
       }
+      final activity = File(
+        'android/app/src/main/kotlin/com/shiacompanion/shia_companion/MainActivity.kt',
+      ).readAsStringSync();
+      expect(activity, contains('"shia_companion/sound"'));
+      expect(activity, contains('getIdentifier(name, "raw", packageName)'));
       final keep = File('android/app/src/main/res/raw/keep.xml')
           .readAsStringSync();
       expect(keep, contains('@raw/adhan_sobhdel'));

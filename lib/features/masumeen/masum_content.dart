@@ -222,6 +222,11 @@ class ByMasumPage extends StatelessWidget {
       body: FutureBuilder<Map<String, List<MasumText>>>(
         future: MasumContent.load(),
         builder: (context, snap) {
+          // v1.3.1: a damaged data file shows a message, not a spinner
+          // that never ends.
+          if (snap.hasError) {
+            return EmptyState.error(message: 'Could not load this section.'.tr);
+          }
           if (!snap.hasData) return const LoadingView();
           final m = snap.data!;
           return ListView(

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Brand palette for the Shia Islamic Companion app (v1.3.0 design
+/// Brand palette for the Tawalla app (v1.3.0 design
 /// system): a rich emerald and a deep midnight green with a burnished gold
 /// accent, on a warm parchment-ivory background. The dark theme sits on a
 /// midnight teal with the same gold.

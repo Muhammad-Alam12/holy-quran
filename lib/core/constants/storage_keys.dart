@@ -25,4 +25,8 @@ class StorageKeys {
   static const String englishFont = 'english_font';
   static const String quranFont = 'quran_font';
   static const String urduFontSize = 'urdu_font_size';
+
+  /// v1.3.1: true once the introduction was finished or skipped (or the
+  /// app was upgraded from an earlier version, which never shows it).
+  static const String onboardingCompleted = 'onboarding_completed_v1';
 }

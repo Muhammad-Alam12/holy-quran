@@ -2,16 +2,26 @@ name: Release APK + emulator test
 
 on:
   workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Publish the GitHub release v1.3.1 (prerelease) when every job passes'
+        type: boolean
+        default: false
   push:
-    branches: [main]
+    branches: [main, v1.3.1-final]
 
 permissions:
   contents: write
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  release:
+  # v1.3.1: analyse, test, build and verify the release artifacts.
+  build:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
 
@@ -25,34 +35,138 @@ jobs:
           channel: stable
           cache: true
 
+      - run: flutter --version
       - run: flutter pub get
       - run: flutter analyze
-      - run: flutter test
 
-      - name: Build release APK
+      - name: Latin UI fonts still cover every Latin code point the app uses
+        run: pip install fonttools >/dev/null && python3 tool/fonts/subset_latin.py --check
+
+      - name: Unit and widget tests (with screen renders)
+        run: |
+          mkdir -p evidence/renders-v130 evidence/renders-v131
+          set -o pipefail
+          V130_SCREENS_DIR=$PWD/evidence/renders-v130 V131_SCREENS_DIR=$PWD/evidence/renders-v131 \
+            flutter test --reporter expanded 2>&1 | tee evidence/flutter-test.log | tail -5
+
+      - name: Build release APKs and App Bundle
         run: |
           flutter build apk --release
           cp build/app/outputs/flutter-apk/app-release.apk universal.apk
           flutter build apk --release --split-per-abi
           cp universal.apk build/app/outputs/flutter-apk/app-release.apk
+          flutter build appbundle --release
+          ls -la build/app/outputs/flutter-apk/ build/app/outputs/bundle/release/
 
-      - name: Build Android App Bundle (Play Store)
-        run: flutter build appbundle --release && ls -la build/app/outputs/bundle/release/
-
-      - name: Verify APK signature and SDK levels
+      - name: Verify signature, SDK levels, label, permissions, kept resources
         run: |
           BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
           for f in build/app/outputs/flutter-apk/*.apk; do
-            echo "== $f"; "$BT/apksigner" verify --verbose "$f" | head -6
-            "$BT/aapt" dump badging "$f" | grep -E "^package|sdkVersion|native-code"
-            # Permissions in the shipped APK (the privacy policy relies on
-            # there being no INTERNET permission).
-            "$BT/aapt" dump permissions "$f"
+            echo "== $f" | tee -a evidence/apk-verify.txt
+            "$BT/apksigner" verify --verbose --print-certs "$f" | grep -E "Verified|Signer #1 certificate SHA-256" | tee -a evidence/apk-verify.txt
+            "$BT/aapt" dump badging "$f" | grep -E "^package|sdkVersion|targetSdkVersion|application-label|native-code" | tee -a evidence/apk-verify.txt
+            "$BT/aapt" dump permissions "$f" | tee -a evidence/apk-verify.txt
+            # The privacy policy relies on there being no INTERNET permission.
             ! "$BT/aapt" dump permissions "$f" | grep -q "android.permission.INTERNET"
+            "$BT/aapt" dump badging "$f" | grep -q "application-label:'Tawalla'"
+            "$BT/aapt" dump badging "$f" | grep -q "package: name='com.shiacompanion.shia_companion'"
+            # Notification icon and adhan sounds survive resource shrinking.
+            "$BT/aapt" dump resources "$f" | grep -E "raw/adhan_sobhdel|drawable/ic_stat_notify" | tee -a evidence/apk-verify.txt
+            [ "$("$BT/aapt" dump resources "$f" | grep -cE "raw/adhan_sobhdel(_short)?:")" -ge 2 ]
           done
+          "$BT/aapt" dump badging build/app/outputs/flutter-apk/app-release.apk | grep -q "versionCode='14'"
+          # Same signing certificate as v1.3.0 (fixed sideload key).
+          keytool -list -printcert -jarfile build/app/outputs/flutter-apk/app-release.apk | grep "SHA256:" | tee -a evidence/apk-verify.txt
 
-      - name: APK size
-        run: ls -la build/app/outputs/flutter-apk/ && du -h build/app/outputs/flutter-apk/app-release.apk
+      - name: Sizes
+        run: |
+          {
+            echo "artifact,bytes"
+            for f in build/app/outputs/flutter-apk/*.apk build/app/outputs/bundle/release/*.aab; do echo "$(basename $f),$(stat -c %s $f)"; done
+          } | tee evidence/sizes-v1.3.1.csv
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          unzip -lv build/app/outputs/flutter-apk/app-release.apk | sort -k3 -n -r | head -40 > evidence/apk-largest-entries-v1.3.1.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tawalla-v1.3.1-apks
+          path: build/app/outputs/flutter-apk/*.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tawalla-v1.3.1-aab
+          path: build/app/outputs/bundle/release/*.aab
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: build-evidence
+          path: evidence/
+
+  # The v1.3.0 tag built with the same toolchain: size baseline, and the
+  # APK the upgrade test installs first (same sideload key).
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: v1.3.0
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Build v1.3.0 release APKs and App Bundle
+        run: |
+          flutter build apk --release
+          cp build/app/outputs/flutter-apk/app-release.apk universal.apk
+          flutter build apk --release --split-per-abi
+          cp universal.apk build/app/outputs/flutter-apk/app-release.apk
+          flutter build appbundle --release
+          mkdir -p evidence
+          {
+            echo "artifact,bytes"
+            for f in build/app/outputs/flutter-apk/*.apk build/app/outputs/bundle/release/*.aab; do echo "$(basename $f),$(stat -c %s $f)"; done
+          } | tee evidence/sizes-v1.3.0.csv
+          unzip -lv build/app/outputs/flutter-apk/app-release.apk | sort -k3 -n -r | head -40 > evidence/apk-largest-entries-v1.3.0.txt
+          cp build/app/outputs/flutter-apk/app-release.apk evidence/v1.3.0-universal.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: baseline-v1.3.0
+          path: evidence/
+
+  device-test:
+    needs: [build, baseline]
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        api-level: [34, 35]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - uses: actions/download-artifact@v4
+        with:
+          name: tawalla-v1.3.1-apks
+          path: new
+      - uses: actions/download-artifact@v4
+        with:
+          name: baseline-v1.3.0
+          path: old
 
       - name: Enable KVM
         run: |
@@ -60,71 +174,73 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
-      - name: Install, launch and test on Android emulator
+      - name: Install, launch, upgrade and integration test on the emulator
         uses: reactivecircus/android-emulator-runner@v2
+        env:
+          API: ${{ matrix.api-level }}
+          NEW_APK: new/app-release.apk
+          OLD_APK: old/v1.3.0-universal.apk
+          OUT: device-evidence
         with:
-          api-level: 34
+          api-level: ${{ matrix.api-level }}
           arch: x86_64
           target: google_apis
+          ram-size: 4096M
+          disk-size: 8G
           force-avd-creation: false
-          emulator-options: -no-window -gpu guest -noaudio -no-boot-anim -camera-back none
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -no-snapshot
           disable-animations: true
-          script: |
-            adb install -r build/app/outputs/flutter-apk/app-release.apk
-            adb logcat -c; nohup adb logcat -v time > logcat-live.txt 2>&1 &
-            adb shell monkey -p com.shiacompanion.shia_companion -c android.intent.category.LAUNCHER 1
-            sleep 20
-            adb shell pidof com.shiacompanion.shia_companion
-            adb shell screencap -p /sdcard/launch.png && adb pull /sdcard/launch.png launch.png
-            adb logcat -d > logcat.txt; ! grep -q "FATAL EXCEPTION" logcat.txt
-            adb shell am force-stop com.shiacompanion.shia_companion
-            adb shell monkey -p com.shiacompanion.shia_companion -c android.intent.category.LAUNCHER 1
-            sleep 10
-            adb logcat -d > logcat-relaunch.txt
-            adb shell pidof com.shiacompanion.shia_companion
-            adb uninstall com.shiacompanion.shia_companion
-            timeout 1200 flutter test integration_test/app_test.dart -d emulator-5554
+          script: bash tool/ci/run_device_ci.sh
 
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: device-test-evidence
-          path: |
-            launch.png
-            logcat.txt
-            logcat-live.txt
-            logcat-relaunch.txt
+          name: device-evidence-api${{ matrix.api-level }}
+          path: device-evidence/
 
-      - uses: actions/upload-artifact@v4
+  release:
+    needs: [build, device-test]
+    # Published only on request (workflow_dispatch with publish=true), so the
+    # tag v1.3.1 points at the final reviewed commit.
+    if: github.ref_name == 'v1.3.1-final' && github.event_name == 'workflow_dispatch' && inputs.publish
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
         with:
-          name: shia-companion-release-apk
-          path: build/app/outputs/flutter-apk/*.apk
-
-      - uses: actions/upload-artifact@v4
+          name: tawalla-v1.3.1-apks
+          path: apks
+      - uses: actions/download-artifact@v4
         with:
-          name: shia-companion-release-aab
-          path: build/app/outputs/bundle/release/*.aab
-
-      - name: Publish GitHub release
+          name: tawalla-v1.3.1-aab
+          path: aab
+      - name: Publish GitHub prerelease v1.3.1 (a new release; no other release or tag is touched)
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
-          TAG="v0.2.${{ github.run_number }}"
-          D=build/app/outputs/flutter-apk
-          cp $D/app-release.apk shia-companion-$TAG-universal.apk
-          cp $D/app-arm64-v8a-release.apk shia-companion-$TAG-arm64.apk
-          cp $D/app-armeabi-v7a-release.apk shia-companion-$TAG-armv7.apk
-          sha256sum shia-companion-$TAG-*.apk > SHA256SUMS.txt
-          PRE=""
-          if [ "${{ github.ref_name }}" != "main" ]; then
-            TAG="$TAG-${{ github.ref_name }}"
-            PRE="--prerelease"
-            for f in shia-companion-v0.2.${{ github.run_number }}-*.apk; do
-              mv "$f" "${f/v0.2.${{ github.run_number }}/$TAG}"
-            done
-            sha256sum shia-companion-$TAG-*.apk > SHA256SUMS.txt
+          TAG=v1.3.1
+          cp apks/app-release.apk tawalla-$TAG-universal.apk
+          cp apks/app-arm64-v8a-release.apk tawalla-$TAG-arm64-v8a.apk
+          cp apks/app-armeabi-v7a-release.apk tawalla-$TAG-armeabi-v7a.apk
+          cp apks/app-x86_64-release.apk tawalla-$TAG-x86_64.apk
+          cp aab/app-release.aab tawalla-$TAG.aab
+          sha256sum tawalla-$TAG* > SHA256SUMS.txt
+          cat > notes.md <<EOF
+          Tawalla (تولّا) $TAG — prerelease (content audit pending merge).
+
+          Built by CI from ${{ github.sha }} on branch v1.3.1-final. Passed analyzer, unit/widget tests,
+          release-APK checks (same signing key as v1.3.0, no INTERNET permission), and on Android 14
+          and 15 emulators: fresh install, introduction, upgrade from v1.3.0 with data kept,
+          alarm restore after reboot, and the integration test.
+
+          Which APK: tawalla-$TAG-universal.apk installs over the v1.3.0 universal APK. If you installed
+          a per-ABI APK of an earlier version, install the same per-ABI file (arm64-v8a for most phones):
+          Android refuses a universal APK over a per-ABI one because per-ABI version codes are higher.
+          EOF
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            # Re-run of this workflow: refresh this release's own files only.
+            gh release upload "$TAG" tawalla-$TAG* SHA256SUMS.txt --clobber
+          else
+            gh release create "$TAG" tawalla-$TAG* SHA256SUMS.txt --prerelease \
+              --target "${{ github.sha }}" --title "Tawalla $TAG" --notes-file notes.md
           fi
-          gh release create "$TAG" shia-companion-$TAG-*.apk SHA256SUMS.txt $PRE \
-            --target "${{ github.sha }}" \
-            --title "Shia Islamic Companion $TAG" \
-            --notes "Release APK built by CI from ${{ github.sha }}. Passed analyzer, unit/widget tests, install + launch on an Android 14 emulator, and the integration test."

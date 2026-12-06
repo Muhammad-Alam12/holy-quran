@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.3.0+13
+version: 1.3.1+14
 
 environment:
   sdk: ^3.14.0
@@ -46,7 +46,6 @@ dependencies:
   timezone: ^0.11.2
   flutter_localizations:
     sdk: flutter
-  audioplayers: ^6.8.1
 
 dev_dependencies:
   flutter_test:
@@ -79,9 +78,8 @@ flutter:
     - assets/duas/texts/
     - assets/data/
     - assets/library/
-    # Adhan recordings for the in-app preview (the same files are in
-    # android/app/src/main/res/raw for notification sounds).
-    - assets/audio/
+    # v1.3.1: the adhan recordings live only in android/app/src/main/res/raw
+    # (notification sounds and, through MainActivity, the in-app preview).
 
   fonts:
     - family: AmiriQuran

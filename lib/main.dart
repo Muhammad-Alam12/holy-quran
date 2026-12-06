@@ -8,8 +8,10 @@ import 'app/routes/app_pages.dart';
 import 'app/routes/app_routes.dart';
 import 'core/i18n/app_translations.dart';
 import 'core/i18n/app_locales.dart';
+import 'core/i18n/l10n.dart';
 import 'core/services/database_service.dart';
 import 'core/services/notification_service.dart';
+import 'core/services/onboarding_service.dart';
 import 'core/services/settings_service.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/app_typography.dart';
@@ -21,31 +23,36 @@ import 'features/prayer/prayer_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await SystemChrome.setPreferredOrientations([
+  // v1.3.1: independent start-up work runs in parallel (it used to run one
+  // step after another) while the native splash is on screen.
+  final orientation = SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,
   ]);
+  // Must be checked before DatabaseService opens (and so creates) the file.
+  final hadDatabase = OnboardingService.databaseExists();
 
-  await Get.putAsync<SettingsService>(
-    () => SettingsService().init(),
+  final settings = SettingsService().init();
+  final calendar = CalendarService().init();
+  final notifications = NotificationService().init();
+  Get.put<SettingsService>(await settings, permanent: true);
+  final prefs = Get.find<SettingsService>().prefs;
+  await Get.putAsync<OnboardingService>(
+    () async =>
+        OnboardingService(prefs).init(existingInstall: await hadDatabase),
     permanent: true,
   );
   await Get.putAsync<DatabaseService>(
     () => DatabaseService().init(),
     permanent: true,
   );
-  await Get.putAsync<CalendarService>(
-    () => CalendarService().init(),
-    permanent: true,
-  );
+  Get.put<CalendarService>(await calendar, permanent: true);
   Get.put<LocationService>(LocationService().init(), permanent: true);
   Get.put<LibraryService>(LibraryService().init(), permanent: true);
-  await Get.putAsync<NotificationService>(
-    () => NotificationService().init(),
-    permanent: true,
-  );
+  Get.put<NotificationService>(await notifications, permanent: true);
   Get.put<PrayerService>(PrayerService().init(), permanent: true);
   Get.put<CustomAlarmService>(CustomAlarmService().init(), permanent: true);
+  await orientation;
 
   runApp(const ShiaCompanionApp());
 
@@ -73,7 +80,7 @@ class ShiaCompanionApp extends StatelessWidget {
       // every screen) the moment one changes in Settings.
       final typography = AppTypography.fromSettings();
       return GetMaterialApp(
-        onGenerateTitle: (_) => 'Shia Islamic Companion'.tr,
+        onGenerateTitle: (_) => L10n.appName,
         debugShowCheckedModeBanner: false,
         theme: AppTheme.light(urdu: urdu, typography: typography),
         darkTheme: AppTheme.dark(urdu: urdu, typography: typography),
@@ -88,7 +95,9 @@ class ShiaCompanionApp extends StatelessWidget {
           GlobalCupertinoLocalizations.delegate,
         ],
         initialBinding: InitialBinding(),
-        initialRoute: AppRoutes.home,
+        // v1.3.1: a short branded splash, then the introduction on the first
+        // launch or Home.
+        initialRoute: AppRoutes.splash,
         getPages: AppPages.pages,
         defaultTransition: Transition.cupertino,
       );

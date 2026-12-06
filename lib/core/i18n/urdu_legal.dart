@@ -36,11 +36,9 @@ const Map<String, String> urduLegalStrings = {
   'Para @number begins · @title': 'پارہ @number کا آغاز · @title',
 
   // --------------------------------------------------------------- about --
-  'Shia Islamic Companion @version': 'شیعہ اسلامک کمپینین @version',
   'A free, offline companion for Shia Muslims: the Holy Quran with English and Urdu translations, duas, ziyarat, Sahifa Sajjadiya, Nahj al-Balagha and al-Kafi, the Islamic calendar, the 14 Masumeen (a.s.), prayer times, Qibla and tasbeeh.': 'شیعہ مسلمانوں کے لیے ایک مفت، آف لائن ساتھی: انگریزی اور اردو ترجمے کے ساتھ قرآنِ مجید، دعائیں، زیارات، صحیفۂ سجادیہ، نہج البلاغہ اور الکافی، اسلامی کیلنڈر، چودہ معصومینؑ، اوقاتِ نماز، قبلہ اور تسبیح۔',
   'Developer: @name': 'ڈویلپر: @name',
   'Muhammad Alam': 'محمد عالم',
-  'Shia Islamic Companion: Holy Quran, duas, ziyarat, prayer times and Qibla, offline. Download: @url': 'شیعہ اسلامک کمپینین: قرآنِ مجید، دعائیں، زیارات، اوقاتِ نماز اور قبلہ، بغیر انٹرنیٹ کے۔ ڈاؤن لوڈ کریں: @url',
 
   // ------------------------------------------------------------- contact --
   'Contact Us': 'ہم سے رابطہ کریں',
@@ -54,7 +52,7 @@ const Map<String, String> urduLegalStrings = {
   'Last updated: @date': 'آخری تازہ کاری: @date',
   '4 December 2026': '4 دسمبر 2026',
   'In short': 'مختصراً',
-  'Shia Islamic Companion works offline. It has no account, no ads, no analytics and no tracking, and it does not send your data to the developer or to anyone else.': 'شیعہ اسلامک کمپینین آف لائن کام کرتی ہے۔ اس میں نہ اکاؤنٹ ہے، نہ اشتہارات، نہ اینالیٹکس اور نہ ٹریکنگ، اور یہ آپ کا ڈیٹا نہ ڈویلپر کو بھیجتی ہے نہ کسی اور کو۔',
+  '@app works offline. It has no account, no ads, no analytics and no tracking, and it does not send your data to the developer or to anyone else.': '@app آف لائن کام کرتی ہے۔ اس میں نہ اکاؤنٹ ہے، نہ اشتہارات، نہ اینالیٹکس اور نہ ٹریکنگ، اور یہ آپ کا ڈیٹا نہ ڈویلپر کو بھیجتی ہے نہ کسی اور کو۔',
   'What is saved on your phone': 'آپ کے فون پر کیا محفوظ ہوتا ہے',
   'The app saves your settings (language, theme, fonts, prayer and reminder choices), your Quran bookmarks and last read position, favourite and recent duas, saved library items and tasbeeh counts. They are stored only on your phone and are deleted when you uninstall the app or clear its data.': 'ایپ آپ کی ترتیبات (زبان، تھیم، فونٹ، نماز اور یاد دہانی کے انتخاب)، قرآن کے بک مارک اور آخری پڑھی گئی جگہ، پسندیدہ اور حالیہ دعائیں، کتب خانے کی محفوظ تحریریں اور تسبیح کی گنتی محفوظ کرتی ہے۔ یہ سب صرف آپ کے فون پر رہتا ہے اور ایپ ان انسٹال کرنے یا اس کا ڈیٹا صاف کرنے پر مٹ جاتا ہے۔',
   'Location is optional. If you allow it, the app reads your position from the phone\'s location service to calculate prayer times and the Qibla direction, and saves the coordinates (or the city you chose) on your phone. You can pick a city or type coordinates instead.': 'مقام دینا اختیاری ہے۔ اجازت دینے پر ایپ اوقاتِ نماز اور سمتِ قبلہ کا حساب لگانے کے لیے فون کی لوکیشن سروس سے آپ کا مقام لیتی ہے اور کوآرڈینیٹس (یا آپ کا منتخب شہر) آپ کے فون پر ہی محفوظ کرتی ہے۔ اس کے بجائے آپ شہر چن سکتے ہیں یا کوآرڈینیٹس خود لکھ سکتے ہیں۔',
@@ -76,7 +74,7 @@ const Map<String, String> urduLegalStrings = {
   // --------------------------------------------------------------- terms --
   'Terms and Conditions': 'شرائط و ضوابط',
   'Use of the app': 'ایپ کا استعمال',
-  'By using Shia Islamic Companion you agree to these terms. The app is free for personal religious and educational use.': 'شیعہ اسلامک کمپینین استعمال کر کے آپ ان شرائط سے اتفاق کرتے ہیں۔ یہ ایپ ذاتی مذہبی اور تعلیمی استعمال کے لیے مفت ہے۔',
+  'By using @app you agree to these terms. The app is free for personal religious and educational use.': '@app استعمال کر کے آپ ان شرائط سے اتفاق کرتے ہیں۔ یہ ایپ ذاتی مذہبی اور تعلیمی استعمال کے لیے مفت ہے۔',
   'Calculated times and dates': 'حساب سے نکالے گئے اوقات اور تاریخیں',
   'Prayer times, the Qibla direction and Hijri dates are calculated and can differ from local announcements. For acts of worship, follow your marja and your local mosque or centre.': 'اوقاتِ نماز، سمتِ قبلہ اور ہجری تاریخیں حساب سے نکالی جاتی ہیں اور مقامی اعلانات سے مختلف ہو سکتی ہیں۔ عبادات کے لیے اپنے مرجعِ تقلید اور مقامی مسجد یا مرکز کی پیروی کریں۔',
   'Religious texts': 'مذہبی متون',

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v1.3.1 Tawalla mark: eight-point star (two interlaced squares) in
+     emerald and gold. Adaptive-icon foreground (108dp canvas, art inside the
+     72dp safe zone) and the Android 12+ splash icon. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#137A5B" android:strokeColor="#CDA866" android:strokeWidth="1.80" android:strokeLineJoin="miter" android:pathData="M54.00,24.00 L62.79,32.79 L75.21,32.79 L75.21,45.21 L84.00,54.00 L75.21,62.79 L75.21,75.21 L62.79,75.21 L54.00,84.00 L45.21,75.21 L32.79,75.21 L32.79,62.79 L24.00,54.00 L32.79,45.21 L32.79,32.79 L45.21,32.79 Z" />
+    <path android:fillColor="#00000000" android:strokeColor="#B3CDA866" android:strokeWidth="0.75" android:pathData="M54.00,28.80 L61.38,36.18 L71.82,36.18 L71.82,46.62 L79.20,54.00 L71.82,61.38 L71.82,71.82 L61.38,71.82 L54.00,79.20 L46.62,71.82 L36.18,71.82 L36.18,61.38 L28.80,54.00 L36.18,46.62 L36.18,36.18 L46.62,36.18 Z" />
+    <path android:fillColor="#00000000" android:strokeColor="#E9D3A0" android:strokeWidth="1.35" android:pathData="M38.40,54.00 A15.60,15.60 0 1,0 69.60,54.00 A15.60,15.60 0 1,0 38.40,54.00 Z" />
+    <path android:fillColor="#E9D3A0" android:pathData="M56.98,46.79 L58.22,49.78 L61.21,51.02 L59.97,54.00 L61.21,56.98 L58.22,58.22 L56.98,61.21 L54.00,59.97 L51.02,61.21 L49.78,58.22 L46.79,56.98 L48.03,54.00 L46.79,51.02 L49.78,49.78 L51.02,46.79 L54.00,48.03 Z" />
+</vector>

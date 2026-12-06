@@ -17,7 +17,9 @@ import '../../features/calendar/calendar.dart';
 import '../../features/library/library.dart';
 import '../../features/masumeen/masumeen.dart';
 import '../../features/masumeen/masum_content.dart';
+import '../../features/onboarding/onboarding_page.dart';
 import '../../features/prayer/prayer_pages.dart';
+import '../../features/splash/splash_page.dart';
 import '../../features/tasbeeh/tasbeeh_page.dart';
 import 'app_routes.dart';
 
@@ -73,5 +75,16 @@ class AppPages {
     GetPage(name: AppRoutes.amalMonth, page: () => const AmalMonthPage()),
     GetPage(name: AppRoutes.amalEntry, page: () => const AmalEntryPage()),
     GetPage(name: AppRoutes.byMasum, page: () => const ByMasumPage()),
+    // v1.3.1 additions.
+    GetPage(
+      name: AppRoutes.splash,
+      page: () => const SplashPage(),
+      transition: Transition.noTransition,
+    ),
+    GetPage(
+      name: AppRoutes.onboarding,
+      page: () => const OnboardingPage(),
+      transition: Transition.fadeIn,
+    ),
   ];
 }

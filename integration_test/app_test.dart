@@ -3,7 +3,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:shia_companion/app/routes/app_routes.dart';
+import 'package:shia_companion/core/services/notification_service.dart';
+import 'package:shia_companion/core/services/onboarding_service.dart';
 import 'package:shia_companion/core/services/settings_service.dart';
+import 'package:shia_companion/core/services/sound_preview.dart';
 import 'package:shia_companion/features/prayer/prayer_pages.dart';
 import 'package:shia_companion/features/duas/presentation/controllers/duas_controller.dart';
 import 'package:shia_companion/features/library/library.dart';
@@ -31,8 +34,30 @@ void main() {
       app.main();
       await wait(t, 6000);
 
+      // v1.3.1: a fresh install shows the introduction after the splash.
+      // Walk all seven pages with Next, then Get Started.
+      expect(find.byKey(const Key('onboarding')), findsOneWidget);
+      expect(find.text('Welcome to Tawalla'), findsOneWidget);
+      for (var i = 1; i < 7; i++) {
+        await t.tap(find.byKey(const Key('onboarding-next')));
+        await wait(t, 900);
+        expect(
+          find.byKey(Key('onboarding-dot-$i-active')),
+          findsOneWidget,
+          reason: 'page $i',
+        );
+      }
+      await t.tap(find.byKey(const Key('onboarding-start')));
+      await wait(t, 2500);
+      expect(Get.find<OnboardingService>().completed.value, isTrue);
+      expect(
+        Get.find<SettingsService>().prefs.getBool('onboarding_completed_v1'),
+        isTrue,
+      );
+
       // Home dashboard.
       expect(find.text('Duas'), findsWidgets);
+      expect(find.text('Tawalla'), findsWidgets);
 
       // Quran still opens (unchanged feature).
       Get.toNamed(AppRoutes.surahList);
@@ -251,6 +276,41 @@ void main() {
       expect(find.text('Sermons'), findsOneWidget);
       Get.back();
       await wait(t);
+
+      // v1.3.1: the adhan preview plays from res/raw through MainActivity
+      // (the assets/audio copy was removed). Still playing after 1.5 s
+      // means the platform side found and started the file.
+      final preview = SoundPreview.to;
+      final play = preview.play('adhan_short');
+      await wait(t, 1500);
+      await play;
+      expect(preview.playing.value, 'adhan_short');
+      final stop = preview.stop();
+      await wait(t, 500);
+      await stop;
+      expect(preview.playing.value, isNull);
+
+      // A notification channel with the bundled sound can be created and a
+      // notification scheduled and cancelled (flutter_local_notifications).
+      final n = Get.find<NotificationService>();
+      expect(n.ready.value, isTrue);
+      final scheduled = n.replaceRange(29990, 30000, [
+        PlannedNotification(
+          id: 29991,
+          when: DateTime.now().add(const Duration(hours: 3)),
+          title: 'Test',
+          body: 'Integration test',
+          channel: NotificationService.chPrayerAdhanShort,
+        ),
+      ]);
+      await wait(t, 1500);
+      final count = await scheduled;
+      // Without the notification permission (Android 13+ denies it until
+      // the user allows it) nothing is scheduled; with it, exactly one.
+      expect(count, n.notificationsAllowed.value ? 1 : 0);
+      final cleared = n.replaceRange(29990, 30000, const []);
+      await wait(t, 800);
+      await cleared;
     },
   );
 }

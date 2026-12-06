@@ -6,8 +6,9 @@ import 'package:timezone/timezone.dart' as tz;
 
 enum NotificationRepeat { none, daily, weekly }
 
-/// A sound an alert can play. [rawName] is the Android res/raw resource
-/// (and assets/audio/<rawName>.ogg for the in-app preview).
+/// A sound an alert can play. [rawName] is the Android res/raw resource,
+/// used both by the notification channel and (v1.3.1) by the in-app
+/// preview.
 class AlarmSound {
   const AlarmSound(this.key, this.label, {this.rawName, this.system});
   final String key;
@@ -20,7 +21,6 @@ class AlarmSound {
   final String? system;
 
   bool get bundled => rawName != null;
-  String? get asset => rawName == null ? null : 'audio/$rawName.ogg';
   bool get playSound => system != 'silent';
 
   AndroidNotificationSound? get androidSound => rawName != null
@@ -155,14 +155,27 @@ class NotificationService extends GetxService {
         AndroidFlutterLocalNotificationsPlugin
       >();
 
+  static bool _tzLoaded = false;
+
+  /// Loads the time-zone database once, before the first schedule.
+  static void _ensureTimeZones() {
+    if (_tzLoaded) return;
+    _tzLoaded = true;
+    try {
+      tzdata.initializeTimeZones();
+      tz.setLocalLocation(tz.UTC);
+    } catch (_) {}
+  }
+
   bool get _isAndroid =>
       !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
 
   Future<NotificationService> init() async {
     try {
-      tzdata.initializeTimeZones();
       // Scheduled instants are absolute (TZDateTime.from keeps the moment),
-      // so UTC is a safe base location whatever the device zone is.
+      // so UTC is a safe base location whatever the device zone is. UTC is
+      // built in; the full time-zone database is loaded only when
+      // something is scheduled (v1.3.1: no longer on the start-up path).
       tz.setLocalLocation(tz.UTC);
       final ok = await _plugin.initialize(
         settings: const InitializationSettings(
@@ -380,6 +393,7 @@ class NotificationService extends GetxService {
         return 0;
       }
       await _ensureChannels();
+      _ensureTimeZones();
       final mode = exactAllowed.value
           ? AndroidScheduleMode.exactAllowWhileIdle
           : AndroidScheduleMode.inexactAllowWhileIdle;

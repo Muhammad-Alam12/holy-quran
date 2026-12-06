@@ -22,3 +22,10 @@ weights are bundled, to keep the APK small.
 Static instances were made only from fonts without a Reserved Font Name
 (Noto Sans Arabic, Roboto, Inter); fonts with a Reserved Font Name (Lato,
 Merriweather, Scheherazade New, Amiri) are shipped exactly as published.
+
+v1.3.1: Inter, Roboto and Poppins (no Reserved Font Name) were trimmed to the
+Latin, punctuation and symbol ranges with `tool/fonts/subset_latin.py`
+(fontTools subsetter, all OpenType layout features and hinting kept). The
+script refuses to write a font that would lose any code point the app's
+text uses. Lato and Merriweather (Reserved Font Names) and every Arabic,
+Urdu and Quran font are unchanged.

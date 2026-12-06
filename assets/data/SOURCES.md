@@ -108,8 +108,8 @@ Rows in `assets/duas/texts/{id}.json`: `us` on every row with Urdu (`mdc` | `qur
 
 | File | What it is |
 |---|---|
-| `assets/audio/adhan_sobhdel.ogg`, `android/app/src/main/res/raw/adhan_sobhdel.ogg` (identical) | Full adhan, 4 min 52.6 s, mono 44.1 kHz Ogg Vorbis |
-| `assets/audio/adhan_sobhdel_short.ogg`, `android/app/src/main/res/raw/adhan_sobhdel_short.ogg` (identical) | Opening takbirs only, 37.3 s, mono 44.1 kHz Ogg Vorbis |
+| `android/app/src/main/res/raw/adhan_sobhdel.ogg` (also played by the in-app preview since v1.3.1) | Full adhan, 4 min 52.6 s, mono 44.1 kHz Ogg Vorbis |
+| `android/app/src/main/res/raw/adhan_sobhdel_short.ogg` (also played by the in-app preview since v1.3.1) | Opening takbirs only, 37.3 s, mono 44.1 kHz Ogg Vorbis |
 
 - **Title:** "Adhan of Master Hussein Sobhdel" (اذان حسین صبحدل; embedded title "اذان کامل استاد مؤذن حاج حسین صبحدل")
 - **Author:** Hussein (Hossein) Sobhdel (حسین صبحدل), as listed on the Commons page

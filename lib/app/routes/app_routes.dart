@@ -27,4 +27,8 @@ abstract class AppRoutes {
   static const amalMonth = '/amal/month';
   static const amalEntry = '/amal/entry';
   static const byMasum = '/duas/by-masum';
+
+  // v1.3.1
+  static const splash = '/splash';
+  static const onboarding = '/onboarding';
 }

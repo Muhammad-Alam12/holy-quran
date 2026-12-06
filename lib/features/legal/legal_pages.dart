@@ -4,6 +4,9 @@ import 'package:get/get.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../core/constants/app_info.dart';
+import '../../core/i18n/l10n.dart';
+import '../../core/theme/app_colors.dart';
+import '../../core/widgets/brand_mark.dart';
 import '../../core/widgets/ui_kit.dart';
 
 /// A heading and its paragraphs on an information page.
@@ -75,8 +78,8 @@ class PrivacyPolicyPage extends StatelessWidget {
       intro: _updated(),
       sections: [
         InfoSection('In short'.tr, [
-          'Shia Islamic Companion works offline. It has no account, no ads, no analytics and no tracking, and it does not send your data to the developer or to anyone else.'
-              .tr,
+          '@app works offline. It has no account, no ads, no analytics and no tracking, and it does not send your data to the developer or to anyone else.'
+              .trParams({'app': L10n.appName}),
         ]),
         InfoSection('What is saved on your phone'.tr, [
           'The app saves your settings (language, theme, fonts, prayer and reminder choices), your Quran bookmarks and last read position, favourite and recent duas, saved library items and tasbeeh counts. They are stored only on your phone and are deleted when you uninstall the app or clear its data.'
@@ -126,8 +129,8 @@ class TermsPage extends StatelessWidget {
     intro: _updated(),
     sections: [
       InfoSection('Use of the app'.tr, [
-        'By using Shia Islamic Companion you agree to these terms. The app is free for personal religious and educational use.'
-            .tr,
+        'By using @app you agree to these terms. The app is free for personal religious and educational use.'
+            .trParams({'app': L10n.appName}),
       ]),
       InfoSection('Calculated times and dates'.tr, [
         'Prayer times, the Qibla direction and Hijri dates are calculated and can differ from local announcements. For acts of worship, follow your marja and your local mosque or centre.'
@@ -214,7 +217,8 @@ class ContactPage extends StatelessWidget {
       ok =
           await _intents.invokeMethod<bool>('email', {
             'to': AppInfo.contactEmail,
-            'subject': 'Shia Islamic Companion @version'.trParams({
+            'subject': '@app @version'.trParams({
+              'app': AppInfo.name,
               'version': AppInfo.version,
             }),
           }) ??
@@ -288,8 +292,12 @@ class ContactPage extends StatelessWidget {
 /// Opens the system share sheet with a short message and the download link.
 Future<void> shareApp() => SharePlus.instance.share(
   ShareParams(
-    text: 'Shia Islamic Companion: Holy Quran, duas, ziyarat, prayer times and Qibla, offline. Download: @url'
-        .trParams({'url': AppInfo.downloadUrl}),
+    text: '@app: Holy Quran, duas, ziyarat, prayer times and Qibla, offline. Download: @url'
+        .trParams({
+          // Both scripts, so the name can be found whatever the reader uses.
+          'app': '${AppInfo.name} (${AppInfo.nameArabic})',
+          'url': AppInfo.downloadUrl,
+        }),
   ),
 );
 
@@ -314,17 +322,22 @@ class AboutPage extends StatelessWidget {
             padding: const EdgeInsets.all(20),
             child: Column(
               children: [
-                const Icon(
-                  Icons.auto_stories_rounded,
-                  color: Colors.white,
-                  size: 40,
-                ),
+                const TawallaMark(size: 84),
                 const SizedBox(height: 10),
                 Text(
-                  'Shia Islamic Companion'.tr,
+                  L10n.appName,
+                  key: const Key('about-name'),
                   textAlign: TextAlign.center,
                   style: theme.textTheme.titleLarge?.copyWith(
                     color: Colors.white,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  AppInfo.nameMeaning.tr,
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: AppColors.goldLight,
                   ),
                 ),
                 const SizedBox(height: 4),

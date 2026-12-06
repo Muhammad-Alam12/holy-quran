@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 
 import '../../features/prayer/cities.dart';
+import '../constants/app_info.dart';
 import 'urdu_content.dart';
 
 /// Helpers for text whose language depends on the UI language but that is
@@ -10,6 +11,10 @@ class L10n {
   L10n._();
 
   static bool get isUrdu => Get.locale?.languageCode == 'ur';
+
+  /// The app's name in the UI language: «تولّا» with the Urdu UI,
+  /// "Tawalla" with the English UI (AppInfo is the single source).
+  static String get appName => isUrdu ? AppInfo.nameArabic : AppInfo.name;
 
   /// Data text (a dua title, an event, a biography line) in the UI
   /// language. Unknown text is returned unchanged.

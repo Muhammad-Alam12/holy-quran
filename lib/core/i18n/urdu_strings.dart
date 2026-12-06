@@ -1,5 +1,6 @@
 import 'urdu_legal.dart';
 import 'urdu_v130.dart';
+import 'urdu_v131.dart';
 
 /// Urdu interface strings, keyed by the English text used with `.tr` /
 /// `.trParams` (or by an id key such as `compass.N`). Natural everyday
@@ -9,6 +10,7 @@ import 'urdu_v130.dart';
 const Map<String, String> urduStrings = {
   ...urduLegalStrings,
   ...urduStringsV130,
+  ...urduStringsV131,
   'AM': 'صبح',
   'PM': 'شام',
   'Prayer time (notification sound)': 'نماز کا وقت (نوٹیفکیشن کی آواز)',
@@ -35,7 +37,6 @@ const Map<String, String> urduStrings = {
       'کسی بھی دعا یا زیارت پر ستارہ دبائیں تاکہ وہ یہاں محفوظ ہو جائے۔',
   'Nothing here yet.': 'ابھی یہاں کچھ نہیں۔',
   'Source': 'ماخذ',
-  'Shared from Shia Companion': 'شیعہ کمپینین ایپ سے شیئر کیا گیا',
   'Dua': 'دعا',
   'Favourite': 'پسندیدہ',
   'Copied': 'کاپی ہو گیا',
@@ -84,7 +85,6 @@ const Map<String, String> urduStrings = {
   'Duas': 'دعائیں',
   'Prayer': 'نماز',
   'Tasbeeh': 'تسبیح',
-  'Shia Companion': 'شیعہ کمپینین',
   'Light theme': 'روشن انداز',
   'Dark theme': 'تاریک انداز',
   'Settings': 'ترتیبات',
@@ -335,7 +335,6 @@ const Map<String, String> urduStrings = {
       'مقام، حساب کا طریقہ، دستی کمی بیشی، اطلاعات، یاد دہانیاں',
   'Font size, transliteration, English and Urdu translation':
       'فونٹ کا سائز، رومن تلفظ، انگریزی اور اردو ترجمہ',
-  'Shia Islamic Companion works offline. Religious texts are shown exactly as in their cited sources; machine translations are labelled.': 'شیعہ اسلامک کمپینین انٹرنیٹ کے بغیر چلتی ہے۔ دینی متون بالکل اپنے حوالہ شدہ مآخذ کے مطابق دکھائے جاتے ہیں؛ مشینی تراجم پر نشان لگا ہے۔',
   'History': 'ریکارڈ',
   'Focus mode': 'یکسوئی کا انداز',
   'Create custom tasbeeh': 'اپنی تسبیح بنائیں',
@@ -515,7 +514,6 @@ const Map<String, String> urduStrings = {
   'duas.pro (unattributed, reads as machine-assisted; not reviewed)': 'duas.pro (مترجم نامعلوم، مشینی مدد سے کیا گیا لگتا ہے؛ نظرِ ثانی نہیں ہوئی)',
   'My tasbeeh': 'میری تسبیح',
   'Chapter @n': 'باب @n',
-  'Shia Islamic Companion': 'شیعہ اسلامک کمپینین',
   'Surah': 'سورہ',
   'Tr. @name': 'ترجمہ: @name',
   'Urdu translation of this line is not available yet':

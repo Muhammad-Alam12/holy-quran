@@ -61,6 +61,10 @@ class MasumeenController extends GetxController {
               .toList()
             ..sort((a, b) => a.order.compareTo(b.order));
       items.assignAll(list);
+    } catch (e) {
+      // v1.3.1: a damaged data file leaves the list empty instead of an
+      // unhandled error.
+      debugPrint('Masumeen: not loaded: $e');
     } finally {
       isLoading.value = false;
     }

@@ -50,6 +50,13 @@ android {
     buildTypes {
         release {
             signingConfig = signingConfigs.getByName("sideload")
+            // v1.3.1: R8 code shrinking and resource shrinking. Flutter
+            // already turns both on for release builds; they are stated
+            // here so a template change cannot silently drop them. Keep
+            // rules: proguard-rules.pro (added by the Flutter plugin);
+            // kept resources: res/raw/keep.xml.
+            isMinifyEnabled = true
+            isShrinkResources = true
         }
     }
 }

@@ -1,12 +1,14 @@
 import 'dart:async';
 
-import 'package:audioplayers/audioplayers.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
 import 'notification_service.dart';
 
 /// Plays a sound choice once so the user can hear it in settings. Bundled
-/// adhan files play in the app (assets/audio); the phone's own
+/// adhan files play in the app from Android res/raw through the
+/// `shia_companion/sound` channel in MainActivity (v1.3.1: the same files
+/// the notifications use, so the APK holds one copy); the phone's own
 /// notification / alarm sounds are previewed with a test notification on
 /// that sound's channel. Never throws (no audio plugin in tests).
 class SoundPreview extends GetxService {
@@ -15,8 +17,19 @@ class SoundPreview extends GetxService {
 
   /// Key of the sound now playing, or null.
   final RxnString playing = RxnString();
-  AudioPlayer? _player;
-  StreamSubscription<void>? _done;
+
+  static const _channel = MethodChannel('shia_companion/sound');
+  bool _listening = false;
+
+  void _listen() {
+    if (_listening) return;
+    _listening = true;
+    try {
+      _channel.setMethodCallHandler((call) async {
+        if (call.method == 'complete') playing.value = null;
+      });
+    } catch (_) {}
+  }
 
   static SoundPreview get to => Get.isRegistered<SoundPreview>()
       ? Get.find<SoundPreview>()
@@ -29,12 +42,15 @@ class SoundPreview extends GetxService {
     await stop();
     final s = AlarmSounds.byKey(key);
     playing.value = key;
-    if (s.asset != null) {
+    if (s.bundled) {
       try {
-        final p = _player ??= AudioPlayer();
-        _done ??= p.onPlayerComplete.listen((_) => playing.value = null);
-        await p.play(AssetSource(s.asset!));
+        _listen();
+        final ok = await _channel.invokeMethod<bool>('play', {
+          'raw': s.rawName,
+        });
+        if (ok != true && playing.value == key) playing.value = null;
       } catch (_) {
+        // No platform side (tests, other platforms): nothing plays.
         playing.value = null;
       }
       return;
@@ -63,9 +79,11 @@ class SoundPreview extends GetxService {
     final was = playing.value;
     playing.value = null;
     if (was == null) return;
-    try {
-      await _player?.stop();
-    } catch (_) {}
+    if (AlarmSounds.byKey(was).bundled) {
+      try {
+        await _channel.invokeMethod<bool>('stop');
+      } catch (_) {}
+    }
     if (Get.isRegistered<NotificationService>()) {
       await Get.find<NotificationService>().cancel(previewNotificationId);
     }
@@ -73,8 +91,7 @@ class SoundPreview extends GetxService {
 
   @override
   void onClose() {
-    _done?.cancel();
-    _player?.dispose();
+    unawaited(_channel.invokeMethod<bool>('stop').catchError((_) => null));
     super.onClose();
   }
 }

@@ -40,7 +40,7 @@ class DuaReaderPage extends GetView<DuaReaderController> {
         if (m?.sourceBook != null) m!.sourceBookText!,
         if (m?.sourceUrl != null) m!.sourceUrl!,
         if (s.showUrduTr && info?.urduBadge != null) info!.urduBadge!.tr,
-        '— ${'Shared from Shia Companion'.tr}',
+        '— ${'Shared from @app'.trParams({'app': L10n.appName})}',
       ].join('\n'),
     ].where((e) => e.trim().isNotEmpty).join('\n\n');
   }

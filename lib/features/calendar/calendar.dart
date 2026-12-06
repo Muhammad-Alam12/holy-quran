@@ -87,12 +87,18 @@ class CalendarService extends GetxService {
   final List<ShiaEvent> events = [];
 
   Future<CalendarService> init() async {
-    final raw = await rootBundle.loadString(AssetPaths.shiaEvents);
-    events.addAll(
-      (jsonDecode(raw) as List).map(
-        (e) => ShiaEvent.fromJson(e as Map<String, dynamic>),
-      ),
-    );
+    // v1.3.1: a missing or damaged events file leaves the calendar without
+    // events instead of stopping the app before its first frame.
+    try {
+      final raw = await rootBundle.loadString(AssetPaths.shiaEvents);
+      for (final e in jsonDecode(raw) as List) {
+        try {
+          events.add(ShiaEvent.fromJson(e as Map<String, dynamic>));
+        } catch (_) {}
+      }
+    } catch (e) {
+      debugPrint('CalendarService: events not loaded: $e');
+    }
     return this;
   }
 
