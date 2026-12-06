@@ -59,6 +59,18 @@ void main() {
     ) as Map<String, dynamic>;
     final want = (base['files'] as Map).cast<String, dynamic>();
     final extra = (added['files'] as Map).cast<String, dynamic>();
+    // v1.3.1 changes the Arabic of 16 baseline files on purpose: the 30
+    // objective corrections of the content audit (asserted one by one in
+    // test/content_corrections_v131_test.dart). Their new hashes replace
+    // the baseline ones; field counts stay the same.
+    final changed = (jsonDecode(
+      File('test/fixtures/arabic_hashes_v131_changes.json').readAsStringSync(),
+    ) as Map<String, dynamic>)['files'] as Map<String, dynamic>;
+    expect(changed.keys.every(want.containsKey), isTrue);
+    for (final e in changed.entries) {
+      expect(want[e.key]['sha256'], e.value['baseline_sha256'], reason: e.key);
+      want[e.key] = e.value;
+    }
     expect(want.keys.toSet().intersection(extra.keys.toSet()), isEmpty);
     expect(now.keys.toSet(), {...want.keys, ...extra.keys});
     expect(total, (base['fields'] as int) + (added['fields'] as int));

@@ -186,6 +186,20 @@ void main() {
     });
   });
 
+  test('Disclaimer: Tanzil terms for the Quran translations, Commons link '
+      'for the adhan', () {
+    final src = File('lib/features/legal/legal_pages.dart').readAsStringSync();
+    expect(src.contains('quran-json v3.1.2 (CC BY-SA 4.0); Uthmani'), isFalse);
+    expect(src, contains('for non-commercial use only'));
+    expect(src, contains('credit to Tanzil.net'));
+    expect(src, contains('must not be modified'));
+    expect(
+      src,
+      contains('https://commons.wikimedia.org/wiki/File:اذان_حسین_صبحدل.webm'),
+    );
+    expect(src, contains('https://creativecommons.org/licenses/by-sa/4.0/'));
+  });
+
   group('Introduction decision (OnboardingService.resolve)', () {
     setUp(() => SharedPreferences.setMockInitialValues({}));
 

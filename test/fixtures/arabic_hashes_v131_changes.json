@@ -1,0 +1,85 @@
+{
+ "files": {
+  "duas/texts/10.json": {
+   "baseline_sha256": "320187f43c03816f66f658e4f32f0ed12431d3c3c419dffe909eb8682ff1337a",
+   "fields": 61,
+   "sha256": "de2e4cb94b715946f1ea1010de2775e8f43973a1109947f193cb978ba9e351c0"
+  },
+  "duas/texts/107.json": {
+   "baseline_sha256": "ca61e9d8dad3f8942a62e5dc1011463b6e69354bc5058fa0d7186ffaf42805e2",
+   "fields": 37,
+   "sha256": "d05f54e07b66d3ed525ddd028a6eff1fdadea2d9a60cf376d42806008ba31f4f"
+  },
+  "duas/texts/110.json": {
+   "baseline_sha256": "301ff55ba646bda9ce9cbbee73ff4e426a6b446163f501d2a81b450333c03bc5",
+   "fields": 168,
+   "sha256": "5ab3383fdd30186368d504cefbe6e4bc679eb66eb9cb4403ef8b911bd85af032"
+  },
+  "duas/texts/111.json": {
+   "baseline_sha256": "3352406448bd7009963940ff43c0fa62f5e47004e7dd9627552c827961932503",
+   "fields": 562,
+   "sha256": "41cca50a066ef953261e62d1b8a17f055aa849d83a13dc75de84377b2957cbbb"
+  },
+  "duas/texts/112.json": {
+   "baseline_sha256": "a9d4be7d1af9dfcfa2d5dd415ffaf8b8a5ac43856aa3bee28a2e78a0bdeb5f80",
+   "fields": 735,
+   "sha256": "333593ea665be6ea4d5936358dd1a02e2dedccf756eb03d13d3edfc041196757"
+  },
+  "duas/texts/129.json": {
+   "baseline_sha256": "e126696f94310334758f997370064ebc21658ad9358e3e23c96ce36bbfe7fca1",
+   "fields": 607,
+   "sha256": "d45f6d686f66abee7566fada233e09005e4de185aebb71e9851a08b5b4f70633"
+  },
+  "duas/texts/130.json": {
+   "baseline_sha256": "5b7c4ce597b37992e398ac92444e202d9cbdb0b2e98747cbd619229b5f1e2064",
+   "fields": 64,
+   "sha256": "067482bea38ea111d377ef09b52470a1a326a1be74ad035606f12a712de2c174"
+  },
+  "duas/texts/14.json": {
+   "baseline_sha256": "75aeb18f2f984e4b4b76d591ec0cd51769ee24247dd93b9a42411642042c7e5f",
+   "fields": 211,
+   "sha256": "02413156f64b5c0c167e600e6ced9837fe98e5e3e0ab6528af93b0f15adb3d0b"
+  },
+  "duas/texts/15.json": {
+   "baseline_sha256": "3d211466360f693f9c239a286f8510371365f6ea1a910a8ecf1a37e50ef1ec3a",
+   "fields": 72,
+   "sha256": "54870cc5882d11117e6961d0f33b76f7bf347826824e555c4aa44c21a052888d"
+  },
+  "duas/texts/16.json": {
+   "baseline_sha256": "0053e2b556e79459b6d3b1e148cdda2ee1b95589fbd251a7e8e567e78911b99c",
+   "fields": 92,
+   "sha256": "3c361ad8de254d6373b158472135a1b9f83bbdb5293e9678b8eb63be436e5267"
+  },
+  "duas/texts/209.json": {
+   "baseline_sha256": "03dd40511d9ed8e6de3a6ce0cca16162cd60094b916617ffe541a86edfb8b562",
+   "fields": 34,
+   "sha256": "06784b2fff60ecd552233e0b7f1b2ef4219a841904caaccd0573a880f64ed1dc"
+  },
+  "duas/texts/403.json": {
+   "baseline_sha256": "b8578f11221715f16df3a7d88d28b56d94c5cdb5f5ffc986752891513cf8c183",
+   "fields": 6,
+   "sha256": "4aab0b4a50778308057436da71ea9c8c3108c11eb844650a93eaf1644b725fcb"
+  },
+  "duas/texts/441.json": {
+   "baseline_sha256": "821f03afcb45f2cc80848617e1a8fa49ad6d60b6a600c2bc4915fdd585aca707",
+   "fields": 607,
+   "sha256": "14b95226f0583290dc161ed270bd194942a3bff00ad551a6ca5f1e154ab56680"
+  },
+  "duas/texts/443.json": {
+   "baseline_sha256": "5e913827a0f46d51793e65683ba20782d40dea549df050d1160d8be603929fe5",
+   "fields": 4,
+   "sha256": "5f90160ec789875b24c8d36612b5a0a48cfa5f395e18bc875639faea1fa57289"
+  },
+  "duas/texts/445.json": {
+   "baseline_sha256": "ab0d456f17cf53cc160fd1744b65a6dfb98dbf079b00e0be3d204eda2ef02485",
+   "fields": 171,
+   "sha256": "839e1db356f4aa2afec66220d8da9970290aed7afd6cc24d9b29858d6f3debd8"
+  },
+  "duas/texts/458.json": {
+   "baseline_sha256": "9048e9284fa42642367c17659a22587bd4b81f48a42a9964c8ee3d009b4745b7",
+   "fields": 179,
+   "sha256": "59f1a5a009ad20d2084a1e19db8efa9ba05670cc12dc071af4fbf8fec3c67150"
+  }
+ },
+ "note": "v1.3.1: deliberate Arabic changes from the content audit (30 objective corrections, test/fixtures/content_corrections_v131.json). Each file here replaces its baseline hash; field counts are unchanged."
+}

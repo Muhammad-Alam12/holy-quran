@@ -1,7 +1,15 @@
-# Shia Islamic Companion (Flutter)
+# Tawalla — تولّا (Flutter)
 
-Offline-first Shia Islamic companion app: Holy Quran, duas, Mafatih al-Jinan,
-ziyarat, Islamic calendar, 14 Masumeen (A.S.), prayer times, tasbeeh.
+**Tawalla** («تولّا»: love, loyalty and devotion to the Ahl al-Bayt, peace be
+upon them) is an offline-first Shia Islamic app: Holy Quran, duas, Mafatih
+al-Jinan, ziyarat, a'mal of the months, Islamic calendar, 14 Masumeen (A.S.),
+prayer times with adhan, Qibla, tasbeeh. Formerly "Shia Islamic Companion";
+the package id `com.shiacompanion.shia_companion` is unchanged so updates
+install over earlier versions.
+
+Current version: **1.3.1+14** (see CHANGELOG.md; release notes and reports in
+`docs/v1.3.1/`). The name lives in one place: `AppInfo.name` /
+`AppInfo.nameArabic` (generated with the version by `tool/gen_app_info.py`).
 
 **Status: Phase 1** — architecture, theme, home dashboard, Quran (JSON
 integration, surah list, reader, search, bookmarks, last read, progress).

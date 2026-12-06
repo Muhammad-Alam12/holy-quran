@@ -169,14 +169,14 @@ class DisclaimerPage extends StatelessWidget {
             .tr,
       ]),
       InfoSection('Sources and licences'.tr, [
-        'Quran text and translations: quran-json v3.1.2 (CC BY-SA 4.0); Uthmani text from quranenc.com, transliteration and translations via Tanzil.net.'
+        'Quran text: quran-json v3.1.2 (Uthmani text from quranenc.com). Quran translations: English by Saheeh International and Urdu by Abul A\'la Maududi, with the transliteration, from Tanzil.net (https://tanzil.net/trans/). Tanzil terms: for non-commercial use only, with credit to Tanzil.net, and the text must not be modified. The CC BY-SA 4.0 licence of quran-json covers that data set, not these translations.'
             .tr,
         'Duas and ziyarat: Ahlul Bayt Treasures (MIT licence) and the duas.pro Shia Duas API. The attribution and source book of each text are shown in the reader.'
             .tr,
         'Nahj al-Balagha and al-Kafi: ThaqalaynData (CC0).'.tr,
         'A\'mal of the months: Mafatih al-Jinan (Shaykh Abbas Qummi), Arabic and the Urdu translation of Allama Riaz Hussain Najafi et al. as published on mafatih.duas.co; the English summaries were written for this app.'
             .tr,
-        'Adhan recording: "Adhan of Master Hussein Sobhdel" by Hussein Sobhdel (uploaded by Koorosh Orooj), Wikimedia Commons, licensed CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0). Shortened, converted to Ogg Vorbis and loudness-normalised for this app; the changed files are shared under the same licence.'
+        'Adhan recording: "Adhan of Master Hussein Sobhdel" by Hussein Sobhdel (uploaded by Koorosh Orooj), Wikimedia Commons (https://commons.wikimedia.org/wiki/File:اذان_حسین_صبحدل.webm), licensed CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Shortened, converted to Ogg Vorbis and loudness-normalised for this app; the changed files are shared under the same licence.'
             .tr,
         'Biographies and the calendar: en.wikishia.net, duas.org and al-islam.org.'
             .tr,
