@@ -27,12 +27,9 @@ void _walk(Object? o, String path, List<String> out, String? key) {
 
 void main() {
   test('Arabic Quran/dua/ziyarat/hadith text is byte-identical', () {
-    final base =
-        jsonDecode(
-              File('test/fixtures/arabic_hashes_baseline.json')
-                  .readAsStringSync(),
-            )
-            as Map<String, dynamic>;
+    final base = jsonDecode(
+      File('test/fixtures/arabic_hashes_baseline.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
     final files =
         Directory('assets')
             .listSync(recursive: true)
@@ -53,12 +50,25 @@ void main() {
       };
       total += rows.length;
     }
-    expect(total, base['fields']);
+    // v1.3.0 adds new files only (listed with their own hashes in
+    // arabic_hashes_v130_additions.json); every baseline file must stay
+    // byte-identical in its Arabic, and no other file may appear.
+    final added = jsonDecode(
+      File('test/fixtures/arabic_hashes_v130_additions.json')
+          .readAsStringSync(),
+    ) as Map<String, dynamic>;
     final want = (base['files'] as Map).cast<String, dynamic>();
-    expect(now.keys.toSet(), want.keys.toSet());
+    final extra = (added['files'] as Map).cast<String, dynamic>();
+    expect(want.keys.toSet().intersection(extra.keys.toSet()), isEmpty);
+    expect(now.keys.toSet(), {...want.keys, ...extra.keys});
+    expect(total, (base['fields'] as int) + (added['fields'] as int));
     for (final k in want.keys) {
       expect(now[k]!['sha256'], want[k]['sha256'], reason: k);
       expect(now[k]!['fields'], want[k]['fields'], reason: k);
+    }
+    for (final k in extra.keys) {
+      expect(now[k]!['sha256'], extra[k]['sha256'], reason: k);
+      expect(now[k]!['fields'], extra[k]['fields'], reason: k);
     }
   });
 }

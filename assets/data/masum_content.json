@@ -1,0 +1,957 @@
+{
+ "note": "Duas, ziyarat and munajat of the library by the 14 Masumeen. Additional view only: every text stays in its own section. relation: ziyarat (a ziyarah of this Masoom), narrated (from / taught by this Masoom), about (recited for this Masoom). basis: why the text is listed here.",
+ "order": [
+  "prophet",
+  "fatima",
+  "ali",
+  "hasan",
+  "husayn",
+  "sajjad",
+  "baqir",
+  "sadiq",
+  "kazim",
+  "rida",
+  "jawad",
+  "hadi",
+  "askari",
+  "mahdi"
+ ],
+ "masumeen_order": {
+  "prophet": 1,
+  "ali": 2,
+  "fatima": 3,
+  "hasan": 4,
+  "husayn": 5,
+  "sajjad": 6,
+  "baqir": 7,
+  "sadiq": 8,
+  "kazim": 9,
+  "rida": 10,
+  "jawad": 11,
+  "hadi": 12,
+  "askari": 13,
+  "mahdi": 14
+ },
+ "items": {
+  "prophet": [
+   {
+    "id": 114,
+    "relation": "ziyarat",
+    "basis": "Ziyarah of this Masoom (title of the text)"
+   },
+   {
+    "id": 115,
+    "relation": "ziyarat",
+    "basis": "Ziyarah of this Masoom (title of the text)"
+   },
+   {
+    "id": 304,
+    "relation": "ziyarat",
+    "basis": "Mafatih al-Jinan: ziyarah of this Masoom on the days of the week"
+   },
+   {
+    "id": 320,
+    "relation": "ziyarat",
+    "basis": "Mafatih al-Jinan: ziyarah of this Masoom on the days of the week"
+   },
+   {
+    "id": 20,
+    "relation": "narrated",
+    "basis": "The Prophet (s) taught it to Imam Ali (a)",
+    "basis_book": "Muhaj al-Da'awat (Ibn Tawus)",
+    "basis_url": "https://en.wikishia.net/view/Yastashir_Supplication"
+   },
+   {
+    "id": 53,
+    "relation": "narrated",
+    "basis": "Brought by Gabriel to the Prophet Muhammad (s)",
+    "basis_book": "Misbah al-Kaf'ami; al-Balad al-Amin (al-Kaf'ami)",
+    "basis_url": "https://en.wikishia.net/view/Al-Mujir_Supplication"
+   },
+   {
+    "id": 112,
+    "relation": "narrated",
+    "basis": "Brought by Gabriel to the Prophet (s); narrated by Imam al-Sajjad from Imam al-Husayn from Imam Ali from the Prophet",
+    "basis_book": "Misbah al-Kaf'ami; al-Balad al-Amin (al-Kaf'ami)",
+    "basis_url": "https://en.wikishia.net/view/Al-Jawshan_al-Kabir_Supplication"
+   }
+  ],
+  "fatima": [
+   {
+    "id": 121,
+    "relation": "ziyarat",
+    "basis": "Ziyarah of this Masoom (title of the text)"
+   },
+   {
+    "id": 122,
+    "relation": "ziyarat",
+    "basis": "Ziyarah of this Masoom (title of the text)"
+   },
+   {
+    "id": 454,
+    "relation": "ziyarat",
+    "basis": "Ziyarah of this Masoom (title of the text)"
+   }
+  ],
+  "ali": [
+   {
+    "id": 108,
+    "relation": "ziyarat",
+    "basis": "Ziyarah of Imam Ali (a), recited by Imam al-Sajjad (a) at his grave (Kamil al-Ziyarat; Misbah al-Mutahajjid)"
+   },
+   {
+    "id": 154,
+    "relation": "ziyarat",
+    "basis": "Ziyarah of this Masoom (title of the text)"
+   },
+   {
+    "id": 192,
+    "relation": "ziyarat",
+    "basis": "Mafatih al-Jinan: ziyarah of Imam Ali (a) on the day of Ghadir"
+   },
+   {
+    "id": 193,
+    "relation": "ziyarat",
+    "basis": "Mafatih al-Jinan: ziyarah of Imam Ali (a) on the day of Ghadir"
+   },
+   {
+    "id": 306,
+    "relation": "ziyarat",
+    "basis": "Mafatih al-Jinan: ziyarah of this Masoom on the days of the week"
+   },
+   {
+    "id": 8,
+    "relation": "narrated",
+    "basis": "Imam Ali (a) taught Kumayl ibn Ziyad al-Nakha'i",
+    "basis_book": "Misbah al-Mutahajjid (Shaykh al-Tusi); Iqbal al-A'mal (Ibn Tawus); Zad al-Ma'ad (al-Majlisi)",
+    "basis_url": "https://en.wikishia.net/view/Supplication_of_Kumayl"
+   },
+   {
+    "id": 11,
+    "relation": "narrated",
+    "basis": "Imam Ali (a) (recited after the dawn prayer)",
+    "basis_book": "Ikhtiyar al-Misbah",
+    "basis_url": "https://en.wikishia.net/view/Al-Sabah_Supplication"
+   },
+   {
+    "id": 18,
+    "relation": "narrated",
+    "basis": "Imam Ali (a); narrated by Imam al-Husayn (a)",
+    "basis_book": "Muhaj al-Da'awat (Ibn Tawus); al-Balad al-Amin (al-Kaf'ami); Bihar al-Anwar",
+    "basis_url": "https://en.wikishia.net/view/Al-Mashlul_Supplication"
+   },
+   {
+    "id": 107,
+    "relation": "narrated",
+    "basis": "Imam Ali (a)",
+    "basis_book": "al-Mazar al-Kabir (Ibn al-Mashhadi); al-Mazar (al-Shahid al-Awwal); al-Balad al-Amin; Bihar al-Anwar; Zad al-Ma'ad",
+    "basis_url": "https://en.wikishia.net/view/Supplication_of_Imam_'Ali_(a)_in_the_Mosque_of_Kufa"
+   },
+   {
+    "id": 161,
+    "relation": "narrated",
+    "basis": "Imam Ali (a); narrated by Ibn Khalawayh",
+    "basis_book": "Iqbal al-A'mal (Ibn Tawus)",
+    "basis_url": "https://en.wikishia.net/view/Al-Sha'baniyya_Supplication"
+   },
+   {
+    "id": 356,
+    "relation": "narrated",
+    "basis": "Imam Ali (a); narrated by Imam al-Baqir (a)",
+    "basis_book": "Jamal al-Usbu' (Ibn Tawus)",
+    "basis_url": "https://en.wikishia.net/view/Al-'Asharat_Supplication"
+   }
+  ],
+  "hasan": [
+   {
+    "id": 46,
+    "relation": "ziyarat",
+    "basis": "Ziyarah of this Masoom (title of the text)"
+   },
+   {
+    "id": 308,
+    "relation": "ziyarat",
+    "basis": "Mafatih al-Jinan: ziyarah of this Masoom on the days of the week"
+   },
+   {
+    "id": 455,
+    "relation": "ziyarat",
+    "basis": "Ziyarah of the Imams buried in al-Baqi (Imam al-Hasan, Imam al-Sajjad, Imam al-Baqir, Imam al-Sadiq)"
+   }
+  ],
+  "husayn": [
+   {
+    "id": 15,
+    "relation": "ziyarat",
+    "basis": "Ziyarah of Imam al-Husayn (a) (Mafatih al-Jinan)"
+   },
+   {
+    "id": 23,
+    "relation": "ziyarat",
+    "basis": "Ziyarah of Imam al-Husayn (a) (Mafatih al-Jinan)"
+   },
+   {
+    "id": 33,
+    "relation": "ziyarat",
+    "basis": "Ziyarah of this Masoom (title of the text)"
+   },
+   {
+    "id": 34,
+    "relation": "ziyarat",
+    "basis": "Ziyarah of this Masoom (title of the text)"
+   },
+   {
+    "id": 41,
+    "relation": "ziyarat",
+    "basis": "Ziyarah of Imam al-Husayn (a) (Mafatih al-Jinan)"
+   },
+   {
+    "id": 42,
+    "relation": "ziyarat",
+    "basis": "Ziyarah of Imam al-Husayn (a) (Mafatih al-Jinan)"
+   },
+   {
+    "id": 113,
+    "relation": "ziyarat",
+    "basis": "Ziyarah of Imam al-Husayn (a) (Mafatih al-Jinan)"
+   },
+   {
+    "id": 128,
+    "relation": "ziyarat",
+    "basis": "Ziyarah of this Masoom (title of the text)"
+   },
+   {
+    "id": 146,
+    "relation": "ziyarat",
+    "basis": "Ziyarah of this Masoom (title of the text)"
+   },
+   {
+    "id": 417,
+    "relation": "ziyarat",
+    "basis": "Ziyarah of this Masoom (title of the text)"
+   },
+   {
+    "id": 419,
+    "relation": "ziyarat",
+    "basis": "Ziyarah of this Masoom (title of the text)"
+   },
+   {
+    "id": 420,
+    "relation": "ziyarat",
+    "basis": "Ziyarah of this Masoom (title of the text)"
+   },
+   {
+    "id": 421,
+    "relation": "ziyarat",
+    "basis": "Ziyarah of this Masoom (title of the text)"
+   },
+   {
+    "id": 422,
+    "relation": "ziyarat",
+    "basis": "Ziyarah of this Masoom (title of the text)"
+   },
+   {
+    "id": 424,
+    "relation": "ziyarat",
+    "basis": "Ziyarah of this Masoom (title of the text)"
+   },
+   {
+    "id": 129,
+    "relation": "narrated",
+    "basis": "Imam al-Husayn (a); narrated by Bishr and Bashir, sons of Ghalib al-Asadi",
+    "basis_book": "Misbah al-Za'ir (Ibn Tawus); al-Balad al-Amin; Bihar al-Anwar; Mafatih al-Jinan",
+    "basis_url": "https://en.wikishia.net/view/Supplication_of_Arafa_by_Imam_al-Husayn_(a)"
+   },
+   {
+    "id": 160,
+    "relation": "narrated",
+    "basis": "Imam al-Husayn (a)'s last supplication on the Day of Ashura; Imam al-Sadiq (a) recited it on 3rd Sha'ban",
+    "basis_url": "https://www.duas.org/mobile/shaaban-3rd-duaa.html"
+   },
+   {
+    "id": 159,
+    "relation": "about",
+    "basis": "Mafatih al-Jinan: dua of 3 Sha'ban, the birthday of Imam al-Husayn (a)"
+   }
+  ],
+  "sajjad": [
+   {
+    "id": 455,
+    "relation": "ziyarat",
+    "basis": "Ziyarah of the Imams buried in al-Baqi (Imam al-Hasan, Imam al-Sajjad, Imam al-Baqir, Imam al-Sadiq)"
+   },
+   {
+    "id": 43,
+    "relation": "ziyarat",
+    "basis": "Ziyarah of this Masoom (title of the text)"
+   },
+   {
+    "id": 44,
+    "relation": "ziyarat",
+    "basis": "Ziyarah of this Masoom (title of the text)"
+   },
+   {
+    "id": 364,
+    "relation": "ziyarat",
+    "basis": "Ziyarah of this Masoom (title of the text)"
+   },
+   {
+    "id": 310,
+    "relation": "ziyarat",
+    "basis": "Mafatih al-Jinan: ziyarah of this Masoom on the days of the week"
+   },
+   {
+    "id": 109,
+    "relation": "narrated",
+    "basis": "Imam al-Sajjad (a); narrated by Mutawakkil ibn Harun",
+    "basis_book": "al-Sahifa al-Sajjadiyya (supplication 31)",
+    "basis_url": "https://en.wikishia.net/view/Thirty-first_supplication_of_al-Sahifa_al-Sajjadiyya"
+   },
+   {
+    "id": 110,
+    "relation": "narrated",
+    "basis": "Imam al-Sajjad (a); narrated by Mutawakkil ibn Harun",
+    "basis_book": "al-Sahifa al-Sajjadiyya (supplication 20)",
+    "basis_url": "https://en.wikishia.net/view/Makarim_al-Akhlaq_Supplication"
+   },
+   {
+    "id": 111,
+    "relation": "narrated",
+    "basis": "Imam al-Sajjad (a) taught Abu Hamza al-Thumali",
+    "basis_book": "Misbah al-Mutahajjid (Shaykh al-Tusi); Iqbal al-A'mal; al-Balad al-Amin; Zad al-Ma'ad",
+    "basis_url": "https://en.wikishia.net/view/Supplication_of_Abu_Hamza"
+   },
+   {
+    "id": 125,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 130,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 190,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 203,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 204,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 205,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 206,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 207,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 208,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 209,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 210,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 211,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 212,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 213,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 214,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 215,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 216,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 217,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 218,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 219,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 220,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 221,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 222,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 223,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 224,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 225,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 226,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 227,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 228,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 229,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 230,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 231,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 232,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 233,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 234,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 235,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 236,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 237,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 238,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 239,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 240,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 241,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 242,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 243,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 244,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 245,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 246,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 247,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 248,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 249,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 250,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 251,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 252,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 253,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 254,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 255,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 256,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 257,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 258,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 259,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 260,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 264,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 265,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 266,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 267,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 268,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 269,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 270,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 271,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 272,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 273,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 274,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 275,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 276,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 277,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   },
+   {
+    "id": 278,
+    "relation": "narrated",
+    "basis": "al-Sahifa al-Sajjadiyya: supplications of Imam Zayn al-Abidin (a)"
+   }
+  ],
+  "baqir": [
+   {
+    "id": 455,
+    "relation": "ziyarat",
+    "basis": "Ziyarah of the Imams buried in al-Baqi (Imam al-Hasan, Imam al-Sajjad, Imam al-Baqir, Imam al-Sadiq)"
+   },
+   {
+    "id": 123,
+    "relation": "ziyarat",
+    "basis": "Ziyarah of this Masoom (title of the text)"
+   },
+   {
+    "id": 13,
+    "relation": "narrated",
+    "basis": "Imam al-Baqir (a); narrated by Muhammad ibn Uthman al-Amri",
+    "basis_book": "Misbah al-Mutahajjid (Shaykh al-Tusi); Jamal al-Usbu' (Ibn Tawus); al-Balad al-Amin (al-Kaf'ami); Bihar al-Anwar",
+    "basis_url": "https://en.wikishia.net/view/Al-Simat_Supplication"
+   },
+   {
+    "id": 416,
+    "relation": "narrated",
+    "basis": "Imam al-Baqir (a); narrated by Imam al-Rida (a)",
+    "basis_book": "Iqbal al-A'mal (Ibn Tawus); Zad al-Ma'ad (al-Majlisi); Mafatih al-Jinan",
+    "basis_url": "https://en.wikishia.net/view/Al-Sahar_Supplication"
+   },
+   {
+    "id": 23,
+    "relation": "narrated",
+    "basis": "Imam al-Baqir (a) taught Alqama ibn Muhammad al-Hadrami",
+    "basis_book": "Kamil al-Ziyarat (Ibn Qulawayh); Misbah al-Mutahajjid (Shaykh al-Tusi)",
+    "basis_url": "https://en.wikishia.net/view/Ziyara_Ashura'"
+   }
+  ],
+  "sadiq": [
+   {
+    "id": 455,
+    "relation": "ziyarat",
+    "basis": "Ziyarah of the Imams buried in al-Baqi (Imam al-Hasan, Imam al-Sajjad, Imam al-Baqir, Imam al-Sadiq)"
+   },
+   {
+    "id": 116,
+    "relation": "ziyarat",
+    "basis": "Ziyarah of this Masoom (title of the text)"
+   },
+   {
+    "id": 10,
+    "relation": "narrated",
+    "basis": "Imam al-Sadiq (a)",
+    "basis_book": "Misbah al-Za'ir (Ibn Tawus); al-Mazar al-Kabir (Ibn al-Mashhadi); al-Balad al-Amin (al-Kaf'ami); Bihar al-Anwar",
+    "basis_url": "https://en.wikishia.net/view/Al-'Ahd_Supplication"
+   },
+   {
+    "id": 131,
+    "relation": "narrated",
+    "basis": "Imam al-Sadiq (a); narrated by Safwan ibn Mihran",
+    "basis_book": "Misbah al-Mutahajjid (Shaykh al-Tusi)",
+    "basis_url": "https://en.wikishia.net/view/Supplication_of_Alqama"
+   },
+   {
+    "id": 149,
+    "relation": "narrated",
+    "basis": "Imam al-Sadiq (a) taught Umm Dawud",
+    "basis_book": "Fada'il al-Ashhur al-Thalatha (al-Saduq); Misbah al-Mutahajjid; Iqbal al-A'mal",
+    "basis_url": "https://en.wikishia.net/view/Supplication_of_Umm_Dawud"
+   },
+   {
+    "id": 15,
+    "relation": "narrated",
+    "basis": "Imam al-Sadiq (a) taught Safwan ibn Mihran",
+    "basis_book": "Kitab al-Mazar; Misbah al-Mutahajjid (Shaykh al-Tusi)",
+    "basis_url": "https://en.wikishia.net/view/Ziyara_Warith"
+   },
+   {
+    "id": 113,
+    "relation": "narrated",
+    "basis": "Imam al-Sadiq (a) taught Safwan ibn Mihran",
+    "basis_book": "Tahdhib al-Ahkam (Shaykh al-Tusi)",
+    "basis_url": "https://en.wikishia.net/view/Ziyarat_al-Arba'in"
+   }
+  ],
+  "kazim": [
+   {
+    "id": 47,
+    "relation": "ziyarat",
+    "basis": "Ziyarah of the two Imams of Kazimayn (Imam al-Kazim and Imam al-Jawad)"
+   },
+   {
+    "id": 312,
+    "relation": "ziyarat",
+    "basis": "Mafatih al-Jinan: ziyarah of this Masoom on the days of the week"
+   }
+  ],
+  "rida": [
+   {
+    "id": 117,
+    "relation": "ziyarat",
+    "basis": "Ziyarah of this Masoom (title of the text)"
+   },
+   {
+    "id": 428,
+    "relation": "ziyarat",
+    "basis": "Ziyarah of this Masoom (title of the text)"
+   },
+   {
+    "id": 429,
+    "relation": "ziyarat",
+    "basis": "Ziyarah of this Masoom (title of the text)"
+   },
+   {
+    "id": 430,
+    "relation": "ziyarat",
+    "basis": "Ziyarah of this Masoom (title of the text)"
+   },
+   {
+    "id": 431,
+    "relation": "ziyarat",
+    "basis": "Ziyarah of this Masoom (title of the text)"
+   },
+   {
+    "id": 432,
+    "relation": "ziyarat",
+    "basis": "Ziyarah of this Masoom (title of the text)"
+   },
+   {
+    "id": 433,
+    "relation": "ziyarat",
+    "basis": "Ziyarah of this Masoom (title of the text)"
+   },
+   {
+    "id": 434,
+    "relation": "ziyarat",
+    "basis": "Ziyarah of this Masoom (title of the text)"
+   }
+  ],
+  "jawad": [
+   {
+    "id": 47,
+    "relation": "ziyarat",
+    "basis": "Ziyarah of the two Imams of Kazimayn (Imam al-Kazim and Imam al-Jawad)"
+   },
+   {
+    "id": 49,
+    "relation": "ziyarat",
+    "basis": "Ziyarah of this Masoom (title of the text)"
+   },
+   {
+    "id": 50,
+    "relation": "ziyarat",
+    "basis": "Ziyarah of this Masoom (title of the text)"
+   },
+   {
+    "id": 51,
+    "relation": "ziyarat",
+    "basis": "Ziyarah of this Masoom (title of the text)"
+   },
+   {
+    "id": 52,
+    "relation": "ziyarat",
+    "basis": "Ziyarah of this Masoom (title of the text)"
+   }
+  ],
+  "hadi": [
+   {
+    "id": 152,
+    "relation": "ziyarat",
+    "basis": "Ziyarah of this Masoom (title of the text)"
+   },
+   {
+    "id": 21,
+    "relation": "narrated",
+    "basis": "Ziyarat al-Jami'a al-Kabira was issued by Imam Ali al-Hadi (a) to one of his companions at his request (en.wikishia.net)",
+    "basis_url": "https://en.wikishia.net/view/Al-Ziyara_al-Jami%27a_al-Kabira"
+   },
+   {
+    "id": 192,
+    "relation": "narrated",
+    "basis": "Mafatih al-Jinan: the long ziyarah of Ghadir is narrated with reliable chains from Imam Ali al-Naqi al-Hadi (a)",
+    "basis_url": "https://www.duas.org/ghadirziarat.htm"
+   }
+  ],
+  "askari": [
+   {
+    "id": 119,
+    "relation": "ziyarat",
+    "basis": "Ziyarah of this Masoom (title of the text)"
+   },
+   {
+    "id": 314,
+    "relation": "ziyarat",
+    "basis": "Mafatih al-Jinan: ziyarah of this Masoom on the days of the week"
+   },
+   {
+    "id": 159,
+    "relation": "narrated",
+    "basis": "Mafatih al-Jinan (a'mal of 3 Sha'ban): the order to recite it came through al-Qasim b. al-Ala al-Hamadani, agent of Imam al-Hasan al-Askari (a)",
+    "basis_url": "https://www.duas.org/mobile/shaaban-3rd-duaa.html"
+   }
+  ],
+  "mahdi": [
+   {
+    "id": 12,
+    "relation": "ziyarat",
+    "basis": "Ziyarah of this Masoom (title of the text)"
+   },
+   {
+    "id": 459,
+    "relation": "ziyarat",
+    "basis": "Ziyarah of this Masoom (title of the text)"
+   },
+   {
+    "id": 22,
+    "relation": "ziyarat",
+    "basis": "Ziyarah of Imam al-Mahdi (aj), received in a letter (tawqi') from him (al-Ihtijaj)"
+   },
+   {
+    "id": 316,
+    "relation": "ziyarat",
+    "basis": "Mafatih al-Jinan: ziyarah of this Masoom on the days of the week"
+   },
+   {
+    "id": 4,
+    "relation": "narrated",
+    "basis": "Imam al-Mahdi (a); narrated by Muhammad ibn Uthman (al-Amri)",
+    "basis_book": "Misbah al-Mutahajjid (Shaykh al-Tusi); Iqbal al-A'mal; Misbah al-Kaf'ami; al-Balad al-Amin; Zad al-Ma'ad; Mafatih al-Jinan",
+    "basis_url": "https://en.wikishia.net/view/Al-Iftitah_Supplication"
+   },
+   {
+    "id": 17,
+    "relation": "narrated",
+    "basis": "Imam al-Mahdi (a); narrated by Muhammad ibn Ahmad ibn Abi al-Layth",
+    "basis_book": "Kunuz al-Najah; Jamal al-Usbu' (Ibn Tawus); Wasa'il al-Shi'a",
+    "basis_url": "https://en.wikishia.net/view/Al-Faraj_Supplication"
+   },
+   {
+    "id": 42,
+    "relation": "narrated",
+    "basis": "Attributed to Imam al-Mahdi (a); narrated by one of his four special deputies",
+    "basis_book": "al-Mazar al-Kabir (Ibn al-Mashhadi)",
+    "basis_url": "https://en.wikishia.net/view/Ziyarat_al-Nahiya_al-Muqaddasa"
+   },
+   {
+    "id": 14,
+    "relation": "about",
+    "basis": "Dua al-Nudba: lament for and call to Imam al-Mahdi (aj) (Mafatih al-Jinan)"
+   },
+   {
+    "id": 358,
+    "relation": "about",
+    "basis": "Dua for Imam al-Mahdi (aj), 'Allahumma kun li-waliyyika' (Mafatih al-Jinan, 23rd night of Ramadan)"
+   }
+  ]
+ }
+}
