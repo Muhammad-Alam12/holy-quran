@@ -71,6 +71,7 @@ jobs:
           disable-animations: true
           script: |
             adb install -r build/app/outputs/flutter-apk/app-release.apk
+            adb logcat -c; nohup adb logcat -v time > logcat-live.txt 2>&1 &
             adb shell monkey -p com.shiacompanion.shia_companion -c android.intent.category.LAUNCHER 1
             sleep 20
             adb shell pidof com.shiacompanion.shia_companion
@@ -91,6 +92,7 @@ jobs:
           path: |
             launch.png
             logcat.txt
+            logcat-live.txt
             logcat-relaunch.txt
 
       - uses: actions/upload-artifact@v4
