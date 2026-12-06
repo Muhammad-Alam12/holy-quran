@@ -6,6 +6,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
+import 'package:shia_companion/features/prayer/prayer_pages.dart';
 
 import 'support/l10n_probe.dart';
 import 'support/l10n_screens.dart';
@@ -37,9 +38,14 @@ Future<void> _loadFonts() async {
   }
   final root =
       Platform.environment['FLUTTER_ROOT'] ??
-      File(
-        Platform.resolvedExecutable,
-      ).parent.parent.parent.parent.parent.parent.path;
+      File(Platform.resolvedExecutable)
+          .parent
+          .parent
+          .parent
+          .parent
+          .parent
+          .parent
+          .path;
   final icons = File(
     '$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
   );
@@ -61,6 +67,16 @@ void main() {
     'prayer-times',
     'prayer-settings',
     'settings',
+    // v1.3.0 features
+    'prayer-settings/adhan-sound',
+    'alarms/list',
+    'alarm-editor/new',
+    'alarm-editor/edit',
+    'amal-months',
+    'amal-month/7',
+    'amal-entry/amal.07.raghaib',
+    'by-masum',
+    'by-masum/husayn',
   ];
   const variants = [('en', false), ('en', true), ('ur', false)];
   const size = Size(360, 800);
@@ -71,6 +87,20 @@ void main() {
       await t.drag(find.byType(ListView).first, const Offset(0, -900));
       await settleFor(t, frames: 12);
     },
+    // Prayer settings scrolled to the adhan / alert sound choice.
+    'prayer-settings/adhan-sound': (t) async {
+      fakeNotifications(allowed: true, exact: true);
+      Get.to(() => const PrayerSettingsPage());
+      await settleFor(t);
+      await t.scrollUntilVisible(
+        find.text('Adhan / alert sound'.tr),
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
+      // Bring the sound heading to the top so the choices show below it.
+      await t.ensureVisible(find.text('Adhan / alert sound'.tr));
+      await settleFor(t, frames: 12);
+    },
   };
   final outDir = Platform.environment['V130_SCREENS_DIR'];
 
@@ -79,7 +109,6 @@ void main() {
     WidgetsApp.debugAllowBannerOverride = false;
     await _loadFonts();
   });
-
 
   for (final (lang, dark) in variants) {
     final variant = '$lang-${dark ? 'dark' : 'light'}';
@@ -94,7 +123,10 @@ void main() {
         mockPlatform();
         await t.runAsync(() => bootAll(lang: lang));
         await t.pumpWidget(
-          RepaintBoundary(key: const Key('shot'), child: probeApp(dark: dark)),
+          RepaintBoundary(
+            key: const Key('shot'),
+            child: probeApp(dark: dark),
+          ),
         );
         await settleFor(t, frames: 20);
         await all[name]!(t);

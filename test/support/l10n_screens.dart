@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 import 'package:shia_companion/app/routes/app_routes.dart';
+import 'package:shia_companion/features/alarms/alarm_pages.dart';
+import 'package:shia_companion/features/alarms/custom_alarm.dart';
 import 'package:shia_companion/core/services/notification_service.dart';
 import 'package:shia_companion/features/duas/data/dua_repository.dart';
 import 'package:shia_companion/features/duas/presentation/controllers/duas_controller.dart';
@@ -622,4 +624,75 @@ List<(String, Step)> screens() => [
       await settleFor(t);
     },
   ),
+  // ---- v1.3.0 screens
+  ('amal-months', (t) => openRoute(t, AppRoutes.amal)),
+  ('amal-month/1', (t) => openRoute(t, AppRoutes.amalMonth, 1)),
+  ('amal-month/7', (t) => openRoute(t, AppRoutes.amalMonth, 7)),
+  ('amal-month/9', (t) => openRoute(t, AppRoutes.amalMonth, 9)),
+  for (final id in const [
+    'amal.01.ashoor-amaal',
+    'amal.07.raghaib',
+    'amal.08.shaban-night15',
+    'amal.09.ramadan-night23',
+    'amal.12.zilhajj-day18',
+  ])
+    ('amal-entry/$id', (t) => openRoute(t, AppRoutes.amalEntry, id)),
+  ('alarms/empty', (t) => openRoute(t, AppRoutes.alarms)),
+  (
+    'alarms/list',
+    (t) async {
+      await seedAlarms(t);
+      await openRoute(t, AppRoutes.alarms);
+    },
+  ),
+  ('alarm-editor/new', (t) => openRoute(t, AppRoutes.alarmEdit)),
+  (
+    'alarm-editor/edit',
+    (t) async {
+      await seedAlarms(t);
+      await openRoute(t, AppRoutes.alarmEdit, customAlarms().alarms.last);
+    },
+  ),
+  (
+    'alarm-editor/delete-dialog',
+    (t) async {
+      await seedAlarms(t);
+      await openRoute(t, AppRoutes.alarmEdit, customAlarms().alarms.first);
+      await t.tap(find.byTooltip('Delete'.tr).first);
+      await settleFor(t);
+    },
+  ),
+  ('by-masum', (t) => openRoute(t, AppRoutes.byMasum)),
+  ('by-masum/husayn', (t) => openRoute(t, AppRoutes.byMasum, 'husayn')),
+  ('by-masum/sajjad', (t) => openRoute(t, AppRoutes.byMasum, 'sajjad')),
 ];
+
+/// Two alarms (a weekday one and a once one) for the alarm screens.
+Future<void> seedAlarms(WidgetTester t) async {
+  final svc = customAlarms();
+  if (svc.alarms.isNotEmpty) return;
+  await t.runAsync(() async {
+    await svc.save(
+      const CustomAlarm(
+        id: 1,
+        title: 'تہجد',
+        hour: 3,
+        minute: 30,
+        repeat: AlarmRepeat.weekdays,
+        weekdays: {4, 5},
+        sound: 'adhan_short',
+      ),
+    );
+    await svc.save(
+      const CustomAlarm(
+        id: 2,
+        title: '',
+        hour: 21,
+        minute: 15,
+        repeat: AlarmRepeat.once,
+        enabled: false,
+        sound: 'alarm',
+      ),
+    );
+  });
+}
