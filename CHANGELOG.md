@@ -1,5 +1,58 @@
 # Changelog
 
+## 1.3.0+13 — Adhan, My alarms, A'mal of the months, By Masoom (December 2026)
+
+New features on top of the 1.3.0 redesign. Everything in 1.2.2 is kept: no
+bundled asset was changed (only new files were added), all routes and storage
+keys are the same, and existing prayer alerts keep the sound the user had.
+
+### Adhan sound
+- Bundled adhan by Hussein Sobhdel (Wikimedia Commons, CC BY-SA 4.0; trimmed
+  to the adhan, mono Ogg Vorbis, loudness-normalised): full (4:53) and short
+  (opening takbirs, 0:37). Attribution in SOURCES.md, the Disclaimer page and
+  prayer settings.
+- Prayer settings: choose the alert sound (adhan, short adhan, phone
+  notification sound, alarm sound, vibrate only) with a play/stop preview.
+  Each sound has its own Android notification channel (`prayer_adhan_v1`,
+  `prayer_adhan_short_v1`; earlier channels unchanged).
+- New installs start with the adhan; an existing user who never chose a
+  sound keeps the phone notification sound (migration under the same
+  `alarm_sound` key).
+
+### My alarms
+- Create, edit, switch on/off and delete your own alarms (title, time, once /
+  every day / chosen weekdays, sound). Stored under the new key
+  `custom_alarms_v1`; notification ids 20000+ so they never collide with
+  prayer or reminder ids. Reached from Home and from Prayer settings.
+
+### A'mal of the months
+- 12 Hijri months, 164 sections from Mafatih al-Jinan (Shaykh Abbas Qummi)
+  with the published Urdu translation (Allama Riaz Hussain Najafi et al.,
+  via mafatih.duas.co): 75 already in the app (linked, not duplicated),
+  25 completed with their missing lines, 64 added. Each entry shows day or
+  night, an English summary, the recited text (Arabic + Urdu), links to the
+  library texts and surahs, and its Mafatih reference. The current Hijri
+  month is highlighted. Reached from Home (A'maal by month) and Duas.
+
+### Duas & ziyarat by Masoom
+- New view listing the library's ziyarat, narrated duas and texts recited for
+  each of the 14 Masumeen (only where the source says so); every text also
+  stays in its own section. Also on each Masoom's page.
+- Fixed: texts opened right after a cold start showed "#id" until the dua
+  index finished loading; the list now updates when it arrives.
+
+### Urdu
+- All new screens translated (lib/core/i18n/urdu_v130.dart) and checked in
+  RTL.
+
+### Tests
+- `test/v130_features_test.dart` (24 tests): data integrity of the a'mal and
+  By-Masoom files, adhan files and channels, sound migration, custom alarm
+  planning and storage, and the new screens.
+- `test/v130_screens_test.dart` renders the new screens (adhan sound
+  settings, My alarms, alarm editor, A'mal months, Rajab, an a'mal entry, By
+  Masoom, Imam Husayn) in English light, English dark and Urdu.
+
 ## 1.3.0+12 — Premium Islamic redesign (December 2026)
 
 A visual redesign on top of 1.2.2. Every screen, button, setting, navigation

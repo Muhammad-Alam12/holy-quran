@@ -5,7 +5,7 @@ class AppInfo {
   AppInfo._();
 
   static const String version = '1.3.0';
-  static const int buildNumber = 12;
+  static const int buildNumber = 13;
   static const String contactEmail = 'muhammadalamrush044@gmail.com';
 
   /// Public download page (GitHub releases of the app's repository).
