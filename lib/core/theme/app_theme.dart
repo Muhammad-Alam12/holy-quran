@@ -9,10 +9,15 @@ import 'app_typography.dart';
 /// one set of component shapes, for the light and the dark theme. Screens
 /// take their look from here (and from the shared widgets in ui_kit.dart)
 /// instead of styling themselves.
+///
+/// v1.3.0: refined emerald / midnight / gold palette, tonal surfaces, warm
+/// soft elevation (AppShadows), a spacing scale (AppSpacing) and a gold
+/// accented navigation bar, segmented buttons and sliders.
 class AppTheme {
   AppTheme._();
 
   /// Corner radii used across the app.
+  static const double radiusXs = 8;
   static const double radiusSm = 12;
   static const double radiusMd = 16;
   static const double radiusLg = 20;
@@ -27,23 +32,24 @@ class AppTheme {
       onPrimaryContainer: AppColors.secondary,
       secondary: AppColors.secondary,
       onSecondary: Colors.white,
-      secondaryContainer: Color(0xFFDDE8E1),
+      secondaryContainer: Color(0xFFDCE9E2),
       onSecondaryContainer: AppColors.secondary,
       tertiary: AppColors.accent,
       onTertiary: AppColors.secondary,
       tertiaryContainer: AppColors.goldSoft,
       onTertiaryContainer: Color(0xFF5A4316),
+      // (gold text on light surfaces uses AppColors.goldDeep)
       error: AppColors.danger,
       onError: Colors.white,
       surface: AppColors.card,
       onSurface: AppColors.text,
       onSurfaceVariant: AppColors.mutedText,
       surfaceContainerLowest: Colors.white,
-      surfaceContainerLow: Color(0xFFFBFAF5),
+      surfaceContainerLow: Color(0xFFFBF9F3),
       surfaceContainer: AppColors.surfaceTint,
-      surfaceContainerHigh: Color(0xFFEAEFE7),
-      surfaceContainerHighest: Color(0xFFE3EAE2),
-      outline: Color(0xFFCBC3AE),
+      surfaceContainerHigh: Color(0xFFE8EFE8),
+      surfaceContainerHighest: Color(0xFFE0E9E2),
+      outline: Color(0xFFC9C0A8),
       outlineVariant: AppColors.divider,
       shadow: Colors.black,
       inverseSurface: AppColors.secondary,
@@ -65,7 +71,7 @@ class AppTheme {
       brightness: Brightness.dark,
       primary: AppColors.darkPrimary,
       onPrimary: Color(0xFF03261C),
-      primaryContainer: Color(0xFF1C4A3C),
+      primaryContainer: Color(0xFF184A40),
       onPrimaryContainer: Color(0xFFCDEFE1),
       secondary: Color(0xFF9FD7C0),
       onSecondary: Color(0xFF03261C),
@@ -73,19 +79,19 @@ class AppTheme {
       onSecondaryContainer: AppColors.lightText,
       tertiary: AppColors.accent,
       onTertiary: Color(0xFF2B1F05),
-      tertiaryContainer: Color(0xFF4A3A18),
+      tertiaryContainer: Color(0xFF473819),
       onTertiaryContainer: Color(0xFFF5E9CF),
       error: Color(0xFFF0A08F),
       onError: Color(0xFF4A0F05),
       surface: AppColors.darkCard,
       onSurface: AppColors.lightText,
       onSurfaceVariant: AppColors.darkMutedText,
-      surfaceContainerLowest: Color(0xFF041511),
-      surfaceContainerLow: Color(0xFF0A231C),
-      surfaceContainer: Color(0xFF112F27),
+      surfaceContainerLowest: Color(0xFF031013),
+      surfaceContainerLow: Color(0xFF091D21),
+      surfaceContainer: Color(0xFF0F2B2F),
       surfaceContainerHigh: AppColors.darkSurfaceHigh,
-      surfaceContainerHighest: Color(0xFF1A3F34),
-      outline: Color(0xFF3D6356),
+      surfaceContainerHighest: Color(0xFF193B40),
+      outline: Color(0xFF3B6160),
       outlineVariant: AppColors.darkDivider,
       shadow: Colors.black,
       inverseSurface: AppColors.lightText,
@@ -168,15 +174,20 @@ class AppTheme {
         actionsIconTheme: IconThemeData(color: scheme.primary),
         titleTextStyle: text.titleLarge?.copyWith(
           fontWeight: FontWeight.w700,
+          letterSpacing: 0.2,
           color: scheme.onSurface,
         ),
       ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: card,
         surfaceTintColor: Colors.transparent,
-        indicatorColor: scheme.primaryContainer,
+        // Gold-tinted pill behind the selected destination.
+        indicatorColor: dark
+            ? AppColors.accent.withValues(alpha: 0.18)
+            : AppColors.goldSoft,
+        indicatorShape: const StadiumBorder(),
         elevation: 0,
-        height: 68,
+        height: 70,
         shadowColor: Colors.black26,
         iconTheme: WidgetStateProperty.resolveWith(
           (states) => IconThemeData(
@@ -202,6 +213,10 @@ class AppTheme {
         unselectedLabelColor: scheme.onSurfaceVariant,
         indicatorColor: AppColors.accent,
         indicatorSize: TabBarIndicatorSize.label,
+        indicator: const UnderlineTabIndicator(
+          borderSide: BorderSide(color: AppColors.accent, width: 3),
+          borderRadius: BorderRadius.vertical(top: Radius.circular(3)),
+        ),
         dividerColor: divider,
         labelStyle: text.titleSmall?.copyWith(fontWeight: FontWeight.w700),
         unselectedLabelStyle: text.titleSmall,
@@ -210,7 +225,13 @@ class AppTheme {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
         backgroundColor: card,
         selectedColor: scheme.primary.withValues(alpha: dark ? 0.30 : 0.14),
-        side: BorderSide(color: divider),
+        side: WidgetStateBorderSide.resolveWith(
+          (s) => BorderSide(
+            color: s.contains(WidgetState.selected)
+                ? AppColors.accent.withValues(alpha: 0.7)
+                : divider,
+          ),
+        ),
         labelStyle: text.labelLarge,
         checkmarkColor: scheme.primary,
       ),
@@ -220,14 +241,15 @@ class AppTheme {
           side: WidgetStatePropertyAll(
             BorderSide(color: scheme.primary.withValues(alpha: 0.35)),
           ),
+          // v1.3.0: the selected segment is filled emerald.
           backgroundColor: WidgetStateProperty.resolveWith(
             (s) => s.contains(WidgetState.selected)
-                ? scheme.primary.withValues(alpha: dark ? 0.30 : 0.12)
+                ? scheme.primary
                 : Colors.transparent,
           ),
           foregroundColor: WidgetStateProperty.resolveWith(
             (s) => s.contains(WidgetState.selected)
-                ? scheme.primary
+                ? scheme.onPrimary
                 : scheme.onSurface,
           ),
         ),
@@ -304,6 +326,11 @@ class AppTheme {
         trackColor: WidgetStateProperty.resolveWith(
           (s) => s.contains(WidgetState.selected) ? scheme.primary : null,
         ),
+        trackOutlineColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected)
+              ? Colors.transparent
+              : scheme.outline,
+        ),
       ),
       checkboxTheme: CheckboxThemeData(
         fillColor: WidgetStateProperty.resolveWith(
@@ -320,6 +347,7 @@ class AppTheme {
         activeTrackColor: scheme.primary,
         inactiveTrackColor: scheme.primary.withValues(alpha: 0.18),
         thumbColor: AppColors.accent,
+        trackHeight: 4,
         overlayColor: scheme.primary.withValues(alpha: 0.12),
         valueIndicatorColor: scheme.primary,
       ),
@@ -365,6 +393,7 @@ class AppTheme {
         backgroundColor: background,
         surfaceTintColor: Colors.transparent,
         showDragHandle: false,
+        dragHandleColor: divider,
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(top: Radius.circular(radiusXl)),
         ),
@@ -406,12 +435,14 @@ class AppTheme {
           ),
           titleLarge: t.titleLarge?.copyWith(
             fontWeight: FontWeight.w700,
+            letterSpacing: 0.1,
             color: c,
           ),
           titleMedium: t.titleMedium?.copyWith(
             fontWeight: FontWeight.w600,
             color: c,
           ),
+          labelLarge: t.labelLarge?.copyWith(fontWeight: FontWeight.w600),
           bodySmall: t.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
           labelSmall: t.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
         );

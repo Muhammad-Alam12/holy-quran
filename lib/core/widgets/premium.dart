@@ -48,14 +48,25 @@ class PremiumCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final radius = Theme.of(context).cardTheme.shape is RoundedRectangleBorder
+        ? (Theme.of(context).cardTheme.shape! as RoundedRectangleBorder)
+              .borderRadius
+        : BorderRadius.circular(20);
     return Padding(
       padding: margin,
-      child: Card(
-        color: color,
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: Padding(padding: padding, child: child),
+      child: DecoratedBox(
+        // v1.3.0: soft warm elevation under every card.
+        decoration: BoxDecoration(
+          borderRadius: radius,
+          boxShadow: AppShadows.soft(context),
+        ),
+        child: Card(
+          color: color,
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onTap,
+            child: Padding(padding: padding, child: child),
+          ),
         ),
       ),
     );
@@ -69,27 +80,26 @@ class HeroPanel extends StatelessWidget {
     required this.child,
     this.padding = const EdgeInsets.all(20),
     this.radius = 26,
+    this.showArch = true,
   });
   final Widget child;
   final EdgeInsetsGeometry padding;
   final double radius;
+
+  /// The faint mihrab arch (off for small entry tiles).
+  final bool showArch;
 
   @override
   Widget build(BuildContext context) {
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(radius),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.secondary.withValues(alpha: 0.25),
-            blurRadius: 18,
-            offset: const Offset(0, 8),
-          ),
-        ],
+        boxShadow: AppShadows.raised(context),
       ),
       child: PatternedPanel(
         borderRadius: radius,
         padding: padding,
+        showArch: showArch,
         child: child,
       ),
     );
@@ -113,12 +123,22 @@ class IconBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = color ?? Theme.of(context).colorScheme.primary;
+    final dark = Theme.of(context).brightness == Brightness.dark;
     return Container(
       width: size,
       height: size,
       decoration: BoxDecoration(
-        color: c.withValues(alpha: 0.12),
+        // v1.3.0: tonal gradient tile with a hairline edge.
+        gradient: LinearGradient(
+          begin: AlignmentDirectional.topStart,
+          end: AlignmentDirectional.bottomEnd,
+          colors: [
+            c.withValues(alpha: dark ? 0.26 : 0.18),
+            c.withValues(alpha: dark ? 0.10 : 0.06),
+          ],
+        ),
         borderRadius: BorderRadius.circular(size * 0.32),
+        border: Border.all(color: c.withValues(alpha: dark ? 0.30 : 0.16)),
       ),
       child: Icon(icon, color: c, size: iconSize),
     );
@@ -254,13 +274,16 @@ class SettingsGroup extends StatelessWidget {
             child: Text(
               title.toUpperCase(),
               style: theme.textTheme.labelMedium?.copyWith(
-                color: AppColors.accent,
+                color: theme.brightness == Brightness.dark
+                    ? AppColors.accent
+                    : AppColors.goldDeep,
                 letterSpacing: 1.1,
                 fontWeight: FontWeight.w700,
               ),
             ),
           ),
-          Card(
+          PremiumCard(
+            padding: EdgeInsets.zero,
             child: Column(
               children: [
                 for (var i = 0; i < children.length; i++) ...[
@@ -325,6 +348,52 @@ class FadeSlideIn extends StatelessWidget {
         ),
       ),
       child: child,
+    );
+  }
+}
+
+/// v1.3.0 ornament: a gold hairline that fades out at both ends with a
+/// small diamond in the middle. Used between sections and under titles.
+class OrnamentRule extends StatelessWidget {
+  const OrnamentRule({super.key, this.width, this.color, this.padding});
+
+  /// Fixed width; fills the available width when null.
+  final double? width;
+  final Color? color;
+  final EdgeInsetsGeometry? padding;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = color ?? AppColors.accent;
+    Widget line(bool startFade) => Expanded(
+      child: Container(
+        height: 1,
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: AlignmentDirectional.centerStart,
+            end: AlignmentDirectional.centerEnd,
+            colors: startFade
+                ? [c.withValues(alpha: 0), c.withValues(alpha: 0.7)]
+                : [c.withValues(alpha: 0.7), c.withValues(alpha: 0)],
+          ),
+        ),
+      ),
+    );
+    final row = Row(
+      children: [
+        line(true),
+        const Padding(
+          padding: EdgeInsets.symmetric(horizontal: 8),
+          child: GoldDiamond(size: 6),
+        ),
+        line(false),
+      ],
+    );
+    return ExcludeSemantics(
+      child: Padding(
+        padding: padding ?? EdgeInsets.zero,
+        child: width == null ? row : SizedBox(width: width, child: row),
+      ),
     );
   }
 }

@@ -20,8 +20,10 @@ class SectionTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    // v1.3.0: gold diamond, optional icon, the title, then a gold hairline
+    // fading out towards the end (or the trailing action).
     return Padding(
-      padding: const EdgeInsets.fromLTRB(4, 18, 4, 10),
+      padding: const EdgeInsetsDirectional.fromSTEB(4, 22, 4, 12),
       child: Row(
         children: [
           const GoldDiamond(),
@@ -30,15 +32,36 @@ class SectionTitle extends StatelessWidget {
             Icon(icon, size: 18, color: theme.colorScheme.primary),
             const SizedBox(width: 6),
           ],
-          Expanded(
+          Flexible(
+            flex: 5,
             child: Text(
               text,
               style: theme.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.w700,
+                letterSpacing: 0.15,
               ),
             ),
           ),
-          ?trailing,
+          const SizedBox(width: 12),
+          Expanded(
+            flex: 2,
+            child: ExcludeSemantics(
+              child: Container(
+                height: 1,
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: AlignmentDirectional.centerStart,
+                    end: AlignmentDirectional.centerEnd,
+                    colors: [
+                      AppColors.accent.withValues(alpha: 0.55),
+                      AppColors.accent.withValues(alpha: 0),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+          if (trailing != null) ...[const SizedBox(width: 8), trailing!],
         ],
       ),
     );
@@ -184,63 +207,89 @@ class FeatureTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final c = color ?? theme.colorScheme.primary;
-    return Material(
-      color: theme.cardTheme.color,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(18),
-        side: BorderSide(color: theme.dividerColor),
+    final dark = theme.brightness == Brightness.dark;
+    // Deep green tiles (monthly a'maal) read as emerald in the dark theme.
+    final base = color ?? theme.colorScheme.primary;
+    final c = dark && base == AppColors.secondary
+        ? theme.colorScheme.secondary
+        : base;
+    // v1.3.0: soft elevation, hairline border, tonal gradient icon tile
+    // with a gold edge.
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(20),
+        boxShadow: AppShadows.soft(context),
       ),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 10),
-          // Long Urdu labels or a large text size can need more height than
-          // the grid cell has: lay out at the cell's width, then scale down
-          // to fit instead of overflowing or clipping.
-          child: LayoutBuilder(
-            builder: (context, box) => Center(
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: SizedBox(
-                  width: box.maxWidth,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Container(
-                        width: 44,
-                        height: 44,
-                        decoration: BoxDecoration(
-                          color: c.withValues(alpha: 0.12),
-                          borderRadius: BorderRadius.circular(14),
-                        ),
-                        child: Icon(icon, size: 23, color: c),
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        label,
-                        textAlign: TextAlign.center,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.labelMedium?.copyWith(
-                          fontWeight: FontWeight.w600,
-                          height: 1.2,
-                        ),
-                      ),
-                      if (subtitle != null)
-                        Text(
-                          subtitle!,
-                          textAlign: TextAlign.center,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: theme.textTheme.labelSmall?.copyWith(
-                            color: theme.colorScheme.onSurface.withValues(
-                              alpha: 0.6,
+      child: Material(
+        color: theme.cardTheme.color,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+          side: BorderSide(color: theme.dividerColor),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 10),
+            // Long Urdu labels or a large text size can need more height than
+            // the grid cell has: lay out at the cell's width, then scale down
+            // to fit instead of overflowing or clipping.
+            child: LayoutBuilder(
+              builder: (context, box) => Center(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: SizedBox(
+                    width: box.maxWidth,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Container(
+                          width: 46,
+                          height: 46,
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              begin: AlignmentDirectional.topStart,
+                              end: AlignmentDirectional.bottomEnd,
+                              colors: [
+                                c.withValues(alpha: dark ? 0.30 : 0.16),
+                                c.withValues(alpha: dark ? 0.12 : 0.05),
+                              ],
+                            ),
+                            borderRadius: BorderRadius.circular(15),
+                            border: Border.all(
+                              color: AppColors.accent.withValues(
+                                alpha: dark ? 0.35 : 0.40,
+                              ),
+                              width: 0.8,
                             ),
                           ),
+                          child: Icon(icon, size: 23, color: c),
                         ),
-                    ],
+                        const SizedBox(height: 8),
+                        Text(
+                          label,
+                          textAlign: TextAlign.center,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.labelMedium?.copyWith(
+                            fontWeight: FontWeight.w600,
+                            height: 1.2,
+                          ),
+                        ),
+                        if (subtitle != null)
+                          Text(
+                            subtitle!,
+                            textAlign: TextAlign.center,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.labelSmall?.copyWith(
+                              color: theme.colorScheme.onSurface.withValues(
+                                alpha: 0.6,
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -497,13 +546,19 @@ class AppCard extends StatelessWidget {
     final theme = Theme.of(context);
     return Padding(
       padding: margin,
-      child: Material(
-        color: color ?? theme.cardTheme.color,
-        shape: theme.cardTheme.shape,
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: Padding(padding: padding, child: child),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(20),
+          boxShadow: AppShadows.soft(context),
+        ),
+        child: Material(
+          color: color ?? theme.cardTheme.color,
+          shape: theme.cardTheme.shape,
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onTap,
+            child: Padding(padding: padding, child: child),
+          ),
         ),
       ),
     );
@@ -556,7 +611,7 @@ class SectionCard extends StatelessWidget {
                   style: theme.textTheme.titleSmall?.copyWith(
                     color: theme.brightness == Brightness.dark
                         ? AppColors.accent
-                        : const Color(0xFF8A6A2E),
+                        : AppColors.goldDeep,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 0.4,
                   ),
@@ -565,7 +620,8 @@ class SectionCard extends StatelessWidget {
             ],
           ),
         ),
-        Card(
+        PremiumCard(
+          padding: EdgeInsets.zero,
           child: Padding(
             padding: padding ?? const EdgeInsets.symmetric(vertical: 4),
             child: Column(

@@ -17,15 +17,16 @@ import 'support/l10n_probe.dart';
 /// changes Urdu). Plus the light and dark themes of the design system.
 void main() {
   group('design system themes', () {
+    // v1.3.0 palette: richer emerald, deep green, burnished gold, parchment.
     test('light theme uses the brand palette', () {
       final t = AppTheme.light();
       expect(t.colorScheme.primary, AppColors.primary);
-      expect(t.colorScheme.primary, const Color(0xFF145A46));
-      expect(t.colorScheme.secondary, const Color(0xFF0B382E));
-      expect(t.colorScheme.tertiary, const Color(0xFFD4AF6E));
-      expect(t.scaffoldBackgroundColor, const Color(0xFFF8F6EF));
+      expect(t.colorScheme.primary, const Color(0xFF0F6B50));
+      expect(t.colorScheme.secondary, const Color(0xFF08392D));
+      expect(t.colorScheme.tertiary, const Color(0xFFCDA866));
+      expect(t.scaffoldBackgroundColor, const Color(0xFFF7F4EC));
       expect(t.colorScheme.surface, const Color(0xFFFFFFFF));
-      expect(t.colorScheme.onSurface, const Color(0xFF183B32));
+      expect(t.colorScheme.onSurface, const Color(0xFF12322A));
       expect(t.extension<AppTypography>(), isNotNull);
     });
 
