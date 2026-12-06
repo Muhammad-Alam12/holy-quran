@@ -85,13 +85,33 @@ class DuasHomePage extends GetView<DuasController> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Padding(
-                      padding: const EdgeInsets.fromLTRB(4, 10, 4, 8),
-                      child: Text(
-                        title.tr,
-                        style: theme.textTheme.titleSmall?.copyWith(
-                          fontWeight: FontWeight.w700,
-                          color: theme.colorScheme.primary,
-                        ),
+                      padding: const EdgeInsetsDirectional.fromSTEB(
+                        4,
+                        12,
+                        4,
+                        8,
+                      ),
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 3,
+                            height: 16,
+                            decoration: BoxDecoration(
+                              color: AppColors.accent,
+                              borderRadius: BorderRadius.circular(2),
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              title.tr,
+                              style: theme.textTheme.titleSmall?.copyWith(
+                                fontWeight: FontWeight.w700,
+                                color: theme.colorScheme.primary,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                     for (final k in present)
@@ -207,8 +227,8 @@ class _ContinueCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      clipBehavior: Clip.antiAlias,
+    return PremiumCard(
+      padding: EdgeInsets.zero,
       child: ListTile(
         leading: const CircleAvatar(
           backgroundColor: AppColors.accent,
@@ -316,6 +336,7 @@ class _BigEntry extends StatelessWidget {
     return HeroPanel(
       radius: 22,
       padding: EdgeInsets.zero,
+      showArch: false,
       child: Material(
         color: Colors.transparent,
         child: InkWell(

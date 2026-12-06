@@ -6,6 +6,7 @@ import 'package:share_plus/share_plus.dart';
 import '../../../../core/i18n/l10n.dart';
 import '../../../../core/services/settings_service.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_fonts.dart';
 import '../../../../core/widgets/ui_kit.dart';
 import '../../data/dua_models.dart';
 import '../controllers/dua_reader_controller.dart';
@@ -117,10 +118,16 @@ class DuaReaderPage extends GetView<DuaReaderController> {
           itemCount: t.lines.length + 1,
           itemBuilder: (_, i) {
             if (i == 0) {
-              return _AboutCard(
-                info: info,
-                urduMissing: urduMissing,
-                urduShown: s.showUrduTr && t.hasUrdu,
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (info != null) _TitleHero(info: info),
+                  _AboutCard(
+                    info: info,
+                    urduMissing: urduMissing,
+                    urduShown: s.showUrduTr && t.hasUrdu,
+                  ),
+                ],
               );
             }
             final line = t.lines[i - 1];
@@ -137,6 +144,54 @@ class DuaReaderPage extends GetView<DuaReaderController> {
           },
         );
       }),
+    );
+  }
+}
+
+/// v1.3.0: the text's name (and its Arabic name when bundled) on the
+/// emerald hero panel above the source card.
+class _TitleHero extends StatelessWidget {
+  const _TitleHero({required this.info});
+  final DuaInfo info;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final arabic = info.nameArabic;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+      child: HeroPanel(
+        padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
+        child: Column(
+          children: [
+            if (arabic != null && arabic.isNotEmpty)
+              Text(
+                arabic,
+                textAlign: TextAlign.center,
+                textDirection: TextDirection.rtl,
+                style: const TextStyle(
+                  fontFamily: AppFonts.arabic,
+                  fontSize: 28,
+                  height: 1.6,
+                  color: AppColors.goldLight,
+                ),
+              ),
+            Text(
+              info.title,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.titleLarge?.copyWith(
+                color: Colors.white,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            OrnamentRule(
+              width: 140,
+              color: AppColors.goldLight.withValues(alpha: 0.85),
+              padding: const EdgeInsets.only(top: 10),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -183,11 +238,16 @@ class _AboutCard extends StatelessWidget {
               ],
             ),
           );
-    return Card(
-      margin: const EdgeInsets.fromLTRB(16, 4, 16, 12),
+    return PremiumCard(
+      margin: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+      padding: EdgeInsets.zero,
       child: ExpansionTile(
         shape: const Border(),
-        leading: const Icon(Icons.menu_book_outlined),
+        leading: const IconBadge(
+          Icons.menu_book_outlined,
+          size: 36,
+          iconSize: 19,
+        ),
         title: Text(i.title, style: theme.textTheme.titleSmall),
         subtitle: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

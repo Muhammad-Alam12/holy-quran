@@ -27,54 +27,58 @@ class SurahHeader extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
       child: Column(
         children: [
-          HeroPanel(
-            child: Column(
-              children: [
-                Text(
-                  info.nameArabic,
-                  textDirection: TextDirection.rtl,
-                  style: const TextStyle(
-                    fontFamily: AppFonts.arabic,
-                    fontSize: 34,
-                    color: Colors.white,
-                    height: 1.4,
-                  ),
-                ),
-                Text(
-                  info.displayName,
-                  style: theme.textTheme.titleLarge?.copyWith(
-                    color: Colors.white,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                if (info.displayMeaning != null)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 2),
-                    child: Text(
-                      info.displayMeaning!,
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: Colors.white70,
-                      ),
+          // v1.3.0: full-width hero with arch motif and gold ornaments.
+          SizedBox(
+            width: double.infinity,
+            child: HeroPanel(
+              padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
+              child: Column(
+                children: [
+                  Text(
+                    info.nameArabic,
+                    textDirection: TextDirection.rtl,
+                    style: const TextStyle(
+                      fontFamily: AppFonts.arabic,
+                      fontSize: 38,
+                      color: AppColors.goldLight,
+                      height: 1.45,
                     ),
                   ),
-                const SizedBox(height: 12),
-                Container(
-                  height: 1,
-                  width: 120,
-                  color: AppColors.accent.withValues(alpha: 0.7),
-                ),
-                const SizedBox(height: 12),
-                Text(
-                  'Surah @n  •  @type  •  @count ayahs'.trParams({
-                    'n': '${info.id}',
-                    'type': info.revelationLabel,
-                    'count': '${info.totalVerses}',
-                  }),
-                  style: theme.textTheme.labelLarge?.copyWith(
-                    color: Colors.white,
+                  Text(
+                    info.displayName,
+                    style: theme.textTheme.titleLarge?.copyWith(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
-                ),
-              ],
+                  if (info.displayMeaning != null)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 2),
+                      child: Text(
+                        info.displayMeaning!,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: Colors.white70,
+                        ),
+                      ),
+                    ),
+                  OrnamentRule(
+                    width: 160,
+                    color: AppColors.goldLight.withValues(alpha: 0.85),
+                    padding: const EdgeInsets.symmetric(vertical: 12),
+                  ),
+                  Text(
+                    'Surah @n  •  @type  •  @count ayahs'.trParams({
+                      'n': '${info.id}',
+                      'type': info.revelationLabel,
+                      'count': '${info.totalVerses}',
+                    }),
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.labelLarge?.copyWith(
+                      color: Colors.white.withValues(alpha: 0.9),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
           if (info.showsBismillahHeader && bismillah.isNotEmpty)
