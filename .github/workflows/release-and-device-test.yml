@@ -202,6 +202,9 @@ jobs:
           mkdir -p device-evidence/emulator-host
           cp -r /tmp/android-runner/. device-evidence/emulator-host/ 2>/dev/null || true
           ls -la device-evidence/emulator-host || true
+          sudo dmesg -T > device-evidence/emulator-host/dmesg.txt 2>&1 || true
+          grep -iE 'oom|killed process|qemu|emulator|segfault|trap' device-evidence/emulator-host/dmesg.txt | tail -40 || true
+          free -m || true
 
       - uses: actions/upload-artifact@v4
         if: always()
