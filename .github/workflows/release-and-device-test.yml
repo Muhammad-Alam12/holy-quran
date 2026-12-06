@@ -188,9 +188,20 @@ jobs:
           ram-size: 4096M
           disk-size: 8G
           force-avd-creation: false
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -no-snapshot
+          # Run 47681144732: on API 34 and 35 the emulator process died within a
+          # second of the Home screen drawing (no FATAL/ANR in logcat, adb "offline"),
+          # as in the three v1.3.0 runs. Host Vulkan (gfxstream + SwiftShader) is
+          # switched off so Impeller renders through OpenGL ES in the emulator.
+          emulator-options: -no-window -gpu swiftshader_indirect -feature -Vulkan -noaudio -no-boot-anim -camera-back none -no-snapshot
           disable-animations: true
           script: bash tool/ci/run_device_ci.sh
+
+      - name: Keep emulator crash data
+        if: always()
+        run: |
+          mkdir -p device-evidence/emulator-host
+          cp -r /tmp/android-runner/. device-evidence/emulator-host/ 2>/dev/null || true
+          ls -la device-evidence/emulator-host || true
 
       - uses: actions/upload-artifact@v4
         if: always()
