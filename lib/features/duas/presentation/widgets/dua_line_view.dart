@@ -120,13 +120,27 @@ class DuaLineView extends StatelessWidget {
         showTranslation && (translationMode != 'ur' || urduFallback) && hasEn;
     final showUr = showTranslation && translationMode != 'en' && hasUr;
 
+    final wide = MediaQuery.sizeOf(context).width >= 600;
+    final hasTranslationBlock =
+        (showTransliteration && line.transliteration != null) ||
+        showEn ||
+        showUr ||
+        urduFallback ||
+        urduMissing;
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
+      margin: EdgeInsets.symmetric(horizontal: wide ? 20 : 12, vertical: 5),
+      padding: EdgeInsets.fromLTRB(wide ? 24 : 16, 12, wide ? 24 : 16, 14),
       decoration: BoxDecoration(
         color: theme.cardTheme.color,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(18),
         border: Border.all(color: theme.dividerColor),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.secondary.withValues(alpha: 0.04),
+            blurRadius: 10,
+            offset: const Offset(0, 3),
+          ),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -148,13 +162,8 @@ class DuaLineView extends StatelessWidget {
               children: [
                 if (line.number != null)
                   Padding(
-                    padding: const EdgeInsetsDirectional.only(top: 6, end: 8),
-                    child: Text(
-                      line.number!,
-                      style: theme.textTheme.labelSmall?.copyWith(
-                        color: onSurface.withValues(alpha: 0.45),
-                      ),
-                    ),
+                    padding: const EdgeInsetsDirectional.only(top: 4, end: 10),
+                    child: _LineNumber(line.number!),
                   ),
                 Expanded(
                   child: SelectableText(
@@ -164,12 +173,20 @@ class DuaLineView extends StatelessWidget {
                     style: TextStyle(
                       fontFamily: AppFonts.arabic,
                       fontSize: arabicSize,
-                      height: 1.9,
+                      height: 2.0,
                       color: onSurface,
                     ),
                   ),
                 ),
               ],
+            ),
+          if ((showArabic || (!showEn && !showUr)) && hasTranslationBlock)
+            Padding(
+              padding: const EdgeInsets.only(top: 10, bottom: 2),
+              child: Container(
+                height: 1,
+                color: AppColors.accent.withValues(alpha: 0.3),
+              ),
             ),
           if (showTransliteration && line.transliteration != null) ...[
             const SizedBox(height: 8),
@@ -237,6 +254,38 @@ class DuaLineView extends StatelessWidget {
             ),
           ],
         ],
+      ),
+    );
+  }
+}
+
+/// Small gold-ringed line number beside the Arabic.
+class _LineNumber extends StatelessWidget {
+  const _LineNumber(this.text);
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      constraints: const BoxConstraints(minWidth: 26, minHeight: 26),
+      padding: const EdgeInsets.symmetric(horizontal: 5),
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        shape: BoxShape.rectangle,
+        borderRadius: BorderRadius.circular(13),
+        border: Border.all(color: AppColors.accent.withValues(alpha: 0.7)),
+        color: AppColors.accent.withValues(alpha: 0.08),
+      ),
+      child: Text(
+        text,
+        maxLines: 1,
+        textScaler: TextScaler.noScaling,
+        style: theme.textTheme.labelSmall?.copyWith(
+          color: theme.colorScheme.primary,
+          fontWeight: FontWeight.w700,
+          height: 1.2,
+        ),
       ),
     );
   }

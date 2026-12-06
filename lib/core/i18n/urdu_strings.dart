@@ -62,7 +62,7 @@ const Map<String, String> urduStrings = {
   'Search duas & ziyarat (e.g. Kumayl, Ashura)':
       'دعائیں اور زیارات تلاش کریں (مثلاً کمیل، عاشورا)',
   'Nothing matches your search.': 'آپ کی تلاش سے کچھ نہیں ملا۔',
-  'Recently read': 'حال ہی میں پڑھا گیا',
+  'Recently read': 'حالیہ مطالعہ',
   'Arabic, transliteration and English translation from Ahlul Bayt Treasures (open dataset of the duas in Mafatih al-Jinan and Sahifa Sajjadiya). Urdu appears wherever an Urdu translation is bundled, with its review status.': 'عربی متن، رومن تلفظ اور انگریزی ترجمہ «اہلبیتؑ ٹریژرز» (مفاتیح الجنان اور صحیفۂ سجادیہ کی دعاؤں کا کھلا ذخیرہ) سے لیا گیا ہے۔ جہاں اردو ترجمہ شامل ہے، وہاں اس کی نظرِ ثانی کی کیفیت کے ساتھ دکھایا جاتا ہے۔',
   'Continue reading': 'پڑھنا جاری رکھیں',
   'Arabic size': 'عربی متن کا سائز',
@@ -106,7 +106,7 @@ const Map<String, String> urduStrings = {
   'Recommended today': 'آج کے مستحب اعمال',
   'Dua of the day': 'آج کی دعا',
   'Ziyarat of the day': 'آج کی زیارت',
-  'Upcoming occasions': 'آنے والی مناسبتیں',
+  'Upcoming occasions': 'آنے والے اہم ایام',
   'Today': 'آج',
   'Tomorrow': 'کل',
   'in @n days': '@n دن بعد',
@@ -122,7 +122,7 @@ const Map<String, String> urduStrings = {
   'Machine translation · needs review': 'مشینی ترجمہ · نظرِ ثانی درکار',
   'Urdu: machine translation, needs review':
       'اردو: مشینی ترجمہ، نظرِ ثانی درکار',
-  'Urdu: human translation': 'اردو: مترجم کا ترجمہ',
+  'Urdu: human translation': 'اردو: ماہر مترجم کا ترجمہ',
   'No Urdu for this line yet; English shown (needs review)': 'اس سطر کا اردو ترجمہ ابھی دستیاب نہیں؛ انگریزی دکھائی گئی ہے (نظرِ ثانی درکار)',
   'Urdu: some lines unattributed, needs review':
       'اردو: کچھ سطروں کا مترجم نامعلوم، نظرِ ثانی درکار',
@@ -136,7 +136,7 @@ const Map<String, String> urduStrings = {
   'No Urdu for this paragraph yet; English shown (needs review)': 'اس پیراگراف کا اردو ترجمہ ابھی دستیاب نہیں؛ انگریزی دکھائی گئی ہے (نظرِ ثانی درکار)',
   'Urdu: partly reviewed': 'اردو: جزوی نظرِ ثانی شدہ',
   'Could not load this book.': 'یہ کتاب لوڈ نہیں ہو سکی۔',
-  'Islamic Library': 'اسلامی لائبریری',
+  'Islamic Library': 'اسلامی کتب خانہ',
   'Sermons, letters and sayings of Imam Ali (a)':
       'امام علیؑ کے خطبات، مکتوبات اور حکمتیں',
   'Hadith — Al-Kafi': 'حدیث — الکافی',
@@ -226,7 +226,7 @@ const Map<String, String> urduStrings = {
   'Choose city or coordinates': 'شہر یا کوآرڈینیٹس منتخب کریں',
   'Calculation method': 'حساب کا طریقہ',
   'Recommended for Shia Muslims': 'شیعہ مسلمانوں کے لیے تجویز کردہ',
-  'Manual adjustments (minutes)': 'دستی تبدیلی (منٹ)',
+  'Manual adjustments (minutes)': 'دستی کمی بیشی (منٹ)',
   'Azan alerts': 'اذان کی اطلاعات',
   'Alert at prayer times': 'نماز کے اوقات پر اطلاع',
   'Scheduled automatically for the next @n days':
@@ -330,7 +330,7 @@ const Map<String, String> urduStrings = {
   'Shift the calculated Hijri date to match the moon sighting in your region.': 'حساب سے نکالی گئی ہجری تاریخ کو اپنے علاقے کی رؤیتِ ہلال کے مطابق آگے یا پیچھے کریں۔',
   'More settings': 'مزید ترتیبات',
   'Location, method, adjustments, alerts, reminders':
-      'مقام، حساب کا طریقہ، دستی تبدیلی، اطلاعات، یاد دہانیاں',
+      'مقام، حساب کا طریقہ، دستی کمی بیشی، اطلاعات، یاد دہانیاں',
   'Font size, transliteration, English and Urdu translation':
       'فونٹ کا سائز، رومن تلفظ، انگریزی اور اردو ترجمہ',
   'Shia Islamic Companion works offline. Religious texts are shown exactly as in their cited sources; machine translations are labelled.': 'شیعہ اسلامک کمپینین انٹرنیٹ کے بغیر چلتی ہے۔ دینی متون بالکل اپنے حوالہ شدہ مآخذ کے مطابق دکھائے جاتے ہیں؛ مشینی تراجم پر نشان لگا ہے۔',
@@ -353,7 +353,7 @@ const Map<String, String> urduStrings = {
   'Delete': 'حذف کریں',
   'Name': 'نام',
   'Arabic text (optional)': 'عربی متن (اختیاری)',
-  'Target': 'تعداد',
+  'Target': 'مطلوبہ تعداد',
   'Dhikr history': 'ذکر کا ریکارڈ',
   'Last 7 days': 'پچھلے 7 دن',
   'Tap to count': 'گننے کے لیے دبائیں',
@@ -556,7 +556,7 @@ const Map<String, String> urduStrings = {
   'Occasions': 'خاص مواقع',
   'Supplications': 'ادعیہ',
   "A'mal": 'اعمال',
-  'Library sections': 'ذخیرے کے حصے',
+  'Library sections': 'ذخیرے کے ابواب',
   'Every text, in the sections of the source collections':
       'تمام متون، ماخذ مجموعوں کی ترتیب کے مطابق',
   'Lives of the Fourteen Infallibles': 'چہاردہ معصومینؑ کی سیرت',

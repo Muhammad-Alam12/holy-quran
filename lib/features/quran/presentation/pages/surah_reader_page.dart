@@ -60,13 +60,13 @@ class SurahReaderPage extends GetView<SurahReaderController> {
                 ? _ParaBanner(controller: controller)
                 : const SizedBox.shrink(),
           ),
-          Expanded(child: _body(s)),
+          Expanded(child: _body(context, s)),
         ],
       ),
     );
   }
 
-  Widget _body(SettingsService s) {
+  Widget _body(BuildContext context, SettingsService s) {
     return Obx(() {
       if (controller.isLoading.value && controller.surah.value == null) {
         return const LoadingView();
@@ -84,10 +84,12 @@ class SurahReaderPage extends GetView<SurahReaderController> {
       final bookmarks = controller.quran.bookmarkKeys.toSet();
       final highlighted = controller.highlightedAyah.value;
 
+      final w = MediaQuery.sizeOf(context).width;
+      final side = w > 820 ? (w - 780) / 2 : 0.0;
       return ScrollablePositionedList.builder(
         itemScrollController: controller.itemScrollController,
         itemPositionsListener: controller.positionsListener,
-        padding: const EdgeInsets.only(bottom: 24),
+        padding: EdgeInsets.fromLTRB(side, 0, side, 24),
         itemCount: surah.ayahs.length + 2,
         itemBuilder: (context, index) {
           if (index == 0) {

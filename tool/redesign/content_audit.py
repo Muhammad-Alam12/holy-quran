@@ -58,9 +58,27 @@ def is_superset(old, new):
     return old == new
 
 
+# Urdu translation fields that may be corrected (v1.2.2 Urdu review): a dua
+# row's "u" and a verse's "translation" inside assets/quran/chapters/ur/.
+URDU_FIELDS = {"u", "translation"}
+
+
+def same_except_urdu(old, new, key=None, urdu_file=False):
+    """True if `new` equals `old` except for the text of Urdu fields."""
+    if isinstance(old, dict):
+        return (isinstance(new, dict) and set(old) == set(new) and
+                all(same_except_urdu(v, new[k], k, urdu_file) for k, v in old.items()))
+    if isinstance(old, list):
+        return (isinstance(new, list) and len(old) == len(new) and
+                all(same_except_urdu(o, n, key, urdu_file) for o, n in zip(old, new)))
+    if isinstance(old, str) and isinstance(new, str) and key in URDU_FIELDS and urdu_file:
+        return bool(new.strip())
+    return old == new
+
+
 # ---------- 1. file-level preservation ----------
 old_files = git_files(BASE)
-report = {"base": BASE, "files_checked": len(old_files), "identical": 0, "superset": 0, "missing": [], "changed_lossy": []}
+report = {"base": BASE, "files_checked": len(old_files), "identical": 0, "superset": 0, "urdu_edited": 0, "missing": [], "changed_lossy": []}
 for f in old_files:
     if not os.path.exists(f):
         report["missing"].append(f)
@@ -74,6 +92,10 @@ for f in old_files:
         try:
             if is_superset(json.loads(old), json.loads(new)):
                 report["superset"] += 1
+                continue
+            urdu_file = f.startswith("assets/duas/texts/") or f.startswith("assets/quran/chapters/ur/")
+            if same_except_urdu(json.loads(old), json.loads(new), urdu_file=urdu_file):
+                report["urdu_edited"] += 1
                 continue
         except Exception:
             pass
@@ -153,7 +175,7 @@ lost = [k for k in before if (after.get(k) or 0) < before[k]]
 report["count_regressions"] = lost
 
 print(f"Base {BASE}: {report['files_checked']} asset files; identical {report['identical']}, "
-      f"superset {report['superset']}, missing {len(report['missing'])}, lossy {len(report['changed_lossy'])}")
+      f"superset {report['superset']}, Urdu-text-only edits {report['urdu_edited']}, missing {len(report['missing'])}, lossy {len(report['changed_lossy'])}")
 for f in report["missing"]:
     print("  MISSING", f)
 for f in report["changed_lossy"]:

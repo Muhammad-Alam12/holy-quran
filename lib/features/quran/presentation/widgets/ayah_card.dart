@@ -41,20 +41,29 @@ class AyahCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final onSurface = theme.colorScheme.onSurface;
+    // Wider margins on tablets keep the Arabic line length comfortable.
+    final wide = MediaQuery.sizeOf(context).width >= 600;
     return AnimatedContainer(
       duration: const Duration(milliseconds: 400),
-      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-      padding: const EdgeInsets.fromLTRB(16, 10, 16, 18),
+      margin: EdgeInsets.symmetric(horizontal: wide ? 20 : 12, vertical: 6),
+      padding: EdgeInsets.fromLTRB(wide ? 24 : 16, 8, wide ? 24 : 16, 18),
       decoration: BoxDecoration(
         color: isHighlighted
             ? AppColors.accent.withValues(alpha: 0.12)
             : theme.cardTheme.color,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(20),
         border: Border.all(
           color: isHighlighted
               ? AppColors.accent.withValues(alpha: 0.6)
               : theme.dividerColor,
         ),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.secondary.withValues(alpha: 0.04),
+            blurRadius: 10,
+            offset: const Offset(0, 3),
+          ),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -83,7 +92,7 @@ class AyahCard extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 6),
           // Quranic text exactly as provided; ayah-end marker is UI only.
           Text.rich(
             TextSpan(
@@ -102,9 +111,12 @@ class AyahCard extends StatelessWidget {
             textAlign: TextAlign.right,
             style: AppFonts.quranStyle(size: arabicFontSize, color: onSurface),
           ),
+          if ((showTransliteration &&
+                  (ayah.transliteration?.isNotEmpty ?? false)) ||
+              showTranslation)
+            const _GoldRule(),
           if (showTransliteration &&
               (ayah.transliteration?.isNotEmpty ?? false)) ...[
-            const SizedBox(height: 12),
             Text(
               ayah.transliteration!,
               style: TextStyle(
@@ -116,7 +128,9 @@ class AyahCard extends StatelessWidget {
             ),
           ],
           if (showTranslation) ...[
-            const SizedBox(height: 12),
+            if (showTransliteration &&
+                (ayah.transliteration?.isNotEmpty ?? false))
+              const SizedBox(height: 10),
             if (ayah.translation?.isNotEmpty ?? false)
               Text(
                 ayah.translation!,
@@ -145,6 +159,42 @@ class AyahCard extends StatelessWidget {
                 ),
               ),
           ],
+        ],
+      ),
+    );
+  }
+}
+
+/// Thin gold rule with a centre diamond between the Arabic and its
+/// translation.
+class _GoldRule extends StatelessWidget {
+  const _GoldRule();
+
+  @override
+  Widget build(BuildContext context) {
+    final line = Expanded(
+      child: Container(
+        height: 1,
+        color: AppColors.accent.withValues(alpha: 0.35),
+      ),
+    );
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 12),
+      child: Row(
+        children: [
+          line,
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+            child: Transform.rotate(
+              angle: 0.785398,
+              child: Container(
+                width: 5,
+                height: 5,
+                color: AppColors.accent.withValues(alpha: 0.8),
+              ),
+            ),
+          ),
+          line,
         ],
       ),
     );

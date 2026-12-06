@@ -22,7 +22,12 @@ class SettingsPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text('Settings'.tr)),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
+        padding: EdgeInsets.fromLTRB(
+          _sidePadding(context),
+          0,
+          _sidePadding(context),
+          32,
+        ),
         children: [
           const _LanguageSection(),
           const _AppearanceSection(),
@@ -50,6 +55,12 @@ class SettingsPage extends StatelessWidget {
   }
 }
 
+/// Keeps the settings column at a readable width on tablets.
+double _sidePadding(BuildContext context) {
+  final w = MediaQuery.sizeOf(context).width;
+  return w > 720 ? (w - 680) / 2 : 16;
+}
+
 /// Heading of a group of several setting cards (Notifications, Prayer
 /// times, Location).
 class SettingsGroupHeader extends StatelessWidget {
@@ -61,18 +72,28 @@ class SettingsGroupHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Padding(
-      padding: const EdgeInsets.fromLTRB(4, 26, 4, 0),
-      child: Row(
+      padding: const EdgeInsets.fromLTRB(4, 30, 4, 0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Icon(icon, size: 20, color: theme.colorScheme.tertiary),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Text(
-              text,
-              style: theme.textTheme.titleLarge?.copyWith(
-                color: theme.colorScheme.primary,
+          Row(
+            children: [
+              Icon(icon, size: 20, color: theme.colorScheme.tertiary),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  text,
+                  style: theme.textTheme.titleLarge?.copyWith(
+                    color: theme.colorScheme.primary,
+                  ),
+                ),
               ),
-            ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Container(
+            height: 1,
+            color: theme.colorScheme.tertiary.withValues(alpha: 0.35),
           ),
         ],
       ),
@@ -113,29 +134,40 @@ class _AppearanceSection extends StatelessWidget {
       icon: Icons.palette_outlined,
       padding: const EdgeInsets.all(12),
       children: [
-        Obx(
-          () => SegmentedButton<ThemeMode>(
-            key: const Key('theme-mode'),
-            segments: [
-              ButtonSegment(
-                value: ThemeMode.light,
-                label: Text('Light'.tr),
-                icon: const Icon(Icons.light_mode_rounded),
+        LayoutBuilder(
+          builder: (context, box) {
+            // On narrow phones the icons are dropped so each label keeps
+            // to one line.
+            final icons = box.maxWidth >= 330;
+            Widget label(String t) => Text(t, maxLines: 1, softWrap: false);
+            return Obx(
+              () => SegmentedButton<ThemeMode>(
+                key: const Key('theme-mode'),
+                showSelectedIcon: false,
+                segments: [
+                  ButtonSegment(
+                    value: ThemeMode.light,
+                    label: label('Light'.tr),
+                    icon: icons ? const Icon(Icons.light_mode_rounded) : null,
+                  ),
+                  ButtonSegment(
+                    value: ThemeMode.dark,
+                    label: label('Dark'.tr),
+                    icon: icons ? const Icon(Icons.dark_mode_rounded) : null,
+                  ),
+                  ButtonSegment(
+                    value: ThemeMode.system,
+                    label: label('System'.tr),
+                    icon: icons
+                        ? const Icon(Icons.brightness_auto_rounded)
+                        : null,
+                  ),
+                ],
+                selected: {s.themeMode.value},
+                onSelectionChanged: (v) => s.setThemeMode(v.first),
               ),
-              ButtonSegment(
-                value: ThemeMode.dark,
-                label: Text('Dark'.tr),
-                icon: const Icon(Icons.dark_mode_rounded),
-              ),
-              ButtonSegment(
-                value: ThemeMode.system,
-                label: Text('System'.tr),
-                icon: const Icon(Icons.brightness_auto_rounded),
-              ),
-            ],
-            selected: {s.themeMode.value},
-            onSelectionChanged: (v) => s.setThemeMode(v.first),
-          ),
+            );
+          },
         ),
       ],
     );

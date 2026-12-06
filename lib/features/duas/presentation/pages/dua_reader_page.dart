@@ -110,8 +110,10 @@ class DuaReaderPage extends GetView<DuaReaderController> {
         final urduMissing = s.showUrduTr && !t.hasUrdu;
         // Urdu UI never falls back to English on its own (see DuaLineView).
         final urduUi = L10n.isUrdu;
+        final w = MediaQuery.sizeOf(context).width;
+        final side = w > 820 ? (w - 780) / 2 : 0.0;
         return ListView.builder(
-          padding: const EdgeInsets.only(top: 4, bottom: 32),
+          padding: EdgeInsets.fromLTRB(side, 4, side, 32),
           itemCount: t.lines.length + 1,
           itemBuilder: (_, i) {
             if (i == 0) {
