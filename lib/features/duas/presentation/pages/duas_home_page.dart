@@ -153,6 +153,31 @@ class DuasHomePage extends GetView<DuasController> {
                       ],
                     ),
                   ),
+                  // v1.3.0: by Masoom and the a'mal of the 12 months.
+                  const SizedBox(height: 12),
+                  anim(
+                    Row(
+                      children: [
+                        Expanded(
+                          child: _BigEntry(
+                            icon: Icons.star_rounded,
+                            title: 'By Masoom'.tr,
+                            subtitle: 'Duas & ziyarat of the 14 Masumeen'.tr,
+                            onTap: () => Get.toNamed(AppRoutes.byMasum),
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: _BigEntry(
+                            icon: Icons.nightlight_round,
+                            title: 'A\'mal of the months'.tr,
+                            subtitle: 'All 12 months (Mafatih al-Jinan)'.tr,
+                            onTap: () => Get.toNamed(AppRoutes.amal),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                   if (recent.isNotEmpty) ...[
                     const SizedBox(height: 14),
                     anim(_ContinueCard(dua: recent.first)),

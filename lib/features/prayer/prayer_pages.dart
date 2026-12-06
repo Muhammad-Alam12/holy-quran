@@ -9,6 +9,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/utils/hijri_utils.dart';
 import '../../core/utils/prayer_calc.dart';
 import '../../core/widgets/ui_kit.dart';
+import '../alarms/alarm_pages.dart';
 import 'cities.dart';
 import 'location_service.dart';
 import 'prayer_service.dart';
@@ -761,11 +762,12 @@ class PrayerSettingsPage extends StatelessWidget {
           const PrayerMethodSettings(),
           const PrayerAdjustmentSettings(),
           const AzanAlertSettings(),
+          const CustomAlarmsLink(),
           const NotificationPermissionSettings(),
           const ReminderSettings(),
           const SizedBox(height: 12),
           Text(
-            'No azan recording is bundled: alerts use your phone\'s notification or alarm sound.'
+            'Adhan recording: Hossein Sobhdel, uploaded to Wikimedia Commons by Koorosh Orooj, CC BY-SA 4.0; shortened and loudness-normalised for this app. Other sounds are your phone\'s own.'
                 .tr,
             style: theme.textTheme.bodySmall,
           ),
@@ -954,22 +956,14 @@ class AzanAlertSettings extends StatelessWidget {
                   ),
                 ),
                 ListTile(
-                  title: Text('Alert sound'.tr),
-                  subtitle: Wrap(
-                    spacing: 6,
-                    children: [
-                      for (final s in NotificationService.sounds)
-                        ChoiceChip(
-                          label: Text(switch (s) {
-                            'alarm' => 'Alarm sound'.tr,
-                            'silent' => 'Vibrate only'.tr,
-                            _ => 'Notification sound'.tr,
-                          }),
-                          selected: svc.sound.value == s,
-                          onSelected: (_) => svc.setSound(s),
-                        ),
-                    ],
+                  title: Text('Adhan / alert sound'.tr),
+                  subtitle: Text(
+                    'Tap play to hear a sound before choosing it.'.tr,
                   ),
+                ),
+                SoundChoiceList(
+                  selected: svc.sound.value,
+                  onChanged: svc.setSound,
                 ),
                 ListTile(
                   leading: const Icon(Icons.play_circle_outline_rounded),
@@ -1138,6 +1132,38 @@ class ReminderSettings extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Entry to the user's own alarms (separate from the adhan alerts).
+class CustomAlarmsLink extends StatelessWidget {
+  const CustomAlarmsLink({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final svc = customAlarms();
+    return SectionCard(
+      title: 'My alarms'.tr,
+      icon: Icons.alarm_rounded,
+      children: [
+        Obx(
+          () => ListTile(
+            leading: const Icon(Icons.alarm_add_rounded),
+            title: Text('My alarms'.tr),
+            subtitle: Text(
+              svc.alarms.isEmpty
+                  ? 'Alarms you set yourself, separate from the adhan'.tr
+                  : '@n alarms, @on on'.trParams({
+                      'n': '${svc.alarms.length}',
+                      'on': '${svc.alarms.where((a) => a.enabled).length}',
+                    }),
+            ),
+            trailing: const Icon(Icons.chevron_right_rounded),
+            onTap: () => Get.toNamed(AppRoutes.alarms),
+          ),
+        ),
+      ],
     );
   }
 }

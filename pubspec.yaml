@@ -46,6 +46,7 @@ dependencies:
   timezone: ^0.11.2
   flutter_localizations:
     sdk: flutter
+  audioplayers: ^6.8.1
 
 dev_dependencies:
   flutter_test:
@@ -78,6 +79,9 @@ flutter:
     - assets/duas/texts/
     - assets/data/
     - assets/library/
+    # Adhan recordings for the in-app preview (the same files are in
+    # android/app/src/main/res/raw for notification sounds).
+    - assets/audio/
 
   fonts:
     - family: AmiriQuran

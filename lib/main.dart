@@ -13,6 +13,7 @@ import 'core/services/notification_service.dart';
 import 'core/services/settings_service.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/app_typography.dart';
+import 'features/alarms/custom_alarm_service.dart';
 import 'features/calendar/calendar.dart';
 import 'features/library/library.dart';
 import 'features/prayer/location_service.dart';
@@ -44,16 +45,17 @@ Future<void> main() async {
     permanent: true,
   );
   Get.put<PrayerService>(PrayerService().init(), permanent: true);
+  Get.put<CustomAlarmService>(CustomAlarmService().init(), permanent: true);
 
   runApp(const ShiaCompanionApp());
 
   // Location, permissions and alarm scheduling run after the first frame
   // so the app opens immediately.
   WidgetsBinding.instance.addPostFrameCallback((_) {
-    Future<void>.delayed(
-      const Duration(milliseconds: 600),
-      () => Get.find<PrayerService>().start(),
-    );
+    Future<void>.delayed(const Duration(milliseconds: 600), () async {
+      await Get.find<PrayerService>().start();
+      await Get.find<CustomAlarmService>().start();
+    });
   });
 }
 

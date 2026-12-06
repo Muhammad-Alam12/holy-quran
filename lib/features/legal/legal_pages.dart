@@ -171,6 +171,10 @@ class DisclaimerPage extends StatelessWidget {
         'Duas and ziyarat: Ahlul Bayt Treasures (MIT licence) and the duas.pro Shia Duas API. The attribution and source book of each text are shown in the reader.'
             .tr,
         'Nahj al-Balagha and al-Kafi: ThaqalaynData (CC0).'.tr,
+        'A\'mal of the months: Mafatih al-Jinan (Shaykh Abbas Qummi), Arabic and the Urdu translation of Allama Riaz Hussain Najafi et al. as published on mafatih.duas.co; the English summaries were written for this app.'
+            .tr,
+        'Adhan recording: "Adhan of Master Hussein Sobhdel" by Hussein Sobhdel (uploaded by Koorosh Orooj), Wikimedia Commons, licensed CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0). Shortened, converted to Ogg Vorbis and loudness-normalised for this app; the changed files are shared under the same licence.'
+            .tr,
         'Biographies and the calendar: en.wikishia.net, duas.org and al-islam.org.'
             .tr,
         'Fonts: SIL Open Font License 1.1 (Amiri, Noto, Gulzar, Scheherazade New, Roboto, Inter, Poppins, Lato, Merriweather).'

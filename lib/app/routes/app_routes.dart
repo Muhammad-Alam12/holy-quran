@@ -19,4 +19,12 @@ abstract class AppRoutes {
   static const nahj = '/library/nahj';
   static const kafi = '/library/kafi';
   static const librarySaved = '/library/saved';
+
+  // v1.3.0
+  static const alarms = '/alarms';
+  static const alarmEdit = '/alarms/edit';
+  static const amal = '/amal';
+  static const amalMonth = '/amal/month';
+  static const amalEntry = '/amal/entry';
+  static const byMasum = '/duas/by-masum';
 }

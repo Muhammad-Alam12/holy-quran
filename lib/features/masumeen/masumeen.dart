@@ -10,6 +10,7 @@ import '../../core/i18n/l10n.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_fonts.dart';
 import '../../core/widgets/ui_kit.dart';
+import 'masum_content.dart';
 
 /// One of the 14 Masumeen (a). All values come from the sourced JSON.
 class Masum {
@@ -236,6 +237,9 @@ class MasumDetailPage extends StatelessWidget {
               style: theme.textTheme.bodySmall,
             ),
           ],
+          // v1.3.0: this Masoom's ziyarat, duas and munajat in the library.
+          if (MasumContent.keyForOrder(m.order) != null)
+            MasumTextsSection(masumKey: MasumContent.keyForOrder(m.order)!),
         ],
       ),
     );

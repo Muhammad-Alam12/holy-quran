@@ -11,9 +11,12 @@ import '../../features/duas/presentation/bindings.dart';
 import '../../features/duas/presentation/pages/dua_list_page.dart';
 import '../../features/duas/presentation/pages/dua_reader_page.dart';
 import '../../features/duas/presentation/pages/duas_home_page.dart';
+import '../../features/alarms/alarm_pages.dart';
+import '../../features/amal/amal_pages.dart';
 import '../../features/calendar/calendar.dart';
 import '../../features/library/library.dart';
 import '../../features/masumeen/masumeen.dart';
+import '../../features/masumeen/masum_content.dart';
 import '../../features/prayer/prayer_pages.dart';
 import '../../features/tasbeeh/tasbeeh_page.dart';
 import 'app_routes.dart';
@@ -60,5 +63,15 @@ class AppPages {
     GetPage(name: AppRoutes.nahj, page: () => const NahjPage()),
     GetPage(name: AppRoutes.kafi, page: () => const KafiPage()),
     GetPage(name: AppRoutes.librarySaved, page: () => const LibrarySavedPage()),
+    // v1.3.0 additions.
+    GetPage(name: AppRoutes.alarms, page: () => const CustomAlarmsPage()),
+    GetPage(
+      name: AppRoutes.alarmEdit,
+      page: () => const CustomAlarmEditorPage(),
+    ),
+    GetPage(name: AppRoutes.amal, page: () => const AmalMonthsPage()),
+    GetPage(name: AppRoutes.amalMonth, page: () => const AmalMonthPage()),
+    GetPage(name: AppRoutes.amalEntry, page: () => const AmalEntryPage()),
+    GetPage(name: AppRoutes.byMasum, page: () => const ByMasumPage()),
   ];
 }

@@ -35,6 +35,7 @@ class SettingsPage extends StatelessWidget {
           const _ReadingSection(),
           SettingsGroupHeader('Notifications'.tr, Icons.notifications_rounded),
           const AzanAlertSettings(),
+          const CustomAlarmsLink(),
           const ReminderSettings(),
           const NotificationPermissionSettings(),
           SettingsGroupHeader('Prayer times'.tr, Icons.access_time_rounded),

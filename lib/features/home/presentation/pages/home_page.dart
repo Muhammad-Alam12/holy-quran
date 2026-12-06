@@ -259,6 +259,13 @@ class HomeDashboard extends GetView<HomeController> {
                             sub: '${duas.countIn(k)}',
                             color: AppColors.secondary,
                           ),
+                      // v1.3.0: every month of Mafatih al-Jinan.
+                      _Item(
+                        'All 12 months'.tr,
+                        Icons.calendar_view_month_rounded,
+                        () => Get.toNamed(AppRoutes.amal),
+                        color: AppColors.secondary,
+                      ),
                     ],
                   ),
                 ),
@@ -288,6 +295,12 @@ class HomeDashboard extends GetView<HomeController> {
                       'Calendar'.tr,
                       Icons.calendar_month_rounded,
                       () => Get.toNamed(AppRoutes.calendar),
+                    ),
+                    // v1.3.0: the user's own alarms.
+                    _Item(
+                      'My alarms'.tr,
+                      Icons.alarm_rounded,
+                      () => Get.toNamed(AppRoutes.alarms),
                     ),
                   ],
                 ),

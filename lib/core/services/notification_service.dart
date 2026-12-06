@@ -4,6 +4,77 @@ import 'package:get/get.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
+enum NotificationRepeat { none, daily, weekly }
+
+/// A sound an alert can play. [rawName] is the Android res/raw resource
+/// (and assets/audio/<rawName>.ogg for the in-app preview).
+class AlarmSound {
+  const AlarmSound(this.key, this.label, {this.rawName, this.system});
+  final String key;
+
+  /// English label (translated with .tr where shown).
+  final String label;
+  final String? rawName;
+
+  /// 'notification' | 'alarm' | 'silent' for the phone's own sounds.
+  final String? system;
+
+  bool get bundled => rawName != null;
+  String? get asset => rawName == null ? null : 'audio/$rawName.ogg';
+  bool get playSound => system != 'silent';
+
+  AndroidNotificationSound? get androidSound => rawName != null
+      ? RawResourceAndroidNotificationSound(rawName)
+      : (system == 'alarm'
+            ? const UriAndroidNotificationSound(
+                'content://settings/system/alarm_alert',
+              )
+            : null);
+
+  AudioAttributesUsage get usage => (bundled || system == 'alarm')
+      ? AudioAttributesUsage.alarm
+      : AudioAttributesUsage.notification;
+}
+
+class AlarmSounds {
+  AlarmSounds._();
+
+  static const all = [
+    AlarmSound('adhan', 'Adhan (full)', rawName: 'adhan_sobhdel'),
+    AlarmSound('adhan_short', 'Adhan (short)', rawName: 'adhan_sobhdel_short'),
+    AlarmSound('default', 'Notification sound', system: 'notification'),
+    AlarmSound('alarm', 'Alarm sound', system: 'alarm'),
+    AlarmSound('silent', 'Vibrate only', system: 'silent'),
+  ];
+
+  static List<String> get keys => [for (final s in all) s.key];
+
+  static AlarmSound byKey(String key) =>
+      all.firstWhere((s) => s.key == key, orElse: () => all[2]);
+}
+
+/// One Android notification channel.
+class ChannelSpec {
+  const ChannelSpec(
+    this.id,
+    this.name,
+    this.sound, {
+    this.description,
+    this.importance = Importance.max,
+    this.nameParams = const {},
+  });
+  final String id;
+  final String name;
+  final String? description;
+  final AlarmSound sound;
+  final Importance importance;
+  final Map<String, String> nameParams;
+
+  /// Channel name in the UI language (parameters are English labels).
+  String get localizedName =>
+      name.trParams({for (final e in nameParams.entries) e.key: e.value.tr});
+}
+
 /// One notification to schedule at a local time.
 class PlannedNotification {
   const PlannedNotification({
@@ -12,6 +83,7 @@ class PlannedNotification {
     required this.title,
     required this.body,
     required this.channel,
+    this.repeat = NotificationRepeat.none,
   });
 
   final int id;
@@ -21,6 +93,10 @@ class PlannedNotification {
 
   /// One of [NotificationService] channel ids.
   final String channel;
+
+  /// Repeats at the same (UTC) time every day / every week. Re-planned
+  /// at each app start so a change of the device time zone is followed.
+  final NotificationRepeat repeat;
 
   @override
   String toString() => 'PlannedNotification($id, $when, $title, $channel)';
@@ -41,15 +117,32 @@ class NotificationService extends GetxService {
   static const chPrayerBefore = 'prayer_before_v1';
   static const chReminders = 'reminders_v1';
 
-  /// Sound choices for prayer alarms (system sounds only; no azan audio is
-  /// bundled because no clearly licensed recording was available).
-  static const sounds = ['default', 'alarm', 'silent'];
+  /// v1.3.0: the bundled Shia adhan (full and short) as the prayer sound.
+  static const chPrayerAdhan = 'prayer_adhan_v1';
+  static const chPrayerAdhanShort = 'prayer_adhan_short_v1';
+
+  /// Custom alarms have their own channels (one per sound), so the user can
+  /// tune them in Android settings apart from the prayer alerts.
+  static String customChannel(String sound) =>
+      'custom_${AlarmSounds.byKey(sound).key}_v1';
+
+  /// Sound choices for prayer alarms. 'adhan' / 'adhan_short' play the
+  /// bundled adhan (Hossein Sobhdel, CC BY-SA 4.0, see SOURCES.md); the
+  /// others use the phone's own sounds.
+  static List<String> get sounds => AlarmSounds.keys;
 
   static String channelForSound(String sound) => switch (sound) {
+    'adhan' => chPrayerAdhan,
+    'adhan_short' => chPrayerAdhanShort,
     'alarm' => chPrayerAlarm,
     'silent' => chPrayerSilent,
     _ => chPrayerDefault,
   };
+
+  /// Notification ids at or above this belong to custom alarms; prayer
+  /// alerts and reminders stay below it.
+  static const customIdBase = 20000;
+  static const customIdEnd = 30000;
 
   final RxBool ready = false.obs;
   final RxBool notificationsAllowed = false.obs;
@@ -152,109 +245,138 @@ class NotificationService extends GetxService {
   Future<void> _ensureChannels() async {
     final a = _android;
     if (a == null) return;
-    await a.createNotificationChannel(
-      AndroidNotificationChannel(
-        chPrayerDefault,
-        'Prayer time (notification sound)'.tr,
-        description: 'Alerts at each prayer time'.tr,
-        importance: Importance.max,
-      ),
-    );
-    await a.createNotificationChannel(
-      AndroidNotificationChannel(
-        chPrayerAlarm,
-        'Prayer time (alarm sound)'.tr,
-        description: 'Alerts at each prayer time'.tr,
-        importance: Importance.max,
-        sound: const UriAndroidNotificationSound(
-          'content://settings/system/alarm_alert',
+    for (final c in channelSpecs()) {
+      await a.createNotificationChannel(
+        AndroidNotificationChannel(
+          c.id,
+          c.localizedName,
+          description: c.description?.tr,
+          importance: c.importance,
+          playSound: c.sound.playSound,
+          sound: c.sound.androidSound,
+          audioAttributesUsage: c.sound.usage,
         ),
-        audioAttributesUsage: AudioAttributesUsage.alarm,
-      ),
-    );
-    await a.createNotificationChannel(
-      AndroidNotificationChannel(
-        chPrayerSilent,
-        'Prayer time (vibrate only)'.tr,
-        description: 'Alerts at each prayer time'.tr,
-        importance: Importance.high,
-        playSound: false,
-      ),
-    );
-    await a.createNotificationChannel(
-      AndroidNotificationChannel(
-        chPrayerBefore,
-        'Before prayer reminder'.tr,
-        importance: Importance.high,
-      ),
-    );
-    await a.createNotificationChannel(
-      AndroidNotificationChannel(
-        chReminders,
-        'Occasions and daily dua'.tr,
-        importance: Importance.defaultImportance,
-      ),
-    );
+      );
+    }
   }
+
+  /// Every notification channel the app uses.
+  static List<ChannelSpec> channelSpecs() => [
+    ChannelSpec(
+      chPrayerAdhan,
+      'Prayer time (adhan)',
+      AlarmSounds.byKey('adhan'),
+      description: 'Alerts at each prayer time',
+    ),
+    ChannelSpec(
+      chPrayerAdhanShort,
+      'Prayer time (short adhan)',
+      AlarmSounds.byKey('adhan_short'),
+      description: 'Alerts at each prayer time',
+    ),
+    ChannelSpec(
+      chPrayerDefault,
+      'Prayer time (notification sound)',
+      AlarmSounds.byKey('default'),
+      description: 'Alerts at each prayer time',
+    ),
+    ChannelSpec(
+      chPrayerAlarm,
+      'Prayer time (alarm sound)',
+      AlarmSounds.byKey('alarm'),
+      description: 'Alerts at each prayer time',
+    ),
+    ChannelSpec(
+      chPrayerSilent,
+      'Prayer time (vibrate only)',
+      AlarmSounds.byKey('silent'),
+      description: 'Alerts at each prayer time',
+      importance: Importance.high,
+    ),
+    ChannelSpec(
+      chPrayerBefore,
+      'Before prayer reminder',
+      AlarmSounds.byKey('default'),
+      importance: Importance.high,
+    ),
+    ChannelSpec(
+      chReminders,
+      'Occasions and daily dua',
+      AlarmSounds.byKey('default'),
+      importance: Importance.defaultImportance,
+    ),
+    for (final k in AlarmSounds.keys)
+      ChannelSpec(
+        customChannel(k),
+        'My alarms (@sound)',
+        AlarmSounds.byKey(k),
+        description: 'Alarms you set yourself',
+        nameParams: {'sound': AlarmSounds.byKey(k).label},
+        importance: k == 'silent' ? Importance.high : Importance.max,
+      ),
+  ];
+
+  static ChannelSpec specFor(String channel) => channelSpecs().firstWhere(
+    (c) => c.id == channel,
+    orElse: () => channelSpecs().firstWhere((c) => c.id == chPrayerDefault),
+  );
 
   NotificationDetails _details(String channel) {
-    final android = switch (channel) {
-      chPrayerAlarm => AndroidNotificationDetails(
-        chPrayerAlarm,
-        'Prayer time (alarm sound)'.tr,
-        importance: Importance.max,
-        priority: Priority.max,
-        category: AndroidNotificationCategory.alarm,
-        sound: const UriAndroidNotificationSound(
-          'content://settings/system/alarm_alert',
-        ),
-        audioAttributesUsage: AudioAttributesUsage.alarm,
-        visibility: NotificationVisibility.public,
-      ),
-      chPrayerSilent => AndroidNotificationDetails(
-        chPrayerSilent,
-        'Prayer time (vibrate only)'.tr,
-        importance: Importance.high,
-        priority: Priority.high,
-        playSound: false,
-        visibility: NotificationVisibility.public,
-      ),
-      chPrayerBefore => AndroidNotificationDetails(
-        chPrayerBefore,
-        'Before prayer reminder'.tr,
-        importance: Importance.high,
-        priority: Priority.high,
-      ),
-      chReminders => AndroidNotificationDetails(
-        chReminders,
-        'Occasions and daily dua'.tr,
-        styleInformation: const BigTextStyleInformation(''),
-      ),
-      _ => AndroidNotificationDetails(
-        chPrayerDefault,
-        'Prayer time (notification sound)'.tr,
-        importance: Importance.max,
-        priority: Priority.max,
-        category: AndroidNotificationCategory.reminder,
-        visibility: NotificationVisibility.public,
-      ),
-    };
+    final c = specFor(channel);
+    final alarmLike = c.sound.usage == AudioAttributesUsage.alarm;
+    final android = AndroidNotificationDetails(
+      c.id,
+      c.localizedName,
+      importance: c.importance,
+      priority: c.importance == Importance.max
+          ? Priority.max
+          : (c.importance == Importance.high
+                ? Priority.high
+                : Priority.defaultPriority),
+      category: channel == chReminders
+          ? null
+          : (alarmLike
+                ? AndroidNotificationCategory.alarm
+                : AndroidNotificationCategory.reminder),
+      playSound: c.sound.playSound,
+      sound: c.sound.androidSound,
+      audioAttributesUsage: c.sound.usage,
+      visibility: channel == chReminders ? null : NotificationVisibility.public,
+      styleInformation: channel == chReminders
+          ? const BigTextStyleInformation('')
+          : null,
+    );
     return NotificationDetails(
       android: android,
-      iOS: DarwinNotificationDetails(presentSound: channel != chPrayerSilent),
+      iOS: DarwinNotificationDetails(presentSound: c.sound.playSound),
     );
   }
 
-  /// Replaces every pending notification with [items]. Returns how many
-  /// were scheduled. Never throws.
-  Future<int> replaceAll(List<PlannedNotification> items) async {
+  /// Replaces every pending prayer alert and reminder (ids below
+  /// [customIdBase]) with [items]. Custom alarms are left alone. Returns
+  /// how many were scheduled. Never throws.
+  Future<int> replaceAll(List<PlannedNotification> items) =>
+      replaceRange(0, customIdBase, items, count: scheduledCount);
+
+  /// Cancels the pending notifications whose id is in [from, to) and
+  /// schedules [items] (cancel-before-schedule, so an id is never doubled).
+  /// Items may repeat daily or weekly ([PlannedNotification.repeat]).
+  Future<int> replaceRange(
+    int from,
+    int to,
+    List<PlannedNotification> items, {
+    RxInt? count,
+  }) async {
     if (!ready.value) return 0;
     var n = 0;
     try {
       await refreshPermissions();
-      await _plugin.cancelAllPendingNotifications();
+      final pending = await _plugin.pendingNotificationRequests();
+      for (final p in pending) {
+        if (p.id >= from && p.id < to) await _plugin.cancel(id: p.id);
+      }
       if (!notificationsAllowed.value) {
-        scheduledCount.value = 0;
+        count?.value = 0;
         return 0;
       }
       await _ensureChannels();
@@ -263,6 +385,7 @@ class NotificationService extends GetxService {
           : AndroidScheduleMode.inexactAllowWhileIdle;
       final now = DateTime.now();
       for (final p in items) {
+        if (p.id < from || p.id >= to) continue;
         if (!p.when.isAfter(now)) continue;
         try {
           await _plugin.zonedSchedule(
@@ -272,6 +395,11 @@ class NotificationService extends GetxService {
             androidScheduleMode: mode,
             title: p.title,
             body: p.body,
+            matchDateTimeComponents: switch (p.repeat) {
+              NotificationRepeat.daily => DateTimeComponents.time,
+              NotificationRepeat.weekly => DateTimeComponents.dayOfWeekAndTime,
+              NotificationRepeat.none => null,
+            },
           );
           n++;
         } catch (e) {
@@ -281,17 +409,32 @@ class NotificationService extends GetxService {
     } catch (e) {
       lastError.value = '$e';
     }
-    scheduledCount.value = n;
+    count?.value = n;
     return n;
   }
 
+  /// Cancels one shown or pending notification (e.g. stops a preview).
+  Future<void> cancel(int id) async {
+    if (!ready.value) return;
+    try {
+      await _plugin.cancel(id: id);
+    } catch (e) {
+      lastError.value = '$e';
+    }
+  }
+
   /// Shows a notification now (used by "Test alarm").
-  Future<void> showNow(String title, String body, String channel) async {
+  Future<void> showNow(
+    String title,
+    String body,
+    String channel, {
+    int id = 999999,
+  }) async {
     if (!ready.value) return;
     try {
       await _ensureChannels();
       await _plugin.show(
-        id: 999999,
+        id: id,
         title: title,
         body: body,
         notificationDetails: _details(channel),

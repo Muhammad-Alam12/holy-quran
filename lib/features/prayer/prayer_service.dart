@@ -101,7 +101,7 @@ class PrayerService extends GetxService with WidgetsBindingObserver {
   final RxBool alarmsEnabled = true.obs;
   final RxSet<String> alarmPrayers = {...PrayerCalc.obligatory}.obs;
   final RxInt minutesBefore = 0.obs;
-  final RxString sound = 'default'.obs;
+  final RxString sound = 'adhan'.obs;
   final RxBool occasionReminders = true.obs;
   final RxBool dailyDua = false.obs;
   final RxInt dailyDuaHour = 8.obs;
@@ -124,6 +124,27 @@ class PrayerService extends GetxService with WidgetsBindingObserver {
 
   PrayerMethod get method => PrayerMethod.byKey(methodKey.value);
 
+  /// The alert sound to use: the saved one, else 'default' for a user who
+  /// already used the app before v1.3.0 (any prayer key saved), else the
+  /// adhan for a new install. An unknown saved value falls back to
+  /// 'default'.
+  static String soundFromPrefs(String? saved, Set<String> keys) {
+    if (saved != null) {
+      return NotificationService.sounds.contains(saved) ? saved : 'default';
+    }
+    const earlier = {
+      _setupKey,
+      _alarmsKey,
+      _alarmPrayersKey,
+      _methodKey,
+      _offsetsKey,
+      _beforeKey,
+      _occasionKey,
+      _dailyDuaKey,
+    };
+    return keys.any(earlier.contains) ? 'default' : 'adhan';
+  }
+
   PrayerService init() {
     final p = _s.prefs;
     methodKey.value = p.getString(_methodKey) ?? PrayerMethod.jafari.key;
@@ -141,7 +162,13 @@ class PrayerService extends GetxService with WidgetsBindingObserver {
     final ap = p.getStringList(_alarmPrayersKey);
     if (ap != null) alarmPrayers.assignAll(ap);
     minutesBefore.value = p.getInt(_beforeKey) ?? 0;
-    sound.value = p.getString(_soundKey) ?? 'default';
+    // v1.3.0: a new install starts with the bundled adhan. A saved choice
+    // (same key as before) is kept, and an existing user who never chose a
+    // sound keeps the phone's notification sound they had (migration).
+    sound.value = soundFromPrefs(p.getString(_soundKey), p.getKeys());
+    if (p.getString(_soundKey) == null && sound.value == 'default') {
+      p.setString(_soundKey, 'default');
+    }
     occasionReminders.value = p.getBool(_occasionKey) ?? true;
     dailyDua.value = p.getBool(_dailyDuaKey) ?? false;
     dailyDuaHour.value = p.getInt(_dailyDuaHourKey) ?? 8;
