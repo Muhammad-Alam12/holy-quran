@@ -5,6 +5,7 @@ import '../../../../app/routes/app_routes.dart';
 import '../../../../core/constants/quran_languages.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_fonts.dart';
+import '../../../../core/widgets/premium.dart';
 import '../controllers/home_controller.dart';
 
 class DailyAyahCard extends GetView<HomeController> {
@@ -19,9 +20,9 @@ class DailyAyahCard extends GetView<HomeController> {
       final lang = QuranLanguages.byCode(
         controller.settings.translationLang.value,
       );
-      return Card(
+      return PremiumCard(
+        padding: EdgeInsets.zero,
         child: InkWell(
-          borderRadius: BorderRadius.circular(20),
           onTap: ayah == null
               ? null
               : () => Get.toNamed(
@@ -70,19 +71,21 @@ class DailyAyahCard extends GetView<HomeController> {
                           ),
                         ],
                       ),
-                      const SizedBox(height: 12),
+                      const OrnamentRule(
+                        padding: EdgeInsets.symmetric(vertical: 10),
+                      ),
                       Text(
                         ayah.arabic,
                         textDirection: TextDirection.rtl,
                         textAlign: TextAlign.right,
                         style: AppFonts.quranStyle(
-                          size: 22,
-                          height: 2,
+                          size: 23,
+                          height: 2.1,
                           color: theme.colorScheme.onSurface,
                         ),
                       ),
                       if (ayah.translation != null) ...[
-                        const SizedBox(height: 8),
+                        const SizedBox(height: 10),
                         Text(
                           ayah.translation!,
                           textDirection: lang.isRtl

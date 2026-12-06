@@ -62,37 +62,59 @@ class _HomePageState extends State<HomePage> {
               _built.contains(i) ? pages[i] : const SizedBox.shrink(),
           ],
         ),
-        bottomNavigationBar: NavigationBar(
-          selectedIndex: index,
-          onDestinationSelected: _go,
-          labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
-          destinations: [
-            NavigationDestination(
-              icon: const Icon(Icons.home_outlined),
-              selectedIcon: const Icon(Icons.home_rounded),
-              label: 'Home'.tr,
+        // v1.3.0: gold hairline and a soft shadow above the navigation bar.
+        bottomNavigationBar: DecoratedBox(
+          decoration: BoxDecoration(
+            border: Border(
+              top: BorderSide(
+                color: AppColors.accent.withValues(alpha: 0.35),
+                width: 0.8,
+              ),
             ),
-            NavigationDestination(
-              icon: const Icon(Icons.menu_book_outlined),
-              selectedIcon: const Icon(Icons.menu_book_rounded),
-              label: 'Quran'.tr,
-            ),
-            NavigationDestination(
-              icon: const Icon(Icons.volunteer_activism_outlined),
-              selectedIcon: const Icon(Icons.volunteer_activism_rounded),
-              label: 'Duas'.tr,
-            ),
-            NavigationDestination(
-              icon: const Icon(Icons.access_time_outlined),
-              selectedIcon: const Icon(Icons.access_time_filled_rounded),
-              label: 'Prayer'.tr,
-            ),
-            NavigationDestination(
-              icon: const Icon(Icons.radio_button_checked_outlined),
-              selectedIcon: const Icon(Icons.radio_button_checked_rounded),
-              label: 'Tasbeeh'.tr,
-            ),
-          ],
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(
+                  alpha: Theme.of(context).brightness == Brightness.dark
+                      ? 0.30
+                      : 0.06,
+                ),
+                blurRadius: 16,
+                offset: const Offset(0, -4),
+              ),
+            ],
+          ),
+          child: NavigationBar(
+            selectedIndex: index,
+            onDestinationSelected: _go,
+            labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
+            destinations: [
+              NavigationDestination(
+                icon: const Icon(Icons.home_outlined),
+                selectedIcon: const Icon(Icons.home_rounded),
+                label: 'Home'.tr,
+              ),
+              NavigationDestination(
+                icon: const Icon(Icons.menu_book_outlined),
+                selectedIcon: const Icon(Icons.menu_book_rounded),
+                label: 'Quran'.tr,
+              ),
+              NavigationDestination(
+                icon: const Icon(Icons.volunteer_activism_outlined),
+                selectedIcon: const Icon(Icons.volunteer_activism_rounded),
+                label: 'Duas'.tr,
+              ),
+              NavigationDestination(
+                icon: const Icon(Icons.access_time_outlined),
+                selectedIcon: const Icon(Icons.access_time_filled_rounded),
+                label: 'Prayer'.tr,
+              ),
+              NavigationDestination(
+                icon: const Icon(Icons.radio_button_checked_outlined),
+                selectedIcon: const Icon(Icons.radio_button_checked_rounded),
+                label: 'Tasbeeh'.tr,
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -154,9 +176,13 @@ class HomeDashboard extends GetView<HomeController> {
             child: ListView(
               padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
               children: _staggered([
-                const DateHeader(),
+                DateHeader(
+                  onPrayerTap: () => onTab != null
+                      ? onTab!(3)
+                      : Get.toNamed(AppRoutes.prayerTimes),
+                ),
                 const SetupCard(),
-                const SizedBox(height: 12),
+                SectionTitle('Today'.tr, icon: Icons.today_rounded),
                 PrayerDashboardCard(onOpen: () => onTab?.call(3)),
                 const SizedBox(height: 12),
                 const TodayCard(),
@@ -320,14 +346,22 @@ class _Grid extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final columns = constraints.maxWidth > 520 ? 5 : 4;
+        // v1.3.0: phones 3 (labels stay full size on one or two lines),
+        // large phones 4, small tablets 5, tablets 6.
+        final columns = constraints.maxWidth > 680
+            ? 6
+            : constraints.maxWidth > 520
+            ? 5
+            : constraints.maxWidth > 400
+            ? 4
+            : 3;
         return GridView.count(
           crossAxisCount: columns,
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
           mainAxisSpacing: 10,
           crossAxisSpacing: 10,
-          childAspectRatio: 0.78,
+          childAspectRatio: columns == 3 ? 0.84 : 0.76,
           children: [
             for (final i in items)
               FeatureTile(
@@ -363,10 +397,22 @@ class SetupCard extends StatelessWidget {
           !n.notificationsAllowed.value;
       if (svc.setupDone.value && !missingLoc) return const SizedBox.shrink();
       if (!missingLoc && !missingNotif) return const SizedBox.shrink();
+      final dark = Theme.of(context).brightness == Brightness.dark;
       return Padding(
         padding: const EdgeInsets.only(top: 12),
-        child: Card(
-          color: AppColors.accent.withValues(alpha: 0.14),
+        child: Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(20),
+            gradient: LinearGradient(
+              begin: AlignmentDirectional.topStart,
+              end: AlignmentDirectional.bottomEnd,
+              colors: [
+                AppColors.accent.withValues(alpha: dark ? 0.22 : 0.20),
+                AppColors.accent.withValues(alpha: dark ? 0.08 : 0.07),
+              ],
+            ),
+            border: Border.all(color: AppColors.accent.withValues(alpha: 0.5)),
+          ),
           child: Padding(
             padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
             child: Column(
@@ -374,8 +420,13 @@ class SetupCard extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    const Icon(Icons.mosque_rounded),
-                    const SizedBox(width: 10),
+                    IconBadge(
+                      Icons.mosque_rounded,
+                      color: dark ? AppColors.accent : AppColors.goldDeep,
+                      size: 38,
+                      iconSize: 20,
+                    ),
+                    const SizedBox(width: 12),
                     Expanded(
                       child: Text(
                         'Automatic prayer times & azan'.tr,
@@ -430,7 +481,9 @@ class SetupCard extends StatelessWidget {
   }
 }
 
-/// Next prayer with a live countdown and today's five times.
+/// Today's five obligatory prayer times with the next one highlighted.
+/// v1.3.0: the live countdown moved into the home hero (DateHeader); this
+/// card keeps the next prayer line, the place and the five times.
 class PrayerDashboardCard extends StatelessWidget {
   const PrayerDashboardCard({super.key, this.onOpen});
   final VoidCallback? onOpen;
@@ -440,41 +493,47 @@ class PrayerDashboardCard extends StatelessWidget {
     final loc = Get.find<LocationService>();
     final svc = prayerService();
     final theme = Theme.of(context);
+    final dark = theme.brightness == Brightness.dark;
     void open() =>
         onOpen != null ? onOpen!() : Get.toNamed(AppRoutes.prayerTimes);
     return Obx(() {
       if (!loc.hasLocation) {
-        return Card(
+        return PremiumCard(
+          padding: EdgeInsets.zero,
+          onTap: showLocationDialog,
           child: ListTile(
-            leading: const Icon(Icons.location_on_outlined),
+            leading: const IconBadge(
+              Icons.location_on_outlined,
+              size: 40,
+              iconSize: 20,
+            ),
             title: Text('Prayer times'.tr),
             subtitle: Text('Set your location to see today\'s times'.tr),
             trailing: const Icon(Icons.chevron_right_rounded),
-            onTap: showLocationDialog,
           ),
         );
       }
-      final now = svc.now.value;
       final next = svc.next.value;
       final t = svc.today;
-      return Card(
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: open,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+      return PremiumCard(
+        onTap: open,
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
               children: [
-                Row(
-                  children: [
-                    Icon(
-                      Icons.access_time_filled_rounded,
-                      color: theme.colorScheme.primary,
-                    ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
+                const IconBadge(
+                  Icons.access_time_filled_rounded,
+                  size: 38,
+                  iconSize: 20,
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
                         next == null
                             ? 'Prayer times'.tr
                             : 'Next: @prayer at @time'.trParams({
@@ -485,68 +544,136 @@ class PrayerDashboardCard extends StatelessWidget {
                           fontWeight: FontWeight.w800,
                         ),
                       ),
-                    ),
-                    if (next != null)
-                      Text(
-                        fmtCountdown(next.left(now)),
-                        style: theme.textTheme.titleMedium?.copyWith(
-                          color: AppColors.accent,
-                          fontWeight: FontWeight.w800,
-                          fontFeatures: const [FontFeature.tabularFigures()],
-                        ),
-                      ),
-                  ],
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  L10n.place(loc.label.value),
-                  style: theme.textTheme.bodySmall,
-                ),
-                const SizedBox(height: 10),
-                Row(
-                  children: [
-                    for (final k in PrayerCalc.obligatory)
-                      Expanded(
-                        child: Container(
-                          margin: const EdgeInsets.symmetric(horizontal: 2),
-                          padding: const EdgeInsets.symmetric(vertical: 6),
-                          decoration: BoxDecoration(
-                            color: next?.name == k
-                                ? theme.colorScheme.primary
-                                : theme.colorScheme.primary.withValues(
-                                    alpha: 0.07,
-                                  ),
-                            borderRadius: BorderRadius.circular(12),
+                      Row(
+                        children: [
+                          Icon(
+                            Icons.place_outlined,
+                            size: 14,
+                            color: theme.colorScheme.onSurfaceVariant,
                           ),
-                          child: Column(
-                            children: [
-                              Text(
-                                k.tr,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: theme.textTheme.labelSmall?.copyWith(
-                                  color: next?.name == k ? Colors.white : null,
-                                ),
-                              ),
-                              Text(
-                                fmtTimeShort(t[k]),
-                                style: theme.textTheme.labelMedium?.copyWith(
-                                  fontWeight: FontWeight.w700,
-                                  color: next?.name == k ? Colors.white : null,
-                                ),
-                              ),
-                            ],
+                          const SizedBox(width: 3),
+                          Flexible(
+                            child: Text(
+                              L10n.place(loc.label.value),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: theme.textTheme.bodySmall,
+                            ),
                           ),
-                        ),
+                        ],
                       ),
-                  ],
+                    ],
+                  ),
+                ),
+                Icon(
+                  Icons.chevron_right_rounded,
+                  color: theme.colorScheme.onSurfaceVariant,
                 ),
               ],
             ),
-          ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                for (final k in PrayerCalc.obligatory)
+                  Expanded(
+                    child: Container(
+                      margin: const EdgeInsets.symmetric(horizontal: 2.5),
+                      padding: const EdgeInsets.symmetric(vertical: 8),
+                      decoration: BoxDecoration(
+                        gradient: next?.name == k
+                            ? LinearGradient(
+                                begin: Alignment.topCenter,
+                                end: Alignment.bottomCenter,
+                                colors: dark
+                                    ? const [
+                                        Color(0xFF1F7A5E),
+                                        Color(0xFF0F4C3E),
+                                      ]
+                                    : const [
+                                        Color(0xFF16805F),
+                                        AppColors.secondary,
+                                      ],
+                              )
+                            : null,
+                        color: next?.name == k
+                            ? null
+                            : theme.colorScheme.primary.withValues(
+                                alpha: dark ? 0.12 : 0.06,
+                              ),
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(
+                          color: next?.name == k
+                              ? AppColors.accent.withValues(alpha: 0.8)
+                              : Colors.transparent,
+                        ),
+                      ),
+                      child: Column(
+                        children: [
+                          Icon(
+                            prayerIcon(k),
+                            size: 16,
+                            color: next?.name == k
+                                ? AppColors.goldLight
+                                : theme.colorScheme.primary.withValues(
+                                    alpha: 0.7,
+                                  ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            k.tr,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.labelSmall?.copyWith(
+                              color: next?.name == k ? Colors.white : null,
+                            ),
+                          ),
+                          Text(
+                            fmtTimeShort(t[k]),
+                            style: theme.textTheme.labelMedium?.copyWith(
+                              fontWeight: FontWeight.w700,
+                              color: next?.name == k ? Colors.white : null,
+                              fontFeatures: const [
+                                FontFeature.tabularFigures(),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ],
         ),
       );
     });
+  }
+}
+
+/// Small card header: tonal icon badge and a bold title.
+class _CardHeader extends StatelessWidget {
+  const _CardHeader(this.icon, this.title, {this.color});
+  final IconData icon;
+  final String title;
+  final Color? color;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Row(
+      children: [
+        IconBadge(icon, color: color, size: 34, iconSize: 18),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Text(
+            title,
+            style: theme.textTheme.titleSmall?.copyWith(
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+        ),
+      ],
+    );
   }
 }
 
@@ -583,43 +710,44 @@ class TodayCard extends StatelessWidget {
         trailing: const Icon(Icons.chevron_right_rounded),
         onTap: () => Get.toNamed(AppRoutes.duaReader, arguments: {'id': d.id}),
       );
-      return Card(
-        child: Padding(
-          padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 12, 6),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Recommended today'.tr,
-                style: theme.textTheme.titleSmall?.copyWith(
-                  fontWeight: FontWeight.w800,
+      return PremiumCard(
+        padding: const EdgeInsetsDirectional.fromSTEB(16, 14, 12, 6),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _CardHeader(
+              Icons.wb_twilight_rounded,
+              'Recommended today'.tr,
+              color: AppColors.accent,
+            ),
+            for (final e in events)
+              Container(
+                margin: const EdgeInsets.only(top: 8),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 8,
+                ),
+                decoration: BoxDecoration(
+                  color: e.color.withValues(alpha: 0.10),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Row(
+                  children: [
+                    Icon(e.icon, color: e.color, size: 20),
+                    const SizedBox(width: 8),
+                    Expanded(child: Text(e.title)),
+                  ],
                 ),
               ),
-              for (final e in events)
-                Padding(
-                  padding: const EdgeInsets.only(top: 6),
-                  child: Row(
-                    children: [
-                      Icon(e.icon, color: e.color, size: 20),
-                      const SizedBox(width: 8),
-                      Expanded(child: Text(e.title)),
-                    ],
-                  ),
-                ),
-              if (rec.dua != null)
-                link(
-                  Icons.volunteer_activism_rounded,
-                  'Dua of the day'.tr,
-                  rec.dua!,
-                ),
-              if (rec.ziyarat != null)
-                link(
-                  Icons.mosque_rounded,
-                  'Ziyarat of the day'.tr,
-                  rec.ziyarat!,
-                ),
-            ],
-          ),
+            if (rec.dua != null)
+              link(
+                Icons.volunteer_activism_rounded,
+                'Dua of the day'.tr,
+                rec.dua!,
+              ),
+            if (rec.ziyarat != null)
+              link(Icons.mosque_rounded, 'Ziyarat of the day'.tr, rec.ziyarat!),
+          ],
         ),
       );
     });
@@ -639,45 +767,59 @@ class UpcomingOccasionsCard extends StatelessWidget {
       final adj = settings.hijriAdjustment.value;
       final today = HijriUtils.fromGregorian(DateTime.now(), adjustment: adj);
       final next = cal.upcoming(today, count: 4, adjustment: adj);
-      return Card(
-        child: InkWell(
-          borderRadius: BorderRadius.circular(20),
-          onTap: () => Get.toNamed(AppRoutes.calendar),
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Upcoming occasions'.tr,
-                  style: theme.textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.w800,
-                  ),
+      return PremiumCard(
+        onTap: () => Get.toNamed(AppRoutes.calendar),
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _CardHeader(Icons.event_rounded, 'Upcoming occasions'.tr),
+            const SizedBox(height: 8),
+            for (final (i, (e, days)) in next.indexed) ...[
+              if (i > 0)
+                Divider(
+                  height: 1,
+                  indent: 30,
+                  color: theme.dividerColor.withValues(alpha: 0.7),
                 ),
-                const SizedBox(height: 8),
-                for (final (e, days) in next)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 5),
-                    child: Row(
-                      children: [
-                        Icon(e.icon, size: 20, color: e.color),
-                        const SizedBox(width: 10),
-                        Expanded(child: Text(e.title)),
-                        const SizedBox(width: 8),
-                        Text(
-                          days <= 0
-                              ? 'Today'.tr
-                              : days == 1
-                              ? 'Tomorrow'.tr
-                              : 'in @n days'.trParams({'n': '$days'}),
-                          style: theme.textTheme.labelSmall,
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                child: Row(
+                  children: [
+                    Icon(e.icon, size: 20, color: e.color),
+                    const SizedBox(width: 10),
+                    Expanded(child: Text(e.title)),
+                    const SizedBox(width: 8),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 3,
+                      ),
+                      decoration: BoxDecoration(
+                        color:
+                            (days <= 1
+                                    ? AppColors.accent
+                                    : theme.colorScheme.primary)
+                                .withValues(alpha: 0.12),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Text(
+                        days <= 0
+                            ? 'Today'.tr
+                            : days == 1
+                            ? 'Tomorrow'.tr
+                            : 'in @n days'.trParams({'n': '$days'}),
+                        style: theme.textTheme.labelSmall?.copyWith(
+                          fontWeight: FontWeight.w600,
+                          color: theme.colorScheme.onSurface,
                         ),
-                      ],
+                      ),
                     ),
-                  ),
-              ],
-            ),
-          ),
+                  ],
+                ),
+              ),
+            ],
+          ],
         ),
       );
     });
