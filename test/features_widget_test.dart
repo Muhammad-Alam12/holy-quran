@@ -15,6 +15,7 @@ import 'package:shia_companion/features/library/library.dart';
 import 'package:shia_companion/features/masumeen/masumeen.dart';
 import 'package:shia_companion/features/prayer/location_service.dart';
 import 'package:shia_companion/features/prayer/prayer_pages.dart';
+import 'package:shia_companion/features/tasbeeh/tasbeeh_controller.dart';
 import 'package:shia_companion/features/tasbeeh/tasbeeh_page.dart';
 
 /// Boots the services the new sections need (no SQLite: Quran not involved).
@@ -31,36 +32,35 @@ Future<void> boot() async {
 }
 
 Widget app(String initial) => GetMaterialApp(
-      initialRoute: initial,
-      getPages: [
-        GetPage(name: AppRoutes.duas, page: () => const DuasHomePage()),
-        GetPage(name: AppRoutes.duaList, page: () => const DuaListPage()),
-        GetPage(
-            name: AppRoutes.duaReader,
-            page: () => const DuaReaderPage(),
-            binding: DuaReaderBinding()),
-        GetPage(name: AppRoutes.masumeen, page: () => const MasumeenPage()),
-        GetPage(
-            name: AppRoutes.masumDetail, page: () => const MasumDetailPage()),
-        GetPage(name: AppRoutes.calendar, page: () => const CalendarPage()),
-        GetPage(
-            name: AppRoutes.prayerTimes, page: () => const PrayerTimesPage()),
-        GetPage(name: AppRoutes.qibla, page: () => const QiblaPage()),
-        GetPage(name: AppRoutes.tasbeeh, page: () => const TasbeehPage()),
-        GetPage(name: AppRoutes.library, page: () => const LibraryHomePage()),
-        GetPage(name: AppRoutes.nahj, page: () => const NahjPage()),
-        GetPage(name: AppRoutes.kafi, page: () => const KafiPage()),
-        GetPage(
-            name: AppRoutes.librarySaved,
-            page: () => const LibrarySavedPage()),
-      ],
-    );
+  initialRoute: initial,
+  getPages: [
+    GetPage(name: AppRoutes.duas, page: () => const DuasHomePage()),
+    GetPage(name: AppRoutes.duaList, page: () => const DuaListPage()),
+    GetPage(
+      name: AppRoutes.duaReader,
+      page: () => const DuaReaderPage(),
+      binding: DuaReaderBinding(),
+    ),
+    GetPage(name: AppRoutes.masumeen, page: () => const MasumeenPage()),
+    GetPage(name: AppRoutes.masumDetail, page: () => const MasumDetailPage()),
+    GetPage(name: AppRoutes.calendar, page: () => const CalendarPage()),
+    GetPage(name: AppRoutes.prayerTimes, page: () => const PrayerTimesPage()),
+    GetPage(name: AppRoutes.qibla, page: () => const QiblaPage()),
+    GetPage(name: AppRoutes.tasbeeh, page: () => const TasbeehPage()),
+    GetPage(name: AppRoutes.library, page: () => const LibraryHomePage()),
+    GetPage(name: AppRoutes.nahj, page: () => const NahjPage()),
+    GetPage(name: AppRoutes.kafi, page: () => const KafiPage()),
+    GetPage(name: AppRoutes.librarySaved, page: () => const LibrarySavedPage()),
+  ],
+);
 
 Future<void> settle(WidgetTester t) async {
   t.view.physicalSize = const Size(900, 3200);
   t.view.devicePixelRatio = 1.0;
   for (var i = 0; i < 20; i++) {
-    await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+    await t.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 20)),
+    );
     await t.pump(const Duration(milliseconds: 50));
   }
 }
@@ -68,23 +68,31 @@ Future<void> settle(WidgetTester t) async {
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
-  testWidgets('Duas: category -> reader shows RTL Arabic, favourite persists',
-      (t) async {
+  testWidgets('Duas: category -> reader shows RTL Arabic, favourite persists', (
+    t,
+  ) async {
     await t.runAsync(boot);
     await t.pumpWidget(app(AppRoutes.duas));
     await settle(t);
-    expect(find.text('Famous Duas'), findsOneWidget);
+    // The redesign adds a curated "Famous Duas" collection card above the
+    // original category list; the category card is the last match.
+    expect(find.text('Famous Duas'), findsNWidgets(2));
 
-    await t.tap(find.text('Famous Duas'));
+    final category = find.text('Famous Duas').last;
+    await t.ensureVisible(category);
+    await t.pump();
+    await t.tap(category);
     await settle(t);
     expect(find.text('Dua Kumayl'), findsOneWidget);
 
     await t.tap(find.text('Dua Kumayl'));
     await settle(t);
-    final arabic = find.byWidgetPredicate((w) =>
-        w is SelectableText &&
-        (w.data ?? '').contains('بِرَحْمَتِكَ') &&
-        w.textDirection == TextDirection.rtl);
+    final arabic = find.byWidgetPredicate(
+      (w) =>
+          w is SelectableText &&
+          (w.data ?? '').contains('بِرَحْمَتِكَ') &&
+          w.textDirection == TextDirection.rtl,
+    );
     expect(arabic, findsWidgets);
     // English translation rendered under it.
     expect(find.textContaining('by Your mercy'), findsWidgets);
@@ -141,10 +149,10 @@ void main() {
     await t.pumpWidget(app(AppRoutes.tasbeeh));
     await settle(t);
     for (var i = 0; i < 3; i++) {
-      await t.tap(find.text('of 34'));
-      await t.pump();
+      await t.tap(find.byKey(const ValueKey('tasbeeh-counter')));
+      await t.pump(const Duration(milliseconds: 300));
     }
-    expect(find.text('3'), findsOneWidget);
+    expect(Get.find<TasbeehController>().count.value, 3);
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getInt('tasbeeh_total'), 3);
   });
@@ -152,7 +160,8 @@ void main() {
   testWidgets('Prayer times show after a location is saved', (t) async {
     await t.runAsync(boot);
     await t.runAsync(
-        () => Get.find<LocationService>().save(41.88, -87.63, 'Chicago'));
+      () => Get.find<LocationService>().save(41.88, -87.63, 'Chicago'),
+    );
     await t.pumpWidget(app(AppRoutes.prayerTimes));
     await settle(t);
     expect(find.text('Chicago'), findsOneWidget);
@@ -161,8 +170,9 @@ void main() {
     expect(find.textContaining('Jafari'), findsOneWidget);
   });
 
-  testWidgets('Ziyarat Ashura shows Urdu under Arabic and its source card',
-      (t) async {
+  testWidgets('Ziyarat Ashura shows Urdu under Arabic and its source card', (
+    t,
+  ) async {
     await t.runAsync(boot);
     final c = Get.find<DuasController>();
     final id = c.all.firstWhere((d) => d.name == 'Ziarat Ashura').id;
@@ -172,11 +182,14 @@ void main() {
     await settle(t);
     // Urdu text (Arabic script, RTL) is rendered.
     expect(
-        find.byWidgetPredicate((w) =>
+      find.byWidgetPredicate(
+        (w) =>
             w is Text &&
             (w.data ?? '').contains('اے') &&
-            w.textDirection == TextDirection.rtl),
-        findsWidgets);
+            w.textDirection == TextDirection.rtl,
+      ),
+      findsWidgets,
+    );
     await t.tap(find.text('Source & details'));
     await settle(t);
     expect(find.textContaining('Imam Husayn (a)'), findsWidgets);
@@ -203,7 +216,8 @@ void main() {
     await t.runAsync(boot);
     final vols = await t.runAsync(() => Get.find<LibraryService>().kafi());
     final chapter = vols!.first.$2.firstWhere(
-        (c) => c.hadith.any((h) => h.gradings.isNotEmpty));
+      (c) => c.hadith.any((h) => h.gradings.isNotEmpty),
+    );
     await t.pumpWidget(app(AppRoutes.kafi));
     await settle(t);
     Get.to(() => KafiChapterPage(chapter: chapter));

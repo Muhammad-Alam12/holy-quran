@@ -7,6 +7,7 @@ import '../../../../core/services/settings_service.dart';
 import '../../../../core/theme/app_fonts.dart';
 import '../../domain/entities/ayah_search_result.dart';
 import '../controllers/quran_search_controller.dart';
+import '../../../../core/widgets/ui_kit.dart';
 
 class QuranSearchPage extends GetView<QuranSearchController> {
   const QuranSearchPage({super.key});
@@ -14,9 +15,10 @@ class QuranSearchPage extends GetView<QuranSearchController> {
   @override
   Widget build(BuildContext context) {
     final lang = QuranLanguages.byCode(
-        Get.find<SettingsService>().translationLang.value);
+      Get.find<SettingsService>().translationLang.value,
+    );
     return Scaffold(
-      appBar: AppBar(title: const Text('Search the Quran')),
+      appBar: AppBar(title: Text('Search the Quran'.tr)),
       body: Column(
         children: [
           Padding(
@@ -26,8 +28,9 @@ class QuranSearchPage extends GetView<QuranSearchController> {
               onChanged: controller.onQueryChanged,
               textInputAction: TextInputAction.search,
               decoration: InputDecoration(
-                hintText: 'Arabic, ${lang.label.split(' ').first}, '
-                    'transliteration or 2:255',
+                hintText: 'Arabic, @lang, transliteration or 2:255'.trParams({
+                  'lang': 'language.${lang.code}'.tr,
+                }),
                 prefixIcon: const Icon(Icons.search_rounded),
               ),
             ),
@@ -35,13 +38,13 @@ class QuranSearchPage extends GetView<QuranSearchController> {
           Expanded(
             child: Obx(() {
               if (controller.isSearching.value) {
-                return const Center(
+                return Center(
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       CircularProgressIndicator(),
                       SizedBox(height: 12),
-                      Text('Searching 6,236 ayahs…'),
+                      Text('Searching 6,236 ayahs…'.tr),
                     ],
                   ),
                 );
@@ -50,7 +53,7 @@ class QuranSearchPage extends GetView<QuranSearchController> {
                 return const _Hint();
               }
               if (controller.results.isEmpty) {
-                return const Center(child: Text('No ayah found.'));
+                return EmptyState(message: 'No ayah found.'.tr);
               }
               final count = controller.results.length;
               return ListView.builder(
@@ -62,15 +65,18 @@ class QuranSearchPage extends GetView<QuranSearchController> {
                       padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
                       child: Text(
                         count >= QuranSearchController.limit
-                            ? 'Showing first $count results'
-                            : '$count result${count == 1 ? '' : 's'}',
+                            ? 'Showing first @n results'.trParams({
+                                'n': '$count',
+                              })
+                            : '@n results'.trParams({'n': '$count'}),
                         style: Theme.of(context).textTheme.labelLarge,
                       ),
                     );
                   }
                   return _ResultTile(
-                      result: controller.results[i - 1],
-                      translationRtl: lang.isRtl);
+                    result: controller.results[i - 1],
+                    translationRtl: lang.isRtl,
+                  );
                 },
               );
             }),
@@ -89,8 +95,8 @@ class _Hint extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.all(32),
       child: Text(
-        'Type a word in Arabic (with or without harakat), a word from the '
-        'translation or transliteration, or a reference like 2:255.',
+        'Type a word in Arabic (with or without harakat), a word from the translation or transliteration, or a reference like 2:255.'
+            .tr,
         textAlign: TextAlign.center,
         style: Theme.of(context).textTheme.bodyMedium,
       ),
@@ -111,19 +117,20 @@ class _ResultTile extends StatelessWidget {
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
       child: InkWell(
         borderRadius: BorderRadius.circular(20),
-        onTap: () => Get.toNamed(AppRoutes.surahReader, arguments: {
-          'surahId': result.surah.id,
-          'ayahId': result.ayah.number,
-        }),
+        onTap: () => Get.toNamed(
+          AppRoutes.surahReader,
+          arguments: {'surahId': result.surah.id, 'ayahId': result.ayah.number},
+        ),
         child: Padding(
           padding: const EdgeInsets.all(14),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                '${result.surah.transliteration} ${result.ayah.key}',
-                style: theme.textTheme.labelLarge
-                    ?.copyWith(color: theme.colorScheme.primary),
+                '${result.surah.displayName} ${result.ayah.key}',
+                style: theme.textTheme.labelLarge?.copyWith(
+                  color: theme.colorScheme.primary,
+                ),
               ),
               const SizedBox(height: 6),
               Text(
@@ -132,8 +139,7 @@ class _ResultTile extends StatelessWidget {
                 textAlign: TextAlign.right,
                 maxLines: 3,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                    fontFamily: AppFonts.quran, fontSize: 20, height: 1.9),
+                style: AppFonts.quranStyle(size: 20, height: 1.9),
               ),
               if (result.ayah.translation != null) ...[
                 const SizedBox(height: 4),
@@ -141,12 +147,22 @@ class _ResultTile extends StatelessWidget {
                   result.ayah.translation!,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  textDirection:
-                      translationRtl ? TextDirection.rtl : TextDirection.ltr,
-                  style: TextStyle(
-                    fontFamily: translationRtl ? AppFonts.urdu : null,
-                    color: theme.colorScheme.onSurface.withValues(alpha: 0.75),
-                  ),
+                  textDirection: translationRtl
+                      ? TextDirection.rtl
+                      : TextDirection.ltr,
+                  style: translationRtl
+                      ? AppFonts.urduReadingStyle(
+                          14,
+                          color: theme.colorScheme.onSurface.withValues(
+                            alpha: 0.75,
+                          ),
+                        )
+                      : AppFonts.englishReadingStyle(
+                          size: 14,
+                          color: theme.colorScheme.onSurface.withValues(
+                            alpha: 0.75,
+                          ),
+                        ),
                 ),
               ],
             ],

@@ -8,16 +8,24 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../../../core/services/settings_service.dart';
 import '../../domain/entities/ayah.dart';
+import '../../domain/entities/juz.dart';
 import '../../domain/entities/surah.dart';
 import '../../domain/repositories/quran_repository.dart';
 import 'quran_controller.dart';
 
 /// Reader state for one surah at a time. Next/previous surah reloads in place.
 class SurahReaderController extends GetxController {
-  SurahReaderController({required this.initialSurahId, this.initialAyahId});
+  SurahReaderController({
+    required this.initialSurahId,
+    this.initialAyahId,
+    this.initialJuz,
+  });
 
   final int initialSurahId;
   final int? initialAyahId;
+
+  /// Opened from the Para tab: the reader shows the para banner.
+  final int? initialJuz;
 
   final QuranRepository _repo = Get.find<QuranRepository>();
   final QuranController quran = Get.find<QuranController>();
@@ -33,6 +41,22 @@ class SurahReaderController extends GetxController {
   final RxnString error = RxnString();
   final RxInt currentAyah = 1.obs;
   final RxInt highlightedAyah = 0.obs;
+
+  /// Para mode (opened from the Para tab): the banner shows the para of
+  /// the ayah being read, with its start and end, and previous/next para.
+  final RxBool paraMode = false.obs;
+
+  /// The para that holds the ayah at the top of the screen.
+  JuzInfo get currentJuz =>
+      QuranJuz.of(surah.value?.info.id ?? initialSurahId, currentAyah.value);
+
+  /// Opens para [n] at its first ayah (in place, like next/previous surah).
+  Future<void> openJuz(int n) async {
+    final j = QuranJuz.byNumber(n);
+    paraMode.value = true;
+    await loadSurah(j.startSurah, ayahId: j.startAyah);
+    quran.saveLastRead(j.startSurah, j.startAyah);
+  }
 
   /// Index 0 in the list is the surah header; ayah n sits at index n.
   int? _pendingJumpAyah;
@@ -56,6 +80,7 @@ class SurahReaderController extends GetxController {
       final id = surah.value?.info.id;
       if (id != null) loadSurah(id, ayahId: currentAyah.value);
     });
+    paraMode.value = initialJuz != null;
     loadSurah(initialSurahId, ayahId: initialAyahId);
   }
 
@@ -66,14 +91,16 @@ class SurahReaderController extends GetxController {
       if (bismillah.value.isEmpty) {
         bismillah.value = await _repo.getBismillah();
       }
-      final loaded =
-          await _repo.getSurah(surahId, lang: settings.translationLang.value);
+      final loaded = await _repo.getSurah(
+        surahId,
+        lang: settings.translationLang.value,
+      );
       surah.value = loaded;
       currentAyah.value = ayahId ?? 1;
       highlightedAyah.value = ayahId ?? 0;
       _pendingJumpAyah = ayahId;
     } catch (e) {
-      error.value = 'Could not open this surah: $e';
+      error.value = '${'Could not open this surah.'.tr} $e';
     } finally {
       isLoading.value = false;
     }
@@ -113,8 +140,9 @@ class SurahReaderController extends GetxController {
   void _onPositionsChanged() {
     final s = surah.value;
     if (s == null) return;
-    final visible = positionsListener.itemPositions.value
-        .where((p) => p.itemTrailingEdge > 0.15 && p.index > 0);
+    final visible = positionsListener.itemPositions.value.where(
+      (p) => p.itemTrailingEdge > 0.15 && p.index > 0,
+    );
     if (visible.isEmpty) return;
     final top = visible
         .reduce((a, b) => a.itemLeadingEdge < b.itemLeadingEdge ? a : b)
@@ -159,15 +187,22 @@ class SurahReaderController extends GetxController {
     buffer
       ..writeln()
       ..write(
-          '— Surah ${s.info.transliteration} (${s.info.id}:${ayah.number})');
+        '— @surah (@ref)'.trParams({
+          'surah': '${'Surah'.tr} ${s.info.displayName}',
+          'ref': '${s.info.id}:${ayah.number}',
+        }),
+      );
     return buffer.toString();
   }
 
   Future<void> copyAyah(Ayah ayah) async {
     await Clipboard.setData(ClipboardData(text: _formatAyah(ayah)));
-    Get.snackbar('Copied', 'Ayah ${ayah.key} copied to clipboard',
-        snackPosition: SnackPosition.BOTTOM,
-        duration: const Duration(seconds: 2));
+    Get.snackbar(
+      'Copied'.tr,
+      'Ayah @key copied to clipboard'.trParams({'key': ayah.key}),
+      snackPosition: SnackPosition.BOTTOM,
+      duration: const Duration(seconds: 2),
+    );
   }
 
   Future<void> shareAyah(Ayah ayah) async {
@@ -177,8 +212,8 @@ class SurahReaderController extends GetxController {
   Future<void> toggleBookmark(Ayah ayah) async {
     final added = await quran.toggleBookmark(ayah.surahId, ayah.number);
     Get.snackbar(
-      added ? 'Bookmarked' : 'Bookmark removed',
-      'Ayah ${ayah.key}',
+      added ? 'Bookmarked'.tr : 'Bookmark removed'.tr,
+      'Ayah @key'.trParams({'key': ayah.key}),
       snackPosition: SnackPosition.BOTTOM,
       duration: const Duration(seconds: 2),
     );

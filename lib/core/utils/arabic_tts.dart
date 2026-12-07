@@ -1,0 +1,147 @@
+/// Prepares Arabic (Quran, dua) text for the phone's text-to-speech engine.
+///
+/// The displayed text is never changed; this only builds the string that is
+/// spoken. It
+///  * removes ayah-end markers, ayah numbers and waqf / recitation signs
+///    (ۖ ۗ ۚ ۛ ۘ ۙ ۜ ۝ ۞ ۩, small high/low letters) that engines read aloud or
+///    stumble on,
+///  * normalises Uthmani spellings engines do not know (ٱ → ا, Quranic
+///    sukun ۡ → ْ),
+///  * applies the pausal form (waqf) to the last word of every segment
+///    (each ayah, each selected phrase): a final short vowel or kasra/damma
+///    tanween becomes sukun (ٱلرَّحِيمِ → ٱلرَّحِيمْ, read "ar-raheem"),
+///    fatha tanween becomes a long "aa" (عَلِيمًا → عَلِيمَا), and a final
+///    ta marbuta becomes a stopped ha (رَحْمَةً → رَحْمَهْ). Long vowels stay.
+class ArabicTts {
+  ArabicTts._();
+
+  static const _fatha = '\u064E';
+  static const _damma = '\u064F';
+  static const _kasra = '\u0650';
+  static const _fathatan = '\u064B';
+  static const _dammatan = '\u064C';
+  static const _kasratan = '\u064D';
+  static const _sukun = '\u0652';
+  static const _alif = '\u0627';
+  static const _taMarbuta = '\u0629';
+  static const _ha = '\u0647';
+
+  /// Ayah-end sign followed by its (Arabic-Indic or Western) number.
+  static final _ayahEnd = RegExp(
+    r'[\u06DD\u06DE][\s\u0660-\u0669\u06F0-\u06F90-9]*',
+  );
+
+  /// Stand-alone ayah numbers (Arabic-Indic, Persian or Western digits).
+  static final _numbers = RegExp(
+    r'[\u0660-\u0669\u06F0-\u06F9]+|\(\s*\d+\s*\)|\b\d+\b',
+  );
+
+  /// Waqf marks and other Quranic annotation signs that are not spoken.
+  static final _signs = RegExp(
+    '[\u0610-\u061A\u06D6-\u06DC\u06DF-\u06E4\u06E7-\u06ED\u06E5\u06E6\u08D3-\u08E1]',
+  );
+
+  static final _harakat = RegExp('[\u064B-\u0652\u0670\u0653-\u0655]');
+  static final _space = RegExp(r'\s+');
+
+  static bool _isMark(String ch) => _harakat.hasMatch(ch);
+
+  /// Removes markers and normalises Uthmani letters (no pausal change).
+  static String clean(String text) {
+    var t = text
+        .replaceAll(_ayahEnd, ' ')
+        .replaceAll('\u06E1', _sukun) // Quranic sukun → standard sukun
+        .replaceAll('\u0671', _alif) // alif wasla
+        .replaceAll(_signs, '')
+        .replaceAll(_numbers, ' ')
+        .replaceAll('\u0640', ''); // tatweel
+    // Brackets/ornaments left around removed numbers.
+    t = t.replaceAll(RegExp('[\uFD3E\uFD3F()\\[\\]]'), ' ');
+    return t.replaceAll(_space, ' ').trim();
+  }
+
+  /// Pausal (waqf) form of one word.
+  static String pausal(String word) {
+    if (word.isEmpty) return word;
+    // Split into base letters and the marks after each one.
+    final chars = word.split('');
+    var i = chars.length - 1;
+    // Trailing marks belong to the last letter (or to a final alif after
+    // fathatan).
+    while (i >= 0 && _isMark(chars[i])) {
+      i--;
+    }
+    if (i < 0) return word;
+    final lastLetter = chars[i];
+    final trailing = chars.sublist(i + 1).join();
+    final head = chars.sublist(0, i).join();
+
+    // Fatha tanween written before a final alif or alif maqsura:
+    // ...مًا / ...مًى → ...مَا (long "aa").
+    if ((lastLetter == _alif || lastLetter == '\u0649') &&
+        head.contains(_fathatan)) {
+      // Find the fathatan on the previous letter cluster.
+      final h = head.lastIndexOf(_fathatan);
+      final between = head.substring(h + 1);
+      if (!between.split('').any((c) => !_isMark(c))) {
+        return '${head.substring(0, h)}$_fatha$between$_alif';
+      }
+    }
+
+    // Fatha tanween on the last letter (اً, ءً, ةً, or written without alif).
+    if (trailing.contains(_fathatan)) {
+      final marks = trailing.replaceAll(_fathatan, '');
+      if (lastLetter == _taMarbuta) return '$head$_ha$_sukun';
+      if (lastLetter == _alif) return '$head$_alif$marks';
+      return '$head$lastLetter$marks$_fatha$_alif';
+    }
+
+    // Ta marbuta at the end → stopped ha.
+    if (lastLetter == _taMarbuta) return '$head$_ha$_sukun';
+
+    // Long vowel letters stay as they are (العُلَى، قَالُوا، فِي).
+    final vowelLetters = {_alif, '\u0648', '\u064A', '\u0649'};
+    final hasShortVowel = trailing.contains(
+      RegExp('[$_fatha$_damma$_kasra$_dammatan$_kasratan]'),
+    );
+    if (vowelLetters.contains(lastLetter) && !hasShortVowel) return word;
+
+    if (hasShortVowel) {
+      final kept = trailing.replaceAll(
+        RegExp('[$_fatha$_damma$_kasra$_dammatan$_kasratan$_sukun]'),
+        '',
+      );
+      // Shadda stays (الحَقِّ → الحَقّْ); then the stop.
+      return '$head$lastLetter$kept$_sukun';
+    }
+    return word;
+  }
+
+  /// Applies [pausal] to the last word of [segment].
+  static String pausalLastWord(String segment) {
+    final words = segment.trim().split(_space);
+    if (words.isEmpty || words.last.isEmpty) return segment.trim();
+    words[words.length - 1] = pausal(words.last);
+    return words.join(' ');
+  }
+
+  /// Splits [text] into spoken segments (one per ayah, line or sentence),
+  /// each cleaned and ending in its pausal form. Speak them one by one with
+  /// a short silence in between.
+  static List<String> segments(String text) {
+    final parts = text
+        .split(
+          RegExp(
+            r'[\u06DD\u06DE][\s\u0660-\u0669\u06F0-\u06F90-9]*|\n+|[.۔؟!]',
+          ),
+        )
+        .map(clean)
+        .where((s) => s.isNotEmpty)
+        .map(pausalLastWord)
+        .toList();
+    return parts;
+  }
+
+  /// One string ready for the engine (segments joined with a pause comma).
+  static String prepare(String text) => segments(text).join('، ');
+}

@@ -73,8 +73,9 @@ class QuranLocalDataSource {
       };
     } else {
       try {
-        final raw = await rootBundle
-            .loadString(AssetPaths.translatedChapter(lang, surahId));
+        final raw = await rootBundle.loadString(
+          AssetPaths.translatedChapter(lang, surahId),
+        );
         final model = await compute(_parseChapter, raw);
         result = {
           for (final v in model.verses)
@@ -99,13 +100,15 @@ class QuranLocalDataSource {
       final chapter = await loadChapter(s.id);
       final tr = await loadTranslation(lang, s.id);
       for (final v in chapter.verses) {
-        entries.add(SearchEntry(
-          surahId: s.id,
-          ayahId: v.id,
-          arabicKey: ArabicUtils.searchKey(v.text),
-          translation: (tr[v.id] ?? '').toLowerCase(),
-          transliteration: (v.transliteration ?? '').toLowerCase(),
-        ));
+        entries.add(
+          SearchEntry(
+            surahId: s.id,
+            ayahId: v.id,
+            arabicKey: ArabicUtils.searchKey(v.text),
+            translation: (tr[v.id] ?? '').toLowerCase(),
+            transliteration: (v.transliteration ?? '').toLowerCase(),
+          ),
+        );
       }
     }
     _searchIndex[lang] = entries;

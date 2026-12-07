@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Themed-icon (Android 13+) layer: the mark's shape in one colour. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="M54.00,24.00 L62.79,32.79 L75.21,32.79 L75.21,45.21 L84.00,54.00 L75.21,62.79 L75.21,75.21 L62.79,75.21 L54.00,84.00 L45.21,75.21 L32.79,75.21 L32.79,62.79 L24.00,54.00 L32.79,45.21 L32.79,32.79 L45.21,32.79 Z M38.40,54.00 A15.60,15.60 0 1,0 69.60,54.00 A15.60,15.60 0 1,0 38.40,54.00 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M56.98,46.79 L58.22,49.78 L61.21,51.02 L59.97,54.00 L61.21,56.98 L58.22,58.22 L56.98,61.21 L54.00,59.97 L51.02,61.21 L49.78,58.22 L46.79,56.98 L48.03,54.00 L46.79,51.02 L49.78,49.78 L51.02,46.79 L54.00,48.03 Z" />
+</vector>

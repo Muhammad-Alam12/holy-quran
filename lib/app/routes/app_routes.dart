@@ -6,7 +6,6 @@ abstract class AppRoutes {
   static const String surahReader = '/quran/reader';
   static const String quranSearch = '/quran/search';
   static const String quranBookmarks = '/quran/bookmarks';
-  static const String comingSoon = '/coming-soon';
   static const String duas = '/duas';
   static const String duaList = '/duas/list';
   static const String duaReader = '/duas/reader';
@@ -20,4 +19,20 @@ abstract class AppRoutes {
   static const nahj = '/library/nahj';
   static const kafi = '/library/kafi';
   static const librarySaved = '/library/saved';
+
+  // v1.3.0
+  static const alarms = '/alarms';
+  static const alarmEdit = '/alarms/edit';
+  static const amal = '/amal';
+  static const amalMonth = '/amal/month';
+  static const amalEntry = '/amal/entry';
+  static const byMasum = '/duas/by-masum';
+
+  // v1.3.1
+  static const splash = '/splash';
+  static const onboarding = '/onboarding';
+
+  // v1.4
+  static const aiChat = '/ai';
+  static const search = '/search';
 }

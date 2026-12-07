@@ -19,4 +19,14 @@ class StorageKeys {
   static const String tasbeehCount = 'tasbeeh_count';
   static const String tasbeehTotal = 'tasbeeh_total';
   static const String tasbeehDhikr = 'tasbeeh_dhikr';
+  static const String language = 'app_language';
+  static const String showArabic = 'show_arabic';
+  static const String urduFont = 'urdu_font';
+  static const String englishFont = 'english_font';
+  static const String quranFont = 'quran_font';
+  static const String urduFontSize = 'urdu_font_size';
+
+  /// v1.3.1: true once the introduction was finished or skipped (or the
+  /// app was upgraded from an earlier version, which never shows it).
+  static const String onboardingCompleted = 'onboarding_completed_v1';
 }

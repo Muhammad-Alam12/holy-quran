@@ -1,34 +1,69 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:get/get.dart';
 
 import 'app/bindings/initial_binding.dart';
 import 'app/routes/app_pages.dart';
 import 'app/routes/app_routes.dart';
+import 'core/i18n/app_translations.dart';
+import 'core/i18n/app_locales.dart';
+import 'core/i18n/l10n.dart';
 import 'core/services/database_service.dart';
+import 'core/services/notification_service.dart';
+import 'core/services/onboarding_service.dart';
 import 'core/services/settings_service.dart';
 import 'core/theme/app_theme.dart';
+import 'core/theme/app_typography.dart';
+import 'features/alarms/custom_alarm_service.dart';
 import 'features/calendar/calendar.dart';
 import 'features/library/library.dart';
 import 'features/prayer/location_service.dart';
+import 'features/prayer/prayer_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await SystemChrome.setPreferredOrientations([
+  // v1.3.1: independent start-up work runs in parallel (it used to run one
+  // step after another) while the native splash is on screen.
+  final orientation = SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,
   ]);
+  // Must be checked before DatabaseService opens (and so creates) the file.
+  final hadDatabase = OnboardingService.databaseExists();
 
-  await Get.putAsync<SettingsService>(() => SettingsService().init(),
-      permanent: true);
-  await Get.putAsync<DatabaseService>(() => DatabaseService().init(),
-      permanent: true);
-  await Get.putAsync<CalendarService>(() => CalendarService().init(),
-      permanent: true);
+  final settings = SettingsService().init();
+  final calendar = CalendarService().init();
+  final notifications = NotificationService().init();
+  Get.put<SettingsService>(await settings, permanent: true);
+  final prefs = Get.find<SettingsService>().prefs;
+  await Get.putAsync<OnboardingService>(
+    () async =>
+        OnboardingService(prefs).init(existingInstall: await hadDatabase),
+    permanent: true,
+  );
+  await Get.putAsync<DatabaseService>(
+    () => DatabaseService().init(),
+    permanent: true,
+  );
+  Get.put<CalendarService>(await calendar, permanent: true);
   Get.put<LocationService>(LocationService().init(), permanent: true);
   Get.put<LibraryService>(LibraryService().init(), permanent: true);
+  Get.put<NotificationService>(await notifications, permanent: true);
+  Get.put<PrayerService>(PrayerService().init(), permanent: true);
+  Get.put<CustomAlarmService>(CustomAlarmService().init(), permanent: true);
+  await orientation;
 
   runApp(const ShiaCompanionApp());
+
+  // Location, permissions and alarm scheduling run after the first frame
+  // so the app opens immediately.
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    Future<void>.delayed(const Duration(milliseconds: 600), () async {
+      await Get.find<PrayerService>().start();
+      await Get.find<CustomAlarmService>().start();
+    });
+  });
 }
 
 class ShiaCompanionApp extends StatelessWidget {
@@ -37,16 +72,35 @@ class ShiaCompanionApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final settings = Get.find<SettingsService>();
-    return GetMaterialApp(
-      title: 'Shia Islamic Companion',
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.light,
-      darkTheme: AppTheme.dark,
-      themeMode: settings.themeMode.value,
-      initialBinding: InitialBinding(),
-      initialRoute: AppRoutes.home,
-      getPages: AppPages.pages,
-      defaultTransition: Transition.cupertino,
-    );
+    // Rebuilt when the language changes so the Urdu UI gets its own font
+    // metrics; GetX switches the strings and the direction itself.
+    return Obx(() {
+      final urdu = settings.isUrdu;
+      // Reading the font choices here rebuilds the theme (and with it
+      // every screen) the moment one changes in Settings.
+      final typography = AppTypography.fromSettings();
+      return GetMaterialApp(
+        onGenerateTitle: (_) => L10n.appName,
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.light(urdu: urdu, typography: typography),
+        darkTheme: AppTheme.dark(urdu: urdu, typography: typography),
+        themeMode: settings.themeMode.value,
+        translations: AppTranslations(),
+        locale: settings.locale,
+        fallbackLocale: const Locale('en', 'US'),
+        supportedLocales: AppLocales.supported,
+        localizationsDelegates: const [
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        initialBinding: InitialBinding(),
+        // v1.3.1: a short branded splash, then the introduction on the first
+        // launch or Home.
+        initialRoute: AppRoutes.splash,
+        getPages: AppPages.pages,
+        defaultTransition: Transition.cupertino,
+      );
+    });
   }
 }

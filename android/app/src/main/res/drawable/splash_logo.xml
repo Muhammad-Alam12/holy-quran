@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pre-Android-12 launch screen logo: the mark on an emerald disc. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="144dp" android:height="144dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#0F6B50" android:pathData="M4.00,54.00 A50.00,50.00 0 1,0 104.00,54.00 A50.00,50.00 0 1,0 4.00,54.00 Z" />
+    <path android:fillColor="#137A5B" android:strokeColor="#CDA866" android:strokeWidth="2.16" android:strokeLineJoin="miter" android:pathData="M54.00,18.00 L64.54,28.54 L79.46,28.54 L79.46,43.46 L90.00,54.00 L79.46,64.54 L79.46,79.46 L64.54,79.46 L54.00,90.00 L43.46,79.46 L28.54,79.46 L28.54,64.54 L18.00,54.00 L28.54,43.46 L28.54,28.54 L43.46,28.54 Z" />
+    <path android:fillColor="#00000000" android:strokeColor="#B3CDA866" android:strokeWidth="0.90" android:pathData="M54.00,23.76 L62.86,32.62 L75.38,32.62 L75.38,45.14 L84.24,54.00 L75.38,62.86 L75.38,75.38 L62.86,75.38 L54.00,84.24 L45.14,75.38 L32.62,75.38 L32.62,62.86 L23.76,54.00 L32.62,45.14 L32.62,32.62 L45.14,32.62 Z" />
+    <path android:fillColor="#00000000" android:strokeColor="#E9D3A0" android:strokeWidth="1.62" android:pathData="M35.28,54.00 A18.72,18.72 0 1,0 72.72,54.00 A18.72,18.72 0 1,0 35.28,54.00 Z" />
+    <path android:fillColor="#E9D3A0" android:pathData="M57.58,45.35 L59.07,48.93 L62.65,50.42 L61.16,54.00 L62.65,57.58 L59.07,59.07 L57.58,62.65 L54.00,61.16 L50.42,62.65 L48.93,59.07 L45.35,57.58 L46.84,54.00 L45.35,50.42 L48.93,48.93 L50.42,45.35 L54.00,46.84 Z" />
+</vector>

@@ -1,0 +1,2605 @@
+{
+ "fields": 34494,
+ "files": {
+  "data/masumeen.json": {
+   "fields": 14,
+   "sha256": "916ccccf84fdd936020ebb9a6eb4a957487d8794e55f7fbaea560886509f8e33"
+  },
+  "duas/index.json": {
+   "fields": 552,
+   "sha256": "e2a4be482b126ec8444b607149ba52037b1956b58c8466f53df5ac8b1d2ac026"
+  },
+  "duas/texts/1.json": {
+   "fields": 17,
+   "sha256": "176aff2290cf12e655cb40075fb53a6fd21a0f8e11a361298c48ab7a42889b39"
+  },
+  "duas/texts/10.json": {
+   "fields": 61,
+   "sha256": "320187f43c03816f66f658e4f32f0ed12431d3c3c419dffe909eb8682ff1337a"
+  },
+  "duas/texts/101.json": {
+   "fields": 18,
+   "sha256": "4f4695ccc1f348bf90280d2a9a55a32a618febc8dddd3e7a79421d732fcb5dbd"
+  },
+  "duas/texts/102.json": {
+   "fields": 11,
+   "sha256": "f36a3b0eee05d29703eab21145ae20a0041f3c4a4544e8c1079b78de2d8d1ec1"
+  },
+  "duas/texts/103.json": {
+   "fields": 11,
+   "sha256": "6ec2345b406a5736d61a38684b25be85616bb7f33c684960715f3f5f80365192"
+  },
+  "duas/texts/104.json": {
+   "fields": 7,
+   "sha256": "6912ac5ae64843e14ded9a32466522aadbfb424f56f4891c2dba14faf9699a0c"
+  },
+  "duas/texts/105.json": {
+   "fields": 52,
+   "sha256": "55ccfcc9ac7c27204665c23159eac45987ee499913aa648dec58b3dd1821cc89"
+  },
+  "duas/texts/107.json": {
+   "fields": 37,
+   "sha256": "ca61e9d8dad3f8942a62e5dc1011463b6e69354bc5058fa0d7186ffaf42805e2"
+  },
+  "duas/texts/108.json": {
+   "fields": 54,
+   "sha256": "e5ec65b0b3dfa89083bab599b9710a2ccee19762eb3084ee013c510eab92b438"
+  },
+  "duas/texts/109.json": {
+   "fields": 121,
+   "sha256": "a6d1f834b0b9edcfe56ce26ea9a48696284c244cfbf4fd55edcf3ce7e28d9940"
+  },
+  "duas/texts/11.json": {
+   "fields": 94,
+   "sha256": "ad128cac6582ae97ca5a6512c4d0d73029bd98b04590bd180afb2b01dac99aa2"
+  },
+  "duas/texts/110.json": {
+   "fields": 168,
+   "sha256": "301ff55ba646bda9ce9cbbee73ff4e426a6b446163f501d2a81b450333c03bc5"
+  },
+  "duas/texts/111.json": {
+   "fields": 562,
+   "sha256": "3352406448bd7009963940ff43c0fa62f5e47004e7dd9627552c827961932503"
+  },
+  "duas/texts/112.json": {
+   "fields": 735,
+   "sha256": "a9d4be7d1af9dfcfa2d5dd415ffaf8b8a5ac43856aa3bee28a2e78a0bdeb5f80"
+  },
+  "duas/texts/113.json": {
+   "fields": 67,
+   "sha256": "327a8c941051b83241cbfd204506e314404b7b68d7e076bb2c1520c34adc75eb"
+  },
+  "duas/texts/114.json": {
+   "fields": 39,
+   "sha256": "6d85709f2a4c34a22513bbce56d6bf180373ee72e17bef3a212ba49353e4d4b5"
+  },
+  "duas/texts/115.json": {
+   "fields": 235,
+   "sha256": "5ca93254e293a0242eaac498c0f4efb1d8e90afa75fa0adbc5d35e929f8f8063"
+  },
+  "duas/texts/116.json": {
+   "fields": 27,
+   "sha256": "a80f6bcc0f95267f4825538b26abf1a3783461c113be2f6f3d70f9f305428000"
+  },
+  "duas/texts/117.json": {
+   "fields": 27,
+   "sha256": "54044a66a40fe97a6153e6f6e5d78b950e85ae6aebbb52968cc36efb4d0e99a0"
+  },
+  "duas/texts/118.json": {
+   "fields": 58,
+   "sha256": "85eaa16aa5caf4d249201e0b5161cf37b6e0401724a1bca1e10f289a34d9d1ba"
+  },
+  "duas/texts/119.json": {
+   "fields": 41,
+   "sha256": "0e8493791d839deeb8053b18c2cc863baea5f2ffc47263a1c66c18d014b23d30"
+  },
+  "duas/texts/12.json": {
+   "fields": 19,
+   "sha256": "6e5234605c35c1014b15fb9b1e584f824b2ed0db36214148394d281ea4211237"
+  },
+  "duas/texts/120.json": {
+   "fields": 61,
+   "sha256": "fdccb371243a414cb27455f04b2eb9e2419fc332a1b792728bfb93ac9e3757bb"
+  },
+  "duas/texts/121.json": {
+   "fields": 44,
+   "sha256": "176f4d0169d60636d5d19742ec8b35c8f981cbf7d2f955606a43d5fb243dbd96"
+  },
+  "duas/texts/122.json": {
+   "fields": 71,
+   "sha256": "d0920ea935987f6d3214eb83179e6742893b5bb38efe1df7d8650cddd66e3705"
+  },
+  "duas/texts/123.json": {
+   "fields": 18,
+   "sha256": "90429ca4b432935fbec9e0dad1564e07cf87865c5afed780f5165bedf56f9253"
+  },
+  "duas/texts/124.json": {
+   "fields": 1,
+   "sha256": "a39baf02f1448c81e14a50a7306c31ae83631468b5503eaee46e7b9849459953"
+  },
+  "duas/texts/125.json": {
+   "fields": 178,
+   "sha256": "cacee84c7b399465660a52adda83280d13a27aca30a9e33aa5ec403d31b73b79"
+  },
+  "duas/texts/126.json": {
+   "fields": 4,
+   "sha256": "e04fbee669b55fd83197440c8c0e1e1178be4ab39fa5e166013700ca9b49951b"
+  },
+  "duas/texts/127.json": {
+   "fields": 44,
+   "sha256": "8894a3c598df646fe50f5be8c7173fd4d4ece691b9b2e26567726c9ed1d66e45"
+  },
+  "duas/texts/128.json": {
+   "fields": 142,
+   "sha256": "a73ccae617241d09215e96b1c5873cba971b89147938b189b5fb62a69b03164e"
+  },
+  "duas/texts/129.json": {
+   "fields": 607,
+   "sha256": "e126696f94310334758f997370064ebc21658ad9358e3e23c96ce36bbfe7fca1"
+  },
+  "duas/texts/13.json": {
+   "fields": 138,
+   "sha256": "0e09c683420038ad5d69d8874a17fe65686460d6362610d06ca904852da499e0"
+  },
+  "duas/texts/130.json": {
+   "fields": 64,
+   "sha256": "5b7c4ce597b37992e398ac92444e202d9cbdb0b2e98747cbd619229b5f1e2064"
+  },
+  "duas/texts/131.json": {
+   "fields": 137,
+   "sha256": "06307848beade80cf3b36ba2d507d80e2a7440517c2189b113f671a58999b83b"
+  },
+  "duas/texts/132.json": {
+   "fields": 1,
+   "sha256": "f67f374ae48a7863508768efcd01371e1733223d9cf1e0328f86b53400ee4c48"
+  },
+  "duas/texts/134.json": {
+   "fields": 4,
+   "sha256": "6c02b68a24d56f40a3ab1fc5a57f81dcd98ca9cb62eb25329d3bc1bc0cf553e3"
+  },
+  "duas/texts/135.json": {
+   "fields": 1,
+   "sha256": "44ee851b759374ba22bbc4269691c3bf00ce8004d2e05707a851576c5f0156a5"
+  },
+  "duas/texts/136.json": {
+   "fields": 2,
+   "sha256": "cb1ef1b23c98917312081cc9ff0306d6b85bc059a7ef0e8885652271fb2d53fb"
+  },
+  "duas/texts/137.json": {
+   "fields": 3,
+   "sha256": "400d96a2fe1c4c3a4db978676e433e31a8f66323fb93abd85604dea47984a6b2"
+  },
+  "duas/texts/138.json": {
+   "fields": 4,
+   "sha256": "f28a01767777ac3eb014873c39079c7ebe65aaeb643e4dd31c19bb56e7b900ec"
+  },
+  "duas/texts/139.json": {
+   "fields": 1,
+   "sha256": "6bfac90507febb445924993121dd90d56d3823e3e8e225bf6c108a4412846ed6"
+  },
+  "duas/texts/14.json": {
+   "fields": 211,
+   "sha256": "75aeb18f2f984e4b4b76d591ec0cd51769ee24247dd93b9a42411642042c7e5f"
+  },
+  "duas/texts/140.json": {
+   "fields": 10,
+   "sha256": "fbbc28dfae5ce462cc7799149f9f7a8348c14bad33dbe6aa772eaab6ad733b72"
+  },
+  "duas/texts/141.json": {
+   "fields": 18,
+   "sha256": "9202a40282dde35d78c1cb02e49fd6878230dab33afc4b9621bdf29501c0fa0b"
+  },
+  "duas/texts/142.json": {
+   "fields": 16,
+   "sha256": "327778efbbe381475c816dcb521f9a6bb337174a90fff822e6adee9c2553b810"
+  },
+  "duas/texts/143.json": {
+   "fields": 2,
+   "sha256": "c0f82394e6c9eef66a672bb6f2465326c9276dde94268750a742ac7af8c03779"
+  },
+  "duas/texts/144.json": {
+   "fields": 5,
+   "sha256": "6b011b766667ce2e2c86d9a0dd26ec53f00b3541f5c1c29e1f202175a456b31a"
+  },
+  "duas/texts/145.json": {
+   "fields": 7,
+   "sha256": "ffa6d3babc5a9c14f0d8c0e637780fd58251088ec935e1a2a9319a507f363d50"
+  },
+  "duas/texts/146.json": {
+   "fields": 55,
+   "sha256": "8d74fa5378c559b507808dc60fd65ded1976fb37cbd2c3add530b1373ad11fd7"
+  },
+  "duas/texts/147.json": {
+   "fields": 1,
+   "sha256": "44ee851b759374ba22bbc4269691c3bf00ce8004d2e05707a851576c5f0156a5"
+  },
+  "duas/texts/148.json": {
+   "fields": 10,
+   "sha256": "34972642acca8f3b71e947dc6c6e2bad363b8831ef69ac54b30e502f1fa285ea"
+  },
+  "duas/texts/149.json": {
+   "fields": 166,
+   "sha256": "0583f90e3b8e6b0ec1f9dc492fac4f62b1bef24a60147e2a6dd3689c71af6474"
+  },
+  "duas/texts/15.json": {
+   "fields": 72,
+   "sha256": "3d211466360f693f9c239a286f8510371365f6ea1a910a8ecf1a37e50ef1ec3a"
+  },
+  "duas/texts/150.json": {
+   "fields": 2,
+   "sha256": "ce8920fdddc7d45c409d8eab23d417c6c5196a1625efd69c074a4f0403fb5db0"
+  },
+  "duas/texts/151.json": {
+   "fields": 21,
+   "sha256": "31c664c14218040021d084dbfd7c9d8932785f6a97e08767492334b8a6979079"
+  },
+  "duas/texts/152.json": {
+   "fields": 55,
+   "sha256": "9486ab2efc796ec25c0dad6a29b8a52997c4a1fe35ebcc6f6d7b5bcbe6a4b6a4"
+  },
+  "duas/texts/153.json": {
+   "fields": 11,
+   "sha256": "ad3e6675156a4cc01851476dda97520fa64ce463ce9beb0a13d3aa2f8c8167ca"
+  },
+  "duas/texts/154.json": {
+   "fields": 209,
+   "sha256": "9d13717bc0edbd032551c03b6bc6c56a9cd1a10b2bc7cc140e6b6cd823ef87f5"
+  },
+  "duas/texts/155.json": {
+   "fields": 16,
+   "sha256": "e4f0e9cb45e32d5102cd5e5566905117f5bbd04a433c7f95b871f56e2f390f55"
+  },
+  "duas/texts/156.json": {
+   "fields": 2,
+   "sha256": "e5f721e4b360d1df43761140a4d0b44a90a1d10ce350bb5e0a2663325b03a318"
+  },
+  "duas/texts/157.json": {
+   "fields": 43,
+   "sha256": "3208c7a036bd2fcb2718b23870d1151e67dc4c013daa35bfb7f032d1f2b8aaec"
+  },
+  "duas/texts/158.json": {
+   "fields": 2,
+   "sha256": "c6cf53a1a197c8d080645871ebb2042ff02dabf23298fcd262b54c8bc95b69f6"
+  },
+  "duas/texts/159.json": {
+   "fields": 35,
+   "sha256": "781f73d2238338a9f98479fca7b17ee92a9c758ee153d50266a2bb7e62e96f99"
+  },
+  "duas/texts/16.json": {
+   "fields": 92,
+   "sha256": "0053e2b556e79459b6d3b1e148cdda2ee1b95589fbd251a7e8e567e78911b99c"
+  },
+  "duas/texts/160.json": {
+   "fields": 25,
+   "sha256": "24539beea1847aa006ac09c4c1a8cf5eb09bd62db0e8063cabe5e640f53d8969"
+  },
+  "duas/texts/161.json": {
+   "fields": 124,
+   "sha256": "f51076cbd9405dea0124ff7510e25a6790a04793f6361d486ac6da80f9c3cc86"
+  },
+  "duas/texts/162.json": {
+   "fields": 12,
+   "sha256": "50486c76fe90a2f69f7eab9b79c92c4aa6214412c186d050d1fd0d61fb3945fc"
+  },
+  "duas/texts/163.json": {
+   "fields": 2,
+   "sha256": "61c10b9c567cf362f7959743dd8c92942b1262035998b7b97d5ce930d0b9c075"
+  },
+  "duas/texts/164.json": {
+   "fields": 9,
+   "sha256": "b19693ff8afa8cea2aff58d33520b1c03b30bb2adb8b38d682517ec3738c34f4"
+  },
+  "duas/texts/165.json": {
+   "fields": 35,
+   "sha256": "1195b9a6db4f1261c44e2d1bfc866f427182cd4cb04ae3a7e80891e760ca9fbf"
+  },
+  "duas/texts/166.json": {
+   "fields": 24,
+   "sha256": "77e92d66987ed6ea945e5ec051d9e840e0e294a63c941284f65b462cfaa26574"
+  },
+  "duas/texts/167.json": {
+   "fields": 13,
+   "sha256": "b7929a9f25f6a2824b8b4115975af72dda0793481d8627a7fa2e7d550f2786bd"
+  },
+  "duas/texts/168.json": {
+   "fields": 21,
+   "sha256": "3b7ff8839207d8db8916b36e8d8b73258335def502e31d18f7ac1cac43c4021b"
+  },
+  "duas/texts/169.json": {
+   "fields": 6,
+   "sha256": "3db796e17b777cb86ab5c0af13d9dcb63c83eeed1d88fbbf09737a73b1a77353"
+  },
+  "duas/texts/17.json": {
+   "fields": 19,
+   "sha256": "1345f29493a4246cb26f9d1a5a577683564580f048f2fb09bdfc662f2fa5a442"
+  },
+  "duas/texts/170.json": {
+   "fields": 7,
+   "sha256": "f91e7cb23cf9d893bbe72c8b17a38c58642424c75e1b1c8ee565ceb46705ae04"
+  },
+  "duas/texts/171.json": {
+   "fields": 2,
+   "sha256": "f2a28a53f7dbb2c806a8078f23554e431fd874d4b436ed42a836864c5c52da4d"
+  },
+  "duas/texts/172.json": {
+   "fields": 54,
+   "sha256": "6468126ffd8bc5e92aac31d0bed2a644a8daec03de8a8e65c31b034f79a7fe58"
+  },
+  "duas/texts/173.json": {
+   "fields": 1,
+   "sha256": "03ab24c925be0c5496792735a2aae319d76687fd0a168c1e889a627da570ef8b"
+  },
+  "duas/texts/174.json": {
+   "fields": 7,
+   "sha256": "38e88c2ccf3721968d9a00698df07ec439ed80046ba4c72aaf1373ea3ae89550"
+  },
+  "duas/texts/175.json": {
+   "fields": 61,
+   "sha256": "9562f935c79312b1b387bf55585c6d67d1b3e5c778849bfe6236002480f91673"
+  },
+  "duas/texts/176.json": {
+   "fields": 6,
+   "sha256": "b8d6a2f7342dbc7945c094978474de326c479ded20f1a5871348672dc5ee312e"
+  },
+  "duas/texts/177.json": {
+   "fields": 41,
+   "sha256": "34d28e883905d05497f2ffde410070cd096c2706eed47c7009fd53b74578ee5e"
+  },
+  "duas/texts/178.json": {
+   "fields": 22,
+   "sha256": "8a8de9178ed73b0068a7d60e496fe622bc060b6998b3a3ec494c9426ac2aae94"
+  },
+  "duas/texts/179.json": {
+   "fields": 10,
+   "sha256": "b48991ffe1a129cbbefbc0bdeca2980a0d6628897e21a4a6002473c2d9b6fcab"
+  },
+  "duas/texts/18.json": {
+   "fields": 129,
+   "sha256": "5bc66a59953e70bc0eaea8880b447f26a5007d516c4b5d7211c3edac64526930"
+  },
+  "duas/texts/180.json": {
+   "fields": 8,
+   "sha256": "0141be0eb6256ce0c62605ca588a6bf2bb534d528100fd20180ca7dca4f75ec0"
+  },
+  "duas/texts/181.json": {
+   "fields": 211,
+   "sha256": "8451aff4dc81a150fc888658b4c3b0ebc36badaaa7f3002d582e21f63e23f21e"
+  },
+  "duas/texts/182.json": {
+   "fields": 82,
+   "sha256": "0b627039a61ff673a641c2a15740bdd4d0e20db4193c951af554ca5164224793"
+  },
+  "duas/texts/183.json": {
+   "fields": 45,
+   "sha256": "3150ad049d52c506c9af2a94031daf0106ec5b9cc98c644800141adfdecf4011"
+  },
+  "duas/texts/184.json": {
+   "fields": 10,
+   "sha256": "b140cd02653466cbb52df38059a40999e0820b0b2320ef8487eba61d58e6ad13"
+  },
+  "duas/texts/185.json": {
+   "fields": 80,
+   "sha256": "f6748ba923df14d26085844b2183dab772fa54b9f14191449fccb5703861c68b"
+  },
+  "duas/texts/186.json": {
+   "fields": 110,
+   "sha256": "655780efd04bf2b1583dff1d0059501e66ce19d3f594c1bcf707046e367fcab9"
+  },
+  "duas/texts/187.json": {
+   "fields": 8,
+   "sha256": "0516ba5b2883296a58b9f6f07da3a146b0f81185d3211addafda8de44c7f93c9"
+  },
+  "duas/texts/188.json": {
+   "fields": 20,
+   "sha256": "2a7d82fb4565c050cebededc0ce5f4a53313e00479c3e4bd07fb7dbc250a2e6c"
+  },
+  "duas/texts/189.json": {
+   "fields": 9,
+   "sha256": "eaea5eb5e39928437c94df1d40afc65317f41de54214ce86df20f4712992b997"
+  },
+  "duas/texts/19.json": {
+   "fields": 89,
+   "sha256": "1ded26351e9c2b94e2dc14d0b67778d9433f5f91118a31127159b2d055594819"
+  },
+  "duas/texts/190.json": {
+   "fields": 118,
+   "sha256": "ad00bb678365888802248a18e34bea5f026138648bcd04804213b62526f4016b"
+  },
+  "duas/texts/191.json": {
+   "fields": 21,
+   "sha256": "934d38a602644bac44b909e5ce956f3f2c6a6aedb45a83d12a64218ed51474e2"
+  },
+  "duas/texts/192.json": {
+   "fields": 434,
+   "sha256": "c46571705e20a389bc08fef8427c4e3400fb5efbffde221e91531e6b24b14672"
+  },
+  "duas/texts/193.json": {
+   "fields": 30,
+   "sha256": "949e48379c7459f084dc743531495584e2f127c9fa3a5f523907ddeb15e563b3"
+  },
+  "duas/texts/194.json": {
+   "fields": 1,
+   "sha256": "222ffa7984b4933cf4741777f9257720422491c0c2326b851d2ce0dc995370b2"
+  },
+  "duas/texts/195.json": {
+   "fields": 76,
+   "sha256": "28f86e43aa96fb0a48cb477779fef2fd2f08bad0ce2caf4bdbda8df833663934"
+  },
+  "duas/texts/196.json": {
+   "fields": 1,
+   "sha256": "9f3db960c266c18df6a28ecd84f4913f47ab072655013535b33695a85722f5ee"
+  },
+  "duas/texts/197.json": {
+   "fields": 67,
+   "sha256": "1c0e8129488485ed8dd4b70a8638b3eafbf552e7b794642a77d29760361e4143"
+  },
+  "duas/texts/198.json": {
+   "fields": 5,
+   "sha256": "c82730af5e3197abdd9b9f7f4fb82f7c2d5e1cde71b228f707070ba12027668b"
+  },
+  "duas/texts/199.json": {
+   "fields": 2,
+   "sha256": "58bae3c3134c42830cfceb9d947b011829af27d6ce26fca98677532a8d43f283"
+  },
+  "duas/texts/2.json": {
+   "fields": 16,
+   "sha256": "3f9edb75c52eefb420f1d61f78006313d33ae5c174da05a658e719b6a0c41a24"
+  },
+  "duas/texts/20.json": {
+   "fields": 109,
+   "sha256": "268c3fe6df71f87dc45ae47da59107780c88b276b9eab91a2b603d14986f337c"
+  },
+  "duas/texts/200.json": {
+   "fields": 3,
+   "sha256": "da0d42dd7f30c1dbc5d8f31e8242b62449f1aeb32304e06b752f396d7ba640e2"
+  },
+  "duas/texts/201.json": {
+   "fields": 157,
+   "sha256": "364b1641b5fd6cb01c8c9f34a700fa0721f07d8b4b6c0f23868c00eba8e7c75d"
+  },
+  "duas/texts/202.json": {
+   "fields": 8,
+   "sha256": "33c0f42fd09e37c40dc8835a8167aefbc56e47398e97a67d59e7bdfc213bac7f"
+  },
+  "duas/texts/203.json": {
+   "fields": 16,
+   "sha256": "9757958e2082a117043d5c521c91a42d13ab3c964aede7ed7020af784ef843a9"
+  },
+  "duas/texts/204.json": {
+   "fields": 6,
+   "sha256": "c5c69b25d53131af5898c1d36fac35839930d56d7d0f2504c4a7f38860d1f32c"
+  },
+  "duas/texts/205.json": {
+   "fields": 21,
+   "sha256": "b9d1edcbaee1b3d631063d5a4b3aea3bcadd73cc9249f01ba985424440da9f03"
+  },
+  "duas/texts/206.json": {
+   "fields": 7,
+   "sha256": "0538785e504902d229bd5df01a85364393b49546c60ea2cfab25f00dc10d0ac6"
+  },
+  "duas/texts/207.json": {
+   "fields": 43,
+   "sha256": "d0fde0bac089a32c72b90b7e61eb578d2b09071cb1b1dcd742e8ce68913613b0"
+  },
+  "duas/texts/208.json": {
+   "fields": 28,
+   "sha256": "7def664a69f64893fe9218c273949b3b3ab6e1bde09ed6d4a4483d99af80dc5f"
+  },
+  "duas/texts/209.json": {
+   "fields": 34,
+   "sha256": "03dd40511d9ed8e6de3a6ce0cca16162cd60094b916617ffe541a86edfb8b562"
+  },
+  "duas/texts/21.json": {
+   "fields": 277,
+   "sha256": "b5980e4d90974ea5afb0a397ba05b0d8831da553bd02989fae4a7908070cd21c"
+  },
+  "duas/texts/210.json": {
+   "fields": 9,
+   "sha256": "e285c74112b7f15a2b92fa533a89e9cc368634d31683b41a14dd4a163b115d52"
+  },
+  "duas/texts/211.json": {
+   "fields": 10,
+   "sha256": "be7a4f544a00bf0afa49c9f68f5f64b2ad8142da353990c2c98a471d62fddf51"
+  },
+  "duas/texts/212.json": {
+   "fields": 7,
+   "sha256": "ab70ffc17ae5a515a2f7fd2fbdf5493453f614bb9db989b157e77d2e3981c5e6"
+  },
+  "duas/texts/213.json": {
+   "fields": 17,
+   "sha256": "7e384935938617327ed693b7f1a473d85e38acfe53c075875c5383f0c2c7c2ea"
+  },
+  "duas/texts/214.json": {
+   "fields": 20,
+   "sha256": "d28908f25f8721f01dd96905b0a7b6131f15182b03e6f488fc395e3fbefbbdca"
+  },
+  "duas/texts/215.json": {
+   "fields": 10,
+   "sha256": "6821d51863e3b9ed8132471395cb7aafe80945ef4725acf9faff324c25fa555f"
+  },
+  "duas/texts/216.json": {
+   "fields": 54,
+   "sha256": "d4722ed45dc82dd3a4e6aac984f5e485d66d64a1088646337c349c3e89fc5a05"
+  },
+  "duas/texts/217.json": {
+   "fields": 4,
+   "sha256": "eb538863d3397ae805f124dad15c4df25dbb6d1a196a99d8579cdbac1381e305"
+  },
+  "duas/texts/218.json": {
+   "fields": 26,
+   "sha256": "7646c0d60b61907d08241d2ca8b1691e471b9d20761d019f6fd4619acfe56186"
+  },
+  "duas/texts/219.json": {
+   "fields": 25,
+   "sha256": "8a7d34fa96c599060fe5e84328e49d8330fd381426ab24ea0b342778959b0f04"
+  },
+  "duas/texts/22.json": {
+   "fields": 120,
+   "sha256": "8919619e151d7ec638601b3e3ea70f6846542aa1b9ab4be17f5a29f6b9edd5f3"
+  },
+  "duas/texts/220.json": {
+   "fields": 3,
+   "sha256": "63743f7989fb942441b8ff2ead2ba5a75c3acff702120832348a9555bb1b0d1d"
+  },
+  "duas/texts/221.json": {
+   "fields": 10,
+   "sha256": "6d3efbc419b37ee49e8831a3ae4ae0f731bf4087d8ad6660a363fc6c59fd7c95"
+  },
+  "duas/texts/222.json": {
+   "fields": 44,
+   "sha256": "9c4128217eabd424d2731719acd784778bfcebae6be908a9e845a94b24895cb2"
+  },
+  "duas/texts/223.json": {
+   "fields": 20,
+   "sha256": "157b1db1c290392ff3260d4ef297c46622953e0b3649c75f485019e6d5fd5988"
+  },
+  "duas/texts/224.json": {
+   "fields": 22,
+   "sha256": "7cf562cc22a956778820515609ed0ac55fe62476bae46c8a24265c20aec66d7f"
+  },
+  "duas/texts/225.json": {
+   "fields": 36,
+   "sha256": "1a105cd3b3928b76a3aa757a8d48fa6cddd90a284d34bbcbb9b558473077d005"
+  },
+  "duas/texts/226.json": {
+   "fields": 11,
+   "sha256": "c3f7198ae2a1f4a9c6d7320ead7979c71f2e2973e70523e1383848ef2abdc8e1"
+  },
+  "duas/texts/227.json": {
+   "fields": 7,
+   "sha256": "3c0b2a8285630d0f2f84cdf267bc47b006a46264a9c68473e1c0b1f269f41dc3"
+  },
+  "duas/texts/228.json": {
+   "fields": 36,
+   "sha256": "c65166c9c33f3d46cd00f1b581740f6dfefb46ca075abef88d0eca31c78418f3"
+  },
+  "duas/texts/229.json": {
+   "fields": 4,
+   "sha256": "72df1b4258323bb3006b876ee91ad5063203a02c4a5a98def2cb5f30c1a8327a"
+  },
+  "duas/texts/23.json": {
+   "fields": 84,
+   "sha256": "da433e22d675b42b93fb3d96749d91f4919d027511f4d4142673e3b33989653c"
+  },
+  "duas/texts/230.json": {
+   "fields": 8,
+   "sha256": "dedd19ecebf486dfad1543455a72e38ec9facb7bd919d2d41258e41cfafb37e5"
+  },
+  "duas/texts/231.json": {
+   "fields": 7,
+   "sha256": "e564faa85143bf8c4c3537322b07233abfdcc539393747618fdb53ee87d275c4"
+  },
+  "duas/texts/232.json": {
+   "fields": 120,
+   "sha256": "e3102cfb133b07619c9c55bbae9afe6da16b7d2a53e07690924a556112abcdef"
+  },
+  "duas/texts/233.json": {
+   "fields": 22,
+   "sha256": "c94f9bdfc230bccba2f174a7064b235fee15c2166d983f6fd0bf23832bdd402e"
+  },
+  "duas/texts/234.json": {
+   "fields": 3,
+   "sha256": "45369022f333c0d5470c3a8d0b0a56ef693b137ed438ff3cdec4da503582b44a"
+  },
+  "duas/texts/235.json": {
+   "fields": 8,
+   "sha256": "acf039c475a71dfbd9d96e05c91129f16c0db95128d10d962e18e967f57f1260"
+  },
+  "duas/texts/236.json": {
+   "fields": 19,
+   "sha256": "4a0d658d00717a05706566bbf3f3ab78114a8d4a37f7291eb96dc24cd8ad82e7"
+  },
+  "duas/texts/237.json": {
+   "fields": 8,
+   "sha256": "c6189f5dc66bb442922cfc6e79c1d0cb444d16e943ad5f6f43b9a38d11d9d442"
+  },
+  "duas/texts/238.json": {
+   "fields": 11,
+   "sha256": "3720fa184fa84b74036fe579c5e29dce848359d850ee52aed4eaff34cd5be989"
+  },
+  "duas/texts/239.json": {
+   "fields": 9,
+   "sha256": "9c1d411939ad15e89c4f8238c71365fb93ba050ccbbd0b1dcf5bdc321b83cad4"
+  },
+  "duas/texts/24.json": {
+   "fields": 23,
+   "sha256": "b2b61b40540ddf25f407e424076bd272759d8b3ee1cecaf5634c544b509ffdc0"
+  },
+  "duas/texts/240.json": {
+   "fields": 23,
+   "sha256": "7a7cac0b577eae994a5aa554531b57d05296cab4dfde8c78d2131278636b13db"
+  },
+  "duas/texts/241.json": {
+   "fields": 4,
+   "sha256": "915d55b974ad77e609395c85116bc8106d2d9dfef18addfb993ba53a7b79ebe4"
+  },
+  "duas/texts/242.json": {
+   "fields": 4,
+   "sha256": "53a24da76f95d6f7520f1b30dd622402d6b687bd48dc43cfd2fb87d2b7ae5eaa"
+  },
+  "duas/texts/243.json": {
+   "fields": 35,
+   "sha256": "ea5917cee2984133ccce4f7c2edbbae65bd0c280c44cbe94c6cbd05d8e3f4ddf"
+  },
+  "duas/texts/244.json": {
+   "fields": 40,
+   "sha256": "88894310a2fafdab3f3efd884f1e2d487fff6c20084106ba9dda425522f1b29d"
+  },
+  "duas/texts/245.json": {
+   "fields": 36,
+   "sha256": "755645cb9250269e3875760d730d52a17ba3d4b8567018471549336ba70f1c52"
+  },
+  "duas/texts/246.json": {
+   "fields": 48,
+   "sha256": "1f2e26cc42da5708f0ee3a7463bf79598dd61b6115461d5add56274583f6394c"
+  },
+  "duas/texts/247.json": {
+   "fields": 27,
+   "sha256": "f558b5278787d575290c57c196d6e737814d676af9912fa066c3666824d0de31"
+  },
+  "duas/texts/248.json": {
+   "fields": 62,
+   "sha256": "d3cd491087d9d262ca311aabc155b51d51905b48c6171e3bcbfe9052b599eeae"
+  },
+  "duas/texts/249.json": {
+   "fields": 37,
+   "sha256": "95df9fceb3cfab114cbebe68e9eb4d1544c367808b4465737765dac6181fca23"
+  },
+  "duas/texts/25.json": {
+   "fields": 119,
+   "sha256": "87842968371aa84b252b6a1b62ad5bc1f2fb5b2b13866c86a30436d48a461160"
+  },
+  "duas/texts/250.json": {
+   "fields": 9,
+   "sha256": "98f00eb55b745baab988f1797c80d824556da94ae1dd3bd73dd3199b027e3685"
+  },
+  "duas/texts/251.json": {
+   "fields": 16,
+   "sha256": "3f57a9c6fd22e632d54105ab967de83538f5fb34458bcd99e4cf3f57d8bd11f8"
+  },
+  "duas/texts/252.json": {
+   "fields": 4,
+   "sha256": "752c697fa47049b2dbba6602e7a802de349de13a39feb3a2c249aabf22e114ef"
+  },
+  "duas/texts/253.json": {
+   "fields": 40,
+   "sha256": "8ce50d9198097317ca36b46fd1d0972ac8fe4f17392737450d8e0ff6e6b66467"
+  },
+  "duas/texts/254.json": {
+   "fields": 4,
+   "sha256": "b08568a6ed92a356b39d464ee5cfad86e4afcb1809c553dea928e0b459db4ef9"
+  },
+  "duas/texts/255.json": {
+   "fields": 18,
+   "sha256": "a2cf86cdd234b2ad39f134410e6517e6f7db0997e31b6f116a209ce2acb18a6b"
+  },
+  "duas/texts/256.json": {
+   "fields": 4,
+   "sha256": "cc7e70cacbb8f4fa01700feec51a632d62817a1fc6d429d278c3d9e4e8f3393b"
+  },
+  "duas/texts/257.json": {
+   "fields": 4,
+   "sha256": "a59f9588d88ca2aab799ed7d2347c21e40ce647b026c1a60f1cd816b80f746a5"
+  },
+  "duas/texts/258.json": {
+   "fields": 15,
+   "sha256": "a9c154cd258e61a289d5cbc99e8ab4929a4f0036945682a1348b47a348f6a7d6"
+  },
+  "duas/texts/259.json": {
+   "fields": 25,
+   "sha256": "90c89fd2db82e0ca66b7a4ff09a3220c20f4f8807bc09644924758b327e7ea12"
+  },
+  "duas/texts/26.json": {
+   "fields": 15,
+   "sha256": "65746005deb997271501c38dd2c42076911c358309ef956318b37ecc885a17c6"
+  },
+  "duas/texts/260.json": {
+   "fields": 31,
+   "sha256": "14fbb3cc66f431a427ab6f3bd2622e065f0e1b21b7a66fcd795d47d3d805297e"
+  },
+  "duas/texts/264.json": {
+   "fields": 45,
+   "sha256": "7dc1006da00b6454da7196baff6fa88e3a8627b4499ada033be92af9ba07311b"
+  },
+  "duas/texts/265.json": {
+   "fields": 31,
+   "sha256": "7988f5acae9259b9bb02bb553664457f212c96690140916f65502c0ee2c39859"
+  },
+  "duas/texts/266.json": {
+   "fields": 33,
+   "sha256": "7133b0d7c795fd1147c9a23e80b5443d7465bf532b97850335e7c853d778e3e6"
+  },
+  "duas/texts/267.json": {
+   "fields": 33,
+   "sha256": "6ca6ee92ba28006194106771f8814ca240bf721d2af7197fda71f74550c7b5c5"
+  },
+  "duas/texts/268.json": {
+   "fields": 38,
+   "sha256": "27f35a4bc37a25a0f1f43bc88de75d6a602ab9369ed951b247af1e9ec5c7ec5d"
+  },
+  "duas/texts/269.json": {
+   "fields": 32,
+   "sha256": "e211168016f3dc73d0de01316b2c1b3b6e8c202d4a1530ce2b84e3623f923eec"
+  },
+  "duas/texts/27.json": {
+   "fields": 29,
+   "sha256": "51b70215eb1ade5630a67941a00ca2eac15bff4ea386b2a2e769f469c2d05d5f"
+  },
+  "duas/texts/270.json": {
+   "fields": 27,
+   "sha256": "3c9b24652c58331da337598126971a42a60cfb5466ee360f929dfcb4e337593a"
+  },
+  "duas/texts/271.json": {
+   "fields": 46,
+   "sha256": "56ae657a597684973047ece7ef1348cb5fa958dde2b4941e0ec4e999f612d631"
+  },
+  "duas/texts/272.json": {
+   "fields": 36,
+   "sha256": "c4b3c6bc9a2d8140e5fc4ba9f09e2cec72ad3d2d37dbf14e13683aeb89308be4"
+  },
+  "duas/texts/273.json": {
+   "fields": 20,
+   "sha256": "c2c0bbdeedf6b998613b732b9856e4407bb1f27c620e4f33b7dfcd04197fe5c2"
+  },
+  "duas/texts/274.json": {
+   "fields": 38,
+   "sha256": "b457566cbc2c6e09229095335ee5f88c8528bf9b8f550c3d6b4de0f5b7669b63"
+  },
+  "duas/texts/275.json": {
+   "fields": 34,
+   "sha256": "9025f5862c984313054266d965486e4d6edc3087191717d52fb1e0f51293ed1a"
+  },
+  "duas/texts/276.json": {
+   "fields": 31,
+   "sha256": "7fb1657aef040fe5ae2151b53df796034544313c7aa92a5c3ef732092fce6364"
+  },
+  "duas/texts/277.json": {
+   "fields": 29,
+   "sha256": "38a74b9fa874a8c7d32d3272dbd40bfca720c3e7abfab8d1234878259db56716"
+  },
+  "duas/texts/278.json": {
+   "fields": 20,
+   "sha256": "aa72639d4d73c331a92f2bc92543eab3afbc067731b8c574943c5928cf20a2e5"
+  },
+  "duas/texts/28.json": {
+   "fields": 5,
+   "sha256": "d20ee88d6944f7b8a149ba19d848e45db1df13568061efb0ab91bc807d1e1031"
+  },
+  "duas/texts/282.json": {
+   "fields": 13,
+   "sha256": "43293062970572f37b96ae12def723d678fca3701775c0df1c1c00124281804a"
+  },
+  "duas/texts/283.json": {
+   "fields": 20,
+   "sha256": "40366de63d07c1e33e2666009c19ee1534d08c07b982fd4e03aa160acef23cd4"
+  },
+  "duas/texts/284.json": {
+   "fields": 9,
+   "sha256": "238282384aa08ae4a0cea6ff66ea8a600398f385dad2efef5d7266b7e7d42f75"
+  },
+  "duas/texts/285.json": {
+   "fields": 16,
+   "sha256": "364c6113c8eb4d7aa88646fa144423269971e11a75eccbdd0425c49f3cb253b0"
+  },
+  "duas/texts/286.json": {
+   "fields": 10,
+   "sha256": "0ce8a676f108a140e844a7215d33e6e9d4cf2318f14973e910c79f3dff63fe64"
+  },
+  "duas/texts/287.json": {
+   "fields": 3,
+   "sha256": "19c9a44682c1ce86e9f83102b616547d80e583033a9a5069780bff9b8704d297"
+  },
+  "duas/texts/288.json": {
+   "fields": 3,
+   "sha256": "9c1dcfc8456058922f45f0691feb2d77b67aad456de642a68c443a85e0d509a8"
+  },
+  "duas/texts/289.json": {
+   "fields": 6,
+   "sha256": "122b0bebc63eea7231729a8c6e3aa2c0179f7ba25aaa8fdf7aca4ac4231b3a24"
+  },
+  "duas/texts/29.json": {
+   "fields": 9,
+   "sha256": "f628e44fff3ae83da1a52da80d0e3afb6e7c3380eaeac98d51e4c564e09a9d0c"
+  },
+  "duas/texts/290.json": {
+   "fields": 3,
+   "sha256": "9250d7d32be63833a6fa427d397bf92f27f6254df1a4c8a24326f4fbd7cbfdc6"
+  },
+  "duas/texts/291.json": {
+   "fields": 6,
+   "sha256": "df6a3d6f998861c0215a6b6ef3d7809f34f0ddc1b578d6ccfaaf6912f288b272"
+  },
+  "duas/texts/292.json": {
+   "fields": 2,
+   "sha256": "c0878efe5dbe34e4b274a2f4bbf38ecccbc3534fda10f255cfdd9dde5da93391"
+  },
+  "duas/texts/293.json": {
+   "fields": 2,
+   "sha256": "fbe1c496610ac1b2cd7a39f2622a74252ec621eac476b87b7cc24bea5fbe6141"
+  },
+  "duas/texts/294.json": {
+   "fields": 2,
+   "sha256": "46fa734aba616f4602b68ba459447f9cf2c3b0a9a1514f94d1e12919c1e8b38f"
+  },
+  "duas/texts/295.json": {
+   "fields": 2,
+   "sha256": "258751e3ccfc302d48d66e045acca2de110ceddf7442b097afa363675bb709e2"
+  },
+  "duas/texts/296.json": {
+   "fields": 23,
+   "sha256": "9c919a92c805a352156bcca22b484307caee405752de048919144be2c4df3e29"
+  },
+  "duas/texts/297.json": {
+   "fields": 13,
+   "sha256": "4e598e73f0587f36ca4513ea76d1d40eb6457b33d11915b4badad1aea8b60d34"
+  },
+  "duas/texts/298.json": {
+   "fields": 3,
+   "sha256": "a81fd573512e332e8f57d7a834e8742e60cfea66ddc6e40d9b2b4289c6e76364"
+  },
+  "duas/texts/299.json": {
+   "fields": 10,
+   "sha256": "26eaa1040791d360f2d34bc1855aea75f49b543ee180388809185192fe77c3c5"
+  },
+  "duas/texts/3.json": {
+   "fields": 10,
+   "sha256": "c14bec0e6e37fdc02d4ec44de173a6cf49152e06e88dd390ffde85a070e3eb39"
+  },
+  "duas/texts/30.json": {
+   "fields": 7,
+   "sha256": "cd71796d96c45f2bb80c901ca1634dc233ca1b9366b4b3cce2e6b568aee7e7a8"
+  },
+  "duas/texts/300.json": {
+   "fields": 18,
+   "sha256": "8da49e540df6f1883acb459a7c740d495c861e34f9f4324060062653e7f4fb84"
+  },
+  "duas/texts/301.json": {
+   "fields": 11,
+   "sha256": "1e52a4d39f4f63ce80b0b0cf8a4433c166470357ef1c607d8795361188aa934d"
+  },
+  "duas/texts/302.json": {
+   "fields": 19,
+   "sha256": "57a7f0b7b99174e391b8c4c3e20f999fe467ca626df3a8c5f8575220e619b3fc"
+  },
+  "duas/texts/303.json": {
+   "fields": 20,
+   "sha256": "8c7de72cb9ea64966ec7c28756efc65cabf114279bdaa4b801924ef97c998bf1"
+  },
+  "duas/texts/304.json": {
+   "fields": 40,
+   "sha256": "3a5e7b74203c1b8df04615a86598c7b98a41ff556fc572affcb36806f59b30e6"
+  },
+  "duas/texts/305.json": {
+   "fields": 29,
+   "sha256": "aae6e0946dae84c5abe521c6399d1f74eea708aaca471a5f12c5d13295588594"
+  },
+  "duas/texts/306.json": {
+   "fields": 26,
+   "sha256": "d599b8638880665b5db619ea0cac65c7ce522b93c095efc5222a4c1d4180171e"
+  },
+  "duas/texts/307.json": {
+   "fields": 37,
+   "sha256": "b2a4bbee4a55f70e02a510afadd3ef6fe3e95cc9560a7e37a58e2b0717020ac4"
+  },
+  "duas/texts/308.json": {
+   "fields": 45,
+   "sha256": "45d88b2e588b2f6239c0a71b5d6e44ae56e345294c850adcc2b7d353810a7696"
+  },
+  "duas/texts/309.json": {
+   "fields": 43,
+   "sha256": "e68e9afae79ab35c68c95fbd6c44154ccc502ab187dd5dbb2a1e9457e7564d35"
+  },
+  "duas/texts/31.json": {
+   "fields": 6,
+   "sha256": "8b3919b45ec1166106f7008fb921ed7cd3ae4c3a5d866c10837399b70f21733d"
+  },
+  "duas/texts/310.json": {
+   "fields": 20,
+   "sha256": "391846677860cc5a8593a5803788dc4c780ef46c4c92a5004b38317d59669f61"
+  },
+  "duas/texts/311.json": {
+   "fields": 28,
+   "sha256": "eaf1a1cc33d724880ff9b25ad35fb3c8be9f13545e6a019d4be20e62a88ac69d"
+  },
+  "duas/texts/312.json": {
+   "fields": 19,
+   "sha256": "187673b8d87d8f85465a4c5f12cbfcf275756520a7d71d8a2096fd785b3c4c36"
+  },
+  "duas/texts/313.json": {
+   "fields": 25,
+   "sha256": "cefc4cc9bb49e9f9ad0f0061b577635c195f8c1682c4f709b449133fef3363f1"
+  },
+  "duas/texts/314.json": {
+   "fields": 12,
+   "sha256": "1586cd10df885f68508ad7a8cb7dc30707d6252db7fb3f569de039ea3d3343f9"
+  },
+  "duas/texts/315.json": {
+   "fields": 31,
+   "sha256": "f5c8f1daa833b3735fbca7b071bedf634aacbbf1e12a7688e9bc327b14fd3b61"
+  },
+  "duas/texts/316.json": {
+   "fields": 30,
+   "sha256": "48dd2315b0729e859847e60e94bdf52f95ff4b7742b253adf707eb6e13122848"
+  },
+  "duas/texts/317.json": {
+   "fields": 2,
+   "sha256": "2ea83f60fc2adbf1568cf3edb3ee1d2408519a0ad77b218080029c4a0ad45c6f"
+  },
+  "duas/texts/318.json": {
+   "fields": 1,
+   "sha256": "388203c44e63a26fdb10174d347c74d49e3b31a963e60e7acd8ce8d24407d4d0"
+  },
+  "duas/texts/319.json": {
+   "fields": 7,
+   "sha256": "21860ee4d3eec155edb78a0652ca1aa613243e4c6ef1d873c59d7188fdf9c667"
+  },
+  "duas/texts/32.json": {
+   "fields": 83,
+   "sha256": "cbfd0c4b399f4562035fa2a93c88ec9a3a0e8df2e90168b31960f7944844f7bf"
+  },
+  "duas/texts/320.json": {
+   "fields": 16,
+   "sha256": "b6060aef4bd647545845aff8fa0afdb7dc310fe429c7e5d51a1eca33e341d263"
+  },
+  "duas/texts/329.json": {
+   "fields": 2,
+   "sha256": "d573ec9d6792d627cd116fba22dd1dd784ed934da48c124909f0347309227019"
+  },
+  "duas/texts/33.json": {
+   "fields": 99,
+   "sha256": "0cb6685fc87ebd6e94773f98e1c29f0e2cc9304204b47b5f1c4a4941905bf68b"
+  },
+  "duas/texts/330.json": {
+   "fields": 11,
+   "sha256": "8da9230a2c2ffd01608ee726a33252f4239b5b4026d72c94778ba33e52e1ece7"
+  },
+  "duas/texts/331.json": {
+   "fields": 8,
+   "sha256": "af48d2dcab3a8c4e4b90f7fee5b683a5b7c81f3fdc3f91b82dba954daecff8b4"
+  },
+  "duas/texts/332.json": {
+   "fields": 12,
+   "sha256": "0716b29eb5df02eeaf7f23c0ab68f0fdaea377f941c88a9f2c2845d43f683bc9"
+  },
+  "duas/texts/34.json": {
+   "fields": 44,
+   "sha256": "c1548ce40340a866e3154e5f63145d0837ac61c942447063b3b8a32f07e2cd3c"
+  },
+  "duas/texts/35.json": {
+   "fields": 12,
+   "sha256": "6161d3715035fd54bdf244dfd7f073e4ac07b2b878c7c3117ca3c4d21bd6e185"
+  },
+  "duas/texts/350.json": {
+   "fields": 20,
+   "sha256": "6e9737217d792365e3018515326e0afa6bc77ffb5148096f7aab829a64828426"
+  },
+  "duas/texts/352.json": {
+   "fields": 10,
+   "sha256": "be6750f96006a99a512e19fd13a5dd5c9748e47d1cb4091d280dca36a2198995"
+  },
+  "duas/texts/353.json": {
+   "fields": 4,
+   "sha256": "136259c8d0e77ec0dda8615665bbd418059c805a1325ed20c413b362b6030fac"
+  },
+  "duas/texts/354.json": {
+   "fields": 2,
+   "sha256": "31f82107a4a7c6ccf9cacaa17edad9cf3d68652f9bd23bc26e51fd841063fb25"
+  },
+  "duas/texts/355.json": {
+   "fields": 11,
+   "sha256": "43c33d1759fc52509b2c146afc8ebc13640d4442bca42a07a1152790e8b73739"
+  },
+  "duas/texts/356.json": {
+   "fields": 144,
+   "sha256": "7eda7bd091481ead0167ea905022633c813277e4063f8c8822a051e145715694"
+  },
+  "duas/texts/357.json": {
+   "fields": 37,
+   "sha256": "3cbb11761af658a07cfabc05afb95188b5f7cbb3af252a2bedd15fcdbe3cc699"
+  },
+  "duas/texts/358.json": {
+   "fields": 7,
+   "sha256": "c5412aebcf37ad3d242cfd08d33a1e5dd88309cdfdebd305e0b6861f8e358ed9"
+  },
+  "duas/texts/359.json": {
+   "fields": 9,
+   "sha256": "c9813f6af062b840559d56fb467d2af9202353f9b08c6dbdc46ae100fecafc01"
+  },
+  "duas/texts/360.json": {
+   "fields": 384,
+   "sha256": "047b5aad3e8a5073192143e0df434dc1599f5cbb5b691f90fe6b1c4c0b1091eb"
+  },
+  "duas/texts/361.json": {
+   "fields": 54,
+   "sha256": "8941947001bc8a24bce24c19a15eb0cb05ce2d19c413466f7bd9f9d949992d2d"
+  },
+  "duas/texts/362.json": {
+   "fields": 13,
+   "sha256": "109983f14cae633f3340ceecba832126a185a69fde983ecf612c2408b032e6d5"
+  },
+  "duas/texts/363.json": {
+   "fields": 19,
+   "sha256": "183ce1396cfa0a3120233449658def74eef701559484fed722ab78c58d285dcd"
+  },
+  "duas/texts/364.json": {
+   "fields": 19,
+   "sha256": "957a8b25ca3f74b7322ec6638a9ad35baff770e921bfd22bb70dfc275a3bf690"
+  },
+  "duas/texts/365.json": {
+   "fields": 2,
+   "sha256": "720a9c0908b5557ad6452615a8dccd0e42906136eb9ff621030fe3afdc394c64"
+  },
+  "duas/texts/366.json": {
+   "fields": 4,
+   "sha256": "98e0ed432ccd3d680aec82000903f18d0894a298dda7be9429ce382305cdcd54"
+  },
+  "duas/texts/367.json": {
+   "fields": 6,
+   "sha256": "7ed4bf60b174fbb07cb48efba4e20fa1dd7df670926163b5b61560e7f5aaedc5"
+  },
+  "duas/texts/368.json": {
+   "fields": 5,
+   "sha256": "15fc1ef647f8c4ce3ff21034d4277e6572b36ec724343624e6e6d5ec4006ff4f"
+  },
+  "duas/texts/369.json": {
+   "fields": 5,
+   "sha256": "cf910bc9f544e24c892c30529cb830a54229d7278e67db5835b366851a84d41d"
+  },
+  "duas/texts/370.json": {
+   "fields": 2,
+   "sha256": "be0b1ad4af6b8d34383dcfb4cd418f6c0cd469c0c059c1de0d3e9ec50af4b5cc"
+  },
+  "duas/texts/371.json": {
+   "fields": 6,
+   "sha256": "ded499158eb1755bf5f354eace8dadc5b64c320c05448c6fb1992684197354a6"
+  },
+  "duas/texts/372.json": {
+   "fields": 5,
+   "sha256": "077ac2f63cd98e2f94aff4d83d8e1b06ce41321d1d47bf5700cb1851f6307a1c"
+  },
+  "duas/texts/373.json": {
+   "fields": 4,
+   "sha256": "5ac57608e0362dc668b55bf1d6bc143415bdb8084bc3241ce3b3a78dac82f641"
+  },
+  "duas/texts/374.json": {
+   "fields": 3,
+   "sha256": "b9c012d6762056366b2892e1970ffc4857d8ef3f4a0f062695a52f1ef28e86c8"
+  },
+  "duas/texts/375.json": {
+   "fields": 8,
+   "sha256": "f67cf0bd262ff9cfc0029a97737413a53b505b2817992a865ab03820383e4362"
+  },
+  "duas/texts/376.json": {
+   "fields": 5,
+   "sha256": "e62baf61a7fed3aacae87f710a48704508e39f654cdd548f33e0e4414040d33e"
+  },
+  "duas/texts/377.json": {
+   "fields": 3,
+   "sha256": "9a3a77a4c77705665158b05fa9cdaf88cadd8c616c49bcb0319cdbc9adf243b0"
+  },
+  "duas/texts/378.json": {
+   "fields": 3,
+   "sha256": "888a77121281a1b45b6f15183ec060a11c5b28339c19550c6121aba7de6cfd9b"
+  },
+  "duas/texts/379.json": {
+   "fields": 1,
+   "sha256": "20a7e1540738749c9d532a27791d43feb3c352dcf1b6ec90fb34202071e2fcd8"
+  },
+  "duas/texts/380.json": {
+   "fields": 5,
+   "sha256": "a3493993ad9a3d1b93c5c874cddce11a5f9790876116cf9e568f65b7f8c1970f"
+  },
+  "duas/texts/381.json": {
+   "fields": 1,
+   "sha256": "fe70d7b0badb2f9101305d5c927132f07bd60f0744eadfd8325ab31ef4c8990c"
+  },
+  "duas/texts/382.json": {
+   "fields": 2,
+   "sha256": "b2b615b39109b025a0982bedd88cc39b201205ada1ec56fcec2733e01c70adb6"
+  },
+  "duas/texts/383.json": {
+   "fields": 2,
+   "sha256": "903e797d48057d5a491d1241b1c2939d31d931b195b3db9d156183eb9be8618a"
+  },
+  "duas/texts/384.json": {
+   "fields": 9,
+   "sha256": "a6038f3ac7b9e3c78c0ef2aee273a9f439826c4e453850ae546aea0da7a66787"
+  },
+  "duas/texts/385.json": {
+   "fields": 1,
+   "sha256": "313b151ad7f8a1d28ac4af5fa10f4542420a53f80d1c493b9c560c6e08fb2a43"
+  },
+  "duas/texts/386.json": {
+   "fields": 2,
+   "sha256": "413297b7d6d6342d1fe194989f393d1c63c6f126d95f9b81d349481f4537bbdd"
+  },
+  "duas/texts/387.json": {
+   "fields": 2,
+   "sha256": "ad24d533e5b032ee904bf37a30af5f3539fba5d938ea01a618a57e422ae72457"
+  },
+  "duas/texts/388.json": {
+   "fields": 2,
+   "sha256": "e8363b491b6d7f503871b00068e0583d0acdfff82883a60596deeddfe91c98ab"
+  },
+  "duas/texts/389.json": {
+   "fields": 2,
+   "sha256": "361803c26ba5c03962f50e6cfa34e508f8f5c2599be2067b00bcb052e24ad278"
+  },
+  "duas/texts/390.json": {
+   "fields": 3,
+   "sha256": "33a962122ea0f06607598b1c17a91cab0a018e289e41a56254b47f892ad5c579"
+  },
+  "duas/texts/391.json": {
+   "fields": 4,
+   "sha256": "206f34c6b60ea5f11cc9e441ba3789a4a84df11f5775c4e1969c62de50f71485"
+  },
+  "duas/texts/392.json": {
+   "fields": 1,
+   "sha256": "e13cebf17ec2adddd026858288fc8fed81b7b12b3e80e6d75fc6c2ae83c4d2b2"
+  },
+  "duas/texts/393.json": {
+   "fields": 2,
+   "sha256": "d4d2f29c89bdb0112692ceaaeec79d4276c09bc213d3faffbeda20329362bf8b"
+  },
+  "duas/texts/394.json": {
+   "fields": 2,
+   "sha256": "acab0ac80b0fdece468558f95f5b0bfae92131313221736823398be006a99a77"
+  },
+  "duas/texts/395.json": {
+   "fields": 1,
+   "sha256": "1229a9cb0970882ff441f693fa117f2a4f7ae30c3bbbce67a33ad4851b9753e2"
+  },
+  "duas/texts/396.json": {
+   "fields": 5,
+   "sha256": "2dda5c09bf61a65d54111d3af91906eee152254a8202688ebbd4dffdca1d3bef"
+  },
+  "duas/texts/397.json": {
+   "fields": 4,
+   "sha256": "8a7909a6b9ba2486827da70a5c868b9e6ebbff166e1ce330dd706547a59b6ec3"
+  },
+  "duas/texts/398.json": {
+   "fields": 5,
+   "sha256": "602daf151982c28a8f0116f45338669026b76f4b7992dc6ab9d77c7a31fa9065"
+  },
+  "duas/texts/399.json": {
+   "fields": 6,
+   "sha256": "d996935751a3b8df8bb0732579ca060c2755afe4f482eac7de4dba630da1b158"
+  },
+  "duas/texts/4.json": {
+   "fields": 198,
+   "sha256": "9581f460a96e36da50dd74732cd7e05cf104a473666c4387bf5209c989a64ad0"
+  },
+  "duas/texts/400.json": {
+   "fields": 4,
+   "sha256": "42b2afa91136048fdcb51a72157e82e956d13023a119fbdd41455f6a5ae33ed5"
+  },
+  "duas/texts/401.json": {
+   "fields": 8,
+   "sha256": "26f9cfa77eaf84db58fa152d81562628d921497c0b1e1b60e53fa8c7ace3673a"
+  },
+  "duas/texts/402.json": {
+   "fields": 4,
+   "sha256": "5c78eefa43dfb11e3f1002659d8586e5085ab0ef58812d7ffda9a9127e374487"
+  },
+  "duas/texts/403.json": {
+   "fields": 6,
+   "sha256": "b8578f11221715f16df3a7d88d28b56d94c5cdb5f5ffc986752891513cf8c183"
+  },
+  "duas/texts/404.json": {
+   "fields": 5,
+   "sha256": "71eb89d8787affc54a4bd8eb24cf5ed9e1e808cfc3c3ee1f87fc6f2a2cac7e98"
+  },
+  "duas/texts/405.json": {
+   "fields": 6,
+   "sha256": "60635b2d59557274a1d6d9a4917260e9867bc23ca260ae914d848abfae0160e0"
+  },
+  "duas/texts/406.json": {
+   "fields": 9,
+   "sha256": "77d1edcacee725e704d7bfbb3b3a532caf243557021300ff47a182905cdce51d"
+  },
+  "duas/texts/407.json": {
+   "fields": 5,
+   "sha256": "685da3b5e406f68b23a40023b2919edffd5d7a634c5beadbda1cd7695d985b4d"
+  },
+  "duas/texts/408.json": {
+   "fields": 16,
+   "sha256": "49526b41b763b8f70997f463190bd12289dfae024343d948846017f74fd4737e"
+  },
+  "duas/texts/409.json": {
+   "fields": 6,
+   "sha256": "21f9b0206c6a4c08d135f04eccd6b1d53bdff201ec3cd746b23ad1495bbffe1d"
+  },
+  "duas/texts/41.json": {
+   "fields": 65,
+   "sha256": "7cf44509b6a9b4a4636680c48d4ce57a3be9ad65b646c76cc13d77cd4c4b2aa6"
+  },
+  "duas/texts/410.json": {
+   "fields": 8,
+   "sha256": "d34917ffc134b641b66fcff0f09902c8a5d8512a7b49adb8bb65b48e865142c4"
+  },
+  "duas/texts/411.json": {
+   "fields": 26,
+   "sha256": "33b42415c5a66fd84d169cfc19158c4ba0423d14be43e2ef7ae8de28fce4eb3c"
+  },
+  "duas/texts/412.json": {
+   "fields": 5,
+   "sha256": "775874d968046ba6888a049cf65a942171ba8a31514d18c3a9f99822c4d33848"
+  },
+  "duas/texts/413.json": {
+   "fields": 10,
+   "sha256": "70e28427f5b19280e87c0c317ec763fee8b101322df56447e7dfe4c6c89870a9"
+  },
+  "duas/texts/414.json": {
+   "fields": 22,
+   "sha256": "c0b1aae8e3a156e3ce174c762718819e613c46cefc76c4c7629fe1c01318b289"
+  },
+  "duas/texts/415.json": {
+   "fields": 150,
+   "sha256": "35ec08898cf80d7755bc5cbbae5f899fae073ee84a410485d25b3d64b27390d2"
+  },
+  "duas/texts/416.json": {
+   "fields": 68,
+   "sha256": "a1234e5f7aa89407d3f28674e256b1ccafcfced3dd7ff78de9cfbd05b3642b02"
+  },
+  "duas/texts/417.json": {
+   "fields": 46,
+   "sha256": "e2521ae9bac12f58412edca2ef16264d9be2138d3cf1262939d5ff908db50092"
+  },
+  "duas/texts/418.json": {
+   "fields": 5,
+   "sha256": "4ce68bcf301eace791754a0d0abbe74fbcf8f2b803fce7cea932219eaea3c6cb"
+  },
+  "duas/texts/419.json": {
+   "fields": 7,
+   "sha256": "edc0779248e5a66ccce7ef0ec3207a9b6454949c015fd15ef6ce9b7302b12d68"
+  },
+  "duas/texts/42.json": {
+   "fields": 125,
+   "sha256": "aa58c7fc980149bd4cfbae78d4d43a9fe8c013dddc0e56f55127ba5a6b27f37c"
+  },
+  "duas/texts/420.json": {
+   "fields": 37,
+   "sha256": "b2f42e7f3d64eef80f57abdf00c03eeff72afe4b9901145df6e69c617e6eebcb"
+  },
+  "duas/texts/421.json": {
+   "fields": 46,
+   "sha256": "e707a2590ba7d3408528facb305ff9787ec5492bfffc2878762962bcf541ecd6"
+  },
+  "duas/texts/422.json": {
+   "fields": 22,
+   "sha256": "eb5712de80db65951478a8fbf2798d137b29e4185554aecfcf046b098dfedc24"
+  },
+  "duas/texts/423.json": {
+   "fields": 12,
+   "sha256": "e7d9b7d91d60294c83d5aef1cd942d3dc8e5086d3caaca8105601ad21264d956"
+  },
+  "duas/texts/424.json": {
+   "fields": 14,
+   "sha256": "e8f36a825e21dc8c22602dbfa02dc1ce9c3098add80a954b8941e06104b3a010"
+  },
+  "duas/texts/425.json": {
+   "fields": 51,
+   "sha256": "5e67984023d12adbf120d785131e7fca0cc76f44d4fff32916b524b47b65f86a"
+  },
+  "duas/texts/426.json": {
+   "fields": 37,
+   "sha256": "b2bda342e1c702403ea2bf4f8ae8cfa08be6a616b3029c76e2b871cf4184c5df"
+  },
+  "duas/texts/427.json": {
+   "fields": 15,
+   "sha256": "ccb9a6976adbd65c5f78718540d037372ac50721029362bd8632d3e7ab84f780"
+  },
+  "duas/texts/428.json": {
+   "fields": 17,
+   "sha256": "150edf6ebe8e57517ac2e5aea5802e1aacf4960e3b2dfcb6fca6d40b83661eda"
+  },
+  "duas/texts/429.json": {
+   "fields": 8,
+   "sha256": "f7978a29f8a2d25ef184aa81f0ed40888698b5cfe743318b4a595401b05ad1f5"
+  },
+  "duas/texts/43.json": {
+   "fields": 11,
+   "sha256": "6b16a18481d6d9699a5d10331927d29207a27b3e3e7e212f89e98f3f6701772c"
+  },
+  "duas/texts/430.json": {
+   "fields": 6,
+   "sha256": "c002dc0e14f108baa9c17455e8ecc3f68e74665649d20394d5f0b4edb475441c"
+  },
+  "duas/texts/431.json": {
+   "fields": 14,
+   "sha256": "a435367900495129b24b19bf53e6db1568dcc9d6292f59464e1439897d3f686e"
+  },
+  "duas/texts/432.json": {
+   "fields": 113,
+   "sha256": "6170ecfb6397a8820a96b963208272ed3e6be4417a565689d155f850a358e1b9"
+  },
+  "duas/texts/433.json": {
+   "fields": 91,
+   "sha256": "3452e80a015154922eea613e7fd90de4448adfe1bb52d823d15c4a148162a58a"
+  },
+  "duas/texts/434.json": {
+   "fields": 10,
+   "sha256": "c296a16b6b07cd33caf703c3de06ffb2f6b676f9423a1ca0cb0e41028408578c"
+  },
+  "duas/texts/435.json": {
+   "fields": 4,
+   "sha256": "da2edbbf963f4954687286d41489bc108c02d2b84118d016f96925714726f844"
+  },
+  "duas/texts/436.json": {
+   "fields": 61,
+   "sha256": "d5053fbd09a25e5610957943a878f8fc5c810c9027b7c1f63cc535e46164019f"
+  },
+  "duas/texts/437.json": {
+   "fields": 23,
+   "sha256": "afaf7b18d35cddddce47c5fa8b81ce007f67dbbe65992bf73f64aea59db33a1b"
+  },
+  "duas/texts/438.json": {
+   "fields": 15,
+   "sha256": "4d60c5fb750341cf29bda2448e25c4be5081d48893c1d8715e87daa17d7ef200"
+  },
+  "duas/texts/439.json": {
+   "fields": 16,
+   "sha256": "c2d91376c38a7c2158dfab3feb1d71a55b0d55e2b0d4b9c1aa40976c3ff93e1f"
+  },
+  "duas/texts/44.json": {
+   "fields": 24,
+   "sha256": "daa3b4d1dbcb8a0b1ddcc8141a32f64c535fee58485342a10698588856ef567c"
+  },
+  "duas/texts/440.json": {
+   "fields": 23,
+   "sha256": "c48e66322aad73d81792639c87acdc621d718e75b283aa627fe58e9b197f9605"
+  },
+  "duas/texts/441.json": {
+   "fields": 607,
+   "sha256": "821f03afcb45f2cc80848617e1a8fa49ad6d60b6a600c2bc4915fdd585aca707"
+  },
+  "duas/texts/442.json": {
+   "fields": 13,
+   "sha256": "24cae3adfffb81604aa7e8f909c2f8ab12577c947e3e1a00f46e0b366de144c8"
+  },
+  "duas/texts/443.json": {
+   "fields": 4,
+   "sha256": "5e913827a0f46d51793e65683ba20782d40dea549df050d1160d8be603929fe5"
+  },
+  "duas/texts/444.json": {
+   "fields": 5,
+   "sha256": "648628efca70eaefd55e1e2d056b3c50a55ef9b22bc87213ce97310098ff497c"
+  },
+  "duas/texts/445.json": {
+   "fields": 171,
+   "sha256": "ab0d456f17cf53cc160fd1744b65a6dfb98dbf079b00e0be3d204eda2ef02485"
+  },
+  "duas/texts/446.json": {
+   "fields": 45,
+   "sha256": "072edef346e4e816b09217e2f51a5b7fd94e2465c03f2e948798e9eb4c93b350"
+  },
+  "duas/texts/447.json": {
+   "fields": 65,
+   "sha256": "917c921c7171cd3cf0993a2f271debf5e7832d7d5eb4f2509175b6f16884ab9f"
+  },
+  "duas/texts/448.json": {
+   "fields": 8,
+   "sha256": "e5934280b636472ca466198ea19b13966d4e1cc45ac06760eb63927cb5519279"
+  },
+  "duas/texts/449.json": {
+   "fields": 12,
+   "sha256": "90b594445541cdc2017e54b85d78f419e4df7fb9b78027df50bcc18d11cf81cc"
+  },
+  "duas/texts/45.json": {
+   "fields": 12,
+   "sha256": "d27204e098aee3a206cb64fe197188747540b636a374495a1a56dab23ba40094"
+  },
+  "duas/texts/450.json": {
+   "fields": 23,
+   "sha256": "fa021e495e0ef66c7f199d6429e5e4412112ab73eb8f394d0fb19cf613075aba"
+  },
+  "duas/texts/451.json": {
+   "fields": 16,
+   "sha256": "456959e4cc742c4843a0a84b80902d49b8ce481b558ee21cd83fa2b8c7be3f24"
+  },
+  "duas/texts/452.json": {
+   "fields": 17,
+   "sha256": "ef0a2d8d4dcec4ea13cb7c9eefa4e5a02663546f72d708c01dd9a781b242b552"
+  },
+  "duas/texts/453.json": {
+   "fields": 128,
+   "sha256": "8124ac587cb988867e1994ca3c2c1aa4dc2c59e29f3c7713c7f8dff0085f2b19"
+  },
+  "duas/texts/454.json": {
+   "fields": 44,
+   "sha256": "7aaf6f24b9d17ebb91906f85b3456e570794891449437fbab2b98179da7717c8"
+  },
+  "duas/texts/455.json": {
+   "fields": 69,
+   "sha256": "1d7e480d559a54614d78ddf9f32c94ff6facc374d96cd4e9350bc762e3281551"
+  },
+  "duas/texts/456.json": {
+   "fields": 95,
+   "sha256": "d8f14461ab03ddb3ddc10e3dcfc9a52af2b59afa8a449c7757d8f6037ddbda9e"
+  },
+  "duas/texts/457.json": {
+   "fields": 33,
+   "sha256": "02e2090a5f562e206a53c1308d21d6f6d976f6b71100e838c1d15f4d50187715"
+  },
+  "duas/texts/458.json": {
+   "fields": 179,
+   "sha256": "9048e9284fa42642367c17659a22587bd4b81f48a42a9964c8ee3d009b4745b7"
+  },
+  "duas/texts/459.json": {
+   "fields": 164,
+   "sha256": "f50d585f6d665e7829dfd59d01a60c6e5e57639bdc1eb74e0bef02506c4fc289"
+  },
+  "duas/texts/46.json": {
+   "fields": 22,
+   "sha256": "bd7edb6d21816860479869a0046c7bd46a80e2804449f50a08a9acf834238bb0"
+  },
+  "duas/texts/47.json": {
+   "fields": 7,
+   "sha256": "4512cd7230310032c77e38d08e6e379ee542c629843ebae151e452d45cc2ab39"
+  },
+  "duas/texts/48.json": {
+   "fields": 17,
+   "sha256": "339b266ea1340f003eae832f3f0bc701c82e4af8fd23e2adb54e2f1330b5547f"
+  },
+  "duas/texts/49.json": {
+   "fields": 16,
+   "sha256": "3b1dda5f11c9e095405fc18b1875ca2a046d01145f95a501e28b59317216a38c"
+  },
+  "duas/texts/5.json": {
+   "fields": 22,
+   "sha256": "334a174dcb3d4bba10755c3b11ae44b42897d13b290786cdcdb58e79522c03c4"
+  },
+  "duas/texts/50.json": {
+   "fields": 30,
+   "sha256": "87276706ae4611d994b9420e87e02c8f3e2694f2dc566c109e786f923528126d"
+  },
+  "duas/texts/51.json": {
+   "fields": 15,
+   "sha256": "705882d36d2535e8d2856b118a94c18c0d870700cbd35f3ae4fa4b2c439f067c"
+  },
+  "duas/texts/52.json": {
+   "fields": 14,
+   "sha256": "5a73d7c1f5a49798be981bed778d858e857a89505a236e8b433d51a386b77a48"
+  },
+  "duas/texts/53.json": {
+   "fields": 187,
+   "sha256": "3d2d42d4ee42587fb2307a069f6717c5949fd13519b6c8ae09c1d8893d3f9a47"
+  },
+  "duas/texts/54.json": {
+   "fields": 39,
+   "sha256": "fd852f0ec2b0917d14d0dd7cf3d8667083d09fd69307c4389ba0cecff5022025"
+  },
+  "duas/texts/55.json": {
+   "fields": 9,
+   "sha256": "03eab9345015264f4b4b8e3cbaf12de69ec6e4165f2589a268c879c347586112"
+  },
+  "duas/texts/56.json": {
+   "fields": 6,
+   "sha256": "df32051e88e958478653cf80c32aec5ac0da5f6405da5573ca84424702b0e46a"
+  },
+  "duas/texts/57.json": {
+   "fields": 6,
+   "sha256": "da6c9dee0f63d0e330b8735fee5be17ad27d5c5a3623cf79c88bac402c6316c8"
+  },
+  "duas/texts/58.json": {
+   "fields": 5,
+   "sha256": "3c79dd139a763895f506f8540ed6fe18e6d2a366eac543beec24c53eb0e13e65"
+  },
+  "duas/texts/59.json": {
+   "fields": 5,
+   "sha256": "cdd4cfb82156ca64f83479f673c73dd15cf2137c9826e7d9c83f66aba36862b3"
+  },
+  "duas/texts/6.json": {
+   "fields": 13,
+   "sha256": "59cf007e3314b5fd9c4edc517fedd63aedd6bdf0df7bda3b8f28ccdbe68c9f3b"
+  },
+  "duas/texts/60.json": {
+   "fields": 7,
+   "sha256": "5166466e0297c25c8c9afb720e563d644aecdba00eb51988513f8ac82ce887b6"
+  },
+  "duas/texts/61.json": {
+   "fields": 6,
+   "sha256": "c1b512573c76c980c3d3e97f8df52a1a9f85c9826b3dc4aff5cdb6bf82e51951"
+  },
+  "duas/texts/62.json": {
+   "fields": 6,
+   "sha256": "0012b5aff0e4f175ba08553837e679f583151479fd834110a308fab1c04ce930"
+  },
+  "duas/texts/63.json": {
+   "fields": 6,
+   "sha256": "769298c180c5801bda5b954d404e1292eedc728ad7d8ee5ec4175375dbbab882"
+  },
+  "duas/texts/64.json": {
+   "fields": 6,
+   "sha256": "86d527dd6469b96c1f8bad761d3dde00aa94ba6f45ea685bf4a721428d449bd7"
+  },
+  "duas/texts/65.json": {
+   "fields": 6,
+   "sha256": "a00acefa71525ab3c8ed1b0db8cab9741b8b525f3a6f48273e5ea3f17ff239b5"
+  },
+  "duas/texts/66.json": {
+   "fields": 6,
+   "sha256": "9eeb8f2839ba6ea6dc8e9d416b2d8e34153e7e6a1d09e3a1d1901c59301bff9e"
+  },
+  "duas/texts/67.json": {
+   "fields": 6,
+   "sha256": "1cfbdfa786550a1bfce0697ac352a8d02efb7c312476cfd62b8d3224338ef850"
+  },
+  "duas/texts/68.json": {
+   "fields": 7,
+   "sha256": "b2427384df090cc0569540381938c150a3497381bd41b9d48321affe18a97297"
+  },
+  "duas/texts/69.json": {
+   "fields": 6,
+   "sha256": "2dbe4f23ebdf390c603371a17069c0fbde867e4ee28c09ab92de3879cfb0560c"
+  },
+  "duas/texts/7.json": {
+   "fields": 4,
+   "sha256": "b0fad2ef16cacd8efe3950140544e08996cee01aca865bf7d36c10d9660f0b23"
+  },
+  "duas/texts/70.json": {
+   "fields": 6,
+   "sha256": "6eae8910a7bd495c2f221e0956bd5654b4533baafe300763da812424c06ff50a"
+  },
+  "duas/texts/71.json": {
+   "fields": 5,
+   "sha256": "7c1927b9165351a6480aed85632dbc3e7e3f4aa800dbd1219ff2cbecc5043e9e"
+  },
+  "duas/texts/72.json": {
+   "fields": 6,
+   "sha256": "1564b1827c4acc6232e7e187a76c47d9a774b4f3b6ffa7cf4da60f7932e3d536"
+  },
+  "duas/texts/73.json": {
+   "fields": 7,
+   "sha256": "2dd240897f11ea3d6a090d79e87201faae3dd8455692fe56d0e6f8b1667370bf"
+  },
+  "duas/texts/74.json": {
+   "fields": 6,
+   "sha256": "f6f12021243ed4a42813ddbf586a448d5cae6be3739a3de3495879f80bd8465d"
+  },
+  "duas/texts/75.json": {
+   "fields": 6,
+   "sha256": "84e6cbc78ceb5d294f3d774cf9e6162e92c2dc011a14200edff7af0538400cd5"
+  },
+  "duas/texts/76.json": {
+   "fields": 6,
+   "sha256": "f8ba7fa989b6f68ade374351df2cbc410647f6f834161eb81e3a6d09ff40184f"
+  },
+  "duas/texts/77.json": {
+   "fields": 6,
+   "sha256": "b1b2df03ff2f14e56b8094a536f0ad75f70aa78061428d51f439993fea7b6cc8"
+  },
+  "duas/texts/78.json": {
+   "fields": 7,
+   "sha256": "19d9a42ccddd23e9a97f84c6cb9aa3cac6bb304051cecbda9adfe1a4d4f9d7a6"
+  },
+  "duas/texts/79.json": {
+   "fields": 6,
+   "sha256": "bbdcdf714448805c3ad4e2e3ea582b3f300aa3ed30b1a338062a301453d2697f"
+  },
+  "duas/texts/8.json": {
+   "fields": 230,
+   "sha256": "080cdfe1a2f3acd903c2c8617691137e108f498e391c9b3957eb1999472463d8"
+  },
+  "duas/texts/80.json": {
+   "fields": 6,
+   "sha256": "3a9caabba021fddc9bb4c60966bd30463edafbc12eba94dac9edc1605f67503e"
+  },
+  "duas/texts/81.json": {
+   "fields": 6,
+   "sha256": "5edba2f09f854ae01664f306ef379c0557210d5dee6574b9ab49f1ad68af1d71"
+  },
+  "duas/texts/82.json": {
+   "fields": 7,
+   "sha256": "34024c81a52e083380bb71e07a8e54fdae48a192b5e8a099bb5471d562d62cd3"
+  },
+  "duas/texts/83.json": {
+   "fields": 7,
+   "sha256": "a2f17311a7ed3f979be679c74f5f844fdbb11c324e57f659f3a4c27259ba1c55"
+  },
+  "duas/texts/84.json": {
+   "fields": 6,
+   "sha256": "60b2aa25096629bdd64fd6794a7df36d5b5b26cbc5ea2490441425634007244d"
+  },
+  "duas/texts/85.json": {
+   "fields": 6,
+   "sha256": "f7d15a4f97fad8d86cc7d61f230bf9d1feb4ea7da431d1e58552fb5006845d16"
+  },
+  "duas/texts/86.json": {
+   "fields": 6,
+   "sha256": "9c01bcd0043b537df74419c2eda5b89b426f7b24d14d92144a31e29f2a1407d9"
+  },
+  "duas/texts/87.json": {
+   "fields": 22,
+   "sha256": "ef7f7435ea22fcf611051a5d8f646628157ebc4e19ca271b4e9e4881f91cb921"
+  },
+  "duas/texts/88.json": {
+   "fields": 22,
+   "sha256": "90c12e408a9b802d94d123a2c6988be4a2821fd3cdad3c1c1d36538f9ef9886a"
+  },
+  "duas/texts/89.json": {
+   "fields": 22,
+   "sha256": "3dad1a621314917322706faa65c98cca353ffc09a37c731441f0db232f03fa9e"
+  },
+  "duas/texts/9.json": {
+   "fields": 95,
+   "sha256": "0efcb46e0d4024eb6d2a89d2b292dc42505f8f1b98d02d2ed7df4bc72b4cfbad"
+  },
+  "duas/texts/90.json": {
+   "fields": 25,
+   "sha256": "2a90d620c823bc6103bbf918cdcbff4e72a27ae795b851aceb0c7dedfbae10e2"
+  },
+  "duas/texts/91.json": {
+   "fields": 21,
+   "sha256": "e4fa2b7d9c47656f43f70edea5585724be17c92d4e6080deb75bc8460555f037"
+  },
+  "duas/texts/92.json": {
+   "fields": 22,
+   "sha256": "c3ab58df518657c9094bb565f218b4886eaa2d89337d1eb2be274d60b5ef8ed7"
+  },
+  "duas/texts/93.json": {
+   "fields": 26,
+   "sha256": "986f7c3fb3d9c9b6bc2791a427be026b544eb0ff93079bac3b23227af2bf9c3d"
+  },
+  "duas/texts/94.json": {
+   "fields": 23,
+   "sha256": "5084e45ccb4cca70386fae3957964d355ccaee5d73c791dd59b9fb5443d03ef4"
+  },
+  "duas/texts/95.json": {
+   "fields": 22,
+   "sha256": "4444c45cdf1baefcd51b7b0d226b10dd9e73eec71a207075c1190e9c28f89291"
+  },
+  "duas/texts/96.json": {
+   "fields": 24,
+   "sha256": "199588b50cabee7028fadd09dc686d968682501bfe2114f94a77af403ee18ca5"
+  },
+  "duas/texts/97.json": {
+   "fields": 68,
+   "sha256": "2f529deec04ca57b831b2f4107890c67dd6f55cc391cbb19762b5a08f7b7311d"
+  },
+  "duas/texts/98.json": {
+   "fields": 2,
+   "sha256": "0d00dced6312ba21a769677f7db86147856da24a0e40c47e9bd941479d63df47"
+  },
+  "library/kafi.json": {
+   "fields": 3227,
+   "sha256": "f2d3eb7e2f71fbb1232ad1dd297a7bb6208a04ed265b90e05c883e8e4553763b"
+  },
+  "library/nahj.json": {
+   "fields": 2260,
+   "sha256": "b9ad7360e8133a647e4edf36b5dabbf950b30ffc21282434b547dd61c62d3566"
+  },
+  "quran/chapters/1.json": {
+   "fields": 7,
+   "sha256": "67ba8215fb1b0d604530507524a60194073011adfb2cc6ff820e25aa169af8f1"
+  },
+  "quran/chapters/10.json": {
+   "fields": 109,
+   "sha256": "ba438c5b8244bea8b151c503b190c1bf4fde7f5aa73e4d5a6608174c001a8ccb"
+  },
+  "quran/chapters/100.json": {
+   "fields": 11,
+   "sha256": "5f29d7fcabcade48090e0d3251291bd0782f2363c99a77b6ff086dd3a081fccd"
+  },
+  "quran/chapters/101.json": {
+   "fields": 11,
+   "sha256": "5bf6fd7caed8aa17671c199841bde92a8fda839917550c092104395a7112a4be"
+  },
+  "quran/chapters/102.json": {
+   "fields": 8,
+   "sha256": "18d582a7d530755a9136329323210244ec844ea7ea72f85ace54f73525b00cea"
+  },
+  "quran/chapters/103.json": {
+   "fields": 3,
+   "sha256": "e9cc83723608e126210f8d8ffb80ac9efbc65f2dc4185aa4fe78d8ae6a6a8ed0"
+  },
+  "quran/chapters/104.json": {
+   "fields": 9,
+   "sha256": "b06f1b2bc4d55aed26bb4e9c7e6af3df2b4c04a4b40f12c1cf03be4e07c8656b"
+  },
+  "quran/chapters/105.json": {
+   "fields": 5,
+   "sha256": "bb302303d06ef5307bcbec335bea4a8f33f69f79e6f89091374e4e9e37a53857"
+  },
+  "quran/chapters/106.json": {
+   "fields": 4,
+   "sha256": "3efe8fdfbbbe7ae5b9d0108eaefca60c6f46727d139696bbaf3245fc858b2360"
+  },
+  "quran/chapters/107.json": {
+   "fields": 7,
+   "sha256": "2f829f4b4e63513f04872a4de1d64cde85b62a6fa55e7b1a36d7828af5d99516"
+  },
+  "quran/chapters/108.json": {
+   "fields": 3,
+   "sha256": "103ab7de231a1d28c4f50c520881240a1bb76f381d1ba24066ba7eb763f76bef"
+  },
+  "quran/chapters/109.json": {
+   "fields": 6,
+   "sha256": "fca585d52b11369ea2ab563bf8ac8c8e922745792eed83a73925253c064158d8"
+  },
+  "quran/chapters/11.json": {
+   "fields": 123,
+   "sha256": "6f3c49b9cdd4c4f9318e5d6b01050c81ab94524a416254767c7df469f1715aa0"
+  },
+  "quran/chapters/110.json": {
+   "fields": 3,
+   "sha256": "eff5dff7b008f234b3095ad72014c6cd0a9150568d02a790bef0ff762dd66927"
+  },
+  "quran/chapters/111.json": {
+   "fields": 5,
+   "sha256": "ecb7d81f090d4c9920b90a714fbdee4d0138c70df25457797f015c43190437f2"
+  },
+  "quran/chapters/112.json": {
+   "fields": 4,
+   "sha256": "3e290f5373febf4136272f8a8ff5687a7e02854e4a1477a480874d5ce4686329"
+  },
+  "quran/chapters/113.json": {
+   "fields": 5,
+   "sha256": "c10ff17c3fbd469f0577e0131bab2ea272f6b8c6d5e2a7ce1ef27813ae48e413"
+  },
+  "quran/chapters/114.json": {
+   "fields": 6,
+   "sha256": "2d3d2f5f887176f82129b50f0ca3869f7535c27cb6e61506d1a9c6aea573c448"
+  },
+  "quran/chapters/12.json": {
+   "fields": 111,
+   "sha256": "33dddf53589d8432805e572ba3dad3da684c0f86465410d45074711c86a9ac19"
+  },
+  "quran/chapters/13.json": {
+   "fields": 43,
+   "sha256": "f37c1e8d7207d5eb03b603bfe83cb3a4c51bf30cd0fd035ff5e301f403fe87b7"
+  },
+  "quran/chapters/14.json": {
+   "fields": 52,
+   "sha256": "e3f14ea9092af66da9177b60bb653655afedff6cf2c3ea0f83c5e2201a3afe33"
+  },
+  "quran/chapters/15.json": {
+   "fields": 99,
+   "sha256": "40ddb2639f1c0725bba988ff11e43ac0d909bbb59cbdae701b7dbe271bc92c05"
+  },
+  "quran/chapters/16.json": {
+   "fields": 128,
+   "sha256": "6401ada462dd5e6bfb90003dd1a4ebfd57ac55809d5bf60099f86ea7a90951d8"
+  },
+  "quran/chapters/17.json": {
+   "fields": 111,
+   "sha256": "9559e005a983aab19a398f0dbf020256e3e67c6a73bbfc4e2eccb4057e81cbd7"
+  },
+  "quran/chapters/18.json": {
+   "fields": 110,
+   "sha256": "d03d55dc2ee96b22a2e1a102602f98ffc94b117ce3f233a8c28600908cfa69ee"
+  },
+  "quran/chapters/19.json": {
+   "fields": 98,
+   "sha256": "7c377d7c5ebdfb9040be1154b756aef51dbce43a001900b9a19272475d5902a0"
+  },
+  "quran/chapters/2.json": {
+   "fields": 286,
+   "sha256": "9bb7dcb52fd6c49b04bb36857a4dfeee56f3c02b2a4e2eb49bded6e046a31233"
+  },
+  "quran/chapters/20.json": {
+   "fields": 135,
+   "sha256": "d1966a374878b1c913740cf96456d6e105d27f2d2bf657d91ac0a9536ca56bef"
+  },
+  "quran/chapters/21.json": {
+   "fields": 112,
+   "sha256": "48d857caf41d63646946bb9ef45c8cecdf9ae5deadcf2796baf39b11b0c3f7f0"
+  },
+  "quran/chapters/22.json": {
+   "fields": 78,
+   "sha256": "37db6c8700105e8a73bfe8cd523be387fe04a0ad3b2b4c94082f2c5ee338523d"
+  },
+  "quran/chapters/23.json": {
+   "fields": 118,
+   "sha256": "a11a2eff7d1d93db2c85bc3e3f24f6f37696fe2bba6ece59fc68ca8cb7d55c27"
+  },
+  "quran/chapters/24.json": {
+   "fields": 64,
+   "sha256": "f0e14d2aa9c23646da07a323da4cb93519af4b3ad07eb018af0a76e186b54cf6"
+  },
+  "quran/chapters/25.json": {
+   "fields": 77,
+   "sha256": "ae7ecfd2941026df50cb6105c3cdc051453d5d8ed56359c9f670d7831844f0af"
+  },
+  "quran/chapters/26.json": {
+   "fields": 227,
+   "sha256": "d975feba4d3e4d301118e4253391d0fecb11ad660a6f8c1ffe02b2029fb3ab3a"
+  },
+  "quran/chapters/27.json": {
+   "fields": 93,
+   "sha256": "d8ab9e44e5abf7f2321d7b9204e83613a729fbf9894b3dbaf4d6a1296974fa7f"
+  },
+  "quran/chapters/28.json": {
+   "fields": 88,
+   "sha256": "5bbc69bcf643624949d16fb68650bd54c27166e7b6f9fdccc651ed4a0e0f6b0a"
+  },
+  "quran/chapters/29.json": {
+   "fields": 69,
+   "sha256": "4eddf2c47c5e1efe4d7236872c4d02b1f2095f509a3526d755be706a69a008f2"
+  },
+  "quran/chapters/3.json": {
+   "fields": 200,
+   "sha256": "b749db6f9d803408d5227b5ef9dc48bfae39e29c9c253313fdf3b054018604e0"
+  },
+  "quran/chapters/30.json": {
+   "fields": 60,
+   "sha256": "2dfc7a1b330419cc54c93970bb2ce220cb9edb3dd6d3930391e5ce92b429626b"
+  },
+  "quran/chapters/31.json": {
+   "fields": 34,
+   "sha256": "c7f0bde47000efb16a49b42bca2ae33a04b6ccf6dbdce1b01b6901369587d7f9"
+  },
+  "quran/chapters/32.json": {
+   "fields": 30,
+   "sha256": "a891b14523b90f7994060211c7c504a6383715d8fcdc85f6181f756e379e7087"
+  },
+  "quran/chapters/33.json": {
+   "fields": 73,
+   "sha256": "f0da83dc445fbac6018c6609c048ecec746dc5ce6e9b82d13707adcda9e2100b"
+  },
+  "quran/chapters/34.json": {
+   "fields": 54,
+   "sha256": "e8fcdb2505bbe9ac3b66a8a05698be2b5ea00bcf4938df9d5c6287bd7adee906"
+  },
+  "quran/chapters/35.json": {
+   "fields": 45,
+   "sha256": "f0476335bdad1997b08efdf299bf78ff92f547cc5592d12e2cab09fa32f98574"
+  },
+  "quran/chapters/36.json": {
+   "fields": 83,
+   "sha256": "06dbdeb38967c989098f383e9134ba9b0327778bdb3c91a8ca8f4c4dd6659a47"
+  },
+  "quran/chapters/37.json": {
+   "fields": 182,
+   "sha256": "7a7e4b7b7dd3e78ec2a4abfb0017a264454a96af191c099051a4a01730ece94c"
+  },
+  "quran/chapters/38.json": {
+   "fields": 88,
+   "sha256": "f578aa48dc4ca4e9f9ad2cf395e6002661489f22233bdd85f8b7b4f5fec3fdc1"
+  },
+  "quran/chapters/39.json": {
+   "fields": 75,
+   "sha256": "fd4f062329627e2ee4b43e34058e030b18fc8d4a1bbbd63aa8e9d30864f9a672"
+  },
+  "quran/chapters/4.json": {
+   "fields": 176,
+   "sha256": "ae4db9d69f5e143c7266a48eda94affdd1081bcb73f840cf7425890b4dc70a95"
+  },
+  "quran/chapters/40.json": {
+   "fields": 85,
+   "sha256": "7d2b6a54a14b87fa01ac3f201b3e763404e0a7cbe8e81b3ce7bb6baf52d8f6ea"
+  },
+  "quran/chapters/41.json": {
+   "fields": 54,
+   "sha256": "47fec654373b27fac08a415a1a1ee932492fe71b7a4add37f264f7eb7c5c677f"
+  },
+  "quran/chapters/42.json": {
+   "fields": 53,
+   "sha256": "8febac143a6d03f3599700499b5b176148b40d1d1e3f30d2aec7c5a6b0fd311d"
+  },
+  "quran/chapters/43.json": {
+   "fields": 89,
+   "sha256": "2886de2b857d7d2382d3f32dcf10db928e4a5363cb91df67d073f032efe63826"
+  },
+  "quran/chapters/44.json": {
+   "fields": 59,
+   "sha256": "4f002f474c20c3bd20ba2ca9db5577c126c4cc4f8b6831cf47983dd62204fc56"
+  },
+  "quran/chapters/45.json": {
+   "fields": 37,
+   "sha256": "bca693bc9518c57680aa0aa704c641fab13529bcedee8b356c20ffb4ea24abbb"
+  },
+  "quran/chapters/46.json": {
+   "fields": 35,
+   "sha256": "e8f90f3bd408a37ca14ebc2d25587108ca2c8d26bceef52655333b8c31bc72b6"
+  },
+  "quran/chapters/47.json": {
+   "fields": 38,
+   "sha256": "09e1dd3574cf48365c9a504a82cbdc39ae17a62dd7bf8f2f8dfe97b363011f9e"
+  },
+  "quran/chapters/48.json": {
+   "fields": 29,
+   "sha256": "38e5b3bf17477c30357036318d05f4371d0380b019f9eb48949a3f2ee746aa89"
+  },
+  "quran/chapters/49.json": {
+   "fields": 18,
+   "sha256": "8c5a182de6c94db1a5a68cbe9583b77e7d3e49b58ea3af49c4a5dc25faa1fc7a"
+  },
+  "quran/chapters/5.json": {
+   "fields": 120,
+   "sha256": "1c7dfcc369991d15afef2ba21f1507a033dc7ce7e0d7b85775254d4a17a9f9a2"
+  },
+  "quran/chapters/50.json": {
+   "fields": 45,
+   "sha256": "c93d74355b781caae1ec2425e5cee666f2a3c1783ac112873631a231322a3163"
+  },
+  "quran/chapters/51.json": {
+   "fields": 60,
+   "sha256": "f6a5ace6af7e687949fe497e57fa46db5ee7ec858f45afa0e5cd7190a65e1d82"
+  },
+  "quran/chapters/52.json": {
+   "fields": 49,
+   "sha256": "125558703fc5162a8901bec4d5afb2598d3ba0bc5048a10de13c89fef3ca17af"
+  },
+  "quran/chapters/53.json": {
+   "fields": 62,
+   "sha256": "c6700c95d1611d4e70b24675ba76d8dd199295d3db556cdb74414ce5ba21bf34"
+  },
+  "quran/chapters/54.json": {
+   "fields": 55,
+   "sha256": "d3dc8fc85e1b5c45512bd71dbfcfbe87f729a7a87fc6691a11e3684e83290d3c"
+  },
+  "quran/chapters/55.json": {
+   "fields": 78,
+   "sha256": "bebfd744e09dc5b73c5b78aa5b3235240910fceb3a8b7b4650d35dbc1915706f"
+  },
+  "quran/chapters/56.json": {
+   "fields": 96,
+   "sha256": "e2223ccc15b10b3134d1046576d904ee89d42a2df253729f9067a5635c79a9c6"
+  },
+  "quran/chapters/57.json": {
+   "fields": 29,
+   "sha256": "ec51f082910d79d2aafc42a98b847666b7319c6b8fbf179bd13e38d7fc54f69a"
+  },
+  "quran/chapters/58.json": {
+   "fields": 22,
+   "sha256": "7ea8564cc9df3afcff57036eb38f02bbc614a0d4a592a90c1d17c0110ea7bf7f"
+  },
+  "quran/chapters/59.json": {
+   "fields": 24,
+   "sha256": "f69ace710f9a55296bf129db77e9dc3604557c771863f4a9eebb5ed6caafe9e8"
+  },
+  "quran/chapters/6.json": {
+   "fields": 165,
+   "sha256": "43d84201c7340e5d29d5a9eb188967b9e9a1f7fd0b61fa4af92d474934bc6fde"
+  },
+  "quran/chapters/60.json": {
+   "fields": 13,
+   "sha256": "25fdb18ef102951e1159b54cb304d2d6876c55f506f12dea8c521aade5cc46e6"
+  },
+  "quran/chapters/61.json": {
+   "fields": 14,
+   "sha256": "dd53cdae7d9605022a54807ad01be49633e1f013f1ad0ac49322fc48a99fbe6d"
+  },
+  "quran/chapters/62.json": {
+   "fields": 11,
+   "sha256": "dfa3c98b40cc97c62f914b844df9a9936eced76a1cc86dc2edcf2bdda4965237"
+  },
+  "quran/chapters/63.json": {
+   "fields": 11,
+   "sha256": "af4bc6fe4e65829a799e75fe6076764d91bb15d48fafbf36ec68cbb9f310be83"
+  },
+  "quran/chapters/64.json": {
+   "fields": 18,
+   "sha256": "29719a8b8a554fb0ca8ad2f53d19e9fc42d50647fea6d1904e54b615c72161a4"
+  },
+  "quran/chapters/65.json": {
+   "fields": 12,
+   "sha256": "4ef33f67a856f7fde45e5181fe30a3821162200dcba0f51b34965e54407a079d"
+  },
+  "quran/chapters/66.json": {
+   "fields": 12,
+   "sha256": "8cf9956b937d6746dcfe892832900e8d9c1f968572d502218b50b3bbf84e1de7"
+  },
+  "quran/chapters/67.json": {
+   "fields": 30,
+   "sha256": "1b440da94d443bca9a2f093634d837f6c4e01d631e6430861b43b76c7de3b40f"
+  },
+  "quran/chapters/68.json": {
+   "fields": 52,
+   "sha256": "a9b78ca9cc1c1078a495b63dc91e949a4e2525d023120438266a7d5d3a412998"
+  },
+  "quran/chapters/69.json": {
+   "fields": 52,
+   "sha256": "d6ea617421fa6dbbaa7752853d158935cab1f03c270f6a7ee43754680511df95"
+  },
+  "quran/chapters/7.json": {
+   "fields": 206,
+   "sha256": "13c5c022c8d37a170c09284c83e58be579e4367708c1cb7cbb161763456aa288"
+  },
+  "quran/chapters/70.json": {
+   "fields": 44,
+   "sha256": "b713f4767496bb98ac464a22b8c95ff49a69cf565f6fe533c6c6f28cc3eac070"
+  },
+  "quran/chapters/71.json": {
+   "fields": 28,
+   "sha256": "30d436c67a2fa391429cb62ffc4dc8c67925ef5804e4a197e00a771415dd6c72"
+  },
+  "quran/chapters/72.json": {
+   "fields": 28,
+   "sha256": "fedd0f0ba5a996b111d54cf667007a11287e404fefecf3f24debb5408c876df0"
+  },
+  "quran/chapters/73.json": {
+   "fields": 20,
+   "sha256": "5b549e5eaa856748267bdfc77be7c835827fbdd77732b9126bccf8709964036d"
+  },
+  "quran/chapters/74.json": {
+   "fields": 56,
+   "sha256": "20fb57906a1f7d97f2c0c54469340f190cd18bdfa71229f580d356280f52a8ef"
+  },
+  "quran/chapters/75.json": {
+   "fields": 40,
+   "sha256": "75f997d320601a311245321e9e92c14c9de4faf1505f2dc65ac751ccfac0167b"
+  },
+  "quran/chapters/76.json": {
+   "fields": 31,
+   "sha256": "b6195ddc527e559729e3182c8ec86299f3ae81172a2222f9f3de69b06a1409db"
+  },
+  "quran/chapters/77.json": {
+   "fields": 50,
+   "sha256": "e2533a83ce80c59077f538716ebf75ddfd49723d64ee3041341c7f349ca1e17d"
+  },
+  "quran/chapters/78.json": {
+   "fields": 40,
+   "sha256": "13a382a3feb66b390b089e5cf1c7f65d14b879d9596188a771401fa1a046619a"
+  },
+  "quran/chapters/79.json": {
+   "fields": 46,
+   "sha256": "c3acee2cf9cf4b91e05c0b3581164a9a1d7b7fcf16b608941c455ff7a473aa5c"
+  },
+  "quran/chapters/8.json": {
+   "fields": 75,
+   "sha256": "47281bfb2a8a3f212e6a058a394af57373bc29d74274a3f360763a75f37943bb"
+  },
+  "quran/chapters/80.json": {
+   "fields": 42,
+   "sha256": "6e91cc1b054522ef7acea40db8cb1f05fb89887206fad2f5b7f76a0c513604db"
+  },
+  "quran/chapters/81.json": {
+   "fields": 29,
+   "sha256": "8b8063fe2fa125f63f6d498326db368294f25c36d0e2280b8280a9c59daa17fb"
+  },
+  "quran/chapters/82.json": {
+   "fields": 19,
+   "sha256": "8d0bbd4b46a3be889c04d3757c8d12403e3699ad3e18c24f1e648b89a2effa17"
+  },
+  "quran/chapters/83.json": {
+   "fields": 36,
+   "sha256": "65c294a0bec33adc6c89d4a7bdea5c199573c6bf0e6d696d4a2c152a30fd0e15"
+  },
+  "quran/chapters/84.json": {
+   "fields": 25,
+   "sha256": "fd22ef342543af0396ed2ce18fc8981da3c24ce46a11690b5412cf664f32ec73"
+  },
+  "quran/chapters/85.json": {
+   "fields": 22,
+   "sha256": "9833119063789b49fac1db5821318e5522a31f045b69a40073241e8e7f7e2f0d"
+  },
+  "quran/chapters/86.json": {
+   "fields": 17,
+   "sha256": "c845c3583830072904524c06b441bc96ce16b5ef7da903a9888deead572b4a90"
+  },
+  "quran/chapters/87.json": {
+   "fields": 19,
+   "sha256": "4657c11c81126f910e72ca01b260629b45e5e52a7bbda17f945ced5e5df41c34"
+  },
+  "quran/chapters/88.json": {
+   "fields": 26,
+   "sha256": "31e415edeec0fdb2dfed4aeac7320ebd33ac0838fd429a7f969c6ddab5b46fe9"
+  },
+  "quran/chapters/89.json": {
+   "fields": 30,
+   "sha256": "c6e2585a8d32e3116be743e1890cf0926e2a1ab73a4abc1adaed6bc6288ee79a"
+  },
+  "quran/chapters/9.json": {
+   "fields": 129,
+   "sha256": "a3b17ddd1fa767a45b8f2d408ff72d383890dfbe2f569c45d83bf2a1fe8f4f14"
+  },
+  "quran/chapters/90.json": {
+   "fields": 20,
+   "sha256": "1e9d7dbf3b36e1d09af56e91bfb279d270d780c85f839343804f89cbcecbd874"
+  },
+  "quran/chapters/91.json": {
+   "fields": 15,
+   "sha256": "4e33e78c4bda0137517d6f98a6fac6778bb344a33cdb0995c8e13800c8b21915"
+  },
+  "quran/chapters/92.json": {
+   "fields": 21,
+   "sha256": "61900ef8bc97f292767a2ba6e9422ee67790dcce5ea4ef9784e25e29ccb0dc9a"
+  },
+  "quran/chapters/93.json": {
+   "fields": 11,
+   "sha256": "c151bb9e5931d5e509d27400ab521f991d651458fdbbed2f6e034f9e6bfdcea6"
+  },
+  "quran/chapters/94.json": {
+   "fields": 8,
+   "sha256": "cd66765afd25c7865ebfd9170d9b84df93c132d6adbf3b1145b1b2b085e36d67"
+  },
+  "quran/chapters/95.json": {
+   "fields": 8,
+   "sha256": "1a556858fb167592e8a781666ba69a558d464d10603273b0de079d12c3503d37"
+  },
+  "quran/chapters/96.json": {
+   "fields": 19,
+   "sha256": "ae480df6477c5bfb39ff7206f23da43dd23c46b9e1f74bb6cd7ea2e3d27983fa"
+  },
+  "quran/chapters/97.json": {
+   "fields": 5,
+   "sha256": "ca844eb2addc8827a0c9439332706cd0e924260bdaafa1b82cc7b88acdf6d6cf"
+  },
+  "quran/chapters/98.json": {
+   "fields": 8,
+   "sha256": "99ebf38e99fe398c913424c536ac96d680fe91c98de0138d03c77ef29a051232"
+  },
+  "quran/chapters/99.json": {
+   "fields": 8,
+   "sha256": "b16dfabfa72da557333f6bf7bfd443a3163b32cfe8edd2b487b6de6324b79d4f"
+  },
+  "quran/chapters/ur/1.json": {
+   "fields": 7,
+   "sha256": "67ba8215fb1b0d604530507524a60194073011adfb2cc6ff820e25aa169af8f1"
+  },
+  "quran/chapters/ur/10.json": {
+   "fields": 109,
+   "sha256": "ba438c5b8244bea8b151c503b190c1bf4fde7f5aa73e4d5a6608174c001a8ccb"
+  },
+  "quran/chapters/ur/100.json": {
+   "fields": 11,
+   "sha256": "5f29d7fcabcade48090e0d3251291bd0782f2363c99a77b6ff086dd3a081fccd"
+  },
+  "quran/chapters/ur/101.json": {
+   "fields": 11,
+   "sha256": "5bf6fd7caed8aa17671c199841bde92a8fda839917550c092104395a7112a4be"
+  },
+  "quran/chapters/ur/102.json": {
+   "fields": 8,
+   "sha256": "18d582a7d530755a9136329323210244ec844ea7ea72f85ace54f73525b00cea"
+  },
+  "quran/chapters/ur/103.json": {
+   "fields": 3,
+   "sha256": "e9cc83723608e126210f8d8ffb80ac9efbc65f2dc4185aa4fe78d8ae6a6a8ed0"
+  },
+  "quran/chapters/ur/104.json": {
+   "fields": 9,
+   "sha256": "b06f1b2bc4d55aed26bb4e9c7e6af3df2b4c04a4b40f12c1cf03be4e07c8656b"
+  },
+  "quran/chapters/ur/105.json": {
+   "fields": 5,
+   "sha256": "bb302303d06ef5307bcbec335bea4a8f33f69f79e6f89091374e4e9e37a53857"
+  },
+  "quran/chapters/ur/106.json": {
+   "fields": 4,
+   "sha256": "3efe8fdfbbbe7ae5b9d0108eaefca60c6f46727d139696bbaf3245fc858b2360"
+  },
+  "quran/chapters/ur/107.json": {
+   "fields": 7,
+   "sha256": "2f829f4b4e63513f04872a4de1d64cde85b62a6fa55e7b1a36d7828af5d99516"
+  },
+  "quran/chapters/ur/108.json": {
+   "fields": 3,
+   "sha256": "103ab7de231a1d28c4f50c520881240a1bb76f381d1ba24066ba7eb763f76bef"
+  },
+  "quran/chapters/ur/109.json": {
+   "fields": 6,
+   "sha256": "fca585d52b11369ea2ab563bf8ac8c8e922745792eed83a73925253c064158d8"
+  },
+  "quran/chapters/ur/11.json": {
+   "fields": 123,
+   "sha256": "6f3c49b9cdd4c4f9318e5d6b01050c81ab94524a416254767c7df469f1715aa0"
+  },
+  "quran/chapters/ur/110.json": {
+   "fields": 3,
+   "sha256": "eff5dff7b008f234b3095ad72014c6cd0a9150568d02a790bef0ff762dd66927"
+  },
+  "quran/chapters/ur/111.json": {
+   "fields": 5,
+   "sha256": "ecb7d81f090d4c9920b90a714fbdee4d0138c70df25457797f015c43190437f2"
+  },
+  "quran/chapters/ur/112.json": {
+   "fields": 4,
+   "sha256": "3e290f5373febf4136272f8a8ff5687a7e02854e4a1477a480874d5ce4686329"
+  },
+  "quran/chapters/ur/113.json": {
+   "fields": 5,
+   "sha256": "c10ff17c3fbd469f0577e0131bab2ea272f6b8c6d5e2a7ce1ef27813ae48e413"
+  },
+  "quran/chapters/ur/114.json": {
+   "fields": 6,
+   "sha256": "2d3d2f5f887176f82129b50f0ca3869f7535c27cb6e61506d1a9c6aea573c448"
+  },
+  "quran/chapters/ur/12.json": {
+   "fields": 111,
+   "sha256": "33dddf53589d8432805e572ba3dad3da684c0f86465410d45074711c86a9ac19"
+  },
+  "quran/chapters/ur/13.json": {
+   "fields": 43,
+   "sha256": "f37c1e8d7207d5eb03b603bfe83cb3a4c51bf30cd0fd035ff5e301f403fe87b7"
+  },
+  "quran/chapters/ur/14.json": {
+   "fields": 52,
+   "sha256": "e3f14ea9092af66da9177b60bb653655afedff6cf2c3ea0f83c5e2201a3afe33"
+  },
+  "quran/chapters/ur/15.json": {
+   "fields": 99,
+   "sha256": "40ddb2639f1c0725bba988ff11e43ac0d909bbb59cbdae701b7dbe271bc92c05"
+  },
+  "quran/chapters/ur/16.json": {
+   "fields": 128,
+   "sha256": "6401ada462dd5e6bfb90003dd1a4ebfd57ac55809d5bf60099f86ea7a90951d8"
+  },
+  "quran/chapters/ur/17.json": {
+   "fields": 111,
+   "sha256": "9559e005a983aab19a398f0dbf020256e3e67c6a73bbfc4e2eccb4057e81cbd7"
+  },
+  "quran/chapters/ur/18.json": {
+   "fields": 110,
+   "sha256": "d03d55dc2ee96b22a2e1a102602f98ffc94b117ce3f233a8c28600908cfa69ee"
+  },
+  "quran/chapters/ur/19.json": {
+   "fields": 98,
+   "sha256": "7c377d7c5ebdfb9040be1154b756aef51dbce43a001900b9a19272475d5902a0"
+  },
+  "quran/chapters/ur/2.json": {
+   "fields": 286,
+   "sha256": "9bb7dcb52fd6c49b04bb36857a4dfeee56f3c02b2a4e2eb49bded6e046a31233"
+  },
+  "quran/chapters/ur/20.json": {
+   "fields": 135,
+   "sha256": "d1966a374878b1c913740cf96456d6e105d27f2d2bf657d91ac0a9536ca56bef"
+  },
+  "quran/chapters/ur/21.json": {
+   "fields": 112,
+   "sha256": "48d857caf41d63646946bb9ef45c8cecdf9ae5deadcf2796baf39b11b0c3f7f0"
+  },
+  "quran/chapters/ur/22.json": {
+   "fields": 78,
+   "sha256": "37db6c8700105e8a73bfe8cd523be387fe04a0ad3b2b4c94082f2c5ee338523d"
+  },
+  "quran/chapters/ur/23.json": {
+   "fields": 118,
+   "sha256": "a11a2eff7d1d93db2c85bc3e3f24f6f37696fe2bba6ece59fc68ca8cb7d55c27"
+  },
+  "quran/chapters/ur/24.json": {
+   "fields": 64,
+   "sha256": "f0e14d2aa9c23646da07a323da4cb93519af4b3ad07eb018af0a76e186b54cf6"
+  },
+  "quran/chapters/ur/25.json": {
+   "fields": 77,
+   "sha256": "ae7ecfd2941026df50cb6105c3cdc051453d5d8ed56359c9f670d7831844f0af"
+  },
+  "quran/chapters/ur/26.json": {
+   "fields": 227,
+   "sha256": "d975feba4d3e4d301118e4253391d0fecb11ad660a6f8c1ffe02b2029fb3ab3a"
+  },
+  "quran/chapters/ur/27.json": {
+   "fields": 93,
+   "sha256": "d8ab9e44e5abf7f2321d7b9204e83613a729fbf9894b3dbaf4d6a1296974fa7f"
+  },
+  "quran/chapters/ur/28.json": {
+   "fields": 88,
+   "sha256": "5bbc69bcf643624949d16fb68650bd54c27166e7b6f9fdccc651ed4a0e0f6b0a"
+  },
+  "quran/chapters/ur/29.json": {
+   "fields": 69,
+   "sha256": "4eddf2c47c5e1efe4d7236872c4d02b1f2095f509a3526d755be706a69a008f2"
+  },
+  "quran/chapters/ur/3.json": {
+   "fields": 200,
+   "sha256": "b749db6f9d803408d5227b5ef9dc48bfae39e29c9c253313fdf3b054018604e0"
+  },
+  "quran/chapters/ur/30.json": {
+   "fields": 60,
+   "sha256": "2dfc7a1b330419cc54c93970bb2ce220cb9edb3dd6d3930391e5ce92b429626b"
+  },
+  "quran/chapters/ur/31.json": {
+   "fields": 34,
+   "sha256": "c7f0bde47000efb16a49b42bca2ae33a04b6ccf6dbdce1b01b6901369587d7f9"
+  },
+  "quran/chapters/ur/32.json": {
+   "fields": 30,
+   "sha256": "a891b14523b90f7994060211c7c504a6383715d8fcdc85f6181f756e379e7087"
+  },
+  "quran/chapters/ur/33.json": {
+   "fields": 73,
+   "sha256": "f0da83dc445fbac6018c6609c048ecec746dc5ce6e9b82d13707adcda9e2100b"
+  },
+  "quran/chapters/ur/34.json": {
+   "fields": 54,
+   "sha256": "e8fcdb2505bbe9ac3b66a8a05698be2b5ea00bcf4938df9d5c6287bd7adee906"
+  },
+  "quran/chapters/ur/35.json": {
+   "fields": 45,
+   "sha256": "f0476335bdad1997b08efdf299bf78ff92f547cc5592d12e2cab09fa32f98574"
+  },
+  "quran/chapters/ur/36.json": {
+   "fields": 83,
+   "sha256": "06dbdeb38967c989098f383e9134ba9b0327778bdb3c91a8ca8f4c4dd6659a47"
+  },
+  "quran/chapters/ur/37.json": {
+   "fields": 182,
+   "sha256": "7a7e4b7b7dd3e78ec2a4abfb0017a264454a96af191c099051a4a01730ece94c"
+  },
+  "quran/chapters/ur/38.json": {
+   "fields": 88,
+   "sha256": "f578aa48dc4ca4e9f9ad2cf395e6002661489f22233bdd85f8b7b4f5fec3fdc1"
+  },
+  "quran/chapters/ur/39.json": {
+   "fields": 75,
+   "sha256": "fd4f062329627e2ee4b43e34058e030b18fc8d4a1bbbd63aa8e9d30864f9a672"
+  },
+  "quran/chapters/ur/4.json": {
+   "fields": 176,
+   "sha256": "ae4db9d69f5e143c7266a48eda94affdd1081bcb73f840cf7425890b4dc70a95"
+  },
+  "quran/chapters/ur/40.json": {
+   "fields": 85,
+   "sha256": "7d2b6a54a14b87fa01ac3f201b3e763404e0a7cbe8e81b3ce7bb6baf52d8f6ea"
+  },
+  "quran/chapters/ur/41.json": {
+   "fields": 54,
+   "sha256": "47fec654373b27fac08a415a1a1ee932492fe71b7a4add37f264f7eb7c5c677f"
+  },
+  "quran/chapters/ur/42.json": {
+   "fields": 53,
+   "sha256": "8febac143a6d03f3599700499b5b176148b40d1d1e3f30d2aec7c5a6b0fd311d"
+  },
+  "quran/chapters/ur/43.json": {
+   "fields": 89,
+   "sha256": "2886de2b857d7d2382d3f32dcf10db928e4a5363cb91df67d073f032efe63826"
+  },
+  "quran/chapters/ur/44.json": {
+   "fields": 59,
+   "sha256": "4f002f474c20c3bd20ba2ca9db5577c126c4cc4f8b6831cf47983dd62204fc56"
+  },
+  "quran/chapters/ur/45.json": {
+   "fields": 37,
+   "sha256": "bca693bc9518c57680aa0aa704c641fab13529bcedee8b356c20ffb4ea24abbb"
+  },
+  "quran/chapters/ur/46.json": {
+   "fields": 35,
+   "sha256": "e8f90f3bd408a37ca14ebc2d25587108ca2c8d26bceef52655333b8c31bc72b6"
+  },
+  "quran/chapters/ur/47.json": {
+   "fields": 38,
+   "sha256": "09e1dd3574cf48365c9a504a82cbdc39ae17a62dd7bf8f2f8dfe97b363011f9e"
+  },
+  "quran/chapters/ur/48.json": {
+   "fields": 29,
+   "sha256": "38e5b3bf17477c30357036318d05f4371d0380b019f9eb48949a3f2ee746aa89"
+  },
+  "quran/chapters/ur/49.json": {
+   "fields": 18,
+   "sha256": "8c5a182de6c94db1a5a68cbe9583b77e7d3e49b58ea3af49c4a5dc25faa1fc7a"
+  },
+  "quran/chapters/ur/5.json": {
+   "fields": 120,
+   "sha256": "1c7dfcc369991d15afef2ba21f1507a033dc7ce7e0d7b85775254d4a17a9f9a2"
+  },
+  "quran/chapters/ur/50.json": {
+   "fields": 45,
+   "sha256": "c93d74355b781caae1ec2425e5cee666f2a3c1783ac112873631a231322a3163"
+  },
+  "quran/chapters/ur/51.json": {
+   "fields": 60,
+   "sha256": "f6a5ace6af7e687949fe497e57fa46db5ee7ec858f45afa0e5cd7190a65e1d82"
+  },
+  "quran/chapters/ur/52.json": {
+   "fields": 49,
+   "sha256": "125558703fc5162a8901bec4d5afb2598d3ba0bc5048a10de13c89fef3ca17af"
+  },
+  "quran/chapters/ur/53.json": {
+   "fields": 62,
+   "sha256": "c6700c95d1611d4e70b24675ba76d8dd199295d3db556cdb74414ce5ba21bf34"
+  },
+  "quran/chapters/ur/54.json": {
+   "fields": 55,
+   "sha256": "d3dc8fc85e1b5c45512bd71dbfcfbe87f729a7a87fc6691a11e3684e83290d3c"
+  },
+  "quran/chapters/ur/55.json": {
+   "fields": 78,
+   "sha256": "bebfd744e09dc5b73c5b78aa5b3235240910fceb3a8b7b4650d35dbc1915706f"
+  },
+  "quran/chapters/ur/56.json": {
+   "fields": 96,
+   "sha256": "e2223ccc15b10b3134d1046576d904ee89d42a2df253729f9067a5635c79a9c6"
+  },
+  "quran/chapters/ur/57.json": {
+   "fields": 29,
+   "sha256": "ec51f082910d79d2aafc42a98b847666b7319c6b8fbf179bd13e38d7fc54f69a"
+  },
+  "quran/chapters/ur/58.json": {
+   "fields": 22,
+   "sha256": "7ea8564cc9df3afcff57036eb38f02bbc614a0d4a592a90c1d17c0110ea7bf7f"
+  },
+  "quran/chapters/ur/59.json": {
+   "fields": 24,
+   "sha256": "f69ace710f9a55296bf129db77e9dc3604557c771863f4a9eebb5ed6caafe9e8"
+  },
+  "quran/chapters/ur/6.json": {
+   "fields": 165,
+   "sha256": "43d84201c7340e5d29d5a9eb188967b9e9a1f7fd0b61fa4af92d474934bc6fde"
+  },
+  "quran/chapters/ur/60.json": {
+   "fields": 13,
+   "sha256": "25fdb18ef102951e1159b54cb304d2d6876c55f506f12dea8c521aade5cc46e6"
+  },
+  "quran/chapters/ur/61.json": {
+   "fields": 14,
+   "sha256": "dd53cdae7d9605022a54807ad01be49633e1f013f1ad0ac49322fc48a99fbe6d"
+  },
+  "quran/chapters/ur/62.json": {
+   "fields": 11,
+   "sha256": "dfa3c98b40cc97c62f914b844df9a9936eced76a1cc86dc2edcf2bdda4965237"
+  },
+  "quran/chapters/ur/63.json": {
+   "fields": 11,
+   "sha256": "af4bc6fe4e65829a799e75fe6076764d91bb15d48fafbf36ec68cbb9f310be83"
+  },
+  "quran/chapters/ur/64.json": {
+   "fields": 18,
+   "sha256": "29719a8b8a554fb0ca8ad2f53d19e9fc42d50647fea6d1904e54b615c72161a4"
+  },
+  "quran/chapters/ur/65.json": {
+   "fields": 12,
+   "sha256": "4ef33f67a856f7fde45e5181fe30a3821162200dcba0f51b34965e54407a079d"
+  },
+  "quran/chapters/ur/66.json": {
+   "fields": 12,
+   "sha256": "8cf9956b937d6746dcfe892832900e8d9c1f968572d502218b50b3bbf84e1de7"
+  },
+  "quran/chapters/ur/67.json": {
+   "fields": 30,
+   "sha256": "1b440da94d443bca9a2f093634d837f6c4e01d631e6430861b43b76c7de3b40f"
+  },
+  "quran/chapters/ur/68.json": {
+   "fields": 52,
+   "sha256": "a9b78ca9cc1c1078a495b63dc91e949a4e2525d023120438266a7d5d3a412998"
+  },
+  "quran/chapters/ur/69.json": {
+   "fields": 52,
+   "sha256": "d6ea617421fa6dbbaa7752853d158935cab1f03c270f6a7ee43754680511df95"
+  },
+  "quran/chapters/ur/7.json": {
+   "fields": 206,
+   "sha256": "13c5c022c8d37a170c09284c83e58be579e4367708c1cb7cbb161763456aa288"
+  },
+  "quran/chapters/ur/70.json": {
+   "fields": 44,
+   "sha256": "b713f4767496bb98ac464a22b8c95ff49a69cf565f6fe533c6c6f28cc3eac070"
+  },
+  "quran/chapters/ur/71.json": {
+   "fields": 28,
+   "sha256": "30d436c67a2fa391429cb62ffc4dc8c67925ef5804e4a197e00a771415dd6c72"
+  },
+  "quran/chapters/ur/72.json": {
+   "fields": 28,
+   "sha256": "fedd0f0ba5a996b111d54cf667007a11287e404fefecf3f24debb5408c876df0"
+  },
+  "quran/chapters/ur/73.json": {
+   "fields": 20,
+   "sha256": "5b549e5eaa856748267bdfc77be7c835827fbdd77732b9126bccf8709964036d"
+  },
+  "quran/chapters/ur/74.json": {
+   "fields": 56,
+   "sha256": "20fb57906a1f7d97f2c0c54469340f190cd18bdfa71229f580d356280f52a8ef"
+  },
+  "quran/chapters/ur/75.json": {
+   "fields": 40,
+   "sha256": "75f997d320601a311245321e9e92c14c9de4faf1505f2dc65ac751ccfac0167b"
+  },
+  "quran/chapters/ur/76.json": {
+   "fields": 31,
+   "sha256": "b6195ddc527e559729e3182c8ec86299f3ae81172a2222f9f3de69b06a1409db"
+  },
+  "quran/chapters/ur/77.json": {
+   "fields": 50,
+   "sha256": "e2533a83ce80c59077f538716ebf75ddfd49723d64ee3041341c7f349ca1e17d"
+  },
+  "quran/chapters/ur/78.json": {
+   "fields": 40,
+   "sha256": "13a382a3feb66b390b089e5cf1c7f65d14b879d9596188a771401fa1a046619a"
+  },
+  "quran/chapters/ur/79.json": {
+   "fields": 46,
+   "sha256": "c3acee2cf9cf4b91e05c0b3581164a9a1d7b7fcf16b608941c455ff7a473aa5c"
+  },
+  "quran/chapters/ur/8.json": {
+   "fields": 75,
+   "sha256": "47281bfb2a8a3f212e6a058a394af57373bc29d74274a3f360763a75f37943bb"
+  },
+  "quran/chapters/ur/80.json": {
+   "fields": 42,
+   "sha256": "6e91cc1b054522ef7acea40db8cb1f05fb89887206fad2f5b7f76a0c513604db"
+  },
+  "quran/chapters/ur/81.json": {
+   "fields": 29,
+   "sha256": "8b8063fe2fa125f63f6d498326db368294f25c36d0e2280b8280a9c59daa17fb"
+  },
+  "quran/chapters/ur/82.json": {
+   "fields": 19,
+   "sha256": "8d0bbd4b46a3be889c04d3757c8d12403e3699ad3e18c24f1e648b89a2effa17"
+  },
+  "quran/chapters/ur/83.json": {
+   "fields": 36,
+   "sha256": "65c294a0bec33adc6c89d4a7bdea5c199573c6bf0e6d696d4a2c152a30fd0e15"
+  },
+  "quran/chapters/ur/84.json": {
+   "fields": 25,
+   "sha256": "fd22ef342543af0396ed2ce18fc8981da3c24ce46a11690b5412cf664f32ec73"
+  },
+  "quran/chapters/ur/85.json": {
+   "fields": 22,
+   "sha256": "9833119063789b49fac1db5821318e5522a31f045b69a40073241e8e7f7e2f0d"
+  },
+  "quran/chapters/ur/86.json": {
+   "fields": 17,
+   "sha256": "c845c3583830072904524c06b441bc96ce16b5ef7da903a9888deead572b4a90"
+  },
+  "quran/chapters/ur/87.json": {
+   "fields": 19,
+   "sha256": "4657c11c81126f910e72ca01b260629b45e5e52a7bbda17f945ced5e5df41c34"
+  },
+  "quran/chapters/ur/88.json": {
+   "fields": 26,
+   "sha256": "31e415edeec0fdb2dfed4aeac7320ebd33ac0838fd429a7f969c6ddab5b46fe9"
+  },
+  "quran/chapters/ur/89.json": {
+   "fields": 30,
+   "sha256": "c6e2585a8d32e3116be743e1890cf0926e2a1ab73a4abc1adaed6bc6288ee79a"
+  },
+  "quran/chapters/ur/9.json": {
+   "fields": 129,
+   "sha256": "a3b17ddd1fa767a45b8f2d408ff72d383890dfbe2f569c45d83bf2a1fe8f4f14"
+  },
+  "quran/chapters/ur/90.json": {
+   "fields": 20,
+   "sha256": "1e9d7dbf3b36e1d09af56e91bfb279d270d780c85f839343804f89cbcecbd874"
+  },
+  "quran/chapters/ur/91.json": {
+   "fields": 15,
+   "sha256": "4e33e78c4bda0137517d6f98a6fac6778bb344a33cdb0995c8e13800c8b21915"
+  },
+  "quran/chapters/ur/92.json": {
+   "fields": 21,
+   "sha256": "61900ef8bc97f292767a2ba6e9422ee67790dcce5ea4ef9784e25e29ccb0dc9a"
+  },
+  "quran/chapters/ur/93.json": {
+   "fields": 11,
+   "sha256": "c151bb9e5931d5e509d27400ab521f991d651458fdbbed2f6e034f9e6bfdcea6"
+  },
+  "quran/chapters/ur/94.json": {
+   "fields": 8,
+   "sha256": "cd66765afd25c7865ebfd9170d9b84df93c132d6adbf3b1145b1b2b085e36d67"
+  },
+  "quran/chapters/ur/95.json": {
+   "fields": 8,
+   "sha256": "1a556858fb167592e8a781666ba69a558d464d10603273b0de079d12c3503d37"
+  },
+  "quran/chapters/ur/96.json": {
+   "fields": 19,
+   "sha256": "ae480df6477c5bfb39ff7206f23da43dd23c46b9e1f74bb6cd7ea2e3d27983fa"
+  },
+  "quran/chapters/ur/97.json": {
+   "fields": 5,
+   "sha256": "ca844eb2addc8827a0c9439332706cd0e924260bdaafa1b82cc7b88acdf6d6cf"
+  },
+  "quran/chapters/ur/98.json": {
+   "fields": 8,
+   "sha256": "99ebf38e99fe398c913424c536ac96d680fe91c98de0138d03c77ef29a051232"
+  },
+  "quran/chapters/ur/99.json": {
+   "fields": 8,
+   "sha256": "b16dfabfa72da557333f6bf7bfd443a3163b32cfe8edd2b487b6de6324b79d4f"
+  }
+ }
+}

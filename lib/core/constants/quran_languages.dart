@@ -8,6 +8,8 @@ class QuranLanguage {
   });
 
   final String code;
+
+  /// English name; shown through `.tr` (انگریزی / اردو in the Urdu UI).
   final String label;
   final bool isRtl;
   final String sourceNote;
@@ -36,7 +38,7 @@ class QuranLanguages {
     ),
     QuranLanguage(
       code: 'ur',
-      label: 'اردو (Urdu)',
+      label: 'Urdu',
       isRtl: true,
       sourceNote: 'quran-json v3.1.2 (Urdu)',
     ),

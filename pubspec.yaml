@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.0.0+1
+version: 1.4.1+16
 
 environment:
   sdk: ^3.14.0
@@ -42,12 +42,20 @@ dependencies:
   scrollable_positioned_list: ^0.3.8
   geolocator: ^14.1.2
   sensors_plus: ^7.1.1
+  flutter_local_notifications: ^23.0.4
+  timezone: ^0.11.2
+  flutter_localizations:
+    sdk: flutter
+  http: ^1.6.0
+  flutter_tts: ^4.2.5
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   integration_test:
     sdk: flutter
+  # SHA-256 of the Arabic texts in test/arabic_integrity_test.dart.
+  crypto: ^3.0.0
 
   # The "flutter_lints" package below contains a set of recommended lints to
   # encourage good coding practices. The lint set provided by the package is
@@ -72,6 +80,9 @@ flutter:
     - assets/duas/texts/
     - assets/data/
     - assets/library/
+    - assets/icon/
+    # v1.3.1: the adhan recordings live only in android/app/src/main/res/raw
+    # (notification sounds and, through MainActivity, the in-app preview).
 
   fonts:
     - family: AmiriQuran
@@ -85,3 +96,49 @@ flutter:
     - family: NotoNaskhArabic
       fonts:
         - asset: assets/fonts/NotoNaskhArabic.ttf
+    # Noto Nastaliq Urdu (SIL OFL 1.1, assets/fonts/OFL-NotoNastaliqUrdu.txt):
+    # Urdu reading text (translations, summaries). Variable font, wght 400-700.
+    - family: NotoNastaliqUrdu
+      fonts:
+        - asset: assets/fonts/NotoNastaliqUrdu.ttf
+    # Fonts the reader can choose in Settings > Fonts & text size. All SIL
+    # OFL 1.1; licence files and sources in assets/fonts (FONTS.md).
+    # Urdu reading text.
+    - family: Gulzar
+      fonts:
+        - asset: assets/fonts/Gulzar-Regular.ttf
+    - family: NotoSansArabic
+      fonts:
+        - asset: assets/fonts/NotoSansArabic-Regular.ttf
+        - asset: assets/fonts/NotoSansArabic-Bold.ttf
+          weight: 700
+    # Quranic Arabic.
+    - family: ScheherazadeNew
+      fonts:
+        - asset: assets/fonts/ScheherazadeNew-Regular.ttf
+    # English text.
+    - family: Roboto
+      fonts:
+        - asset: assets/fonts/Roboto-Regular.ttf
+        - asset: assets/fonts/Roboto-Bold.ttf
+          weight: 700
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter-Regular.ttf
+        - asset: assets/fonts/Inter-Bold.ttf
+          weight: 700
+    - family: Poppins
+      fonts:
+        - asset: assets/fonts/Poppins-Regular.ttf
+        - asset: assets/fonts/Poppins-Bold.ttf
+          weight: 700
+    - family: Lato
+      fonts:
+        - asset: assets/fonts/Lato-Regular.ttf
+        - asset: assets/fonts/Lato-Bold.ttf
+          weight: 700
+    - family: Merriweather
+      fonts:
+        - asset: assets/fonts/Merriweather-Regular.ttf
+        - asset: assets/fonts/Merriweather-Bold.ttf
+          weight: 700

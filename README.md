@@ -1,7 +1,15 @@
-# Shia Islamic Companion (Flutter)
+# Tawalla — تولّا (Flutter)
 
-Offline-first Shia Islamic companion app: Holy Quran, duas, Mafatih al-Jinan,
-ziyarat, Islamic calendar, 14 Masumeen (A.S.), prayer times, tasbeeh.
+**Tawalla** («تولّا»: love, loyalty and devotion to the Ahl al-Bayt, peace be
+upon them) is an offline-first Shia Islamic app: Holy Quran, duas, Mafatih
+al-Jinan, ziyarat, a'mal of the months, Islamic calendar, 14 Masumeen (A.S.),
+prayer times with adhan, Qibla, tasbeeh. Formerly "Shia Islamic Companion";
+the package id `com.shiacompanion.shia_companion` is unchanged so updates
+install over earlier versions.
+
+Current version: **1.3.1+14** (see CHANGELOG.md; release notes and reports in
+`docs/v1.3.1/`). The name lives in one place: `AppInfo.name` /
+`AppInfo.nameArabic` (generated with the version by `tool/gen_app_info.py`).
 
 **Status: Phase 1** — architecture, theme, home dashboard, Quran (JSON
 integration, surah list, reader, search, bookmarks, last read, progress).
@@ -76,6 +84,41 @@ built show an honest "arrives in Phase N" screen, never sample religious text.
 | Al-Kafi hadith (2,245 with human English) | `assets/library/kafi.json` | ThaqalaynData (CC0). Gradings quoted from al-Majlisi / al-Behbudi |
 | Prayer times, Qibla | `lib/core/utils/prayer_calc.dart` | Ja'fari method (Fajr 16°, Maghrib 4°, Isha 14°), great-circle Qibla |
 
-Known limits: the Urdu in duas.pro, Nahj and Kafi reads as machine-assisted and has not been scholar-reviewed (labelled in the app). Texts without a verified source say so on their details card.
+Known limits: Urdu provenance is per line (`us`) and per text (`ur_status`); duas.pro Urdu is unattributed and Kafi Urdu is machine translation (labelled). See assets/data/SOURCES.md.
 
 Tests: `flutter test` (data integrity + widget tests), `integration_test/app_test.dart` runs on an Android emulator in CI (`release-and-device-test.yml`), which also publishes the release APK as a GitHub release.
+
+## UI polish, Paras, fonts, legal pages (Dec 2026, branch ui-polish-juz)
+
+- **Design system**: `lib/core/theme/app_theme.dart` (light + dark ColorScheme,
+  type scale, every component theme), palette in `app_colors.dart`
+  (emerald #145A46, deep green #0B382E, gold #D4AF6E, warm #F8F6EF), shared
+  widgets in `lib/core/widgets/ui_kit.dart` (AppCard, SectionCard,
+  SectionTitle, AppButton, LoadingView, EmptyState, SheetSurface, SheetHandle).
+- **Paras**: Quran screen has Surah | Para tabs. `lib/features/quran/domain/entities/juz.dart`
+  holds the 30 Tanzil (Hafs) juz boundaries; a para opens the reader at its
+  first ayah (mid-surah too) with a para banner (range, previous/next) and
+  "Para N begins" markers.
+- **Fonts**: Settings > Typography > Fonts & text size. Independent Urdu,
+  English and Quran fonts and sizes (`lib/core/theme/app_typography.dart`),
+  bundled OFL fonts listed in `assets/fonts/FONTS.md`.
+- **Legal pages**: About, Privacy Policy, Terms, Disclaimer, Contact Us,
+  Share App, App Version (`lib/features/legal/legal_pages.dart`). The version
+  comes from `lib/core/constants/app_info.dart`, generated from pubspec by
+  `python3 tool/gen_app_info.py` (a test fails if they disagree).
+
+
+## Groq key for the AI chat (Ask Noor)
+
+The key is never committed. Build with it in one of two ways:
+
+```bash
+flutter build apk --release --split-per-abi --dart-define=GROQ_API_KEY=gsk_...
+# or, with an untracked file (listed in .gitignore):
+echo '{"GROQ_API_KEY":"gsk_..."}' > dart_defines.json
+flutter build apk --release --split-per-abi --dart-define-from-file=dart_defines.json
+```
+
+CI (`.github/workflows/build-apk.yml`) reads the repository secret
+`GROQ_API_KEY`. A key typed in the app (Ask Noor → key icon) overrides the
+built-in one.

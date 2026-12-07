@@ -46,3 +46,14 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Scratch audio / scraped sources (kept outside the repo; never commit)
+*.wav
+*.webm
+/work/
+amal_src/
+adhan/models/
+
+# Local build secrets (Groq key for the AI chat): never commit.
+dart_defines*.json
+*.key

@@ -1,0 +1,10 @@
+{
+ "fields": 1741,
+ "files": {
+  "data/monthly_amal.json": {
+   "fields": 1741,
+   "sha256": "533fa4cadd2df95196b1d0e48e64ddf0630bad73af8385e0437c1ec3292959e3"
+  }
+ },
+ "note": "Arabic fields of files added in v1.3.0 (same walk as tool/l10n/arabic_hashes.py). Baseline files are checked against arabic_hashes_baseline.json and must not change."
+}

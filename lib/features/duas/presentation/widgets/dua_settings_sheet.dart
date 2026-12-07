@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../../core/services/settings_service.dart';
+import '../../../../core/widgets/ui_kit.dart';
 
-/// Reading settings for duas: sizes, transliteration, translation language.
+/// Reading settings for duas and the library: sizes, Arabic,
+/// transliteration, English and Urdu translations (each on its own).
 class DuaSettingsSheet extends StatelessWidget {
   const DuaSettingsSheet({super.key});
 
@@ -14,23 +16,18 @@ class DuaSettingsSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = Get.find<SettingsService>();
     final theme = Theme.of(context);
-    return Container(
-      decoration: BoxDecoration(
-        color: theme.scaffoldBackgroundColor,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
-      ),
-      padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
-      child: SafeArea(
-        top: false,
-        child: Obx(
-          () => Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text('Reading settings', style: theme.textTheme.titleLarge),
-              const SizedBox(height: 12),
-              Row(children: [
-                const SizedBox(width: 120, child: Text('Arabic size')),
+    return SheetSurface(
+      child: Obx(
+        () => Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const SheetHandle(),
+            Text('Reading settings'.tr, style: theme.textTheme.titleLarge),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                SizedBox(width: 110, child: Text('Arabic size'.tr)),
                 Expanded(
                   child: Slider(
                     value: s.arabicFontSize.value,
@@ -39,9 +36,11 @@ class DuaSettingsSheet extends StatelessWidget {
                     onChanged: s.setArabicFontSize,
                   ),
                 ),
-              ]),
-              Row(children: [
-                const SizedBox(width: 120, child: Text('Translation size')),
+              ],
+            ),
+            Row(
+              children: [
+                SizedBox(width: 110, child: Text('English text size'.tr)),
                 Expanded(
                   child: Slider(
                     value: s.translationFontSize.value,
@@ -50,33 +49,48 @@ class DuaSettingsSheet extends StatelessWidget {
                     onChanged: s.setTranslationFontSize,
                   ),
                 ),
-              ]),
-              SwitchListTile.adaptive(
-                contentPadding: EdgeInsets.zero,
-                title: const Text('Show transliteration'),
-                value: s.showTransliteration.value,
-                onChanged: s.setShowTransliteration,
-              ),
-              SwitchListTile.adaptive(
-                contentPadding: EdgeInsets.zero,
-                title: const Text('Show translation'),
-                value: s.showTranslation.value,
-                onChanged: s.setShowTranslation,
-              ),
-              const SizedBox(height: 4),
-              Text('Translation', style: theme.textTheme.labelLarge),
-              const SizedBox(height: 8),
-              SegmentedButton<String>(
-                segments: const [
-                  ButtonSegment(value: 'en', label: Text('English')),
-                  ButtonSegment(value: 'ur', label: Text('اردو')),
-                  ButtonSegment(value: 'both', label: Text('Both')),
-                ],
-                selected: {s.duaTranslation.value},
-                onSelectionChanged: (v) => s.setDuaTranslation(v.first),
-              ),
-            ],
-          ),
+              ],
+            ),
+            Row(
+              children: [
+                SizedBox(width: 110, child: Text('Urdu text size'.tr)),
+                Expanded(
+                  child: Slider(
+                    value: s.urduFontSize.value,
+                    min: SettingsService.minUrduSize,
+                    max: SettingsService.maxUrduSize,
+                    onChanged: s.setUrduFontSize,
+                  ),
+                ),
+              ],
+            ),
+            SwitchListTile.adaptive(
+              contentPadding: EdgeInsets.zero,
+              title: Text('Arabic text'.tr),
+              value: s.showArabic.value,
+              onChanged: s.setShowArabic,
+            ),
+            SwitchListTile.adaptive(
+              contentPadding: EdgeInsets.zero,
+              title: Text('Show transliteration'.tr),
+              value: s.showTransliteration.value,
+              onChanged: s.setShowTransliteration,
+            ),
+            SwitchListTile.adaptive(
+              contentPadding: EdgeInsets.zero,
+              title: Text('English translation'.tr),
+              value: s.showEnglishTr,
+              onChanged: (v) =>
+                  s.setTranslations(english: v, urdu: s.showUrduTr),
+            ),
+            SwitchListTile.adaptive(
+              contentPadding: EdgeInsets.zero,
+              title: Text('Urdu translation'.tr),
+              value: s.showUrduTr,
+              onChanged: (v) =>
+                  s.setTranslations(english: s.showEnglishTr, urdu: v),
+            ),
+          ],
         ),
       ),
     );

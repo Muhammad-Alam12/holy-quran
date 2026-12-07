@@ -6,10 +6,13 @@ plugins {
 
 android {
     namespace = "com.shiacompanion.shia_companion"
-    compileSdk = flutter.compileSdkVersion
+    // flutter_local_notifications 23 compiles against SDK 37.
+    compileSdk = maxOf(flutter.compileSdkVersion, 37)
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
+        // Required by flutter_local_notifications (java.time on old Android).
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
@@ -47,6 +50,13 @@ android {
     buildTypes {
         release {
             signingConfig = signingConfigs.getByName("sideload")
+            // v1.3.1: R8 code shrinking and resource shrinking. Flutter
+            // already turns both on for release builds; they are stated
+            // here so a template change cannot silently drop them. Keep
+            // rules: proguard-rules.pro (added by the Flutter plugin);
+            // kept resources: res/raw/keep.xml.
+            isMinifyEnabled = true
+            isShrinkResources = true
         }
     }
 }
@@ -59,4 +69,8 @@ kotlin {
 
 flutter {
     source = "../.."
+}
+
+dependencies {
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }

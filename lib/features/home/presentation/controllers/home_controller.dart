@@ -25,9 +25,9 @@ class HomeController extends GetxController {
 
   String get greeting {
     final h = today.value.hour;
-    if (h < 12) return 'Good morning';
-    if (h < 17) return 'Good afternoon';
-    return 'Good evening';
+    if (h < 12) return 'Good morning'.tr;
+    if (h < 17) return 'Good afternoon'.tr;
+    return 'Good evening'.tr;
   }
 
   @override
@@ -52,8 +52,10 @@ class HomeController extends GetxController {
   void _refreshDates() {
     final now = DateTime.now();
     today.value = now;
-    hijri.value = HijriUtils.fromGregorian(now,
-        adjustment: settings.hijriAdjustment.value);
+    hijri.value = HijriUtils.fromGregorian(
+      now,
+      adjustment: settings.hijriAdjustment.value,
+    );
   }
 
   /// Picks one ayah per calendar day (same for everyone on that date),
@@ -64,17 +66,21 @@ class HomeController extends GetxController {
     final now = DateTime.now();
     final dayNumber =
         DateTime.utc(now.year, now.month, now.day).millisecondsSinceEpoch ~/
-            Duration.millisecondsPerDay;
+        Duration.millisecondsPerDay;
     final ordinal = (dayNumber * 7919) % total + 1; // prime stride
 
-    final surahs =
-        await _repo.getSurahList(lang: settings.translationLang.value);
+    final surahs = await _repo.getSurahList(
+      lang: settings.translationLang.value,
+    );
     var remaining = ordinal;
     for (final s in surahs) {
       if (remaining <= s.totalVerses) {
         dailyAyahSurah.value = s;
-        dailyAyah.value = await _repo.getAyah(s.id, remaining,
-            lang: settings.translationLang.value);
+        dailyAyah.value = await _repo.getAyah(
+          s.id,
+          remaining,
+          lang: settings.translationLang.value,
+        );
         return;
       }
       remaining -= s.totalVerses;
