@@ -11,6 +11,7 @@ import '../../core/i18n/l10n.dart';
 import '../../core/services/settings_service.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_fonts.dart';
+import '../../core/widgets/speak_sheet.dart';
 import '../duas/presentation/controllers/duas_controller.dart';
 import '../../core/widgets/ui_kit.dart';
 import '../duas/presentation/widgets/dua_settings_sheet.dart';
@@ -223,6 +224,7 @@ class _ArabicBlock extends StatelessWidget {
           ? const SizedBox.shrink()
           : SelectableText(
               text,
+              contextMenuBuilder: speakSelectionMenu,
               textAlign: TextAlign.right,
               textDirection: TextDirection.rtl,
               style: TextStyle(
@@ -272,6 +274,7 @@ class _TranslationBlock extends StatelessWidget {
             const SizedBox(height: 10),
             SelectableText(
               english!,
+              contextMenuBuilder: speakSelectionMenu,
               style: AppFonts.englishReadingStyle(size: size),
             ),
             const SizedBox(height: 4),
@@ -314,6 +317,7 @@ class _TranslationBlock extends StatelessWidget {
             const SizedBox(height: 10),
             SelectableText(
               urdu!,
+              contextMenuBuilder: speakSelectionMenu,
               textAlign: TextAlign.start,
               textDirection: TextDirection.rtl,
               style: AppFonts.urduReadingStyle(null),
@@ -374,7 +378,9 @@ class LibraryHomePage extends StatelessWidget {
       child: Card(
         margin: const EdgeInsets.only(bottom: 10),
         clipBehavior: Clip.antiAlias,
+        // v1.4: one minimum height so the cards form an even column.
         child: ListTile(
+          minTileHeight: 84,
           contentPadding: const EdgeInsets.symmetric(
             horizontal: 14,
             vertical: 8,

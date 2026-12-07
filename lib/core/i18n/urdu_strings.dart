@@ -1,6 +1,7 @@
 import 'urdu_legal.dart';
 import 'urdu_v130.dart';
 import 'urdu_v131.dart';
+import 'urdu_v140.dart';
 
 /// Urdu interface strings, keyed by the English text used with `.tr` /
 /// `.trParams` (or by an id key such as `compass.N`). Natural everyday
@@ -11,6 +12,7 @@ const Map<String, String> urduStrings = {
   ...urduLegalStrings,
   ...urduStringsV130,
   ...urduStringsV131,
+  ...urduStringsV140,
   'AM': 'صبح',
   'PM': 'شام',
   'Prayer time (notification sound)': 'نماز کا وقت (نوٹیفکیشن کی آواز)',

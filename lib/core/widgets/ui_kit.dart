@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../i18n/l10n.dart';
+
 import 'package:get/get.dart';
 
 import '../theme/app_colors.dart';
@@ -213,6 +215,19 @@ class FeatureTile extends StatelessWidget {
     final c = dark && base == AppColors.secondary
         ? theme.colorScheme.secondary
         : base;
+    final scaler = MediaQuery.textScalerOf(context);
+    final labelStyle = theme.textTheme.labelMedium?.copyWith(
+      fontWeight: FontWeight.w600,
+      height: L10n.isUrdu ? 1.6 : 1.25,
+    );
+    final subStyle = theme.textTheme.labelSmall?.copyWith(
+      color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
+    );
+    final labelLine =
+        scaler.scale(labelStyle?.fontSize ?? 12) *
+            (labelStyle?.height ?? 1.25) +
+        1;
+    final subLine = scaler.scale(subStyle?.fontSize ?? 11) * 1.45;
     // v1.3.0: soft elevation, hairline border, tonal gradient icon tile
     // with a gold edge.
     return DecoratedBox(
@@ -266,28 +281,34 @@ class FeatureTile extends StatelessWidget {
                           child: Icon(icon, size: 23, color: c),
                         ),
                         const SizedBox(height: 8),
-                        Text(
-                          label,
-                          textAlign: TextAlign.center,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: theme.textTheme.labelMedium?.copyWith(
-                            fontWeight: FontWeight.w600,
-                            height: 1.2,
-                          ),
-                        ),
-                        if (subtitle != null)
-                          Text(
-                            subtitle!,
-                            textAlign: TextAlign.center,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: theme.textTheme.labelSmall?.copyWith(
-                              color: theme.colorScheme.onSurface.withValues(
-                                alpha: 0.6,
-                              ),
+                        // v1.4: the label always gets two lines of room and
+                        // the count line is always reserved, so every tile
+                        // in a row lines up (icon, label and count at the
+                        // same heights) whatever the label length.
+                        SizedBox(
+                          height: labelLine * 2,
+                          child: Center(
+                            child: Text(
+                              label,
+                              textAlign: TextAlign.center,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: labelStyle,
                             ),
                           ),
+                        ),
+                        SizedBox(
+                          height: subLine,
+                          child: subtitle == null
+                              ? null
+                              : Text(
+                                  subtitle!,
+                                  textAlign: TextAlign.center,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: subStyle,
+                                ),
+                        ),
                       ],
                     ),
                   ),

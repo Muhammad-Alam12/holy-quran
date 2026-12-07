@@ -21,6 +21,8 @@ import '../../features/onboarding/onboarding_page.dart';
 import '../../features/prayer/prayer_pages.dart';
 import '../../features/splash/splash_page.dart';
 import '../../features/tasbeeh/tasbeeh_page.dart';
+import '../../features/ai_chat/ai_chat_page.dart';
+import '../../features/search/global_search_page.dart';
 import 'app_routes.dart';
 
 class AppPages {
@@ -86,5 +88,8 @@ class AppPages {
       page: () => const OnboardingPage(),
       transition: Transition.fadeIn,
     ),
+    // v1.4 additions.
+    GetPage(name: AppRoutes.aiChat, page: () => const AiChatPage()),
+    GetPage(name: AppRoutes.search, page: () => const GlobalSearchPage()),
   ];
 }

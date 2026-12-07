@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 import 'package:share_plus/share_plus.dart';
+
+import '../../../../app/routes/app_routes.dart';
 
 import '../../../../core/i18n/l10n.dart';
 import '../../../../core/services/settings_service.dart';
@@ -80,6 +83,14 @@ class DuaReaderPage extends GetView<DuaReaderController> {
                 await SharePlus.instance.share(
                   ShareParams(text: _plain(t, info)),
                 );
+              } else if (v == 'ai') {
+                Get.toNamed(
+                  AppRoutes.aiChat,
+                  arguments: {
+                    'prompt': 'Tell me about "@name": its meaning, when it is recited and its virtues.'
+                        .trParams({'name': info?.name ?? t.name}),
+                  },
+                );
               }
             },
             itemBuilder: (_) => [
@@ -88,6 +99,7 @@ class DuaReaderPage extends GetView<DuaReaderController> {
                 value: 'share',
                 child: Text('Share with source'.tr),
               ),
+              PopupMenuItem(value: 'ai', child: Text('Ask AI about this'.tr)),
             ],
           ),
           IconButton(
@@ -113,6 +125,53 @@ class DuaReaderPage extends GetView<DuaReaderController> {
         final urduUi = L10n.isUrdu;
         final w = MediaQuery.sizeOf(context).width;
         final side = w > 820 ? (w - 780) / 2 : 0.0;
+        final focus = controller.focusLine;
+        final list = focus == null
+            ? null
+            : (focus + 1).clamp(0, t.lines.length);
+        if (list != null) {
+          return ScrollablePositionedList.builder(
+            padding: EdgeInsets.fromLTRB(side, 4, side, 32),
+            initialScrollIndex: list,
+            itemCount: t.lines.length + 1,
+            itemBuilder: (_, i) {
+              if (i == 0) {
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    if (info != null) _TitleHero(info: info),
+                    _AboutCard(
+                      info: info,
+                      urduMissing: urduMissing,
+                      urduShown: s.showUrduTr && t.hasUrdu,
+                    ),
+                  ],
+                );
+              }
+              final line = t.lines[i - 1];
+              final view = DuaLineView(
+                line: line,
+                arabicSize: s.arabicFontSize.value,
+                translationSize: s.translationFontSize.value,
+                showTransliteration: s.showTransliteration.value,
+                showTranslation: s.showTranslation.value,
+                translationMode: urduMissing && !urduUi ? 'en' : mode,
+                showArabic: s.showArabic.value,
+                showMissingNote: !urduMissing,
+              );
+              if (i - 1 != focus) return view;
+              // The line the search found.
+              return DecoratedBox(
+                decoration: BoxDecoration(
+                  border: BorderDirectional(
+                    start: BorderSide(color: AppColors.accent, width: 4),
+                  ),
+                ),
+                child: view,
+              );
+            },
+          );
+        }
         return ListView.builder(
           padding: EdgeInsets.fromLTRB(side, 4, side, 32),
           itemCount: t.lines.length + 1,

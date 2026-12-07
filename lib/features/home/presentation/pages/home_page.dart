@@ -21,6 +21,7 @@ import '../controllers/home_controller.dart';
 import '../widgets/continue_reading_card.dart';
 import '../widgets/daily_ayah_card.dart';
 import '../widgets/date_header.dart';
+import '../widgets/home_extras.dart';
 import '../../../../core/i18n/l10n.dart';
 
 /// Root of the app: bottom navigation between the main sections.
@@ -137,7 +138,31 @@ class HomeDashboard extends GetView<HomeController> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(L10n.appName),
+        title: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (MediaQuery.sizeOf(context).width >= 380) ...[
+            ClipRRect(
+              borderRadius: BorderRadius.circular(9),
+              child: Image.asset(
+                'assets/icon/app_icon.webp',
+                width: 30,
+                height: 30,
+                fit: BoxFit.cover,
+                errorBuilder: (_, _, _) => const SizedBox.shrink(),
+              ),
+            ),
+            const SizedBox(width: 8),
+            ],
+            Flexible(
+              child: Text(
+                L10n.appName,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+          ],
+        ),
         actions: [
           Obx(
             () => LanguageToggle(
@@ -181,6 +206,7 @@ class HomeDashboard extends GetView<HomeController> {
                       ? onTab!(3)
                       : Get.toNamed(AppRoutes.prayerTimes),
                 ),
+                const HomeSearchPill(),
                 const SetupCard(),
                 SectionTitle('Today'.tr, icon: Icons.today_rounded),
                 PrayerDashboardCard(onOpen: () => onTab?.call(3)),
@@ -188,6 +214,7 @@ class HomeDashboard extends GetView<HomeController> {
                 const TodayCard(),
                 const SizedBox(height: 12),
                 const ContinueReadingCard(),
+                const AskAiCard(),
                 SectionTitle('Quran'.tr, icon: Icons.menu_book_rounded),
                 _Grid(
                   items: [
@@ -374,7 +401,7 @@ class _Grid extends StatelessWidget {
           physics: const NeverScrollableScrollPhysics(),
           mainAxisSpacing: 10,
           crossAxisSpacing: 10,
-          childAspectRatio: columns == 3 ? 0.84 : 0.76,
+          childAspectRatio: columns == 3 ? 0.9 : 0.8,
           children: [
             for (final i in items)
               FeatureTile(

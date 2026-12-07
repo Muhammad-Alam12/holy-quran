@@ -94,7 +94,9 @@ class MasumeenPage extends StatelessWidget {
               index: i,
               child: Card(
                 clipBehavior: Clip.antiAlias,
+                // v1.4: one minimum height so the cards form an even column.
                 child: ListTile(
+                  minTileHeight: 88,
                   contentPadding: const EdgeInsets.symmetric(
                     horizontal: 14,
                     vertical: 6,
@@ -110,6 +112,8 @@ class MasumeenPage extends StatelessWidget {
                       m.s('title_en'),
                       m.s('birth_hijri'),
                     ].whereType<String>().join(' • '),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
                   ),
                   // Bounded so long Arabic names cannot take the whole tile
                   // at large text sizes; they shrink instead.

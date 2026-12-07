@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import '../../../../core/i18n/l10n.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_fonts.dart';
+import '../../../../core/widgets/speak_sheet.dart';
 import '../../data/dua_models.dart';
 
 /// One row of a dua. Recited text is shown exactly as in the source.
@@ -127,133 +128,182 @@ class DuaLineView extends StatelessWidget {
         showUr ||
         urduFallback ||
         urduMissing;
-    return Container(
-      margin: EdgeInsets.symmetric(horizontal: wide ? 20 : 12, vertical: 5),
-      padding: EdgeInsets.fromLTRB(wide ? 24 : 16, 12, wide ? 24 : 16, 14),
-      decoration: BoxDecoration(
-        color: theme.cardTheme.color,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: theme.dividerColor),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.secondary.withValues(alpha: 0.04),
-            blurRadius: 10,
-            offset: const Offset(0, 3),
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      // Long-press: listen to this line (Arabic slowly / word by word, or
+      // its translation). For new learners.
+      onLongPress: () => showSpeakSheet(
+        title: line.number != null
+            ? 'Line @n'.trParams({'n': line.number!})
+            : 'Dua'.tr,
+        arabicForWords: line.arabic,
+        copyText: [
+          line.arabic,
+          line.english,
+          line.urdu,
+        ].whereType<String>().join('\n\n'),
+        items: [
+          SpeakItem(
+            'Listen to the Arabic'.tr,
+            line.arabic!,
+            icon: Icons.volume_up_rounded,
+            language: 'ar-SA',
           ),
+          if (line.english?.isNotEmpty ?? false)
+            SpeakItem(
+              'Listen to the English'.tr,
+              line.english!,
+              icon: Icons.translate_rounded,
+              language: 'en-US',
+            ),
+          if (line.urdu?.isNotEmpty ?? false)
+            SpeakItem(
+              'Listen to the Urdu'.tr,
+              line.urdu!,
+              icon: Icons.translate_rounded,
+              language: 'ur-PK',
+            ),
+          if (line.transliteration?.isNotEmpty ?? false)
+            SpeakItem(
+              'Listen to the transliteration'.tr,
+              line.transliteration!,
+              icon: Icons.abc_rounded,
+              language: 'en-US',
+            ),
         ],
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          if (line.heading != null)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 6),
-              child: Text(
-                line.headingText!,
-                style: theme.textTheme.titleSmall?.copyWith(
-                  color: theme.colorScheme.primary,
-                  fontWeight: FontWeight.w700,
+      child: Container(
+        margin: EdgeInsets.symmetric(horizontal: wide ? 20 : 12, vertical: 5),
+        padding: EdgeInsets.fromLTRB(wide ? 24 : 16, 12, wide ? 24 : 16, 14),
+        decoration: BoxDecoration(
+          color: theme.cardTheme.color,
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(color: theme.dividerColor),
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.secondary.withValues(alpha: 0.04),
+              blurRadius: 10,
+              offset: const Offset(0, 3),
+            ),
+          ],
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (line.heading != null)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 6),
+                child: Text(
+                  line.headingText!,
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    color: theme.colorScheme.primary,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ),
-            ),
-          if (showArabic || (!showEn && !showUr))
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                if (line.number != null)
-                  Padding(
-                    padding: const EdgeInsetsDirectional.only(top: 4, end: 10),
-                    child: _LineNumber(line.number!),
-                  ),
-                Expanded(
-                  child: SelectableText(
-                    line.arabic!,
-                    textDirection: TextDirection.rtl,
-                    textAlign: TextAlign.right,
-                    style: TextStyle(
-                      fontFamily: AppFonts.arabic,
-                      fontSize: arabicSize,
-                      height: 2.0,
-                      color: onSurface,
+            if (showArabic || (!showEn && !showUr))
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (line.number != null)
+                    Padding(
+                      padding: const EdgeInsetsDirectional.only(
+                        top: 4,
+                        end: 10,
+                      ),
+                      child: _LineNumber(line.number!),
+                    ),
+                  Expanded(
+                    child: SelectableText(
+                      line.arabic!,
+                      contextMenuBuilder: speakSelectionMenu,
+                      textDirection: TextDirection.rtl,
+                      textAlign: TextAlign.right,
+                      style: TextStyle(
+                        fontFamily: AppFonts.arabic,
+                        fontSize: arabicSize,
+                        height: 2.0,
+                        color: onSurface,
+                      ),
                     ),
                   ),
+                ],
+              ),
+            if ((showArabic || (!showEn && !showUr)) && hasTranslationBlock)
+              Padding(
+                padding: const EdgeInsets.only(top: 10, bottom: 2),
+                child: Container(
+                  height: 1,
+                  color: AppColors.accent.withValues(alpha: 0.3),
                 ),
-              ],
-            ),
-          if ((showArabic || (!showEn && !showUr)) && hasTranslationBlock)
-            Padding(
-              padding: const EdgeInsets.only(top: 10, bottom: 2),
-              child: Container(
-                height: 1,
-                color: AppColors.accent.withValues(alpha: 0.3),
               ),
-            ),
-          if (showTransliteration && line.transliteration != null) ...[
-            const SizedBox(height: 8),
-            Text(
-              line.transliteration!,
-              style: TextStyle(
-                fontSize: translationSize - 1,
-                fontStyle: FontStyle.italic,
-                height: 1.5,
-                color: theme.colorScheme.primary,
+            if (showTransliteration && line.transliteration != null) ...[
+              const SizedBox(height: 8),
+              Text(
+                line.transliteration!,
+                style: TextStyle(
+                  fontSize: translationSize - 1,
+                  fontStyle: FontStyle.italic,
+                  height: 1.5,
+                  color: theme.colorScheme.primary,
+                ),
               ),
-            ),
+            ],
+            if (showEn) ...[
+              const SizedBox(height: 8),
+              Text(
+                line.english!,
+                style: AppFonts.englishReadingStyle(
+                  size: translationSize,
+                  color: onSurface.withValues(alpha: 0.85),
+                ),
+              ),
+            ],
+            if (urduFallback) ...[
+              const SizedBox(height: 4),
+              Text(
+                urduFallbackNote.tr,
+                key: const Key('urdu-fallback-note'),
+                style: theme.textTheme.bodySmall?.copyWith(
+                  fontStyle: FontStyle.italic,
+                  color: AppColors.accent,
+                ),
+              ),
+            ],
+            if (urduMissing) ...[
+              const SizedBox(height: 6),
+              Text(
+                urduMissingNote.tr,
+                key: const Key('urdu-missing-note'),
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: AppColors.accent,
+                ),
+              ),
+            ],
+            if (showUr) ...[
+              const SizedBox(height: 8),
+              Text(
+                line.urdu!,
+                textDirection: TextDirection.rtl,
+                textAlign: TextAlign.start,
+                style: AppFonts.urduReadingStyle(
+                  null,
+                  color: onSurface.withValues(alpha: 0.85),
+                ),
+              ),
+            ],
+            if (line.instruction != null) ...[
+              const SizedBox(height: 6),
+              Text(
+                line.instructionText!,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  fontStyle: FontStyle.italic,
+                  color: AppColors.accent,
+                ),
+              ),
+            ],
           ],
-          if (showEn) ...[
-            const SizedBox(height: 8),
-            Text(
-              line.english!,
-              style: AppFonts.englishReadingStyle(
-                size: translationSize,
-                color: onSurface.withValues(alpha: 0.85),
-              ),
-            ),
-          ],
-          if (urduFallback) ...[
-            const SizedBox(height: 4),
-            Text(
-              urduFallbackNote.tr,
-              key: const Key('urdu-fallback-note'),
-              style: theme.textTheme.bodySmall?.copyWith(
-                fontStyle: FontStyle.italic,
-                color: AppColors.accent,
-              ),
-            ),
-          ],
-          if (urduMissing) ...[
-            const SizedBox(height: 6),
-            Text(
-              urduMissingNote.tr,
-              key: const Key('urdu-missing-note'),
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: AppColors.accent,
-              ),
-            ),
-          ],
-          if (showUr) ...[
-            const SizedBox(height: 8),
-            Text(
-              line.urdu!,
-              textDirection: TextDirection.rtl,
-              textAlign: TextAlign.start,
-              style: AppFonts.urduReadingStyle(
-                null,
-                color: onSurface.withValues(alpha: 0.85),
-              ),
-            ),
-          ],
-          if (line.instruction != null) ...[
-            const SizedBox(height: 6),
-            Text(
-              line.instructionText!,
-              style: theme.textTheme.bodySmall?.copyWith(
-                fontStyle: FontStyle.italic,
-                color: AppColors.accent,
-              ),
-            ),
-          ],
-        ],
+        ),
       ),
     );
   }

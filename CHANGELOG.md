@@ -1,5 +1,44 @@
 # Changelog
 
+## 1.4.0+15 — AI guide, search everything, listen & learn, Qibla styles, new icon (December 2026)
+
+Installs over 1.3.1 (same package, same signing key, versionCode 15). Every
+1.3.1 screen, route, setting, SharedPreferences key, database table,
+notification channel, alarm and bundled text is kept unchanged.
+
+### New
+- **Ask Noor (AI chat)**: ask about any ayah, surah, dua, ziyarat or Islamic
+  practice in English, Urdu or Arabic. Uses Groq's free API with streaming
+  answers (GPT-OSS 120B by default, automatic fallback to other models).
+  Quran references in a question (e.g. 2:255, Ayat al-Kursi) and dua names are
+  looked up in the bundled data and given to the model as exact context.
+  "Ask AI" on every ayah card and in every dua's menu. The Groq key is entered
+  once in the app (AI settings) or built in with
+  `--dart-define=GROQ_API_KEY=...`. Chat history is kept on the phone.
+- **Search everything**: offline full-text search across the Quran, every
+  line of every dua / ziyarat / Sahifa text (Arabic, English, Urdu,
+  transliteration, titles), Nahj al-Balagha and Al-Kafi, with filters and
+  highlighted matches. A dua result opens at the matching line.
+- **Long-press to listen** (for new learners): long-press any ayah, dua line,
+  search result or AI answer to hear the Arabic at normal / slow / very slow
+  speed, tap single words to hear them one by one, or listen to the English
+  or Urdu translation. In selectable texts (duas, Nahj, Kafi), select a word
+  or phrase and tap **Speak**. Uses the phone's own text-to-speech voices.
+- **Qibla**: five styles to choose from (Classic, Arrow, Kaaba, Golden,
+  Minimal), remembered between visits; 50 Hz sensor fusion with a filtered
+  magnetometer and adaptive smoothing (fast on real turns, steady when still),
+  continuous dial rotation (never spins the long way), and a bundled World
+  Magnetic Model 2025 (NOAA, checked against the official test values) for
+  true north when the phone's own model is unavailable. Drawn Kaaba marker
+  (no emoji).
+- **New app icon** (golden shrine with the open Quran), adaptive and round.
+
+### UI
+- Home: search bar and Ask Noor card; feature tiles now line up (fixed label
+  and count rows, so every tile in a row matches); app icon in the app bar.
+- Equal-height cards in the 14 Masumeen and Islamic Library lists; Qibla
+  metric values never wrap.
+
 ## 1.3.1+14 — Tawalla (تولّا): new name, splash, introduction, smaller and sturdier (December 2026)
 
 Installs over 1.3.0 (same package `com.shiacompanion.shia_companion`, same

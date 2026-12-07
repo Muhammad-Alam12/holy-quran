@@ -161,6 +161,9 @@ const urduLatinAllow = <String>{
   // Licence / data-set names that are only written in Latin script.
   'CC0',
   'MIT',
+  // v1.4: the AI provider's brand name and its API key (Ask Noor).
+  'Groq',
+  'API',
   // Settings > Fonts & text size previews the English font with this
   // English sentence on purpose (TypographyPreview.english).
   'In', 'the', 'name', 'of', 'Allah', 'Most', 'Merciful',

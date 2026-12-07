@@ -31,4 +31,8 @@ abstract class AppRoutes {
   // v1.3.1
   static const splash = '/splash';
   static const onboarding = '/onboarding';
+
+  // v1.4
+  static const aiChat = '/ai';
+  static const search = '/search';
 }

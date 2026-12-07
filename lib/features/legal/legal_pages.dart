@@ -78,7 +78,7 @@ class PrivacyPolicyPage extends StatelessWidget {
       intro: _updated(),
       sections: [
         InfoSection('In short'.tr, [
-          '@app works offline. It has no account, no ads, no analytics and no tracking, and it does not send your data to the developer or to anyone else.'
+          '@app works offline. It has no account, no ads, no analytics and no tracking, and it does not send your data to the developer. Only the optional AI chat (Ask Noor) uses the internet, and only for the questions you type there.'
               .trParams({'app': L10n.appName}),
         ]),
         InfoSection('What is saved on your phone'.tr, [
@@ -100,7 +100,11 @@ class PrivacyPolicyPage extends StatelessWidget {
               .tr,
         ]),
         InfoSection('Internet'.tr, [
-          'The release version of the app does not request Android\'s Internet permission. All Quran, dua and library texts are bundled inside the app.'
+          'All Quran, dua and library texts are bundled inside the app and work offline. The app requests Android\'s Internet permission only for the optional AI chat (Ask Noor); nothing else is sent over the internet.'
+              .tr,
+        ]),
+        InfoSection('AI chat (optional)'.tr, [
+          'If you use Ask Noor, the question you type, the recent messages of that chat and short matching texts from the app (for example the ayah you asked about) are sent to Groq (groq.com) to produce the answer, using the Groq API key you enter. Groq\'s privacy policy applies to that request. Your key and your chat history are stored only on your phone, and you can clear the chat at any time.'
               .tr,
         ]),
         InfoSection('Sharing and contact'.tr, [
