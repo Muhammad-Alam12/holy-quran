@@ -6,7 +6,7 @@ import 'package:shia_companion/features/ai_chat/groq_service.dart';
 
 /// Real request to Groq through the app's own client. Runs only when a key
 /// is passed at test time (never stored in the repo):
-///   flutter test test/groq_live_test.dart --dart-define=GROQ_API_KEY=gsk_...
+///   flutter test test/groq_live_test.dart --dart-define=GROQ_LIVE=true
 void main() {
   test(
     'Groq streams an answer with the built-in key',
@@ -25,7 +25,9 @@ void main() {
       // ignore: avoid_print
       print('Groq answer: ${buf.toString().trim()}');
     },
-    skip: GroqService.buildKey.isEmpty ? 'no GROQ_API_KEY dart-define' : false,
+    skip: const bool.fromEnvironment('GROQ_LIVE')
+        ? false
+        : 'live test: --dart-define=GROQ_LIVE=true',
     timeout: const Timeout(Duration(seconds: 60)),
   );
 }

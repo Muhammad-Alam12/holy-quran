@@ -4,10 +4,11 @@
 
 Installs over 1.4.0 (same package and signing key, versionCode 16).
 
-- **Ask Noor works without setup**: the release APK is built with the
-  developer's Groq key (`--dart-define=GROQ_API_KEY`, from the CI secret
-  `GROQ_API_KEY` or an untracked `dart_defines.json`; never committed). A key
-  the user saves in AI settings still takes priority.
+- **Ask Noor works without setup**: the developer's free Groq key is built
+  in (stored masked in `lib/features/ai_chat/groq_default_key.dart` so secret
+  scanners do not revoke it). Priority: a key the user saves in AI settings,
+  then `--dart-define=GROQ_API_KEY` (CI secret / untracked
+  `dart_defines.json`), then the built-in key.
 - **Listening follows the rules of stopping (waqf)**: before Arabic is
   spoken, the last word of every ayah / phrase is put in its pausal form
   (ٱلرَّحِيمِ → "ar-raheem", ٱلۡعَٰلَمِينَ → "al-aalameen", عَلِيمًا → "aleemaa",

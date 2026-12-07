@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 
 import '../../core/services/settings_service.dart';
+import 'groq_default_key.dart';
 
 class ChatMessage {
   ChatMessage(this.role, this.content, {DateTime? at})
@@ -70,10 +71,14 @@ class GroqService extends GetxService {
 
   /// The user's own key wins; otherwise the key built into this APK
   /// (--dart-define=GROQ_API_KEY=..., never committed to the repo).
-  String get apiKey => savedKey.isNotEmpty ? savedKey : buildKey;
+  String get apiKey => savedKey.isNotEmpty
+      ? savedKey
+      : buildKey.isNotEmpty
+      ? buildKey
+      : GroqDefaultKey.value;
 
   bool get hasKey => apiKey.isNotEmpty;
-  bool get usingBuildKey => savedKey.isEmpty && buildKey.isNotEmpty;
+  bool get usingBuildKey => savedKey.isEmpty && apiKey.isNotEmpty;
 
   Future<void> saveKey(String key) => _s.prefs.setString(keyPref, key.trim());
 

@@ -84,7 +84,7 @@ void main() {
     );
   });
 
-  testWidgets('AI chat asks for a Groq key before chatting', (t) async {
+  testWidgets('AI chat opens ready to use with the built-in key', (t) async {
     await t.runAsync(() async {
       Get.reset();
       Get.testMode = true;
@@ -97,7 +97,7 @@ void main() {
     t.view.devicePixelRatio = 1;
     await t.pumpWidget(const GetMaterialApp(home: AiChatPage()));
     await t.pump(const Duration(milliseconds: 300));
-    expect(find.text('Add Groq API key'), findsOneWidget);
+    expect(find.text('Add Groq API key'), findsNothing);
     expect(
       find.text('Explain Ayat al-Kursi (2:255) in simple words'),
       findsOneWidget,

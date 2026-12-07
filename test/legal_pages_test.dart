@@ -25,19 +25,22 @@ void main() {
 
   // v1.4: Internet is requested only for the optional AI chat (Groq); the
   // privacy policy says so. Still no ads, analytics or tracking SDKs.
-  test('privacy text matches the release manifest (Internet only for AI chat)', () {
-    final manifest = File('android/app/src/main/AndroidManifest.xml')
-        .readAsStringSync();
-    expect(manifest.contains('android.permission.INTERNET'), isTrue);
-    final privacy = File('lib/features/legal/legal_pages.dart')
-        .readAsStringSync();
-    expect(privacy, contains('only for the optional AI chat (Ask Noor)'));
-    expect(privacy, contains('Groq (groq.com)'));
-    final pubspec = File('pubspec.yaml').readAsStringSync();
-    for (final p in ['firebase', 'google_mobile_ads', 'analytics']) {
-      expect(pubspec.contains(p), isFalse, reason: p);
-    }
-  });
+  test(
+    'privacy text matches the release manifest (Internet only for AI chat)',
+    () {
+      final manifest = File('android/app/src/main/AndroidManifest.xml')
+          .readAsStringSync();
+      expect(manifest.contains('android.permission.INTERNET'), isTrue);
+      final privacy = File('lib/features/legal/legal_pages.dart')
+          .readAsStringSync();
+      expect(privacy, contains('only for the optional AI chat (Ask Noor)'));
+      expect(privacy, contains('Groq (groq.com)'));
+      final pubspec = File('pubspec.yaml').readAsStringSync();
+      for (final p in ['firebase', 'google_mobile_ads', 'analytics']) {
+        expect(pubspec.contains(p), isFalse, reason: p);
+      }
+    },
+  );
 
   final pages = <String, Widget Function()>{
     'settings': () => const SettingsPage(),
