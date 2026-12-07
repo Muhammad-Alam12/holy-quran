@@ -20,4 +20,6 @@ abstract class AppRoutes {
   static const nahj = '/library/nahj';
   static const kafi = '/library/kafi';
   static const librarySaved = '/library/saved';
+  static const String aiChat = '/ai';
+  static const String search = '/search';
 }

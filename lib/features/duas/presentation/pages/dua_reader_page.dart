@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 import 'package:share_plus/share_plus.dart';
+
+import '../../../../app/routes/app_routes.dart';
 
 import '../../../../core/services/settings_service.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -15,10 +18,10 @@ class DuaReaderPage extends GetView<DuaReaderController> {
   const DuaReaderPage({super.key});
 
   String _plain(DuaText t) => [
-        t.name,
-        for (final l in t.lines)
-          [l.arabic, l.english, l.urdu].whereType<String>().join('\n'),
-      ].join('\n\n');
+    t.name,
+    for (final l in t.lines)
+      [l.arabic, l.english, l.urdu].whereType<String>().join('\n'),
+  ].join('\n\n');
 
   @override
   Widget build(BuildContext context) {
@@ -33,8 +36,10 @@ class DuaReaderPage extends GetView<DuaReaderController> {
             final fav = lib.isFavourite(controller.duaId);
             return IconButton(
               tooltip: 'Favourite',
-              icon: Icon(fav ? Icons.star_rounded : Icons.star_border_rounded,
-                  color: fav ? AppColors.accent : null),
+              icon: Icon(
+                fav ? Icons.star_rounded : Icons.star_border_rounded,
+                color: fav ? AppColors.accent : null,
+              ),
               onPressed: () => lib.toggleFavourite(controller.duaId),
             );
           }),
@@ -44,15 +49,28 @@ class DuaReaderPage extends GetView<DuaReaderController> {
               if (t == null) return;
               if (v == 'copy') {
                 await Clipboard.setData(ClipboardData(text: _plain(t)));
-                Get.snackbar('Copied', t.name,
-                    snackPosition: SnackPosition.BOTTOM);
+                Get.snackbar(
+                  'Copied',
+                  t.name,
+                  snackPosition: SnackPosition.BOTTOM,
+                );
               } else if (v == 'share') {
                 await SharePlus.instance.share(ShareParams(text: _plain(t)));
+              } else if (v == 'ai') {
+                Get.toNamed(
+                  AppRoutes.aiChat,
+                  arguments: {
+                    'prompt':
+                        'Tell me about "${info?.name ?? t.name}": its '
+                        'meaning, when it is recited and its virtues.',
+                  },
+                );
               }
             },
             itemBuilder: (_) => const [
               PopupMenuItem(value: 'copy', child: Text('Copy all')),
               PopupMenuItem(value: 'share', child: Text('Share')),
+              PopupMenuItem(value: 'ai', child: Text('Ask AI about this')),
             ],
           ),
           IconButton(
@@ -72,21 +90,35 @@ class DuaReaderPage extends GetView<DuaReaderController> {
         }
         final mode = s.duaTranslation.value;
         final urduMissing = mode != 'en' && !t.hasUrdu;
-        return ListView.builder(
+        final focus = controller.focusLine;
+        return ScrollablePositionedList.builder(
           padding: const EdgeInsets.only(top: 4, bottom: 32),
+          initialScrollIndex: focus == null
+              ? 0
+              : (focus + 1).clamp(0, t.lines.length),
           itemCount: t.lines.length + 1,
           itemBuilder: (_, i) {
             if (i == 0) {
               return _AboutCard(info: info, urduMissing: urduMissing);
             }
             final line = t.lines[i - 1];
-            return DuaLineView(
+            final view = DuaLineView(
               line: line,
               arabicSize: s.arabicFontSize.value,
               translationSize: s.translationFontSize.value,
               showTransliteration: s.showTransliteration.value,
               showTranslation: s.showTranslation.value,
               translationMode: urduMissing ? 'en' : mode,
+            );
+            if (focus != i - 1) return view;
+            // Highlight the line found by search.
+            return DecoratedBox(
+              decoration: BoxDecoration(
+                border: Border(
+                  left: BorderSide(color: AppColors.accent, width: 4),
+                ),
+              ),
+              child: view,
             );
           },
         );
@@ -117,12 +149,17 @@ class _AboutCard extends StatelessWidget {
                 Icon(icon, size: 16, color: theme.colorScheme.primary),
                 const SizedBox(width: 8),
                 Expanded(
-                  child: Text.rich(TextSpan(children: [
+                  child: Text.rich(
                     TextSpan(
-                        text: '$label: ',
-                        style: const TextStyle(fontWeight: FontWeight.w700)),
-                    TextSpan(text: value),
-                  ])),
+                      children: [
+                        TextSpan(
+                          text: '$label: ',
+                          style: const TextStyle(fontWeight: FontWeight.w700),
+                        ),
+                        TextSpan(text: value),
+                      ],
+                    ),
+                  ),
                 ),
               ],
             ),
@@ -133,8 +170,9 @@ class _AboutCard extends StatelessWidget {
         shape: const Border(),
         leading: const Icon(Icons.menu_book_outlined),
         title: Text(
-            i.nameUrdu != null ? '${i.name} • ${i.nameUrdu}' : i.name,
-            style: theme.textTheme.titleSmall),
+          i.nameUrdu != null ? '${i.name} • ${i.nameUrdu}' : i.name,
+          style: theme.textTheme.titleSmall,
+        ),
         subtitle: Text(
           urduMissing
               ? 'Urdu not available for this text yet; showing English'
@@ -152,13 +190,19 @@ class _AboutCard extends StatelessWidget {
           if (m.note != null) row(Icons.info_outline, 'Note', m.note),
           row(Icons.dataset_outlined, 'Text', i.sourceLabel),
           if (i.hasUrdu)
-            row(Icons.translate_rounded, 'Urdu',
-                'Taken from duas.pro as published; it reads as a '
-                'machine-assisted translation and has not been reviewed by '
-                'a scholar.'),
+            row(
+              Icons.translate_rounded,
+              'Urdu',
+              'Taken from duas.pro as published; it reads as a '
+                  'machine-assisted translation and has not been reviewed by '
+                  'a scholar.',
+            ),
           if (m.isEmpty)
-            row(Icons.help_outline, 'Status',
-                'Attribution and source book not yet verified for this text.'),
+            row(
+              Icons.help_outline,
+              'Status',
+              'Attribution and source book not yet verified for this text.',
+            ),
         ],
       ),
     );

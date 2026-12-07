@@ -10,6 +10,9 @@ class DuaReaderController extends GetxController {
   final DuaRepository repo;
 
   late final int duaId;
+
+  /// Line to scroll to and highlight (from full-text search), if any.
+  int? focusLine;
   final Rxn<DuaText> text = Rxn<DuaText>();
   final RxBool isLoading = true.obs;
   final RxnString error = RxnString();
@@ -19,6 +22,7 @@ class DuaReaderController extends GetxController {
     super.onInit();
     final args = (Get.arguments as Map?) ?? const {};
     duaId = args['id'] as int? ?? 1;
+    focusLine = args['line'] as int?;
     _load();
   }
 

@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../theme/app_colors.dart';
+
 /// Subtle 8-point star lattice. Used for headers and cards only —
 /// never behind Quranic text.
 class IslamicPatternPainter extends CustomPainter {
@@ -64,12 +66,7 @@ class PatternedPanel extends StatelessWidget {
       borderRadius: BorderRadius.circular(borderRadius),
       child: DecoratedBox(
         decoration: BoxDecoration(
-          gradient: gradient ??
-              const LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [Color(0xFF0F766E), Color(0xFF14532D)],
-              ),
+          gradient: gradient ?? AppColors.headerGradient,
         ),
         child: CustomPaint(
           painter: IslamicPatternPainter(

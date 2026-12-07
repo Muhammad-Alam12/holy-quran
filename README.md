@@ -6,6 +6,41 @@ ziyarat, Islamic calendar, 14 Masumeen (A.S.), prayer times, tasbeeh.
 **Status: Phase 1** — architecture, theme, home dashboard, Quran (JSON
 integration, surah list, reader, search, bookmarks, last read, progress).
 
+## What's new in 1.1
+
+- **Modern UI**: emerald & gold theme matched to the new app icon, consistent
+  typography, equal-height cards and tiles, refreshed home dashboard (light and
+  dark).
+- **Qibla rebuilt**: smoother 50 Hz tilt-compensated compass, true-north
+  correction with the World Magnetic Model 2025 (NOAA), interference and
+  "hold flat" warnings, haptic feedback when aligned, distance to Makkah.
+  Five styles the user can pick and keep: Classic, Arrow, Kaaba, Golden, Minimal.
+- **Ask Noor (AI chat)**: questions about any ayah, surah, dua or ziyarat,
+  answered by Groq's free API (streaming). Quran references in a question
+  (e.g. 2:255) and dua names are looked up in the bundled data and given to
+  the model as context. "Ask AI" buttons on every ayah and in every dua.
+- **Search everything**: offline full-text search across the Quran, all
+  duas/ziyarat/Sahifa (every line, Arabic/English/Urdu/transliteration),
+  Nahj al-Balagha and Al-Kafi, with highlighted matches; opens the dua at the
+  matching line.
+- **Long-press to listen** (for new learners): long-press any ayah, dua line,
+  search result or AI answer to hear the Arabic (normal / slow / very slow),
+  tap single words to hear them, or listen to the translation. In selectable
+  texts, select a word and tap **Speak**. Uses the phone's own text-to-speech.
+- **New app icon** (adaptive + round).
+
+### Groq API key (AI chat)
+
+Create a free key at https://console.groq.com/keys, then either paste it in
+the app (Ask Noor → key icon), or build it in:
+
+```bash
+flutter build apk --release --dart-define=GROQ_API_KEY=gsk_your_key
+```
+
+A key built into an APK can be extracted by anyone who has the APK, so for a
+public release prefer the in-app key or a small proxy server.
+
 ## Run
 
 ```bash

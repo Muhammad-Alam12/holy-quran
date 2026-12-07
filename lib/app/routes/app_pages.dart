@@ -17,6 +17,8 @@ import '../../features/library/library.dart';
 import '../../features/masumeen/masumeen.dart';
 import '../../features/prayer/prayer_pages.dart';
 import '../../features/tasbeeh/tasbeeh_page.dart';
+import '../../features/ai_chat/ai_chat_page.dart';
+import '../../features/search/global_search_page.dart';
 import 'app_routes.dart';
 
 class AppPages {
@@ -28,10 +30,7 @@ class AppPages {
       page: () => const HomePage(),
       binding: HomeBinding(),
     ),
-    GetPage(
-      name: AppRoutes.surahList,
-      page: () => const SurahListPage(),
-    ),
+    GetPage(name: AppRoutes.surahList, page: () => const SurahListPage()),
     GetPage(
       name: AppRoutes.surahReader,
       page: () => const SurahReaderPage(),
@@ -63,11 +62,9 @@ class AppPages {
     GetPage(name: AppRoutes.library, page: () => const LibraryHomePage()),
     GetPage(name: AppRoutes.nahj, page: () => const NahjPage()),
     GetPage(name: AppRoutes.kafi, page: () => const KafiPage()),
-    GetPage(
-        name: AppRoutes.librarySaved, page: () => const LibrarySavedPage()),
-    GetPage(
-      name: AppRoutes.comingSoon,
-      page: () => const ComingSoonPage(),
-    ),
+    GetPage(name: AppRoutes.librarySaved, page: () => const LibrarySavedPage()),
+    GetPage(name: AppRoutes.aiChat, page: () => const AiChatPage()),
+    GetPage(name: AppRoutes.search, page: () => const GlobalSearchPage()),
+    GetPage(name: AppRoutes.comingSoon, page: () => const ComingSoonPage()),
   ];
 }

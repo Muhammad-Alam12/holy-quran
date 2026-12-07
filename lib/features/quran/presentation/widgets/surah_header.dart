@@ -22,49 +22,56 @@ class SurahHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
+      padding: const EdgeInsets.fromLTRB(14, 8, 14, 4),
       child: Column(
         children: [
           PatternedPanel(
-            child: Column(
-              children: [
-                Text(
-                  info.nameArabic,
-                  textDirection: TextDirection.rtl,
-                  style: const TextStyle(
-                    fontFamily: AppFonts.arabic,
-                    fontSize: 34,
-                    color: Colors.white,
-                    height: 1.4,
-                  ),
-                ),
-                Text(
-                  info.transliteration,
-                  style: theme.textTheme.titleLarge?.copyWith(
-                      color: Colors.white, fontWeight: FontWeight.w700),
-                ),
-                if (info.translatedName != null)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 2),
-                    child: Text(
-                      info.translatedName!,
-                      style: theme.textTheme.bodyMedium
-                          ?.copyWith(color: Colors.white70),
+            child: SizedBox(
+              width: double.infinity,
+              child: Column(
+                children: [
+                  Text(
+                    info.nameArabic,
+                    textDirection: TextDirection.rtl,
+                    style: const TextStyle(
+                      fontFamily: AppFonts.arabic,
+                      fontSize: 34,
+                      color: Colors.white,
+                      height: 1.4,
                     ),
                   ),
-                const SizedBox(height: 12),
-                Container(
-                  height: 1,
-                  width: 120,
-                  color: const Color(0xFFD4AF37).withValues(alpha: 0.7),
-                ),
-                const SizedBox(height: 12),
-                Text(
-                  'Surah ${info.id}  •  ${info.revelationLabel}  •  ${info.totalVerses} ayahs',
-                  style: theme.textTheme.labelLarge
-                      ?.copyWith(color: Colors.white),
-                ),
-              ],
+                  Text(
+                    info.transliteration,
+                    style: theme.textTheme.titleLarge?.copyWith(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  if (info.translatedName != null)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 2),
+                      child: Text(
+                        info.translatedName!,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: Colors.white70,
+                        ),
+                      ),
+                    ),
+                  const SizedBox(height: 12),
+                  Container(
+                    height: 1,
+                    width: 120,
+                    color: const Color(0xFFD4AF37).withValues(alpha: 0.7),
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    'Surah ${info.id}  •  ${info.revelationLabel}  •  ${info.totalVerses} ayahs',
+                    style: theme.textTheme.labelLarge?.copyWith(
+                      color: Colors.white,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
           if (info.showsBismillahHeader && bismillah.isNotEmpty)

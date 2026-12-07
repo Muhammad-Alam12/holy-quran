@@ -63,6 +63,8 @@ void main() {
       (AppRoutes.qibla, 'Qibla'),
       (AppRoutes.library, 'Islamic Library'),
       (AppRoutes.librarySaved, 'Dua Kumayl'),
+      (AppRoutes.search, 'Search everything'),
+      (AppRoutes.aiChat, 'Ask Noor'),
     ]) {
       Get.toNamed(route);
       await wait(t, 2500);
