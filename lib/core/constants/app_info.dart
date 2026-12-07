@@ -18,8 +18,8 @@ class AppInfo {
   static const String nameMeaning =
       'Love, loyalty and devotion to the Ahl al-Bayt (peace be upon them)';
 
-  static const String version = '1.4.0';
-  static const int buildNumber = 15;
+  static const String version = '1.4.1';
+  static const int buildNumber = 16;
   static const String contactEmail = 'muhammadalamrush044@gmail.com';
 
   /// Public download page (GitHub releases of the app's repository).

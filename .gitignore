@@ -53,3 +53,7 @@ app.*.map.json
 /work/
 amal_src/
 adhan/models/
+
+# Local build secrets (Groq key for the AI chat): never commit.
+dart_defines*.json
+*.key

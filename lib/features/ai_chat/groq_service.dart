@@ -63,20 +63,24 @@ class GroqService extends GetxService {
 
   SettingsService get _s => Get.find<SettingsService>();
 
-  String get apiKey {
-    final saved = _s.prefs.getString(keyPref)?.trim() ?? '';
-    return saved.isNotEmpty ? saved : buildKey;
-  }
+  /// The key the user saved in AI settings, if any.
+  String get savedKey => Get.isRegistered<SettingsService>()
+      ? (_s.prefs.getString(keyPref)?.trim() ?? '')
+      : '';
+
+  /// The user's own key wins; otherwise the key built into this APK
+  /// (--dart-define=GROQ_API_KEY=..., never committed to the repo).
+  String get apiKey => savedKey.isNotEmpty ? savedKey : buildKey;
 
   bool get hasKey => apiKey.isNotEmpty;
-  bool get usingBuildKey =>
-      (_s.prefs.getString(keyPref)?.trim() ?? '').isEmpty &&
-      buildKey.isNotEmpty;
+  bool get usingBuildKey => savedKey.isEmpty && buildKey.isNotEmpty;
 
   Future<void> saveKey(String key) => _s.prefs.setString(keyPref, key.trim());
 
   String get model {
-    final m = _s.prefs.getString(modelPref);
+    final m = Get.isRegistered<SettingsService>()
+        ? _s.prefs.getString(modelPref)
+        : null;
     return m != null && models.containsKey(m) ? m : models.keys.first;
   }
 

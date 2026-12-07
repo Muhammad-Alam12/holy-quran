@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.4.1+16 — AI chat works out of the box, Quran listening follows waqf (December 2026)
+
+Installs over 1.4.0 (same package and signing key, versionCode 16).
+
+- **Ask Noor works without setup**: the release APK is built with the
+  developer's Groq key (`--dart-define=GROQ_API_KEY`, from the CI secret
+  `GROQ_API_KEY` or an untracked `dart_defines.json`; never committed). A key
+  the user saves in AI settings still takes priority.
+- **Listening follows the rules of stopping (waqf)**: before Arabic is
+  spoken, the last word of every ayah / phrase is put in its pausal form
+  (ٱلرَّحِيمِ → "ar-raheem", ٱلۡعَٰلَمِينَ → "al-aalameen", عَلِيمًا → "aleemaa",
+  رَحْمَةً → "rahmah"); ayah-end markers, ayah numbers and waqf signs
+  (ۖ ۗ ۚ ۛ …) are removed so the voice never reads them; Uthmani letters the
+  engines do not know are normalised (ٱ, Quranic sukun); several ayat or
+  sentences are read with a short pause between them. Applies to the
+  long-press sheet, single words and selected text.
+- Tests: pausal-form unit tests with real examples; an opt-in live Groq test
+  (`flutter test test/groq_live_test.dart --dart-define=GROQ_API_KEY=...`).
+
 ## 1.4.0+15 — AI guide, search everything, listen & learn, Qibla styles, new icon (December 2026)
 
 Installs over 1.3.1 (same package, same signing key, versionCode 15). Every

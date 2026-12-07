@@ -106,3 +106,19 @@ Tests: `flutter test` (data integrity + widget tests), `integration_test/app_tes
   Share App, App Version (`lib/features/legal/legal_pages.dart`). The version
   comes from `lib/core/constants/app_info.dart`, generated from pubspec by
   `python3 tool/gen_app_info.py` (a test fails if they disagree).
+
+
+## Groq key for the AI chat (Ask Noor)
+
+The key is never committed. Build with it in one of two ways:
+
+```bash
+flutter build apk --release --split-per-abi --dart-define=GROQ_API_KEY=gsk_...
+# or, with an untracked file (listed in .gitignore):
+echo '{"GROQ_API_KEY":"gsk_..."}' > dart_defines.json
+flutter build apk --release --split-per-abi --dart-define-from-file=dart_defines.json
+```
+
+CI (`.github/workflows/build-apk.yml`) reads the repository secret
+`GROQ_API_KEY`. A key typed in the app (Ask Noor → key icon) overrides the
+built-in one.

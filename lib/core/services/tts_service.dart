@@ -1,6 +1,8 @@
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:get/get.dart';
 
+import '../utils/arabic_tts.dart';
+
 /// Device text-to-speech for learners: reads Arabic, Urdu or English aloud.
 /// Uses the voices installed on the phone (Google Speech Services on most
 /// Android phones). Nothing is sent to the internet.
@@ -86,9 +88,18 @@ class TtsService extends GetxService {
       await e.setPitch(1.0);
       current.value = clean;
       speaking.value = true;
-      for (final part in chunks(clean)) {
+      // Arabic (Quran / dua): no markers, pausal form (waqf) on the last
+      // word of each ayah or phrase, and a short silence between them.
+      final parts = lang.startsWith('ar') ? ArabicTts.segments(text) : [clean];
+      for (var p = 0; p < parts.length; p++) {
+        for (final part in chunks(parts[p])) {
+          if (_stopRequested) break;
+          await e.speak(part);
+        }
         if (_stopRequested) break;
-        await e.speak(part);
+        if (p < parts.length - 1) {
+          await Future<void>.delayed(const Duration(milliseconds: 650));
+        }
       }
       return null;
     } catch (_) {
