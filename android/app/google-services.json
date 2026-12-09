@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "366626776117",
+    "project_id": "tawalla-quran-8575d",
+    "storage_bucket": "tawalla-quran-8575d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:366626776117:android:36218dda7c77ff4b173d7c",
+        "android_client_info": {
+          "package_name": "com.shiacompanion.shia_companion"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAFVYNEPKtR0_JgwOfofjMJ8DSxGc_03n8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
