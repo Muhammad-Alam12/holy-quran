@@ -23,6 +23,7 @@ class AyahNumberBadge extends StatelessWidget {
               width: size * 0.72,
               height: size * 0.72,
               decoration: BoxDecoration(
+                color: AppColors.accent.withValues(alpha: 0.10),
                 border: Border.all(color: AppColors.accent, width: 1.4),
                 borderRadius: BorderRadius.circular(6),
               ),

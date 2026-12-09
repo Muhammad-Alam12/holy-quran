@@ -12,6 +12,12 @@
 ///    tanween becomes sukun (ٱلرَّحِيمِ → ٱلرَّحِيمْ, read "ar-raheem"),
 ///    fatha tanween becomes a long "aa" (عَلِيمًا → عَلِيمَا), and a final
 ///    ta marbuta becomes a stopped ha (رَحْمَةً → رَحْمَهْ). Long vowels stay.
+///  * spells out the Huroof al-Muqatta'at (disjoined letters) the way they
+///    are recited: الٓمٓ → "Alif Laam Meem" (أَلِفْ لَامْ مِيمْ), not "alam";
+///    كٓهيعٓصٓ → "Kaaf Haa Yaa 'Ayn Saad", طه → "Taa Haa", يسٓ → "Yaa Seen".
+///  * turns the small waw / yaa of Uthmani script (هُۥ، بِهِۦ) into real
+///    long vowels and the open tanween signs (ٗ ٘ ٖ) into normal tanween,
+///    so the engine lengthens and nunates them as recited.
 class ArabicTts {
   ArabicTts._();
 
@@ -46,10 +52,73 @@ class ArabicTts {
 
   static bool _isMark(String ch) => _harakat.hasMatch(ch);
 
+  /// Recited names of the 14 letters used in the Muqatta'at.
+  static const Map<String, String> letterNames = {
+    'ا': 'أَلِفْ',
+    'ل': 'لَامْ',
+    'م': 'مِيمْ',
+    'ص': 'صَادْ',
+    'ر': 'رَا',
+    'ك': 'كَافْ',
+    'ه': 'هَا',
+    'ي': 'يَا',
+    'ع': 'عَيْنْ',
+    'ط': 'طَا',
+    'س': 'سِينْ',
+    'ح': 'حَا',
+    'ق': 'قَافْ',
+    'ن': 'نُونْ',
+  };
+
+  /// Every Muqatta'at group in the Quran (letters only, marks removed).
+  static const Set<String> muqattaat = {
+    'الم', 'المص', 'الر', 'المر', 'كهيعص', 'طه', 'طسم', 'طس', //
+    'يس', 'ص', 'حم', 'عسق', 'ق', 'ن',
+  };
+
+  /// Real vowel signs; a Muqatta'at group carries none of them (only the
+  /// maddah ٓ), which tells it apart from an ordinary word such as أَلَمْ.
+  static final _vowelSigns = RegExp('[\u064B-\u0652\u06E1\u08F0-\u08F2]');
+  static final _allMarks = RegExp(
+    '[\u064B-\u065F\u0670\u06D6-\u06ED\u08D3-\u08FF\u0610-\u061A\u0640]',
+  );
+
+  /// Spoken form of [word] when it is a Muqatta'at group, else null.
+  /// [first] is true for the first word of an ayah/segment: there a group
+  /// written without the maddah (طه، يس) is recognised too.
+  static String? spellMuqattaat(String word, {bool first = false}) {
+    if (word.isEmpty || _vowelSigns.hasMatch(word)) return null;
+    final letters = word.replaceAll(_allMarks, '').replaceAll('\u0649', 'ي');
+    if (!muqattaat.contains(letters)) return null;
+    final hasMaddah = word.contains('\u0653');
+    if (!hasMaddah && !first) return null;
+    return letters.split('').map((c) => letterNames[c]!).join(' ');
+  }
+
+  /// Replaces Muqatta'at groups in [segment] by their recited spelling.
+  static String expandMuqattaat(String segment) {
+    final words = segment.trim().split(_space);
+    for (var i = 0; i < words.length; i++) {
+      // Groups only open an ayah (الٓمٓ، حمٓ / عٓسٓقٓ), at most two words in.
+      if (i > 1) break;
+      final spelled = spellMuqattaat(words[i], first: i == 0);
+      if (spelled == null) break;
+      words[i] = spelled;
+    }
+    return words.join(' ');
+  }
+
   /// Removes markers and normalises Uthmani letters (no pausal change).
   static String clean(String text) {
     var t = text
         .replaceAll(_ayahEnd, ' ')
+        // Uthmani small waw / small yaa = a long vowel that is recited.
+        .replaceAll('\u06E5', '\u0648')
+        .replaceAll('\u06E6', '\u064A')
+        // Open (Uthmani) tanween → standard tanween.
+        .replaceAll('\u08F0', _fathatan)
+        .replaceAll('\u08F1', _dammatan)
+        .replaceAll('\u08F2', _kasratan)
         .replaceAll('\u06E1', _sukun) // Quranic sukun → standard sukun
         .replaceAll('\u0671', _alif) // alif wasla
         .replaceAll(_signs, '')
@@ -135,7 +204,7 @@ class ArabicTts {
             r'[\u06DD\u06DE][\s\u0660-\u0669\u06F0-\u06F90-9]*|\n+|[.۔؟!]',
           ),
         )
-        .map(clean)
+        .map((s) => clean(expandMuqattaat(s)))
         .where((s) => s.isNotEmpty)
         .map(pausalLastWord)
         .toList();

@@ -1,0 +1,32 @@
+name: Publish v1.5.0 APKs
+
+on:
+  push:
+    branches: [v1.5.0-tts-ui]
+    paths: ['.github/workflows/publish-v150.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      # The APKs built and tested by "Build APK" run 48321844857.
+      - uses: actions/download-artifact@v4
+        with:
+          name: shia-companion-apks
+          run-id: 48321844857
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: apks
+      - run: ls -la apks
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.5.0
+          target_commitish: v1.5.0-tts-ui
+          name: v1.5.0 — Muqatta'at, natural Urdu/Arabic voice, modern UI
+          prerelease: true
+          body: See CHANGELOG.md (1.5.0+17).
+          files: apks/*.apk

@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.5.0+17 — Muqatta'at read correctly, natural Urdu/Arabic voice, modern UI (December 2026)
+
+Installs over 1.4.1 (same package and signing key, versionCode 17).
+
+- **Huroof al-Muqatta'at are recited letter by letter**: الٓمٓ is read
+  "Alif Laam Meem" (not "alam"), and likewise الٓر، الٓمٓصٓ، الٓمٓر، كٓهيعٓصٓ،
+  طه، طسٓمٓ، طسٓ، يسٓ، صٓ، حمٓ، عٓسٓقٓ، قٓ، نٓ, in the ayah, word-by-word chips
+  and selected text. Ordinary words (أَلَمْ) are untouched.
+- **Urdu translation reads properly**: the Muqatta'at in the translation
+  (ح م، ک، ہ، ی، ع، ص، طٰہٰ، یٰس، ا ل ر…) are spelled with letter names;
+  honorific signs are read in full (ؐ / ﷺ → صلی اللہ علیہ وآلہ وسلم,
+  ؑ → علیہ السلام, ؓ, ؒ, ﷻ); Arabic words inside the Urdu are read with the
+  Arabic voice; short Urdu lines (الف لام میم) are no longer sent to the
+  Arabic voice by mistake (ی / ک now count as Urdu letters).
+- **More human voice**: picks the highest-quality installed voice for each
+  language (Google neural voices), default speed is the natural pace,
+  Quran Arabic a little slower (tarteel), shorter pauses when the voice
+  switches language mid-sentence. Uthmani small waw / yaa (ۥ ۦ) are read as
+  long vowels, open tanween (ٗ ٘ ٖ) as tanween.
+- **Modern UI refresh**: rounder corners, pill buttons, chips and segmented
+  controls, softer floating shadows, lighter hairlines, emerald nav pill;
+  redesigned ayah card (gradient number pill, grouped actions, tinted
+  translation panel) and a gradient "now playing" Listen sheet.
+- Tests: Muqatta'at, Urdu speech planning and voice choice.
+
 ## 1.4.1+16 — AI chat works out of the box, Quran listening follows waqf (December 2026)
 
 Installs over 1.4.0 (same package and signing key, versionCode 16).
