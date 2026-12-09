@@ -55,7 +55,7 @@ shows only when `all`, `allads`, its format switch and its own key are all
 
 | Key | What it controls |
 | --- | --- |
-| `splash_app_open` | App open ad as the splash screen ends. AdMob does not allow an interstitial on app load, so this is the App open format. `splash_inter` is the same switch under its first name (both must be 1) |
+| `splash_app_open` | App open ad as the splash screen ends. AdMob does not allow an interstitial on app load, so this is the App open format. `splash_inter` is kept in the JSON but shows nothing (no interstitial on app load), so `splash_inter: 0` with `splash_app_open: 1` still shows the splash App Open ad |
 | `resume_app_open` | App open ad when the user comes back to the app |
 | `onboarding_banner` | Banner under the introduction screens |
 | `onboarding_inter` | Interstitial once, as the introduction finishes |

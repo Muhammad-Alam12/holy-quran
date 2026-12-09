@@ -58,11 +58,13 @@ void main() {
         for (final n in AdScreens.names)
           if (n != 'onboarding') ...['${n}_banner', '${n}_inter'],
       ]) {
-        expect(file[k], 1, reason: k);
+        final off = k == 'splash_inter' ||
+            AdsDefaults.readerBannersOff.any((n) => k == '${n}_banner');
+        expect(file[k], off ? 0 : 1, reason: k);
       }
       expect(AdScreens.names.where((n) => n != 'onboarding').length, 28);
       final placements = file.entries.skip(11);
-      expect(placements.every((e) => e.value == 1), isTrue);
+      expect(placements.where((e) => e.value == 0).length, 6);
     });
 
     test('the Firebase template default is the same JSON', () {
@@ -149,7 +151,7 @@ void main() {
       );
       expect(
         rc0(ads: '{"splash_inter":0}').switchOn('splash_app_open'),
-        isFalse,
+        isTrue,
       );
       expect(rc0(ads: '{"inter_every_n":5}').interstitialInterval, 5);
     });

@@ -33,7 +33,7 @@ import '../constants/app_info.dart';
 ///                           build
 ///
 ///   then every placement, by screen, named `<place>_<format>`:
-///   splash_app_open (alias splash_inter), resume_app_open,
+///   splash_app_open, splash_inter (no-op: no interstitial on app load), resume_app_open,
 ///   onboarding_banner, onboarding_inter, home_banner, home_native,
 ///   exit_inter, `<screen>_banner`, `<screen>_native` (duas),
 ///   `<screen>_inter`, rewarded_support. A placement shows only when all,
@@ -167,6 +167,15 @@ class AdScreens {
 class AdsDefaults {
   AdsDefaults._();
 
+  /// Reading screens start with no banner (developer's choice, 2026-12-09).
+  static const readerBannersOff = {
+    'surah_reader',
+    'dua_reader',
+    'tasbeeh',
+    'nahj_reader',
+    'kafi_reader',
+  };
+
   static final Map<String, Object> values = {
     RcKeys.all: 1,
     RcKeys.allAds: 1,
@@ -180,7 +189,9 @@ class AdsDefaults {
     RcKeys.bannerRefresh: 60,
     RcKeys.testMode: 0,
     RcKeys.splashAppOpen: 1,
-    RcKeys.splashInter: 1,
+    // Kept for the developer's JSON; no interstitial is ever shown at
+    // app load (AdMob policy), so this switch does nothing on its own.
+    RcKeys.splashInter: 0,
     RcKeys.resumeAppOpen: 1,
     RcKeys.onboardingBanner: 1,
     RcKeys.onboardingInter: 1,
@@ -189,9 +200,9 @@ class AdsDefaults {
     RcKeys.exitInter: 1,
     for (final n in AdScreens.names)
       if (n != 'onboarding') ...{
-        '${n}_banner': 1,
-        if (AdScreens.nativeScreens.contains(n)) '${n}_native': 1,
+        '${n}_banner': readerBannersOff.contains(n) ? 0 : 1,
         '${n}_inter': 1,
+        if (AdScreens.nativeScreens.contains(n)) '${n}_native': 1,
       },
     RcKeys.rewardedSupport: 1,
   };
@@ -202,7 +213,7 @@ class AdsDefaults {
       case RcKeys.all:
         return const ['all_ads'];
       case RcKeys.splashAppOpen:
-        return const [RcKeys.splashInter, 'app_open_splash'];
+        return const ['app_open_splash'];
       case RcKeys.resumeAppOpen:
         return const ['app_open_resume'];
       case RcKeys.interstitialInterval:
