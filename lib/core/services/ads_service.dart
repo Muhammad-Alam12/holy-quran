@@ -3,6 +3,7 @@ import 'dart:io' show Platform;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:get/get.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
@@ -594,7 +595,20 @@ class AdsRouteObserver extends NavigatorObserver {
   static final current = RxnString();
 
   void _top(Route<dynamic>? r) {
-    if (r is PageRoute) current.value = r.settings.name;
+    if (r is! PageRoute) return;
+    final name = r.settings.name;
+    // The navigator reports routes while it is building (first route,
+    // state restoration); updating the banner host then would mark it
+    // dirty mid-build. Defer to after the frame in that case.
+    final phase = SchedulerBinding.instance.schedulerPhase;
+    if (phase == SchedulerPhase.idle ||
+        phase == SchedulerPhase.postFrameCallbacks) {
+      current.value = name;
+    } else {
+      SchedulerBinding.instance.addPostFrameCallback(
+        (_) => current.value = name,
+      );
+    }
   }
 
   @override
