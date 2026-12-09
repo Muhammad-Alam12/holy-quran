@@ -12,7 +12,7 @@ nohup adb logcat -v time > "$OUT/logcat.txt" 2>&1 &
   done ) &
 SHOTS=$!
 R=0
-for t in ${DEVICE_TESTS:-ads_interstitial_test ads_app_open_test ads_splash_test ads_onboarding_test ads_slots_test app_test}; do
+for t in ${DEVICE_TESTS:-ads_app_open_test ads_interstitial_test ads_splash_test ads_onboarding_test ads_slots_test app_test}; do
   adb uninstall com.shiacompanion.shia_companion >/dev/null 2>&1 || true
   timeout 1500 flutter test "integration_test/$t.dart" -d emulator-5554 \
     2>&1 | tee "$OUT/$t.log"
