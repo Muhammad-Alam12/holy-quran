@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 
 import '../../app/routes/app_routes.dart';
 import '../../core/constants/app_info.dart';
+import '../../core/services/ads_service.dart';
 import '../../core/services/onboarding_service.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/brand_mark.dart';
@@ -56,7 +57,14 @@ class _SplashPageState extends State<SplashPage>
     _timer = Timer(SplashPage.total, _go);
   }
 
-  void _go() {
+  bool _leaving = false;
+
+  /// v1.6: the `app_open_splash` ad (when switched on and loaded in time)
+  /// shows as the splash ends; the app moves on once it is closed.
+  Future<void> _go() async {
+    if (!mounted || _leaving) return;
+    _leaving = true;
+    await adsService()?.showSplashAppOpen();
     if (!mounted) return;
     Get.offAllNamed(SplashPage.nextRoute());
   }

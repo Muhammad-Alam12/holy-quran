@@ -24,36 +24,60 @@ seconds (real-time Remote Config); otherwise on the next launch.
    `ad_unit_banner`, `ad_unit_native`, `ad_unit_interstitial`,
    `ad_unit_app_open` in `app_config`.
 
-## The switches (1 = on, 0 = off)
+## The keys (1 = on, 0 = off)
+
+Every ad placement is its own key, named `format_screen`:
 
 | Key | What it controls |
 | --- | --- |
-| `ads_enabled` | Master switch: 0 turns every ad off at once |
-| `ad_banner_home` | Banner at the bottom of the Home tab |
-| `ad_banner_quran` | Banner at the bottom of the Quran (surah list) tab |
-| `ad_banner_duas` | Banner at the bottom of the Duas tab |
-| `ad_native_home` | Native ad card in the Home feed ("Sponsored") |
-| `ad_native_duas` | Native ad card in the Duas list ("Sponsored") |
-| `ad_interstitial` | Full-screen ad when leaving the Quran or dua reader |
-| `ad_app_open` | Full-screen ad when the user comes back to the app |
-| `interstitial_every_n` | Interstitial at most once per this many reader exits (default 3) |
-| `interstitial_min_seconds` | …and at least this many seconds apart (default 180, minimum 30) |
+| `all_ads` | Master switch: 0 turns every ad off at once |
+| `app_open_splash` | App open ad as the splash screen ends (the app moves on when it is closed) |
+| `app_open_resume` | App open ad when the user comes back to the app |
+| `banner_onboarding` | Banner under the introduction screens |
+| `inter_onboarding` | Interstitial once, as the introduction finishes |
+| `banner_home`, `native_home` | Home tab: bottom banner, "Sponsored" card in the feed |
+| `banner_quran` | Quran tab bottom banner |
+| `banner_duas`, `native_duas` | Duas tab: bottom banner, "Sponsored" card in the list |
+| `banner_prayer`, `banner_tasbeeh` | Bottom banner on the Prayer / Tasbeeh tab and screen |
+| `banner_<screen>` | Bottom banner on that screen |
+| `inter_<screen>` | Interstitial when the user leaves that screen |
+| `inter_every_n` | All `inter_<screen>` together: at most once per this many screen exits (default 3) |
+| `inter_gap_seconds` | …and at least this many seconds after the last full-screen ad (default 180, min 30) |
+| `app_open_splash_wait` | Longest the splash waits for its ad, in seconds (default 5, max 10) |
+| `ad_unit_banner`, `ad_unit_native`, `ad_unit_inter`, `ad_unit_app_open` | Your AdMob ad unit IDs |
 | `donate_enabled` | Shows the "Donate now" card on Home and in Settings |
-| `donate_email` | Where the donate e-mail goes (default: the contact e-mail) |
+| `donate_email` | Where the donate e-mail goes |
 | `donate_message` | Optional text on the donate card (empty = built-in text) |
+
+`<screen>` is one of: quran, surah_reader, quran_search, bookmarks, duas,
+dua_list, dua_reader, by_masum, masumeen, masum_detail, calendar, prayer,
+tasbeeh, qibla, library, nahj, kafi, library_saved, nahj_reader,
+kafi_reader, alarms, alarm_edit, amal, amal_month, amal_entry, ai_chat,
+search, settings.
+
+Banners on the reading / counting screens (surah_reader, dua_reader,
+nahj_reader, kafi_reader, tasbeeh, alarm_edit, ai_chat) start at 0 so the
+text keeps the whole screen; set them to 1 if you want them.
 
 A key you leave out keeps its default. If the JSON has a mistake, the app
 ignores it and uses the defaults (nothing breaks).
 
 ## Ad placement (Google Play / AdMob policy)
 
-* No ads inside the Quran or dua reader, on the splash/intro, on app exit,
-  or on the Prayer and Tasbeeh tabs.
-* Banners never cover content and keep a gap from the navigation bar.
+* Banners are anchored at the bottom: they never cover content, the page
+  shrinks above them, and they keep a gap from the navigation buttons.
 * Native ads are labelled "Sponsored".
-* Interstitials only at a natural break (leaving a reader), frequency-capped.
-* App open ads only when returning to the app, never right after the app
-  opened the e-mail app (Donate / Contact Us), never twice within 2 minutes.
+* Interstitials only at natural breaks (leaving a screen, finishing the
+  introduction), never while reading or on app exit; one shared cap
+  (inter_every_n, inter_gap_seconds) so users are not flooded.
+* The splash app open ad is Google's recommended cold-start format: the
+  splash stays behind it and the app continues when it is closed; it never
+  waits more than app_open_splash_wait seconds.
+* The resume app open ad never shows right after the app opened the e-mail
+  app (Donate / Contact Us), over a dialog, or within 2 minutes of another
+  full-screen ad.
+* No ads on the splash itself (other than its app open ad), legal pages,
+  sheets or dialogs.
 * Google UMP consent is asked before any ad where the law requires it;
   Settings shows "Ad privacy options" there.
 * Privacy policy (in the app) now declares AdMob and Firebase. In Play

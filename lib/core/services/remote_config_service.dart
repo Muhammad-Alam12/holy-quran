@@ -18,39 +18,54 @@ import '../constants/app_info.dart';
 /// and with no ad unit ID in a release build no ad is ever requested.
 ///
 /// Everything lives in ONE Remote Config parameter, `app_config`, whose
-/// value is a JSON object: switches are 1 (on) or 0 (off), the rest are
-/// text / numbers. firebase/app_config.json in the repo is the full
-/// object, ready to paste; a key left out keeps its default below.
+/// value is a JSON object. Every ad placement is its own key, 1 (on) or
+/// 0 (off), named format_screen:
 ///
-///   {"ads_enabled": 1, "ad_banner_home": 1, ..., "donate_enabled": 0}
+///   all_ads            master switch: 0 turns every ad off at once
+///   app_open_splash    app open ad as the splash screen ends
+///   app_open_resume    app open ad when the user comes back to the app
+///   banner_onboarding  banner under the introduction
+///   inter_onboarding   interstitial as the introduction finishes
+///   banner_<screen>    banner at the bottom of that screen
+///   native_<screen>    native ad card inside that screen
+///   inter_<screen>     interstitial when the user leaves that screen
+///
+/// firebase/app_config.json in the repo is the full object, ready to
+/// paste. A key left out keeps its default below.
 class RcKeys {
   RcKeys._();
 
   /// The single Remote Config parameter holding the JSON.
   static const appConfig = 'app_config';
 
-  // ---- Ads: master switch, then one switch per slot.
-  static const adsEnabled = 'ads_enabled';
-  static const adBannerHome = 'ad_banner_home';
-  static const adBannerQuran = 'ad_banner_quran';
-  static const adBannerDuas = 'ad_banner_duas';
-  static const adNativeHome = 'ad_native_home';
-  static const adNativeDuas = 'ad_native_duas';
-  static const adInterstitial = 'ad_interstitial';
-  static const adAppOpen = 'ad_app_open';
+  // ---- Ads.
+  static const allAds = 'all_ads';
+  static const appOpenSplash = 'app_open_splash';
+  static const appOpenResume = 'app_open_resume';
+  static const bannerOnboarding = 'banner_onboarding';
+  static const interOnboarding = 'inter_onboarding';
+  static const bannerHome = 'banner_home';
+  static const bannerQuran = 'banner_quran';
+  static const bannerDuas = 'banner_duas';
+  static const nativeHome = 'native_home';
+  static const nativeDuas = 'native_duas';
 
   // ---- Ad unit IDs (AdMob › Apps › Ad units).
   static const unitBanner = 'ad_unit_banner';
   static const unitNative = 'ad_unit_native';
-  static const unitInterstitial = 'ad_unit_interstitial';
+  static const unitInterstitial = 'ad_unit_inter';
   static const unitAppOpen = 'ad_unit_app_open';
 
-  // ---- Interstitial frequency cap.
-  /// Show an interstitial at most once per this many reader exits.
-  static const interstitialEveryN = 'interstitial_every_n';
+  // ---- Interstitial frequency cap (all inter_<screen> share it; the
+  // onboarding one is shown once and is not counted).
+  /// Show an interstitial at most once per this many screen exits.
+  static const interEveryN = 'inter_every_n';
 
   /// …and never sooner than this many seconds after the last full-screen ad.
-  static const interstitialMinSeconds = 'interstitial_min_seconds';
+  static const interGapSeconds = 'inter_gap_seconds';
+
+  /// Longest the splash waits for its app open ad (seconds).
+  static const splashAdWaitSeconds = 'app_open_splash_wait';
 
   // ---- Donate now.
   static const donateEnabled = 'donate_enabled';
@@ -58,25 +73,95 @@ class RcKeys {
   static const donateMessage = 'donate_message';
 }
 
+/// The screens other than Home's tabs, by route: `banner_<name>` and
+/// `inter_<name>` switch their ads. Pages opened with Get.to() are named
+/// after their class by GetX.
+class AdScreens {
+  AdScreens._();
+
+  static const Map<String, String> byRoute = {
+    '/onboarding': 'onboarding',
+    '/quran': 'quran',
+    '/quran/reader': 'surah_reader',
+    '/quran/search': 'quran_search',
+    '/quran/bookmarks': 'bookmarks',
+    '/duas': 'duas',
+    '/duas/list': 'dua_list',
+    '/duas/reader': 'dua_reader',
+    '/duas/by-masum': 'by_masum',
+    '/masumeen': 'masumeen',
+    '/masumeen/detail': 'masum_detail',
+    '/calendar': 'calendar',
+    '/prayer': 'prayer',
+    '/tasbeeh': 'tasbeeh',
+    '/qibla': 'qibla',
+    '/library': 'library',
+    '/library/nahj': 'nahj',
+    '/library/kafi': 'kafi',
+    '/library/saved': 'library_saved',
+    '/NahjItemPage': 'nahj_reader',
+    '/KafiChapterPage': 'kafi_reader',
+    '/alarms': 'alarms',
+    '/alarms/edit': 'alarm_edit',
+    '/amal': 'amal',
+    '/amal/month': 'amal_month',
+    '/amal/entry': 'amal_entry',
+    '/ai': 'ai_chat',
+    '/search': 'search',
+    '/SettingsPage': 'settings',
+  };
+
+  /// Screen name for a route, or null for screens that never show ads
+  /// (splash, Home itself, legal pages, sheets and dialogs).
+  static String? forRoute(String? route) {
+    if (route == null) return null;
+    final path = route.split('?').first;
+    return byRoute[path];
+  }
+
+  /// Banner off by default on screens where people read or count, so the
+  /// text keeps the whole screen until the developer decides otherwise.
+  static const _noBannerByDefault = {
+    'surah_reader',
+    'dua_reader',
+    'nahj_reader',
+    'kafi_reader',
+    'tasbeeh',
+    'alarm_edit',
+    'ai_chat',
+  };
+
+  static Map<String, Object> get defaults => {
+    for (final name in byRoute.values.toSet()) ...{
+      'banner_$name': _noBannerByDefault.contains(name) ? 0 : 1,
+      'inter_$name': 1,
+    },
+  };
+}
+
 class RemoteConfigService extends GetxService {
   /// Values used until (or unless) Firebase answers. Ads are on but need
   /// unit IDs; donate is off so a store review never sees it unless the
   /// developer turns it on.
-  static const Map<String, Object> defaults = {
-    RcKeys.adsEnabled: 1,
-    RcKeys.adBannerHome: 1,
-    RcKeys.adBannerQuran: 1,
-    RcKeys.adBannerDuas: 1,
-    RcKeys.adNativeHome: 1,
-    RcKeys.adNativeDuas: 1,
-    RcKeys.adInterstitial: 1,
-    RcKeys.adAppOpen: 1,
+  static final Map<String, Object> defaults = {
+    ...AdScreens.defaults,
+    RcKeys.allAds: 1,
+    RcKeys.appOpenSplash: 1,
+    RcKeys.appOpenResume: 1,
+    RcKeys.bannerOnboarding: 1,
+    RcKeys.interOnboarding: 1,
+    RcKeys.bannerHome: 1,
+    RcKeys.bannerQuran: 1,
+    RcKeys.bannerDuas: 1,
+    RcKeys.nativeHome: 1,
+    RcKeys.nativeDuas: 1,
     RcKeys.unitBanner: '',
     RcKeys.unitNative: '',
     RcKeys.unitInterstitial: '',
     RcKeys.unitAppOpen: '',
-    RcKeys.interstitialEveryN: 3,
-    RcKeys.interstitialMinSeconds: 180,
+    RcKeys.interEveryN: 3,
+    RcKeys.interGapSeconds: 180,
+    RcKeys.splashAdWaitSeconds: 5,
     RcKeys.donateEnabled: 0,
     RcKeys.donateEmail: AppInfo.contactEmail,
     RcKeys.donateMessage: '',
@@ -91,7 +176,12 @@ class RemoteConfigService extends GetxService {
   /// Test-only values that win over Firebase (integration tests flip the
   /// switches with this; the app itself never writes it).
   @visibleForTesting
-  final Map<String, Object> debugOverrides = {};
+  final Map<String, Object> debugOverrides = {...debugStartupOverrides};
+
+  /// Integration tests: switches in force from the very first frame (the
+  /// splash and introduction ads run before a test could flip them).
+  @visibleForTesting
+  static Map<String, Object> debugStartupOverrides = {};
 
   @visibleForTesting
   void debugSet(String key, Object value) {

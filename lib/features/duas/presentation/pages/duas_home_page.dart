@@ -7,7 +7,7 @@ import '../../../../core/theme/app_fonts.dart';
 import '../../../../core/i18n/l10n.dart';
 import '../../data/dua_models.dart';
 import '../controllers/duas_controller.dart';
-import '../../../../core/services/ads_service.dart';
+import '../../../../core/services/remote_config_service.dart';
 import '../../../../core/widgets/ad_slots.dart';
 import '../../../../core/widgets/ui_kit.dart';
 import '../widgets/dua_tile.dart';
@@ -218,7 +218,7 @@ class DuasHomePage extends GetView<DuasController> {
                         anim(_CollectionCard(collection: c, urdu: urdu)),
                     ],
                   // v1.6: one inline native ad, labelled Sponsored.
-                  const AdNativeCard(AdSlot.nativeDuas),
+                  const AdNativeCard(RcKeys.nativeDuas),
                   // The complete library, exactly as in v0.2.8.
                   SectionTitle('Library sections'.tr),
                   Padding(

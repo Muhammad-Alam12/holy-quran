@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 
 import '../../app/routes/app_routes.dart';
 import '../../core/i18n/l10n.dart';
+import '../../core/services/ads_service.dart';
 import '../../core/services/onboarding_service.dart';
 import '../../core/services/settings_service.dart';
 import '../../core/theme/app_colors.dart';
@@ -92,6 +93,8 @@ class _OnboardingPageState extends State<OnboardingPage> {
     if (_replay) {
       Get.back();
     } else {
+      // v1.6: `inter_onboarding`, once, as the introduction finishes.
+      await adsService()?.showOnboardingInterstitial();
       Get.offAllNamed(AppRoutes.home);
     }
   }

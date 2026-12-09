@@ -7,49 +7,50 @@ import 'package:shia_companion/features/duas/presentation/controllers/duas_contr
 
 import 'ads_support.dart';
 
-/// v1.6: the interstitial appears only when leaving a reader, respects
-/// interstitial_every_n, and never when its switch is off. Ends with the
+/// v1.6: inter_<screen> shows only when leaving that screen with its key
+/// on, respects inter_every_n, and never with the key off. Ends with the
 /// ad on screen (a full-screen ad cannot be closed from Flutter).
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
   testWidgets(
-    'interstitial after reader exits',
+    'inter_<screen> on screen exit',
     timeout: const Timeout(Duration(minutes: 8)),
     (t) async {
       final ads = await launchWithAds(t);
       final rc = Get.find<RemoteConfigService>();
       final duaId = Get.find<DuasController>().all.first.id;
 
-      Future<void> openAndCloseReader() async {
-        Get.toNamed(AppRoutes.duaReader, arguments: {'id': duaId});
-        await wait(t, 1500);
+      Future<void> openAndClose(String route, [Object? args]) async {
+        Get.toNamed(route, arguments: args);
+        await wait(t, 1800);
         Get.back();
-        await wait(t, 1200);
+        await wait(t, 1500);
       }
 
-      // Switch off: no interstitial, however many exits.
-      rc.debugSet(RcKeys.adInterstitial, false);
-      for (var i = 0; i < 3; i++) {
-        await openAndCloseReader();
-      }
-      expect(ads.interstitialsShown, 0, reason: 'switch off');
+      // Every inter_ key 0 (launch default here): nothing, however many exits.
+      await openAndClose(AppRoutes.duaReader, {'id': duaId});
+      await openAndClose(AppRoutes.calendar);
+      await openAndClose(AppRoutes.masumeen);
+      expect(ads.interstitialsShown, 0, reason: 'keys off');
 
-      // Switch on, every 2nd exit.
-      rc.debugSet(RcKeys.interstitialEveryN, 2);
-      rc.debugSet(RcKeys.adInterstitial, true);
+      // inter_calendar on, every 2nd exit; inter_dua_reader stays off.
+      rc.debugSet(RcKeys.interEveryN, 2);
+      rc.debugSet('inter_calendar', 1);
       expect(await waitFor(t, () => ads.interstitialLoaded), isTrue);
-      await openAndCloseReader(); // exit 1 of 2: nothing
+      await openAndClose(AppRoutes.duaReader, {'id': duaId});
       await wait(t, 1500);
-      expect(ads.interstitialsShown, 0, reason: 'frequency cap');
-      // Exit 2: shown. The Quran reader counts the same as the dua reader.
-      Get.toNamed(AppRoutes.surahReader, arguments: {'surahId': 1});
+      expect(ads.interstitialsShown, 0, reason: 'inter_dua_reader = 0');
+      await openAndClose(AppRoutes.calendar); // exit 1 of 2
+      await wait(t, 1500);
+      expect(ads.interstitialsShown, 0, reason: 'inter_every_n = 2');
+      Get.toNamed(AppRoutes.calendar);
       await wait(t, 2000);
-      Get.back();
+      Get.back(); // exit 2: shown
       expect(
         await waitFor(t, () => ads.interstitialsShown == 1, seconds: 15),
         isTrue,
-        reason: 'interstitial shown on 2nd exit',
+        reason: 'inter_calendar shown on 2nd exit',
       );
     },
   );

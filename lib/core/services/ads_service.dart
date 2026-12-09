@@ -6,34 +6,30 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
-import '../../app/routes/app_routes.dart';
 import 'remote_config_service.dart';
 
-/// Every place an ad can appear. Each one has its own Remote Config
-/// switch, and `ads_enabled` turns all of them off at once.
+/// The four AdMob formats. Each placement key (banner_home, inter_qibla,
+/// app_open_splash, ...) in the Firebase `app_config` JSON is one format on
+/// one screen, switched with 1 / 0; `all_ads` turns every one off.
 ///
 /// Placement follows the Google Play / AdMob policies:
-/// * banners sit at the bottom of list screens (Home, Quran list, Duas),
-///   never over content, never inside the Quran or dua reader;
+/// * banners sit at the bottom of a screen, never over content and with a
+///   gap from the navigation buttons;
 /// * native ads are inline cards, clearly labelled as sponsored;
-/// * interstitials only at a natural break (leaving a reader), never on
-///   launch, exit, or while reading, and frequency-capped;
-/// * the app-open ad only when the user comes back to the app, never on
-///   the very first launch and never after returning from the e-mail or
-///   share sheet the app itself opened;
+/// * interstitials only at a natural break (leaving a screen, finishing
+///   the introduction), never while reading, and frequency-capped;
+/// * the splash app open ad only as the splash ends, the resume one only
+///   when the user comes back, never after the e-mail / share sheet the
+///   app itself opened;
 /// * nothing is requested before the user's consent (Google UMP) where
 ///   consent is required.
-enum AdSlot {
-  bannerHome(RcKeys.adBannerHome, RcKeys.unitBanner),
-  bannerQuran(RcKeys.adBannerQuran, RcKeys.unitBanner),
-  bannerDuas(RcKeys.adBannerDuas, RcKeys.unitBanner),
-  nativeHome(RcKeys.adNativeHome, RcKeys.unitNative),
-  nativeDuas(RcKeys.adNativeDuas, RcKeys.unitNative),
-  interstitial(RcKeys.adInterstitial, RcKeys.unitInterstitial),
-  appOpen(RcKeys.adAppOpen, RcKeys.unitAppOpen);
+enum AdFormat {
+  banner(RcKeys.unitBanner),
+  native(RcKeys.unitNative),
+  inter(RcKeys.unitInterstitial),
+  appOpen(RcKeys.unitAppOpen);
 
-  const AdSlot(this.switchKey, this.unitKey);
-  final String switchKey;
+  const AdFormat(this.unitKey);
   final String unitKey;
 }
 
@@ -87,7 +83,7 @@ class AdsService extends GetxService {
 
   InterstitialAd? _interstitial;
   bool _loadingInterstitial = false;
-  int _readerExits = 0;
+  int _screenExits = 0;
 
   AppOpenAd? _appOpen;
   DateTime? _appOpenLoadedAt;
@@ -105,12 +101,12 @@ class AdsService extends GetxService {
   bool get _platformSupported =>
       !kIsWeb && (Platform.isAndroid || Platform.isIOS);
 
-  /// Master switch from Firebase.
-  bool get adsEnabled => _rc.getBool(RcKeys.adsEnabled);
+  /// Master switch from Firebase (`all_ads`).
+  bool get adsEnabled => _rc.getBool(RcKeys.allAds);
 
-  String unitFor(AdSlot slot) {
+  String unitFor(AdFormat format) {
     String test() {
-      final t = _testUnits[slot.unitKey]!;
+      final t = _testUnits[format.unitKey]!;
       return Platform.isAndroid ? t.$1 : t.$2;
     }
 
@@ -118,18 +114,31 @@ class AdsService extends GetxService {
     // ADS_TEST builds always use test units, so testing never clicks the
     // developer's real ads (an AdMob policy violation).
     if (testAds) return test();
-    final id = _rc.getString(slot.unitKey);
+    final id = _rc.getString(format.unitKey);
     if (id.isNotEmpty) return id;
     return kDebugMode ? test() : '';
   }
 
-  /// Whether [slot] may show right now: master switch, the slot's own
-  /// switch, a unit ID, and consent / SDK ready.
-  bool isOn(AdSlot slot) =>
+  /// Whether the placement [key] (e.g. banner_qibla) may show right now:
+  /// all_ads, its own switch, a unit ID, and consent / SDK ready.
+  bool isOn(String key, AdFormat format) =>
       ready.value &&
       adsEnabled &&
-      _rc.getBool(slot.switchKey) &&
-      unitFor(slot).isNotEmpty;
+      _rc.getBool(key) &&
+      unitFor(format).isNotEmpty;
+
+  /// Any interstitial placement switched on (worth preloading one).
+  bool get _anyInterOn {
+    if (!ready.value || !adsEnabled || unitFor(AdFormat.inter).isEmpty) {
+      return false;
+    }
+    if (_rc.getBool(RcKeys.interOnboarding)) return true;
+    return AdScreens.byRoute.values.any((n) => _rc.getBool('inter_$n'));
+  }
+
+  bool get _anyAppOpenOn =>
+      isOn(RcKeys.appOpenSplash, AdFormat.appOpen) ||
+      isOn(RcKeys.appOpenResume, AdFormat.appOpen);
 
   /// Starts the SDK after the first frame (never delays the app opening).
   Future<void> start() async {
@@ -195,11 +204,11 @@ class AdsService extends GetxService {
       unawaited(_initialise());
       return;
     }
-    if (!isOn(AdSlot.interstitial)) {
+    if (!_anyInterOn) {
       _interstitial?.dispose();
       _interstitial = null;
     }
-    if (!isOn(AdSlot.appOpen)) {
+    if (!_anyAppOpenOn) {
       _appOpen?.dispose();
       _appOpen = null;
     }
@@ -214,14 +223,12 @@ class AdsService extends GetxService {
   // ---------------------------------------------------------------- Interstitial
 
   void _loadInterstitial() {
-    if (!isOn(AdSlot.interstitial) ||
-        _interstitial != null ||
-        _loadingInterstitial) {
+    if (!_anyInterOn || _interstitial != null || _loadingInterstitial) {
       return;
     }
     _loadingInterstitial = true;
     InterstitialAd.load(
-      adUnitId: unitFor(AdSlot.interstitial),
+      adUnitId: unitFor(AdFormat.inter),
       request: const AdRequest(),
       adLoadCallback: InterstitialAdLoadCallback(
         onAdLoaded: (ad) {
@@ -236,25 +243,46 @@ class AdsService extends GetxService {
     );
   }
 
-  /// Called when the user leaves the Quran or dua reader: a natural break.
-  /// Shows at most once every `interstitial_every_n` exits and never
-  /// sooner than `interstitial_min_seconds` after the last full-screen ad.
-  void onReaderClosed() {
-    if (!isOn(AdSlot.interstitial)) return;
-    _readerExits++;
-    final everyN = _rc.getInt(RcKeys.interstitialEveryN).clamp(1, 100);
+  /// The user left [screen] (a name from [AdScreens]): shows an
+  /// interstitial when `inter_<screen>` is on, at most once every
+  /// `inter_every_n` exits and never sooner than `inter_gap_seconds`
+  /// after the last full-screen ad.
+  void onScreenClosed(String screen) {
+    final key = 'inter_$screen';
+    if (!isOn(key, AdFormat.inter)) return;
+    _screenExits++;
+    final everyN = _rc.getInt(RcKeys.interEveryN).clamp(1, 100);
     final minGap = Duration(
-      seconds: _rc.getInt(RcKeys.interstitialMinSeconds).clamp(30, 86400),
+      seconds: _rc.getInt(RcKeys.interGapSeconds).clamp(30, 86400),
     );
-    final ad = _interstitial;
-    if (ad == null) {
+    if (_interstitial == null) {
       _loadInterstitial();
       return;
     }
-    if (_readerExits % everyN != 0) return;
+    if (_screenExits % everyN != 0) return;
     if (DateTime.now().difference(_lastFullScreen) < minGap) return;
-    if (_fullScreenShowing) return;
+    _showInterstitial();
+  }
+
+  /// The introduction is finishing: shows the `inter_onboarding` ad once
+  /// (waits up to a few seconds for it to load) and completes when it is
+  /// closed or when there is none, so the app then moves on to Home.
+  Future<void> showOnboardingInterstitial() async {
+    if (!_platformSupported || !adsEnabled) return;
+    if (!_rc.getBool(RcKeys.interOnboarding)) return;
+    await _waitUntil(
+      () => !ready.value || _interstitial != null || !_anyInterOn,
+      const Duration(seconds: 4),
+    );
+    if (!isOn(RcKeys.interOnboarding, AdFormat.inter)) return;
+    await _showInterstitial();
+  }
+
+  Future<void> _showInterstitial() async {
+    final ad = _interstitial;
+    if (ad == null || _fullScreenShowing) return;
     _interstitial = null;
+    final closed = Completer<void>();
     ad.fullScreenContentCallback = FullScreenContentCallback(
       onAdShowedFullScreenContent: (_) {
         _fullScreenShowing = true;
@@ -265,23 +293,34 @@ class AdsService extends GetxService {
         _lastFullScreen = DateTime.now();
         a.dispose();
         _loadInterstitial();
+        if (!closed.isCompleted) closed.complete();
       },
       onAdFailedToShowFullScreenContent: (a, _) {
         _fullScreenShowing = false;
         a.dispose();
         _loadInterstitial();
+        if (!closed.isCompleted) closed.complete();
       },
     );
-    ad.show();
+    await ad.show();
+    await closed.future;
+  }
+
+  /// Polls [done] until true or [max] passes.
+  Future<void> _waitUntil(bool Function() done, Duration max) async {
+    final end = DateTime.now().add(max);
+    while (!done() && DateTime.now().isBefore(end)) {
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+    }
   }
 
   // ---------------------------------------------------------------- App open
 
   void _loadAppOpen() {
-    if (!isOn(AdSlot.appOpen) || _appOpen != null || _loadingAppOpen) return;
+    if (!_anyAppOpenOn || _appOpen != null || _loadingAppOpen) return;
     _loadingAppOpen = true;
     AppOpenAd.load(
-      adUnitId: unitFor(AdSlot.appOpen),
+      adUnitId: unitFor(AdFormat.appOpen),
       request: const AdRequest(),
       adLoadCallback: AppOpenAdLoadCallback(
         onAdLoaded: (ad) {
@@ -303,8 +342,27 @@ class AdsService extends GetxService {
     _suppressAppOpenUntil = DateTime.now().add(d);
   }
 
+  /// The splash is ending: shows the `app_open_splash` ad (waits up to
+  /// `app_open_splash_wait` seconds for consent, the SDK and the ad) and
+  /// completes when it is closed or when there is none.
+  Future<void> showSplashAppOpen() async {
+    if (!_platformSupported || !adsEnabled) return;
+    if (!_rc.getBool(RcKeys.appOpenSplash)) return;
+    final wait = Duration(
+      seconds: _rc.getInt(RcKeys.splashAdWaitSeconds).clamp(1, 10),
+    );
+    await _waitUntil(
+      () => _appOpen != null || (ready.value && !_anyAppOpenOn),
+      wait,
+    );
+    if (!isOn(RcKeys.appOpenSplash, AdFormat.appOpen)) return;
+    await _showAppOpen();
+  }
+
   void _showAppOpenIfAvailable() {
-    if (!isOn(AdSlot.appOpen) || _fullScreenShowing) return;
+    if (!isOn(RcKeys.appOpenResume, AdFormat.appOpen) || _fullScreenShowing) {
+      return;
+    }
     final until = _suppressAppOpenUntil;
     if (until != null && DateTime.now().isBefore(until)) {
       _suppressAppOpenUntil = null;
@@ -316,6 +374,11 @@ class AdsService extends GetxService {
         const Duration(minutes: 2)) {
       return;
     }
+    unawaited(_showAppOpen());
+  }
+
+  Future<void> _showAppOpen() async {
+    if (_fullScreenShowing) return;
     final ad = _appOpen;
     final loadedAt = _appOpenLoadedAt;
     if (ad == null || loadedAt == null) {
@@ -330,6 +393,7 @@ class AdsService extends GetxService {
       return;
     }
     _appOpen = null;
+    final closed = Completer<void>();
     ad.fullScreenContentCallback = FullScreenContentCallback(
       onAdShowedFullScreenContent: (_) {
         _fullScreenShowing = true;
@@ -340,14 +404,17 @@ class AdsService extends GetxService {
         _lastFullScreen = DateTime.now();
         a.dispose();
         _loadAppOpen();
+        if (!closed.isCompleted) closed.complete();
       },
       onAdFailedToShowFullScreenContent: (a, _) {
         _fullScreenShowing = false;
         a.dispose();
         _loadAppOpen();
+        if (!closed.isCompleted) closed.complete();
       },
     );
-    ad.show();
+    await ad.show();
+    await closed.future;
   }
 
   @override
@@ -364,19 +431,40 @@ class AdsService extends GetxService {
 AdsService? adsService() =>
     Get.isRegistered<AdsService>() ? Get.find<AdsService>() : null;
 
-/// Shows an interstitial (when one is due) as the user leaves a reader.
+/// Tracks the screen on top (for the per-screen banner) and shows the
+/// screen's interstitial, when one is due, as the user leaves it.
 class AdsRouteObserver extends NavigatorObserver {
-  static const _readers = {AppRoutes.duaReader, AppRoutes.surahReader};
+  /// The route name of the page on top (dialogs and sheets ignored).
+  static final current = RxnString();
+
+  void _top(Route<dynamic>? r) {
+    if (r is PageRoute) current.value = r.settings.name;
+  }
+
+  @override
+  void didPush(Route<dynamic> route, Route<dynamic>? previousRoute) {
+    super.didPush(route, previousRoute);
+    _top(route);
+  }
+
+  @override
+  void didReplace({Route<dynamic>? newRoute, Route<dynamic>? oldRoute}) {
+    super.didReplace(newRoute: newRoute, oldRoute: oldRoute);
+    _top(newRoute);
+  }
 
   @override
   void didPop(Route<dynamic> route, Route<dynamic>? previousRoute) {
     super.didPop(route, previousRoute);
-    if (route is PageRoute && _readers.contains(route.settings.name)) {
-      // After the pop animation, so the ad never covers the reader.
-      Future<void>.delayed(
-        const Duration(milliseconds: 450),
-        () => adsService()?.onReaderClosed(),
-      );
-    }
+    if (route is! PageRoute) return;
+    _top(previousRoute);
+    final screen = AdScreens.forRoute(route.settings.name);
+    // The introduction has its own inter_onboarding moment.
+    if (screen == null || screen == 'onboarding') return;
+    // After the pop animation, so the ad never covers the page.
+    Future<void>.delayed(
+      const Duration(milliseconds: 450),
+      () => adsService()?.onScreenClosed(screen),
+    );
   }
 }

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../../app/routes/app_routes.dart';
-import '../../../../core/services/ads_service.dart';
+import '../../../../core/services/remote_config_service.dart';
 import '../../../../core/services/settings_service.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/hijri_utils.dart';
@@ -71,9 +71,9 @@ class _HomePageState extends State<HomePage> {
         bottomNavigationBar: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            // v1.6: one banner per list tab (Home, Quran, Duas), each with
-            // its own Firebase switch; none on Prayer and Tasbeeh. A small
-            // gap keeps it clear of the navigation buttons.
+            // v1.6: one banner per tab, each with its own Firebase switch
+            // (banner_home, banner_quran, banner_duas, banner_prayer,
+            // banner_tasbeeh). A small gap keeps it clear of the buttons.
             if (_bannerFor(index) case final slot?) ...[
               AdBanner(slot, key: ValueKey(slot)),
             ],
@@ -84,10 +84,12 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  static AdSlot? _bannerFor(int tab) => switch (tab) {
-    0 => AdSlot.bannerHome,
-    1 => AdSlot.bannerQuran,
-    2 => AdSlot.bannerDuas,
+  static String? _bannerFor(int tab) => switch (tab) {
+    0 => RcKeys.bannerHome,
+    1 => RcKeys.bannerQuran,
+    2 => RcKeys.bannerDuas,
+    3 => 'banner_prayer',
+    4 => 'banner_tasbeeh',
     _ => null,
   };
 
@@ -338,7 +340,7 @@ class HomeDashboard extends GetView<HomeController> {
                   ),
                 ),
                 // v1.6: one inline native ad, labelled Sponsored.
-                const AdNativeCard(AdSlot.nativeHome),
+                const AdNativeCard(RcKeys.nativeHome),
                 SectionTitle(
                   'A\'maal by month'.tr,
                   icon: Icons.nightlight_round,

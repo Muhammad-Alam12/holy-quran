@@ -4,17 +4,17 @@
 
 Installs over 1.5.0 (same package and signing key, versionCode 18).
 
-- **Ads (Google AdMob)**, placed by the Play / AdMob policies: adaptive
-  banners at the bottom of the Home, Quran and Duas tabs; a "Sponsored"
-  native card in the Home feed and the Duas list; an interstitial only when
-  leaving the Quran or dua reader (frequency-capped); an app-open ad only
-  when returning to the app. No ads inside the readers, on the intro, the
-  Prayer or Tasbeeh tabs. Google UMP consent where required, with "Ad
+- **Ads (Google AdMob)**, placed by the Play / AdMob policies: app open
+  ad on the splash and on return to the app; banner and interstitial on the
+  introduction; a bottom banner on every screen and tab; "Sponsored"
+  native cards on Home and Duas; an interstitial when leaving a screen
+  (one shared frequency cap). Google UMP consent where required, with "Ad
   privacy options" in Settings.
-- **Firebase switches**: one Remote Config parameter `app_config` (JSON,
-  1 = on, 0 = off) turns every ad slot on or off on its own, plus a master
-  switch for all ads, the ad unit IDs, the interstitial cap and the donate
-  card. See firebase/README.md. Works with no Firebase at all (defaults).
+- **Firebase switches**: one Remote Config parameter `app_config` (JSON).
+  Every placement is its own key, 1 = on, 0 = off (`app_open_splash`,
+  `banner_onboarding`, `inter_onboarding`, `banner_<screen>`,
+  `inter_<screen>`, ...), and `all_ads` turns every ad off at once. See
+  firebase/README.md. Works with no Firebase at all (defaults).
 - **Donate now**: a card on Home and an entry in Settings that open an
   e-mail to the developer (no payment in the app). Hidden unless
   `donate_enabled` is 1.
@@ -23,8 +23,9 @@ Installs over 1.5.0 (same package and signing key, versionCode 18).
 - **Home**: four large gradient shortcuts (Quran, Duas & Ziyarat, Qibla,
   14 Masumeen) under the search bar.
 - Privacy policy declares AdMob and Firebase Remote Config.
-- Tests: emulator tests for every ad slot, each switch, the master switch,
-  the interstitial cap, the app-open ad and the donate card.
+- Tests: emulator tests for every placement and its key, all_ads, the
+  interstitial cap, the splash / resume app open ads, the introduction ads
+  and the donate card.
 
 ## 1.5.0+17 — Muqatta'at read correctly, natural Urdu/Arabic voice, modern UI (December 2026)
 

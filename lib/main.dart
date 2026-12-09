@@ -10,6 +10,7 @@ import 'core/i18n/app_translations.dart';
 import 'core/i18n/app_locales.dart';
 import 'core/i18n/l10n.dart';
 import 'core/services/ads_service.dart';
+import 'core/widgets/ad_slots.dart';
 import 'core/services/database_service.dart';
 import 'core/services/notification_service.dart';
 import 'core/services/onboarding_service.dart';
@@ -114,8 +115,11 @@ class ShiaCompanionApp extends StatelessWidget {
         // launch or Home.
         initialRoute: AppRoutes.splash,
         getPages: AppPages.pages,
-        // v1.6: interstitial at a natural break (leaving a reader).
+        // v1.6: interstitial when leaving a screen (inter_<screen>) and
+        // the bottom banner of the screen on top (banner_<screen>).
         navigatorObservers: [AdsRouteObserver()],
+        builder: (context, child) =>
+            ScreenBannerHost(child: child ?? const SizedBox.shrink()),
         defaultTransition: Transition.cupertino,
       );
     });
