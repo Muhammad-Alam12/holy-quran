@@ -5,6 +5,7 @@ import 'package:integration_test/integration_test.dart';
 import 'package:shia_companion/app/routes/app_routes.dart';
 import 'package:shia_companion/core/services/notification_service.dart';
 import 'package:shia_companion/core/services/onboarding_service.dart';
+import 'package:shia_companion/core/services/remote_config_service.dart';
 import 'package:shia_companion/core/services/settings_service.dart';
 import 'package:shia_companion/core/services/sound_preview.dart';
 import 'package:shia_companion/features/prayer/prayer_pages.dart';
@@ -31,8 +32,11 @@ void main() {
     'app launches and every new section opens',
     timeout: const Timeout(Duration(minutes: 10)),
     (t) async {
+      // Features only: ads are covered by the ads_*_test files. A splash
+      // App Open ad would wait on screen for its close button here.
+      RemoteConfigService.debugStartupOverrides = {'all': 0};
       app.main();
-      await wait(t, 6000);
+      await wait(t, 9000);
 
       // v1.3.1: a fresh install shows the introduction after the splash.
       // Walk all seven pages with Next, then Get Started.
