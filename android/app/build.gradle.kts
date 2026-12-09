@@ -4,6 +4,14 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// v1.6: Firebase Remote Config. Download google-services.json from the
+// Firebase console (Project settings > Your apps > Android app
+// com.shiacompanion.shia_companion) into android/app/. Without it the app
+// still builds and runs; the ad / donate switches then use their defaults.
+if (file("google-services.json").exists()) {
+    apply(plugin = "com.google.gms.google-services")
+}
+
 android {
     namespace = "com.shiacompanion.shia_companion"
     // flutter_local_notifications 23 compiles against SDK 37.
@@ -30,6 +38,14 @@ android {
         // flag during build.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        // v1.6: AdMob App ID (AdMob > Apps > App settings). Pass the real one
+        // with -PadmobAppId=ca-app-pub-xxx~yyy or ADMOB_APP_ID in
+        // gradle.properties / CI; Google's sample ID is used otherwise
+        // (test ads only).
+        manifestPlaceholders["admobAppId"] =
+            (project.findProperty("admobAppId") as String?)
+                ?: System.getenv("ADMOB_APP_ID")
+                ?: "ca-app-pub-3940256099942544~3347511713"
     }
 
     // Fixed sideload key so every CI build has the same signature and a new

@@ -1,0 +1,19 @@
+{
+  "ads_enabled": 1,
+  "ad_banner_home": 1,
+  "ad_banner_quran": 1,
+  "ad_banner_duas": 1,
+  "ad_native_home": 1,
+  "ad_native_duas": 1,
+  "ad_interstitial": 1,
+  "ad_app_open": 1,
+  "ad_unit_banner": "",
+  "ad_unit_native": "",
+  "ad_unit_interstitial": "",
+  "ad_unit_app_open": "",
+  "interstitial_every_n": 3,
+  "interstitial_min_seconds": 180,
+  "donate_enabled": 0,
+  "donate_email": "muhammadalamrush044@gmail.com",
+  "donate_message": ""
+}

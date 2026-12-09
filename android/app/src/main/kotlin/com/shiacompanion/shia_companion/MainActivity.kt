@@ -97,10 +97,12 @@ class MainActivity : FlutterActivity() {
                 if (call.method == "email") {
                     val to = call.argument<String>("to") ?: ""
                     val subject = call.argument<String>("subject") ?: ""
+                    val body = call.argument<String>("body")
                     val intent = Intent(Intent.ACTION_SENDTO).apply {
                         data = Uri.parse("mailto:")
                         putExtra(Intent.EXTRA_EMAIL, arrayOf(to))
                         putExtra(Intent.EXTRA_SUBJECT, subject)
+                        if (body != null) putExtra(Intent.EXTRA_TEXT, body)
                     }
                     try {
                         startActivity(intent)

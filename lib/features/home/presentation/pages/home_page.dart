@@ -2,10 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../../app/routes/app_routes.dart';
+import '../../../../core/services/ads_service.dart';
 import '../../../../core/services/settings_service.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/hijri_utils.dart';
 import '../../../../core/utils/prayer_calc.dart';
+import '../../../../core/widgets/ad_slots.dart';
+import '../../../../core/widgets/donate_card.dart';
 import '../../../../core/widgets/ui_kit.dart';
 import '../../../calendar/calendar.dart';
 import '../../../duas/data/dua_models.dart';
@@ -22,6 +25,7 @@ import '../widgets/continue_reading_card.dart';
 import '../widgets/daily_ayah_card.dart';
 import '../widgets/date_header.dart';
 import '../widgets/home_extras.dart';
+import '../widgets/quick_access.dart';
 import '../../../../core/i18n/l10n.dart';
 
 /// Root of the app: bottom navigation between the main sections.
@@ -64,59 +68,81 @@ class _HomePageState extends State<HomePage> {
           ],
         ),
         // v1.3.0: gold hairline and a soft shadow above the navigation bar.
-        bottomNavigationBar: DecoratedBox(
-          decoration: BoxDecoration(
-            border: Border(
-              top: BorderSide(
-                color: AppColors.accent.withValues(alpha: 0.35),
-                width: 0.8,
-              ),
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(
-                  alpha: Theme.of(context).brightness == Brightness.dark
-                      ? 0.30
-                      : 0.06,
-                ),
-                blurRadius: 16,
-                offset: const Offset(0, -4),
-              ),
+        bottomNavigationBar: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            // v1.6: one banner per list tab (Home, Quran, Duas), each with
+            // its own Firebase switch; none on Prayer and Tasbeeh. A small
+            // gap keeps it clear of the navigation buttons.
+            if (_bannerFor(index) case final slot?) ...[
+              AdBanner(slot, key: ValueKey(slot)),
             ],
-          ),
-          child: NavigationBar(
-            selectedIndex: index,
-            onDestinationSelected: _go,
-            labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
-            destinations: [
-              NavigationDestination(
-                icon: const Icon(Icons.home_outlined),
-                selectedIcon: const Icon(Icons.home_rounded),
-                label: 'Home'.tr,
-              ),
-              NavigationDestination(
-                icon: const Icon(Icons.menu_book_outlined),
-                selectedIcon: const Icon(Icons.menu_book_rounded),
-                label: 'Quran'.tr,
-              ),
-              NavigationDestination(
-                icon: const Icon(Icons.volunteer_activism_outlined),
-                selectedIcon: const Icon(Icons.volunteer_activism_rounded),
-                label: 'Duas'.tr,
-              ),
-              NavigationDestination(
-                icon: const Icon(Icons.access_time_outlined),
-                selectedIcon: const Icon(Icons.access_time_filled_rounded),
-                label: 'Prayer'.tr,
-              ),
-              NavigationDestination(
-                icon: const Icon(Icons.radio_button_checked_outlined),
-                selectedIcon: const Icon(Icons.radio_button_checked_rounded),
-                label: 'Tasbeeh'.tr,
-              ),
-            ],
+            _navBar(context),
+          ],
+        ),
+      ),
+    );
+  }
+
+  static AdSlot? _bannerFor(int tab) => switch (tab) {
+    0 => AdSlot.bannerHome,
+    1 => AdSlot.bannerQuran,
+    2 => AdSlot.bannerDuas,
+    _ => null,
+  };
+
+  Widget _navBar(BuildContext context) {
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        border: Border(
+          top: BorderSide(
+            color: AppColors.accent.withValues(alpha: 0.35),
+            width: 0.8,
           ),
         ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(
+              alpha: Theme.of(context).brightness == Brightness.dark
+                  ? 0.30
+                  : 0.06,
+            ),
+            blurRadius: 16,
+            offset: const Offset(0, -4),
+          ),
+        ],
+      ),
+      child: NavigationBar(
+        selectedIndex: index,
+        onDestinationSelected: _go,
+        labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
+        destinations: [
+          NavigationDestination(
+            icon: const Icon(Icons.home_outlined),
+            selectedIcon: const Icon(Icons.home_rounded),
+            label: 'Home'.tr,
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.menu_book_outlined),
+            selectedIcon: const Icon(Icons.menu_book_rounded),
+            label: 'Quran'.tr,
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.volunteer_activism_outlined),
+            selectedIcon: const Icon(Icons.volunteer_activism_rounded),
+            label: 'Duas'.tr,
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.access_time_outlined),
+            selectedIcon: const Icon(Icons.access_time_filled_rounded),
+            label: 'Prayer'.tr,
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.radio_button_checked_outlined),
+            selectedIcon: const Icon(Icons.radio_button_checked_rounded),
+            label: 'Tasbeeh'.tr,
+          ),
+        ],
       ),
     );
   }
@@ -142,17 +168,17 @@ class HomeDashboard extends GetView<HomeController> {
           mainAxisSize: MainAxisSize.min,
           children: [
             if (MediaQuery.sizeOf(context).width >= 380) ...[
-            ClipRRect(
-              borderRadius: BorderRadius.circular(9),
-              child: Image.asset(
-                'assets/icon/app_icon.webp',
-                width: 30,
-                height: 30,
-                fit: BoxFit.cover,
-                errorBuilder: (_, _, _) => const SizedBox.shrink(),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(9),
+                child: Image.asset(
+                  'assets/icon/app_icon.webp',
+                  width: 30,
+                  height: 30,
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                ),
               ),
-            ),
-            const SizedBox(width: 8),
+              const SizedBox(width: 8),
             ],
             Flexible(
               child: Text(
@@ -207,6 +233,47 @@ class HomeDashboard extends GetView<HomeController> {
                       : Get.toNamed(AppRoutes.prayerTimes),
                 ),
                 const HomeSearchPill(),
+                // v1.6: four big shortcuts, all the same size.
+                QuickAccessGrid(
+                  items: [
+                    QuickAccessItem(
+                      title: 'Holy Quran'.tr,
+                      subtitle: 'Read, listen & search'.tr,
+                      arabic: 'القرآن',
+                      icon: Icons.menu_book_rounded,
+                      colors: QuickPalette.emerald,
+                      onTap: () => onTab != null
+                          ? onTab!(1)
+                          : Get.toNamed(AppRoutes.surahList),
+                    ),
+                    QuickAccessItem(
+                      title: 'Duas & Ziyarat'.tr,
+                      subtitle: 'Mafatih al-Jinan'.tr,
+                      arabic: 'الدعاء',
+                      icon: Icons.volunteer_activism_rounded,
+                      colors: QuickPalette.teal,
+                      onTap: () => onTab != null
+                          ? onTab!(2)
+                          : Get.toNamed(AppRoutes.duas),
+                    ),
+                    QuickAccessItem(
+                      title: 'Qibla'.tr,
+                      subtitle: 'Find the direction'.tr,
+                      arabic: 'القبلة',
+                      icon: Icons.explore_rounded,
+                      colors: QuickPalette.gold,
+                      onTap: () => Get.toNamed(AppRoutes.qibla),
+                    ),
+                    QuickAccessItem(
+                      title: '14 Masumeen'.tr,
+                      subtitle: 'Lives of the Fourteen Infallibles'.tr,
+                      arabic: 'المعصومين',
+                      icon: Icons.auto_awesome_rounded,
+                      colors: QuickPalette.maroon,
+                      onTap: () => Get.toNamed(AppRoutes.masumeen),
+                    ),
+                  ],
+                ),
                 const SetupCard(),
                 SectionTitle('Today'.tr, icon: Icons.today_rounded),
                 PrayerDashboardCard(onOpen: () => onTab?.call(3)),
@@ -270,6 +337,8 @@ class HomeDashboard extends GetView<HomeController> {
                     ],
                   ),
                 ),
+                // v1.6: one inline native ad, labelled Sponsored.
+                const AdNativeCard(AdSlot.nativeHome),
                 SectionTitle(
                   'A\'maal by month'.tr,
                   icon: Icons.nightlight_round,
@@ -360,6 +429,8 @@ class HomeDashboard extends GetView<HomeController> {
                 const UpcomingOccasionsCard(),
                 const SizedBox(height: 12),
                 const DailyAyahCard(),
+                // v1.6: shown only while donate_enabled is on in Firebase.
+                const DonateCard(),
               ]),
             ),
           ),

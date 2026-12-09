@@ -5,6 +5,7 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../core/constants/app_info.dart';
 import '../../core/i18n/l10n.dart';
+import '../../core/services/ads_service.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/brand_mark.dart';
 import '../../core/widgets/ui_kit.dart';
@@ -78,7 +79,7 @@ class PrivacyPolicyPage extends StatelessWidget {
       intro: _updated(),
       sections: [
         InfoSection('In short'.tr, [
-          '@app works offline. It has no account, no ads, no analytics and no tracking, and it does not send your data to the developer. Only the optional AI chat (Ask Noor) uses the internet, and only for the questions you type there.'
+          '@app works offline and has no account. Your reading, bookmarks and settings stay on your phone and are never sent to the developer. The app shows ads from Google AdMob and reads its feature switches from Firebase Remote Config; the optional AI chat (Ask Noor) uses the internet only for the questions you type there.'
               .trParams({'app': L10n.appName}),
         ]),
         InfoSection('What is saved on your phone'.tr, [
@@ -100,7 +101,17 @@ class PrivacyPolicyPage extends StatelessWidget {
               .tr,
         ]),
         InfoSection('Internet'.tr, [
-          'All Quran, dua and library texts are bundled inside the app and work offline. The app requests Android\'s Internet permission only for the optional AI chat (Ask Noor); nothing else is sent over the internet.'
+          'All Quran, dua and library texts are bundled inside the app and work offline. The internet is used only for ads (Google AdMob), for the app\'s feature switches (Firebase Remote Config) and for the optional AI chat (Ask Noor). Your reading, bookmarks and settings are never sent.'
+              .tr,
+        ]),
+        InfoSection('Ads (Google AdMob)'.tr, [
+          'The app shows ads from Google AdMob. To show and measure ads, Google may collect your device\'s advertising ID, IP address, approximate location and how you interact with the ads, under Google\'s privacy policy (policies.google.com/privacy).'
+              .tr,
+          'Where the law requires it, the app asks for your consent before any ad is requested, and you can change your choice at any time from Settings › Ad privacy options. You can reset or delete your advertising ID in your phone\'s settings.'
+              .tr,
+        ]),
+        InfoSection('Firebase Remote Config'.tr, [
+          'The app downloads its settings (for example which ads are on, and the donate option) from Firebase Remote Config, a Google service. For this, Firebase receives an app instance ID and basic device information (such as the app version and language), not your reading data.'
               .tr,
         ]),
         InfoSection('AI chat (optional)'.tr, [
@@ -216,6 +227,7 @@ class ContactPage extends StatelessWidget {
 
   /// Opens the e-mail app; copies the address when none is available.
   static Future<void> writeEmail() async {
+    adsService()?.suppressAppOpen();
     bool ok;
     try {
       ok =

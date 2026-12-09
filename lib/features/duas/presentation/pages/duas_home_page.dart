@@ -7,6 +7,8 @@ import '../../../../core/theme/app_fonts.dart';
 import '../../../../core/i18n/l10n.dart';
 import '../../data/dua_models.dart';
 import '../controllers/duas_controller.dart';
+import '../../../../core/services/ads_service.dart';
+import '../../../../core/widgets/ad_slots.dart';
 import '../../../../core/widgets/ui_kit.dart';
 import '../widgets/dua_tile.dart';
 
@@ -131,7 +133,7 @@ class DuasHomePage extends GetView<DuasController> {
                 children: [
                   // Redesign: two emerald entry panels.
                   anim(
-                    Row(
+                    _EntryRow(
                       children: [
                         Expanded(
                           child: _BigEntry(
@@ -156,7 +158,7 @@ class DuasHomePage extends GetView<DuasController> {
                   // v1.3.0: by Masoom and the a'mal of the 12 months.
                   const SizedBox(height: 12),
                   anim(
-                    Row(
+                    _EntryRow(
                       children: [
                         Expanded(
                           child: _BigEntry(
@@ -215,6 +217,8 @@ class DuasHomePage extends GetView<DuasController> {
                       ))
                         anim(_CollectionCard(collection: c, urdu: urdu)),
                     ],
+                  // v1.6: one inline native ad, labelled Sponsored.
+                  const AdNativeCard(AdSlot.nativeDuas),
                   // The complete library, exactly as in v0.2.8.
                   SectionTitle('Library sections'.tr),
                   Padding(
@@ -344,6 +348,27 @@ class _CategoryCard extends StatelessWidget {
   }
 }
 
+/// v1.6: two entry tiles side by side with one fixed height, so the four
+/// tiles (14 Masumeen, Calendar, By Masoom, A'mal) are always equal in size
+/// whatever the length of their titles or the language.
+class _EntryRow extends StatelessWidget {
+  const _EntryRow({required this.children});
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    final scale = MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 1.4);
+    final urdu = L10n.isUrdu;
+    return SizedBox(
+      height: (urdu ? 150 : 132) * scale,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: children,
+      ),
+    );
+  }
+}
+
 class _BigEntry extends StatelessWidget {
   const _BigEntry({
     required this.icon,
@@ -372,10 +397,12 @@ class _BigEntry extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Icon(icon, color: AppColors.accent, size: 26),
-                const SizedBox(height: 10),
+                // v1.6: title and subtitle sit at the bottom of a tile of
+                // fixed height, so all four tiles are exactly the same size.
+                const Spacer(),
                 Text(
                   title,
-                  maxLines: 2,
+                  maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
                     color: Colors.white,

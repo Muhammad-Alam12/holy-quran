@@ -9,9 +9,11 @@ import 'app/routes/app_routes.dart';
 import 'core/i18n/app_translations.dart';
 import 'core/i18n/app_locales.dart';
 import 'core/i18n/l10n.dart';
+import 'core/services/ads_service.dart';
 import 'core/services/database_service.dart';
 import 'core/services/notification_service.dart';
 import 'core/services/onboarding_service.dart';
+import 'core/services/remote_config_service.dart';
 import 'core/services/settings_service.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/app_typography.dart';
@@ -35,6 +37,9 @@ Future<void> main() async {
   final settings = SettingsService().init();
   final calendar = CalendarService().init();
   final notifications = NotificationService().init();
+  // v1.6: Firebase Remote Config (ad switches, donate). Uses the last
+  // fetched values at once; the network fetch runs in the background.
+  final remote = RemoteConfigService().init();
   Get.put<SettingsService>(await settings, permanent: true);
   final prefs = Get.find<SettingsService>().prefs;
   await Get.putAsync<OnboardingService>(
@@ -52,6 +57,14 @@ Future<void> main() async {
   Get.put<NotificationService>(await notifications, permanent: true);
   Get.put<PrayerService>(PrayerService().init(), permanent: true);
   Get.put<CustomAlarmService>(CustomAlarmService().init(), permanent: true);
+  final rc = Get.put<RemoteConfigService>(
+    await remote.timeout(
+      const Duration(seconds: 4),
+      onTimeout: () => RemoteConfigService(),
+    ),
+    permanent: true,
+  );
+  Get.put<AdsService>(AdsService(rc), permanent: true);
   await orientation;
 
   runApp(const ShiaCompanionApp());
@@ -62,6 +75,8 @@ Future<void> main() async {
     Future<void>.delayed(const Duration(milliseconds: 600), () async {
       await Get.find<PrayerService>().start();
       await Get.find<CustomAlarmService>().start();
+      // v1.6: consent (where required), then the Mobile Ads SDK.
+      await Get.find<AdsService>().start();
     });
   });
 }
@@ -99,6 +114,8 @@ class ShiaCompanionApp extends StatelessWidget {
         // launch or Home.
         initialRoute: AppRoutes.splash,
         getPages: AppPages.pages,
+        // v1.6: interstitial at a natural break (leaving a reader).
+        navigatorObservers: [AdsRouteObserver()],
         defaultTransition: Transition.cupertino,
       );
     });

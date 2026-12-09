@@ -23,22 +23,26 @@ void main() {
     expect(AppInfo.contactEmail, 'muhammadalamrush044@gmail.com');
   });
 
-  // v1.4: Internet is requested only for the optional AI chat (Groq); the
-  // privacy policy says so. Still no ads, analytics or tracking SDKs.
+  // v1.6: ads (Google AdMob) and feature switches (Firebase Remote Config)
+  // are declared in the privacy policy, next to the optional AI chat
+  // (Groq). Still no analytics SDK.
   test(
-    'privacy text matches the release manifest (Internet only for AI chat)',
+    'privacy text matches the release manifest (ads, Firebase, AI chat)',
     () {
       final manifest = File('android/app/src/main/AndroidManifest.xml')
           .readAsStringSync();
       expect(manifest.contains('android.permission.INTERNET'), isTrue);
+      expect(manifest, contains('com.google.android.gms.ads.APPLICATION_ID'));
       final privacy = File('lib/features/legal/legal_pages.dart')
           .readAsStringSync();
-      expect(privacy, contains('only for the optional AI chat (Ask Noor)'));
       expect(privacy, contains('Groq (groq.com)'));
+      expect(privacy, contains('Google AdMob'));
+      expect(privacy, contains('Firebase Remote Config'));
+      expect(privacy, isNot(contains('no ads')));
       final pubspec = File('pubspec.yaml').readAsStringSync();
-      for (final p in ['firebase', 'google_mobile_ads', 'analytics']) {
-        expect(pubspec.contains(p), isFalse, reason: p);
-      }
+      expect(pubspec, contains('google_mobile_ads'));
+      expect(pubspec, contains('firebase_remote_config'));
+      expect(pubspec.contains('analytics'), isFalse);
     },
   );
 

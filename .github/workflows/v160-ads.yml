@@ -1,0 +1,92 @@
+name: v1.6.0 ads + donate — build, test, emulator
+
+on:
+  push:
+    branches: [v1.6.0-ads-donate]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter --version
+      - run: flutter pub get
+      - run: flutter analyze
+      - name: Unit and widget tests (every existing feature)
+        run: |
+          mkdir -p evidence
+          set -o pipefail
+          flutter test --reporter expanded 2>&1 | tee evidence/flutter-test.log | tail -5
+      - name: Build APKs
+        run: |
+          # Test APK: Google test ads in every slot (safe to tap).
+          flutter build apk --release --dart-define=ADS_TEST=true --dart-define=GROQ_API_KEY=${{ secrets.GROQ_API_KEY }}
+          mkdir -p out
+          cp build/app/outputs/flutter-apk/app-release.apk out/Tawalla-1.6.0-TEST-ADS.apk
+          # Store APK: real ad units from Firebase app_config only.
+          flutter build apk --release --dart-define=GROQ_API_KEY=${{ secrets.GROQ_API_KEY }}
+          cp build/app/outputs/flutter-apk/app-release.apk out/Tawalla-1.6.0.apk
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tawalla-v1.6.0-apks
+          path: out/*.apk
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: unit-test-log
+          path: evidence/
+
+  device-test:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Every feature + every ad slot on the emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          OUT: device-evidence
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          ram-size: 4096M
+          disk-size: 8G
+          emulator-options: -no-window -gpu swiftshader_indirect -feature -Vulkan -noaudio -no-boot-anim -camera-back none -no-snapshot
+          disable-animations: true
+          script: bash tool/ci/run_ads_device_ci.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: device-evidence
+          path: device-evidence/

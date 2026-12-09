@@ -10,6 +10,8 @@ import '../../core/widgets/ui_kit.dart';
 import '../legal/legal_pages.dart';
 import '../prayer/prayer_pages.dart';
 import 'typography_page.dart';
+import '../../core/widgets/ad_slots.dart';
+import '../../core/widgets/donate_card.dart';
 
 /// App-wide settings in one place, grouped: language, appearance,
 /// typography, Quran & dua reading, notifications, prayer times, location,
@@ -47,6 +49,9 @@ class SettingsPage extends StatelessWidget {
           const PrayerLocationSettings(),
           const _IntroSection(),
           const AboutLinks(),
+          // v1.6: both hide themselves when not needed / switched off.
+          const DonateTile(),
+          const AdPrivacyTile(),
           const SizedBox(height: 16),
           Text(
             '@app works offline. Religious texts are shown exactly as in their cited sources; machine translations are labelled.'
