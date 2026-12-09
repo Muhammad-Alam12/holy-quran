@@ -142,17 +142,17 @@ class HomeDashboard extends GetView<HomeController> {
           mainAxisSize: MainAxisSize.min,
           children: [
             if (MediaQuery.sizeOf(context).width >= 380) ...[
-            ClipRRect(
-              borderRadius: BorderRadius.circular(9),
-              child: Image.asset(
-                'assets/icon/app_icon.webp',
-                width: 30,
-                height: 30,
-                fit: BoxFit.cover,
-                errorBuilder: (_, _, _) => const SizedBox.shrink(),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(9),
+                child: Image.asset(
+                  'assets/icon/app_icon.webp',
+                  width: 30,
+                  height: 30,
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                ),
               ),
-            ),
-            const SizedBox(width: 8),
+              const SizedBox(width: 8),
             ],
             Flexible(
               child: Text(

@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 
+import '../../core/services/app_remote_config.dart';
 import '../../core/services/settings_service.dart';
 import 'groq_default_key.dart';
 
@@ -38,7 +39,12 @@ class GroqException implements Exception {
 /// Groq (free tier) OpenAI-compatible chat API, with streaming.
 /// Get a free key at https://console.groq.com/keys.
 class GroqService extends GetxService {
-  static const endpoint = 'https://api.groq.com/openai/v1/chat/completions';
+  static const defaultEndpoint =
+      'https://api.groq.com/openai/v1/chat/completions';
+
+  /// v1.6: changeable from Firebase Remote Config (groq_api_url).
+  static String get endpoint =>
+      AppRemoteConfig.url(AppRemoteConfig.kGroqApiUrl);
   static const keyPref = 'groq_api_key';
   static const keyHint = 'gsk_…';
   static const modelPref = 'groq_model';
@@ -69,13 +75,18 @@ class GroqService extends GetxService {
       ? (_s.prefs.getString(keyPref)?.trim() ?? '')
       : '';
 
-  /// The user's own key wins; otherwise the key built into this APK
-  /// (--dart-define=GROQ_API_KEY=..., never committed to the repo).
+  /// The user's own key wins; then the key built into this APK; then the
+  /// one set in Firebase Remote Config (groq_api_key); then the built-in one.
   String get apiKey => savedKey.isNotEmpty
       ? savedKey
       : buildKey.isNotEmpty
       ? buildKey
+      : remoteKey.isNotEmpty
+      ? remoteKey
       : GroqDefaultKey.value;
+
+  /// v1.6: Firebase Remote Config groq_api_key (empty when not set).
+  String get remoteKey => AppRemoteConfig.string(AppRemoteConfig.kGroqApiKey);
 
   bool get hasKey => apiKey.isNotEmpty;
   bool get usingBuildKey => savedKey.isEmpty && apiKey.isNotEmpty;
@@ -86,7 +97,10 @@ class GroqService extends GetxService {
     final m = Get.isRegistered<SettingsService>()
         ? _s.prefs.getString(modelPref)
         : null;
-    return m != null && models.containsKey(m) ? m : models.keys.first;
+    if (m != null && models.containsKey(m)) return m;
+    // v1.6: the default model can be set in Remote Config (groq_model).
+    final remote = AppRemoteConfig.string(AppRemoteConfig.kGroqModel);
+    return models.containsKey(remote) ? remote : models.keys.first;
   }
 
   Future<void> saveModel(String m) => _s.prefs.setString(modelPref, m);

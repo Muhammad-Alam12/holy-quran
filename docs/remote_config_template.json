@@ -1,0 +1,151 @@
+{
+  "parameters": {
+    "ads_enabled": {
+      "defaultValue": {
+        "value": "true"
+      },
+      "description": "Master switch: false turns every ad off",
+      "valueType": "BOOLEAN"
+    },
+    "app_open_enabled": {
+      "defaultValue": {
+        "value": "true"
+      },
+      "description": "Both app-open ad placements (splash + resume)",
+      "valueType": "BOOLEAN"
+    },
+    "app_open_splash_enabled": {
+      "defaultValue": {
+        "value": "true"
+      },
+      "description": "App-open ad on the splash (cold start)",
+      "valueType": "BOOLEAN"
+    },
+    "app_open_resume_enabled": {
+      "defaultValue": {
+        "value": "true"
+      },
+      "description": "App-open ad when the app comes back from the background",
+      "valueType": "BOOLEAN"
+    },
+    "app_open_resume_cooldown_seconds": {
+      "defaultValue": {
+        "value": "60"
+      },
+      "description": "Least seconds between two resume ads (min 15)",
+      "valueType": "NUMBER"
+    },
+    "app_open_min_background_seconds": {
+      "defaultValue": {
+        "value": "5"
+      },
+      "description": "App must be in the background this long before a resume ad",
+      "valueType": "NUMBER"
+    },
+    "app_open_skip_first_launch": {
+      "defaultValue": {
+        "value": "true"
+      },
+      "description": "No app-open ad on the first launch (introduction)",
+      "valueType": "BOOLEAN"
+    },
+    "interstitial_enabled": {
+      "defaultValue": {
+        "value": "true"
+      },
+      "description": "Interstitial ads between screens",
+      "valueType": "BOOLEAN"
+    },
+    "interstitial_every_n_taps": {
+      "defaultValue": {
+        "value": "4"
+      },
+      "description": "Interstitial on every Nth screen opened (min 2)",
+      "valueType": "NUMBER"
+    },
+    "interstitial_min_seconds": {
+      "defaultValue": {
+        "value": "60"
+      },
+      "description": "Least seconds between two interstitials (min 30)",
+      "valueType": "NUMBER"
+    },
+    "ads_excluded_routes": {
+      "defaultValue": {
+        "value": "/quran/reader"
+      },
+      "description": "Comma-separated screens with no ads; the Quran reader is always excluded",
+      "valueType": "STRING"
+    },
+    "ads_max_content_rating": {
+      "defaultValue": {
+        "value": "PG"
+      },
+      "description": "Max ad content rating: G, PG, T or MA",
+      "valueType": "STRING"
+    },
+    "admob_app_open_unit_id": {
+      "defaultValue": {
+        "value": "ca-app-pub-3940256099942544/9257395921"
+      },
+      "description": "AdMob App open unit ID (Google TEST id: replace with yours)",
+      "valueType": "STRING"
+    },
+    "admob_interstitial_unit_id": {
+      "defaultValue": {
+        "value": "ca-app-pub-3940256099942544/1033173712"
+      },
+      "description": "AdMob Interstitial unit ID (Google TEST id: replace with yours)",
+      "valueType": "STRING"
+    },
+    "groq_api_url": {
+      "defaultValue": {
+        "value": "https://api.groq.com/openai/v1/chat/completions"
+      },
+      "description": "Ask Noor AI chat endpoint (OpenAI-compatible)",
+      "valueType": "STRING"
+    },
+    "groq_api_key": {
+      "defaultValue": {
+        "value": ""
+      },
+      "description": "Groq API key for Ask Noor (a key the user saves in the app wins)",
+      "valueType": "STRING"
+    },
+    "groq_model": {
+      "defaultValue": {
+        "value": "openai/gpt-oss-120b"
+      },
+      "description": "Default AI model",
+      "valueType": "STRING"
+    },
+    "privacy_policy_url": {
+      "defaultValue": {
+        "value": "https://github.com/Muhammad-Alam12/holy-quran/blob/main/docs/PRIVACY_POLICY.md"
+      },
+      "description": "Privacy policy page (also use this URL in Play Console)",
+      "valueType": "STRING"
+    },
+    "terms_url": {
+      "defaultValue": {
+        "value": "https://github.com/Muhammad-Alam12/holy-quran/blob/main/docs/TERMS.md"
+      },
+      "description": "Terms and conditions page",
+      "valueType": "STRING"
+    },
+    "app_download_url": {
+      "defaultValue": {
+        "value": "https://github.com/Muhammad-Alam12/holy-quran/releases"
+      },
+      "description": "Where the app can be downloaded",
+      "valueType": "STRING"
+    },
+    "contact_email": {
+      "defaultValue": {
+        "value": "muhammadalamrush044@gmail.com"
+      },
+      "description": "Support email",
+      "valueType": "STRING"
+    }
+  }
+}

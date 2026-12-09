@@ -48,9 +48,9 @@ void main() {
         check('instruction', r['i']);
       }
     }
-    final events =
-        jsonDecode(File('assets/data/shia_events.json').readAsStringSync())
-            as List;
+    final events = jsonDecode(
+      File('assets/data/shia_events.json').readAsStringSync(),
+    ) as List;
     for (final e in events.cast<Map>()) {
       for (final k in ['title_en', 'explanation', 'disputed']) {
         check('event.$k', e[k]);
@@ -59,9 +59,9 @@ void main() {
         check('event.recommended', r);
       }
     }
-    final masumeen =
-        jsonDecode(File('assets/data/masumeen.json').readAsStringSync())
-            as List;
+    final masumeen = jsonDecode(
+      File('assets/data/masumeen.json').readAsStringSync(),
+    ) as List;
     for (final m in masumeen.cast<Map>()) {
       for (final k in [
         'name_en',

@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 
 import '../../app/routes/app_routes.dart';
 import '../../core/constants/app_info.dart';
+import '../../core/services/ads_service.dart';
 import '../../core/services/onboarding_service.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/brand_mark.dart';
@@ -56,7 +57,12 @@ class _SplashPageState extends State<SplashPage>
     _timer = Timer(SplashPage.total, _go);
   }
 
-  void _go() {
+  Future<void> _go() async {
+    if (!mounted) return;
+    // v1.6: the app-open ad on a cold start, shown over the splash (never on
+    // the first launch, and only when Remote Config allows it).
+    final ads = AdsService.maybe;
+    if (ads != null) await ads.showSplashAd();
     if (!mounted) return;
     Get.offAllNamed(SplashPage.nextRoute());
   }

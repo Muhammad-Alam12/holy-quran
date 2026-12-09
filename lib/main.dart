@@ -9,6 +9,7 @@ import 'app/routes/app_routes.dart';
 import 'core/i18n/app_translations.dart';
 import 'core/i18n/app_locales.dart';
 import 'core/i18n/l10n.dart';
+import 'core/services/ads_service.dart';
 import 'core/services/database_service.dart';
 import 'core/services/notification_service.dart';
 import 'core/services/onboarding_service.dart';
@@ -52,6 +53,13 @@ Future<void> main() async {
   Get.put<NotificationService>(await notifications, permanent: true);
   Get.put<PrayerService>(PrayerService().init(), permanent: true);
   Get.put<CustomAlarmService>(CustomAlarmService().init(), permanent: true);
+  // v1.6: AdMob + Firebase Remote Config start in the background; the app
+  // never waits on them (the splash waits at most a few seconds for an ad).
+  Get.put<AdsService>(
+    AdsService(isFirstLaunch: !Get.find<OnboardingService>().completed.value)
+        .init(),
+    permanent: true,
+  );
   await orientation;
 
   runApp(const ShiaCompanionApp());
@@ -100,6 +108,9 @@ class ShiaCompanionApp extends StatelessWidget {
         initialRoute: AppRoutes.splash,
         getPages: AppPages.pages,
         defaultTransition: Transition.cupertino,
+        navigatorObservers: [
+          if (AdsService.maybe != null) AdsService.maybe!.observer,
+        ],
       );
     });
   }

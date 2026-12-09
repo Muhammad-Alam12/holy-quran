@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../core/constants/app_info.dart';
+import '../../core/services/app_remote_config.dart';
 import '../../core/i18n/l10n.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/brand_mark.dart';
@@ -63,9 +64,19 @@ class InfoPage extends StatelessWidget {
   }
 }
 
+/// v1.6: the public web copy of a policy (its address is set in Firebase
+/// Remote Config, with the GitHub copy as default), selectable to copy.
+Widget _online(String key) => Padding(
+  padding: const EdgeInsets.fromLTRB(4, 12, 4, 0),
+  child: SelectableText(
+    'Online version: @url'.trParams({'url': AppRemoteConfig.url(key)}),
+    key: Key('online-$key'),
+  ),
+);
+
 /// "Last updated" line shared by the policy pages.
 String _updated() =>
-    'Last updated: @date'.trParams({'date': '4 December 2026'.tr});
+    'Last updated: @date'.trParams({'date': '9 December 2026'.tr});
 
 class PrivacyPolicyPage extends StatelessWidget {
   const PrivacyPolicyPage({super.key});
@@ -76,9 +87,10 @@ class PrivacyPolicyPage extends StatelessWidget {
     return InfoPage(
       title: 'Privacy Policy'.tr,
       intro: _updated(),
+      footer: _online(AppRemoteConfig.kPrivacyUrl),
       sections: [
         InfoSection('In short'.tr, [
-          '@app works offline. It has no account, no ads, no analytics and no tracking, and it does not send your data to the developer. Only the optional AI chat (Ask Noor) uses the internet, and only for the questions you type there.'
+          '@app works offline and has no account. It shows ads from Google AdMob, which uses the internet and your device\'s advertising ID (see Ads below). Apart from ads and the optional AI chat (Ask Noor), nothing is sent over the internet, and your own data never goes to the developer.'
               .trParams({'app': L10n.appName}),
         ]),
         InfoSection('What is saved on your phone'.tr, [
@@ -100,7 +112,13 @@ class PrivacyPolicyPage extends StatelessWidget {
               .tr,
         ]),
         InfoSection('Internet'.tr, [
-          'All Quran, dua and library texts are bundled inside the app and work offline. The app requests Android\'s Internet permission only for the optional AI chat (Ask Noor); nothing else is sent over the internet.'
+          'All Quran, dua and library texts are bundled inside the app and work offline. The app uses the internet only for ads and their settings (Google AdMob and Firebase Remote Config) and for the optional AI chat (Ask Noor).'
+              .tr,
+        ]),
+        InfoSection('Ads'.tr, [
+          'The app shows ads from Google AdMob. To show and measure them, Google may collect your device\'s advertising ID, IP address, approximate location and how you interact with ads, under Google\'s privacy policy (policies.google.com/privacy). Users in the EEA, the UK and Switzerland are asked for consent first, and can change it any time in Settings > Privacy & ad choices. You can reset or delete your advertising ID in your phone\'s Google settings.'
+              .tr,
+          'Which ads appear, and how often, is set remotely through Google Firebase Remote Config, which receives a basic app instance ID and the app version. No ads are shown in the Quran reader.'
               .tr,
         ]),
         InfoSection('AI chat (optional)'.tr, [
@@ -112,7 +130,7 @@ class PrivacyPolicyPage extends StatelessWidget {
               .tr,
         ]),
         InfoSection('Children'.tr, [
-          'The app collects no personal information from anyone, including children.'
+          'The app is not directed at children under 13 and the developer collects no personal information from anyone. Ads are limited to content suitable for general audiences with parental guidance.'
               .tr,
         ]),
         InfoSection('Changes and questions'.tr, [
@@ -131,6 +149,7 @@ class TermsPage extends StatelessWidget {
   Widget build(BuildContext context) => InfoPage(
     title: 'Terms and Conditions'.tr,
     intro: _updated(),
+    footer: _online(AppRemoteConfig.kTermsUrl),
     sections: [
       InfoSection('Use of the app'.tr, [
         'By using @app you agree to these terms. The app is free for personal religious and educational use.'
@@ -142,6 +161,10 @@ class TermsPage extends StatelessWidget {
       ]),
       InfoSection('Religious texts'.tr, [
         'Religious texts are reproduced from the sources named in the Disclaimer, under their licences. Please respect those licences when you share or reuse them.'
+            .tr,
+      ]),
+      InfoSection('Ads'.tr, [
+        'The app is free and is supported by ads from Google AdMob. Ads come from Google and advertisers, not from the developer, and showing them is not an endorsement. No ads are shown in the Quran reader.'
             .tr,
       ]),
       InfoSection('No warranty'.tr, [

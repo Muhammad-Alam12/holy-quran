@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import '../../app/routes/app_routes.dart';
 import '../../core/constants/quran_languages.dart';
 import '../../core/i18n/l10n.dart';
+import '../../core/services/ads_service.dart';
 import '../../core/services/settings_service.dart';
 import '../../core/theme/app_typography.dart';
 import '../../core/widgets/ui_kit.dart';
@@ -353,6 +354,23 @@ class _IntroSection extends StatelessWidget {
           onTap: () =>
               Get.toNamed(AppRoutes.onboarding, arguments: {'replay': true}),
         ),
+        // v1.6: Google's consent choices, shown when the consent form says
+        // the user must be able to reopen it (EEA, UK, Switzerland).
+        if (AdsService.maybe != null)
+          Obx(
+            () => AdsService.maybe!.privacyOptionsRequired.value
+                ? ListTile(
+                    key: const Key('ad-privacy-options'),
+                    leading: const Icon(Icons.privacy_tip_outlined),
+                    title: Text('Privacy & ad choices'.tr),
+                    subtitle: Text(
+                      'Review or change how ads use your data.'.tr,
+                    ),
+                    trailing: const Icon(Icons.chevron_right_rounded),
+                    onTap: () => AdsService.maybe!.showPrivacyOptions(),
+                  )
+                : const SizedBox.shrink(),
+          ),
       ],
     );
   }

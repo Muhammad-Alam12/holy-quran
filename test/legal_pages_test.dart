@@ -23,24 +23,25 @@ void main() {
     expect(AppInfo.contactEmail, 'muhammadalamrush044@gmail.com');
   });
 
-  // v1.4: Internet is requested only for the optional AI chat (Groq); the
-  // privacy policy says so. Still no ads, analytics or tracking SDKs.
-  test(
-    'privacy text matches the release manifest (Internet only for AI chat)',
-    () {
-      final manifest = File('android/app/src/main/AndroidManifest.xml')
-          .readAsStringSync();
-      expect(manifest.contains('android.permission.INTERNET'), isTrue);
-      final privacy = File('lib/features/legal/legal_pages.dart')
-          .readAsStringSync();
-      expect(privacy, contains('only for the optional AI chat (Ask Noor)'));
-      expect(privacy, contains('Groq (groq.com)'));
-      final pubspec = File('pubspec.yaml').readAsStringSync();
-      for (final p in ['firebase', 'google_mobile_ads', 'analytics']) {
-        expect(pubspec.contains(p), isFalse, reason: p);
-      }
-    },
-  );
+  // v1.6: ads (Google AdMob) and their remote switches (Firebase Remote
+  // Config) joined the AI chat as the only internet use; the privacy policy
+  // says so. Still no analytics SDK.
+  test('privacy text matches the release manifest and the ad SDKs', () {
+    final manifest = File('android/app/src/main/AndroidManifest.xml')
+        .readAsStringSync();
+    expect(manifest.contains('android.permission.INTERNET'), isTrue);
+    expect(manifest, contains('com.google.android.gms.ads.APPLICATION_ID'));
+    final privacy = File('lib/features/legal/legal_pages.dart')
+        .readAsStringSync();
+    expect(privacy, contains('Groq (groq.com)'));
+    expect(privacy, contains('Google AdMob'));
+    expect(privacy, contains('Firebase Remote Config'));
+    expect(privacy, contains('advertising ID'));
+    final pubspec = File('pubspec.yaml').readAsStringSync();
+    expect(pubspec, contains('google_mobile_ads'));
+    expect(pubspec, contains('firebase_remote_config'));
+    expect(pubspec.contains('analytics'), isFalse);
+  });
 
   final pages = <String, Widget Function()>{
     'settings': () => const SettingsPage(),

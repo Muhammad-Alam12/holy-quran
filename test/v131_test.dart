@@ -51,9 +51,14 @@ Future<void> _loadFonts() async {
   }
   final root =
       Platform.environment['FLUTTER_ROOT'] ??
-      File(
-        Platform.resolvedExecutable,
-      ).parent.parent.parent.parent.parent.parent.path;
+      File(Platform.resolvedExecutable)
+          .parent
+          .parent
+          .parent
+          .parent
+          .parent
+          .parent
+          .path;
   final icons = File(
     '$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
   );
@@ -134,9 +139,8 @@ void main() {
     });
 
     test('launcher labels use the same name; no old name left', () {
-      final manifest = File(
-        'android/app/src/main/AndroidManifest.xml',
-      ).readAsStringSync();
+      final manifest = File('android/app/src/main/AndroidManifest.xml')
+          .readAsStringSync();
       expect(manifest, contains('android:label="@string/app_name"'));
       expect(
         File('android/app/src/main/res/values/strings.xml').readAsStringSync(),
@@ -144,9 +148,8 @@ void main() {
       );
       for (final l in ['ur', 'ar']) {
         expect(
-          File(
-            'android/app/src/main/res/values-$l/strings.xml',
-          ).readAsStringSync(),
+          File('android/app/src/main/res/values-$l/strings.xml')
+              .readAsStringSync(),
           contains('<string name="app_name">${AppInfo.nameArabic}</string>'),
         );
       }
@@ -277,7 +280,11 @@ void main() {
     testWidgets('upgrade from v1.3.0 (saved settings) → Home', (t) async {
       final o = await _boot(
         t,
-        prefs: {'theme_mode': 1, 'app_language': 'en', 'prayer_method': 'jafari'},
+        prefs: {
+          'theme_mode': 1,
+          'app_language': 'en',
+          'prayer_method': 'jafari',
+        },
       );
       expect(o.completed.value, isTrue);
       await t.pumpWidget(_app());
@@ -415,9 +422,8 @@ void main() {
     });
 
     test('asks for no permission', () {
-      final src = File(
-        'lib/features/onboarding/onboarding_page.dart',
-      ).readAsStringSync();
+      final src = File('lib/features/onboarding/onboarding_page.dart')
+          .readAsStringSync();
       for (final call in [
         'requestNotificationPermission',
         'requestExactAlarmPermission',
@@ -443,7 +449,8 @@ void main() {
     // name -> (route, page index or -1 for none)
     final shots = <String, (String, int)>{
       'splash': (AppRoutes.splash, -1),
-      for (var i = 0; i < 7; i++) 'onboarding-${i + 1}': (AppRoutes.onboarding, i),
+      for (var i = 0; i < 7; i++)
+        'onboarding-${i + 1}': (AppRoutes.onboarding, i),
       'home': (AppRoutes.home, -1),
     };
 
@@ -454,9 +461,12 @@ void main() {
         for (final e in shots.entries) {
           // The second size covers the start, the last page and Home.
           if (size != sizes.first &&
-              !{'splash', 'onboarding-1', 'onboarding-7', 'home'}.contains(
-                e.key,
-              )) {
+              !{
+                'splash',
+                'onboarding-1',
+                'onboarding-7',
+                'home',
+              }.contains(e.key)) {
             continue;
           }
           testWidgets('v1.3.1 render $variant: ${e.key}', (t) async {

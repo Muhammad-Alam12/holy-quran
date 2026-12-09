@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.6.0+18 — Google AdMob ads with Firebase on/off switches (December 2026)
+
+Installs over 1.5.0 (same package and signing key, versionCode 18).
+
+- **App-open ad** on the splash (cold start) and when the app comes back
+  from the background. Never on the first launch (introduction), never in
+  the Quran reader, never right after another ad.
+- **Interstitial ad** between screens: on every Nth screen opened (default
+  4) and at most once a minute. Never in the Quran reader.
+- **Central control from Firebase Remote Config** (real-time): a master
+  switch `ads_enabled`, plus `app_open_enabled`, `app_open_splash_enabled`,
+  `app_open_resume_enabled`, `interstitial_enabled`, the frequency values
+  and the ad unit IDs. See docs/ADS_SETUP.md.
+- **Play / AdMob policy**: Google UMP consent before any ad request,
+  Settings > Privacy & ad choices where required, frequency caps, ad
+  content capped at PG, privacy policy updated for AdMob and Firebase.
+- Ships with Google's test ad IDs until the real IDs are set.
+
 ## 1.5.0+17 — Muqatta'at read correctly, natural Urdu/Arabic voice, modern UI (December 2026)
 
 Installs over 1.4.1 (same package and signing key, versionCode 17).

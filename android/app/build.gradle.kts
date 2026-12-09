@@ -30,6 +30,12 @@ android {
         // flag during build.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        // v1.6: AdMob app ID. Set admobAppId in android/gradle.properties
+        // (or -PadmobAppId=...) to your own ID from the AdMob console; the
+        // default is Google's test app ID.
+        manifestPlaceholders["admobAppId"] =
+            (project.findProperty("admobAppId") as String?)
+                ?: "ca-app-pub-3940256099942544~3347511713"
     }
 
     // Fixed sideload key so every CI build has the same signature and a new
@@ -73,4 +79,11 @@ flutter {
 
 dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
+}
+
+// v1.6: Firebase. Put the google-services.json from the Firebase console
+// (Android app, package com.shiacompanion.shia_companion) in android/app/.
+// Without it the app builds and runs with the built-in ad defaults.
+if (file("google-services.json").exists()) {
+    apply(plugin = "com.google.gms.google-services")
 }
