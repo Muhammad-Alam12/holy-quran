@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
@@ -10,6 +12,13 @@ plugins {
 // still builds and runs; the ad / donate switches then use their defaults.
 if (file("google-services.json").exists()) {
     apply(plugin = "com.google.gms.google-services")
+}
+
+// v1.6 (Play): optional private upload key, read from android/key.properties
+// (never in git). Loaded outside `android {}` so `java` is the package.
+val keyProps = Properties().apply {
+    val f = rootProject.file("key.properties")
+    if (f.exists()) f.inputStream().use { stream -> load(stream) }
 }
 
 android {
@@ -54,10 +63,6 @@ android {
     // v1.6 (Play): when android/key.properties exists (never in git) the
     // release build is signed with that private upload key, ready for the
     // Play Console; otherwise with the sideload key below.
-    val keyProps = java.util.Properties().apply {
-        val f = rootProject.file("key.properties")
-        if (f.exists()) f.inputStream().use { load(it) }
-    }
     signingConfigs {
         if (keyProps.getProperty("storeFile") != null) {
             create("upload") {
