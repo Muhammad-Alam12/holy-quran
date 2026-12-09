@@ -10,6 +10,7 @@ import 'core/i18n/app_translations.dart';
 import 'core/i18n/app_locales.dart';
 import 'core/i18n/l10n.dart';
 import 'core/services/ads_service.dart';
+import 'core/widgets/ad_banner.dart';
 import 'core/services/database_service.dart';
 import 'core/services/notification_service.dart';
 import 'core/services/onboarding_service.dart';
@@ -111,6 +112,9 @@ class ShiaCompanionApp extends StatelessWidget {
         navigatorObservers: [
           if (AdsService.maybe != null) AdsService.maybe!.observer,
         ],
+        // v1.6: one banner under every screen except the Quran screens.
+        builder: (context, child) =>
+            AdBannerShell(child: child ?? const SizedBox.shrink()),
       );
     });
   }

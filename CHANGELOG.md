@@ -5,13 +5,17 @@
 Installs over 1.5.0 (same package and signing key, versionCode 18).
 
 - **App-open ad** on the splash (cold start) and when the app comes back
-  from the background. Never on the first launch (introduction), never in
-  the Quran reader, never right after another ad.
+  from the background. Never on the first launch (introduction), never on
+  a Quran screen, never right after another ad.
 - **Interstitial ad** between screens: on every Nth screen opened (default
-  4) and at most once a minute. Never in the Quran reader.
-- **Central control from Firebase Remote Config** (real-time): a master
-  switch `ads_enabled`, plus `app_open_enabled`, `app_open_splash_enabled`,
-  `app_open_resume_enabled`, `interstitial_enabled`, the frequency values
+  4) and at most once a minute. Never on a Quran screen.
+- **Banner ad** under every screen except the Quran screens, the splash
+  and the introduction; hidden while the keyboard is open.
+- **No ads anywhere in the Quran** (list, reader, search, bookmarks).
+- **Central control from Firebase Remote Config** (real-time, 1 = on,
+  0 = off): a master switch `ads_enabled`, plus `app_open_enabled`,
+  `app_open_splash_enabled`, `app_open_resume_enabled`,
+  `interstitial_enabled`, `banner_enabled`, the frequency values
   and the ad unit IDs. See docs/ADS_SETUP.md.
 - **Play / AdMob policy**: Google UMP consent before any ad request,
   Settings > Privacy & ad choices where required, frequency caps, ad

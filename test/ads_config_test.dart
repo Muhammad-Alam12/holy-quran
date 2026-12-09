@@ -18,7 +18,11 @@ void main() {
     expect(c.interstitialUnitId, AdsConfig.testInterstitialId);
     expect(c.isExcluded('/quran/reader'), isTrue);
     expect(c.isExcluded('/quran/reader?surah=2'), isTrue);
-    expect(c.isExcluded('/quran'), isFalse);
+    expect(c.isExcluded('/quran'), isTrue);
+    expect(c.isExcluded('/quran/search'), isTrue);
+    expect(c.isExcluded('/duas'), isFalse);
+    expect(c.bannerOn, isTrue);
+    expect(c.bannerUnitId, AdsConfig.testBannerId);
     expect(c.maxContentRating, 'PG');
   });
 
@@ -28,6 +32,15 @@ void main() {
     expect(read({AdsConfig.kAdsEnabled: 'false'}).anyAdOn, isFalse);
     expect(read({AdsConfig.kAdsEnabled: 'true'}).anyAdOn, isTrue);
     expect(read({AdsConfig.kAdsEnabled: 'junk'}).anyAdOn, isTrue);
+  });
+
+  test('banner switches on its own; Quran stays excluded', () {
+    final c = read({AdsConfig.kBannerEnabled: 0});
+    expect(c.bannerOn, isFalse);
+    expect(c.interstitialOn, isTrue);
+    final d = read({AdsConfig.kExcludedRoutes: '/duas'});
+    expect(d.isExcluded('/quran/reader'), isTrue);
+    expect(d.isExcluded('/duas/reader'), isTrue);
   });
 
   test('master switch turns every ad off', () {

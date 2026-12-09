@@ -118,7 +118,7 @@ class PrivacyPolicyPage extends StatelessWidget {
         InfoSection('Ads'.tr, [
           'The app shows ads from Google AdMob. To show and measure them, Google may collect your device\'s advertising ID, IP address, approximate location and how you interact with ads, under Google\'s privacy policy (policies.google.com/privacy). Users in the EEA, the UK and Switzerland are asked for consent first, and can change it any time in Settings > Privacy & ad choices. You can reset or delete your advertising ID in your phone\'s Google settings.'
               .tr,
-          'Which ads appear, and how often, is set remotely through Google Firebase Remote Config, which receives a basic app instance ID and the app version. No ads are shown in the Quran reader.'
+          'Which ads appear, and how often, is set remotely through Google Firebase Remote Config, which receives a basic app instance ID and the app version. No ads are shown on any Quran screen.'
               .tr,
         ]),
         InfoSection('AI chat (optional)'.tr, [
@@ -164,7 +164,7 @@ class TermsPage extends StatelessWidget {
             .tr,
       ]),
       InfoSection('Ads'.tr, [
-        'The app is free and is supported by ads from Google AdMob. Ads come from Google and advertisers, not from the developer, and showing them is not an endorsement. No ads are shown in the Quran reader.'
+        'The app is free and is supported by ads from Google AdMob. Ads come from Google and advertisers, not from the developer, and showing them is not an endorsement. No ads are shown on any Quran screen.'
             .tr,
       ]),
       InfoSection('No warranty'.tr, [

@@ -20,6 +20,10 @@
 /// | ads_max_content_rating           | string | PG      | G, PG, T or MA
 /// | admob_app_open_unit_id           | string | (Google test id) |
 /// | admob_interstitial_unit_id       | string | (Google test id) |
+/// | banner_enabled                   | int 0/1 |  1      | banner at the bottom of screens
+/// | admob_banner_unit_id             | string | (Google test id) |
+///
+/// No ad of any kind ever shows on a Quran screen (every route under /quran).
 class AdsConfig {
   const AdsConfig({
     this.adsEnabled = true,
@@ -32,17 +36,23 @@ class AdsConfig {
     this.interstitialEnabled = true,
     this.interstitialEveryNTaps = 4,
     this.interstitialMinGap = const Duration(seconds: 60),
-    this.excludedRoutes = const {'/quran/reader'},
+    this.bannerEnabled = true,
+    this.excludedRoutes = const {quranRoutes},
     this.maxContentRating = 'PG',
     this.appOpenUnitId = testAppOpenId,
     this.interstitialUnitId = testInterstitialId,
+    this.bannerUnitId = testBannerId,
   });
+
+  /// Every Quran screen (list, reader, search, bookmarks) is ad-free.
+  static const String quranRoutes = '/quran';
 
   // Google's public test ad units (safe to click while developing). Replace
   // them in Remote Config with the real units from the AdMob console.
   static const String testAppOpenId = 'ca-app-pub-3940256099942544/9257395921';
   static const String testInterstitialId =
       'ca-app-pub-3940256099942544/1033173712';
+  static const String testBannerId = 'ca-app-pub-3940256099942544/9214589741';
 
   static const String kAdsEnabled = 'ads_enabled';
   static const String kAppOpenEnabled = 'app_open_enabled';
@@ -58,6 +68,8 @@ class AdsConfig {
   static const String kMaxRating = 'ads_max_content_rating';
   static const String kAppOpenUnit = 'admob_app_open_unit_id';
   static const String kInterstitialUnit = 'admob_interstitial_unit_id';
+  static const String kBannerEnabled = 'banner_enabled';
+  static const String kBannerUnit = 'admob_banner_unit_id';
 
   final bool adsEnabled;
   final bool appOpenEnabled;
@@ -73,11 +85,14 @@ class AdsConfig {
   final String maxContentRating;
   final String appOpenUnitId;
   final String interstitialUnitId;
+  final bool bannerEnabled;
+  final String bannerUnitId;
 
   bool get splashAdOn => adsEnabled && appOpenEnabled && appOpenSplashEnabled;
   bool get resumeAdOn => adsEnabled && appOpenEnabled && appOpenResumeEnabled;
   bool get interstitialOn => adsEnabled && interstitialEnabled;
-  bool get anyAdOn => splashAdOn || resumeAdOn || interstitialOn;
+  bool get bannerOn => adsEnabled && bannerEnabled;
+  bool get anyAdOn => splashAdOn || resumeAdOn || interstitialOn || bannerOn;
 
   /// The Remote Config defaults, in the shape `setDefaults` takes.
   static Map<String, dynamic> get defaults {
@@ -97,6 +112,8 @@ class AdsConfig {
       kMaxRating: d.maxContentRating,
       kAppOpenUnit: d.appOpenUnitId,
       kInterstitialUnit: d.interstitialUnitId,
+      kBannerEnabled: d.bannerEnabled ? 1 : 0,
+      kBannerUnit: d.bannerUnitId,
     };
   }
 
@@ -144,13 +161,15 @@ class AdsConfig {
       interstitialMinGap: Duration(
         seconds: getInt(kInterstitialMinSeconds).clamp(30, 86400),
       ),
-      // The Quran reader never shows ads, whatever the console says.
+      // Quran screens never show ads, whatever the console says.
       excludedRoutes: {...d.excludedRoutes, ...routes},
       maxContentRating: const {'G', 'PG', 'T', 'MA'}.contains(rating)
           ? rating
           : d.maxContentRating,
       appOpenUnitId: unit(kAppOpenUnit, d.appOpenUnitId),
       interstitialUnitId: unit(kInterstitialUnit, d.interstitialUnitId),
+      bannerEnabled: flag(kBannerEnabled, d.bannerEnabled),
+      bannerUnitId: unit(kBannerUnit, d.bannerUnitId),
     );
   }
 

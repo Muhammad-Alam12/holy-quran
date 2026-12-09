@@ -22,7 +22,7 @@ All Quran, dua and library texts are bundled in the app and work offline. The ap
 ## Ads
 The app shows ads from Google AdMob. To show and measure them, Google may collect your device's advertising ID, IP address, approximate location and how you interact with ads, under Google's privacy policy (https://policies.google.com/privacy). Users in the EEA, the UK and Switzerland are asked for consent first and can change it any time in Settings > Privacy & ad choices. You can reset or delete your advertising ID in your phone's Google settings.
 
-Which ads appear, and how often, is set remotely through Google Firebase Remote Config, which receives a basic app instance ID and the app version. No ads are shown in the Quran reader.
+Which ads appear, and how often, is set remotely through Google Firebase Remote Config, which receives a basic app instance ID and the app version. No ads are shown on any Quran screen.
 
 ## AI chat (optional)
 If you use Ask Noor, the question you type, the recent messages of that chat and short matching texts from the app are sent to Groq (groq.com) to produce the answer. Groq's privacy policy applies to that request. Your chat history is stored only on your phone and you can clear it at any time.

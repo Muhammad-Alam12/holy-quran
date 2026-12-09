@@ -70,11 +70,18 @@
       "description": "Least seconds between two interstitials (min 30)",
       "valueType": "NUMBER"
     },
+    "banner_enabled": {
+      "defaultValue": {
+        "value": "1"
+      },
+      "description": "Banner at the bottom of screens (1 = on, 0 = off)",
+      "valueType": "NUMBER"
+    },
     "ads_excluded_routes": {
       "defaultValue": {
-        "value": "/quran/reader"
+        "value": "/quran"
       },
-      "description": "Comma-separated screens with no ads; the Quran reader is always excluded",
+      "description": "Comma-separated screens with no ads; every Quran screen (/quran...) is always excluded",
       "valueType": "STRING"
     },
     "ads_max_content_rating": {
@@ -96,6 +103,13 @@
         "value": "ca-app-pub-3940256099942544/1033173712"
       },
       "description": "AdMob Interstitial unit ID (Google TEST id: replace with yours)",
+      "valueType": "STRING"
+    },
+    "admob_banner_unit_id": {
+      "defaultValue": {
+        "value": "ca-app-pub-3940256099942544/9214589741"
+      },
+      "description": "AdMob Banner unit ID (Google TEST id: replace with yours)",
       "valueType": "STRING"
     },
     "groq_api_url": {

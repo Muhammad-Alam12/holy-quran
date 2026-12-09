@@ -28,7 +28,9 @@
 | interstitial_enabled | Number (1 on, 0 off) | 1 | Interstitials between screens |
 | interstitial_every_n_taps | Number | 4 | Show on every Nth screen opened (min 2) |
 | interstitial_min_seconds | Number | 60 | Least time between interstitials (min 30) |
-| ads_excluded_routes | String | /quran/reader | Comma-separated screens with no ads (the Quran reader is always excluded) |
+| ads_excluded_routes | String | /quran | Comma-separated screens with no ads (every Quran screen is always excluded) |
+| banner_enabled | Number (1 on, 0 off) | 1 | Banner at the bottom of screens |
+| admob_banner_unit_id | String | Google test banner | Your AdMob Banner unit ID |
 | ads_max_content_rating | String | PG | G, PG, T or MA |
 | admob_app_open_unit_id | String | test unit | Your App open unit ID |
 | admob_interstitial_unit_id | String | test unit | Your Interstitial unit ID |

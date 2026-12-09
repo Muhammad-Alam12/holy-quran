@@ -19,7 +19,7 @@ import 'app_remote_config.dart';
 ///   from the background.
 /// * Interstitial ad between screens, on every Nth screen the user opens
 ///   and never more often than [AdsConfig.interstitialMinGap].
-/// * Never in the Quran reader (and any screen in `ads_excluded_routes`).
+/// * Never on a Quran screen (and any screen in `ads_excluded_routes`).
 ///
 /// Play / AdMob policy, applied here:
 /// * consent first: Google's UMP consent form runs before any ad request
@@ -44,6 +44,10 @@ class AdsService extends GetxService {
 
   final Rx<AdsConfig> config = const AdsConfig().obs;
   final RxBool privacyOptionsRequired = false.obs;
+
+  /// The screen on top (for the banner) and whether ads may be requested.
+  final RxString currentRoute = ''.obs;
+  final RxBool canShowAds = false.obs;
   final AdPacing pacing = AdPacing();
 
   final Completer<void> _ready = Completer<void>();
@@ -79,6 +83,7 @@ class AdsService extends GetxService {
       if (!_canRequestAds) return;
       await MobileAds.instance.initialize();
       await _applyRequestConfiguration();
+      canShowAds.value = true;
       AppStateEventNotifier.startListening();
       _appState = AppStateEventNotifier.appStateStream.listen(_onAppState);
       _preload();
@@ -181,6 +186,7 @@ class AdsService extends GetxService {
       _canRequestAds = await ConsentInformation.instance.canRequestAds();
       if (!could && _canRequestAds) {
         await MobileAds.instance.initialize();
+        canShowAds.value = true;
         await _applyRequestConfiguration();
         _preload();
       }
@@ -194,6 +200,14 @@ class AdsService extends GetxService {
   }
 
   bool get _ok => _canRequestAds && config.value.anyAdOn;
+
+  /// True when the bottom banner may show on [route].
+  bool bannerAllowed(String route) =>
+      canShowAds.value &&
+      config.value.bannerOn &&
+      route.isNotEmpty &&
+      !_isSplashOrIntro(route) &&
+      !config.value.isExcluded(route);
 
   void _preload() {
     if (!_canRequestAds) return;
@@ -374,9 +388,27 @@ class _AdsRouteObserver extends NavigatorObserver {
 
   final AdsService _ads;
 
+  void _top(Route<dynamic>? route) {
+    if (route is PageRoute) _ads.currentRoute.value = route.settings.name ?? '';
+  }
+
   @override
   void didPush(Route<dynamic> route, Route<dynamic>? previousRoute) {
     if (route is! PageRoute) return;
+    _top(route);
     _ads._onScreenOpened(route.settings.name, previousRoute?.settings.name);
+  }
+
+  @override
+  void didPop(Route<dynamic> route, Route<dynamic>? previousRoute) =>
+      _top(previousRoute);
+
+  @override
+  void didReplace({Route<dynamic>? newRoute, Route<dynamic>? oldRoute}) =>
+      _top(newRoute);
+
+  @override
+  void didRemove(Route<dynamic> route, Route<dynamic>? previousRoute) {
+    if (route.settings.name == _ads.currentRoute.value) _top(previousRoute);
   }
 }
