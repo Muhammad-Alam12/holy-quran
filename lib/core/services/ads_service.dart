@@ -139,11 +139,7 @@ class AdsService extends GetxService {
     if (rc == null) return;
     AppRemoteConfig.update(rc.getString);
     final before = config.value;
-    config.value = AdsConfig.read(
-      getBool: rc.getBool,
-      getInt: rc.getInt,
-      getString: rc.getString,
-    );
+    config.value = AdsConfig.read(getInt: rc.getInt, getString: rc.getString);
     final c = config.value;
     if (!c.anyAdOn) {
       _disposeAds();

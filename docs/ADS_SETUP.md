@@ -18,14 +18,14 @@
 ## 3. Remote Config parameters (Firebase console > Remote Config)
 | Key | Type | Default | What it does |
 |---|---|---|---|
-| ads_enabled | Boolean | true | Master switch: false = no ads at all |
-| app_open_enabled | Boolean | true | Both app-open placements |
-| app_open_splash_enabled | Boolean | true | App-open ad on the splash |
-| app_open_resume_enabled | Boolean | true | App-open ad when the app returns |
+| ads_enabled | Number (1 on, 0 off) | 1 | Master switch: 0 = no ads at all, 1 = ads on |
+| app_open_enabled | Number (1 on, 0 off) | 1 | Both app-open placements |
+| app_open_splash_enabled | Number (1 on, 0 off) | 1 | App-open ad on the splash |
+| app_open_resume_enabled | Number (1 on, 0 off) | 1 | App-open ad when the app returns |
 | app_open_resume_cooldown_seconds | Number | 60 | Least time between resume ads (min 15) |
 | app_open_min_background_seconds | Number | 5 | App must be away this long first |
-| app_open_skip_first_launch | Boolean | true | No ad before the introduction |
-| interstitial_enabled | Boolean | true | Interstitials between screens |
+| app_open_skip_first_launch | Number (1 on, 0 off) | 1 | No ad before the introduction |
+| interstitial_enabled | Number (1 on, 0 off) | 1 | Interstitials between screens |
 | interstitial_every_n_taps | Number | 4 | Show on every Nth screen opened (min 2) |
 | interstitial_min_seconds | Number | 60 | Least time between interstitials (min 30) |
 | ads_excluded_routes | String | /quran/reader | Comma-separated screens with no ads (the Quran reader is always excluded) |

@@ -6,9 +6,8 @@ void main() {
   AdsConfig read(Map<String, Object> over) {
     final m = {...AdsConfig.defaults, ...over};
     return AdsConfig.read(
-      getBool: (k) => m[k] as bool,
-      getInt: (k) => m[k] as int,
-      getString: (k) => m[k] as String,
+      getInt: (k) => int.parse('${m[k]}'),
+      getString: (k) => '${m[k]}',
     );
   }
 
@@ -23,20 +22,28 @@ void main() {
     expect(c.maxContentRating, 'PG');
   });
 
+  test('0 and 1 (or false and true) from Firebase switch ads', () {
+    expect(read({AdsConfig.kAdsEnabled: 0}).anyAdOn, isFalse);
+    expect(read({AdsConfig.kAdsEnabled: 1}).anyAdOn, isTrue);
+    expect(read({AdsConfig.kAdsEnabled: 'false'}).anyAdOn, isFalse);
+    expect(read({AdsConfig.kAdsEnabled: 'true'}).anyAdOn, isTrue);
+    expect(read({AdsConfig.kAdsEnabled: 'junk'}).anyAdOn, isTrue);
+  });
+
   test('master switch turns every ad off', () {
-    final c = read({AdsConfig.kAdsEnabled: false});
+    final c = read({AdsConfig.kAdsEnabled: 0});
     expect(c.anyAdOn, isFalse);
   });
 
   test('each placement switches on its own', () {
     final c = read({
-      AdsConfig.kAppOpenSplash: false,
-      AdsConfig.kInterstitialEnabled: false,
+      AdsConfig.kAppOpenSplash: 0,
+      AdsConfig.kInterstitialEnabled: 0,
     });
     expect(c.splashAdOn, isFalse);
     expect(c.resumeAdOn, isTrue);
     expect(c.interstitialOn, isFalse);
-    final d = read({AdsConfig.kAppOpenEnabled: false});
+    final d = read({AdsConfig.kAppOpenEnabled: 0});
     expect(d.splashAdOn || d.resumeAdOn, isFalse);
     expect(d.interstitialOn, isTrue);
   });

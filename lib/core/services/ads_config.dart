@@ -6,14 +6,14 @@
 ///
 /// | Key                              | Type   | Default |
 /// |----------------------------------|--------|---------|
-/// | ads_enabled                      | bool   | true    | master switch: false turns every ad off
-/// | app_open_enabled                 | bool   | true    | both app-open placements
-/// | app_open_splash_enabled          | bool   | true    | app-open ad on the splash (cold start)
-/// | app_open_resume_enabled          | bool   | true    | app-open ad when the app comes back
+/// | ads_enabled                      | int 0/1 |  1      | master switch: 0 turns every ad off, 1 turns them on
+/// | app_open_enabled                 | int 0/1 |  1      | both app-open placements
+/// | app_open_splash_enabled          | int 0/1 |  1      | app-open ad on the splash (cold start)
+/// | app_open_resume_enabled          | int 0/1 |  1      | app-open ad when the app comes back
 /// | app_open_resume_cooldown_seconds | int    | 60      | least time between two resume ads
 /// | app_open_min_background_seconds  | int    | 5       | app must be away this long first
-/// | app_open_skip_first_launch       | bool   | true    | no ad before the introduction
-/// | interstitial_enabled             | bool   | true    | interstitials between screens
+/// | app_open_skip_first_launch       | int 0/1 |  1      | no ad before the introduction
+/// | interstitial_enabled             | int 0/1 |  1      | interstitials between screens
 /// | interstitial_every_n_taps        | int    | 4       | show on every Nth screen opened
 /// | interstitial_min_seconds         | int    | 60      | least time between two interstitials
 /// | ads_excluded_routes              | string | /quran/reader | comma-separated screens with no ads
@@ -83,14 +83,14 @@ class AdsConfig {
   static Map<String, dynamic> get defaults {
     const d = AdsConfig();
     return {
-      kAdsEnabled: d.adsEnabled,
-      kAppOpenEnabled: d.appOpenEnabled,
-      kAppOpenSplash: d.appOpenSplashEnabled,
-      kAppOpenResume: d.appOpenResumeEnabled,
+      kAdsEnabled: d.adsEnabled ? 1 : 0,
+      kAppOpenEnabled: d.appOpenEnabled ? 1 : 0,
+      kAppOpenSplash: d.appOpenSplashEnabled ? 1 : 0,
+      kAppOpenResume: d.appOpenResumeEnabled ? 1 : 0,
       kAppOpenCooldown: d.appOpenResumeCooldown.inSeconds,
       kAppOpenMinBackground: d.appOpenMinBackground.inSeconds,
-      kAppOpenSkipFirst: d.appOpenSkipFirstLaunch,
-      kInterstitialEnabled: d.interstitialEnabled,
+      kAppOpenSkipFirst: d.appOpenSkipFirstLaunch ? 1 : 0,
+      kInterstitialEnabled: d.interstitialEnabled ? 1 : 0,
       kInterstitialEveryN: d.interstitialEveryNTaps,
       kInterstitialMinSeconds: d.interstitialMinGap.inSeconds,
       kExcludedRoutes: d.excludedRoutes.join(','),
@@ -104,11 +104,18 @@ class AdsConfig {
   /// safe ones: interstitials are never more often than every 2nd screen or
   /// 30 seconds apart (AdMob's guidance against frequent interstitials).
   factory AdsConfig.read({
-    required bool Function(String) getBool,
     required int Function(String) getInt,
     required String Function(String) getString,
   }) {
     const d = AdsConfig();
+    // Switches are 1 (on) or 0 (off) in Remote Config; true/false also work.
+    bool flag(String key, bool fallback) {
+      final v = getString(key).trim().toLowerCase();
+      if (v == '1' || v == 'true') return true;
+      if (v == '0' || v == 'false') return false;
+      return fallback;
+    }
+
     String unit(String key, String fallback) {
       final v = getString(key).trim();
       return v.startsWith('ca-app-pub-') ? v : fallback;
@@ -121,18 +128,18 @@ class AdsConfig {
         .toSet();
     final rating = getString(kMaxRating).trim().toUpperCase();
     return AdsConfig(
-      adsEnabled: getBool(kAdsEnabled),
-      appOpenEnabled: getBool(kAppOpenEnabled),
-      appOpenSplashEnabled: getBool(kAppOpenSplash),
-      appOpenResumeEnabled: getBool(kAppOpenResume),
+      adsEnabled: flag(kAdsEnabled, d.adsEnabled),
+      appOpenEnabled: flag(kAppOpenEnabled, d.appOpenEnabled),
+      appOpenSplashEnabled: flag(kAppOpenSplash, d.appOpenSplashEnabled),
+      appOpenResumeEnabled: flag(kAppOpenResume, d.appOpenResumeEnabled),
       appOpenResumeCooldown: Duration(
         seconds: getInt(kAppOpenCooldown).clamp(15, 86400),
       ),
       appOpenMinBackground: Duration(
         seconds: getInt(kAppOpenMinBackground).clamp(0, 3600),
       ),
-      appOpenSkipFirstLaunch: getBool(kAppOpenSkipFirst),
-      interstitialEnabled: getBool(kInterstitialEnabled),
+      appOpenSkipFirstLaunch: flag(kAppOpenSkipFirst, d.appOpenSkipFirstLaunch),
+      interstitialEnabled: flag(kInterstitialEnabled, d.interstitialEnabled),
       interstitialEveryNTaps: getInt(kInterstitialEveryN).clamp(2, 1000),
       interstitialMinGap: Duration(
         seconds: getInt(kInterstitialMinSeconds).clamp(30, 86400),

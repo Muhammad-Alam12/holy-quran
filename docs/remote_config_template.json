@@ -2,31 +2,31 @@
   "parameters": {
     "ads_enabled": {
       "defaultValue": {
-        "value": "true"
+        "value": "1"
       },
-      "description": "Master switch: false turns every ad off",
-      "valueType": "BOOLEAN"
+      "description": "Master switch: false turns every ad off (1 = on, 0 = off)",
+      "valueType": "NUMBER"
     },
     "app_open_enabled": {
       "defaultValue": {
-        "value": "true"
+        "value": "1"
       },
-      "description": "Both app-open ad placements (splash + resume)",
-      "valueType": "BOOLEAN"
+      "description": "Both app-open ad placements (splash + resume) (1 = on, 0 = off)",
+      "valueType": "NUMBER"
     },
     "app_open_splash_enabled": {
       "defaultValue": {
-        "value": "true"
+        "value": "1"
       },
-      "description": "App-open ad on the splash (cold start)",
-      "valueType": "BOOLEAN"
+      "description": "App-open ad on the splash (cold start) (1 = on, 0 = off)",
+      "valueType": "NUMBER"
     },
     "app_open_resume_enabled": {
       "defaultValue": {
-        "value": "true"
+        "value": "1"
       },
-      "description": "App-open ad when the app comes back from the background",
-      "valueType": "BOOLEAN"
+      "description": "App-open ad when the app comes back from the background (1 = on, 0 = off)",
+      "valueType": "NUMBER"
     },
     "app_open_resume_cooldown_seconds": {
       "defaultValue": {
@@ -44,17 +44,17 @@
     },
     "app_open_skip_first_launch": {
       "defaultValue": {
-        "value": "true"
+        "value": "1"
       },
-      "description": "No app-open ad on the first launch (introduction)",
-      "valueType": "BOOLEAN"
+      "description": "No app-open ad on the first launch (introduction) (1 = on, 0 = off)",
+      "valueType": "NUMBER"
     },
     "interstitial_enabled": {
       "defaultValue": {
-        "value": "true"
+        "value": "1"
       },
-      "description": "Interstitial ads between screens",
-      "valueType": "BOOLEAN"
+      "description": "Interstitial ads between screens (1 = on, 0 = off)",
+      "valueType": "NUMBER"
     },
     "interstitial_every_n_taps": {
       "defaultValue": {
