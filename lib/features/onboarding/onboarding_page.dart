@@ -93,7 +93,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
     if (_replay) {
       Get.back();
     } else {
-      // v1.6: `inter_onboarding`, once, as the introduction finishes.
+      // v1.6: `onboarding_inter`, once, as the introduction finishes.
       await adsService()?.showOnboardingInterstitial();
       Get.offAllNamed(AppRoutes.home);
     }

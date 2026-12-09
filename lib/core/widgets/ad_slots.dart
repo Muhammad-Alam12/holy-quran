@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
@@ -7,7 +10,7 @@ import '../services/remote_config_service.dart';
 import '../theme/app_colors.dart';
 
 /// Anchored adaptive banner for the bottom of a screen, switched by its
-/// placement key (banner_home, banner_qibla, ...). Takes no space at all
+/// placement key (home_banner, qibla_banner, ...). Takes no space at all
 /// while switched off (Firebase), with no unit ID, or before an ad loads.
 class AdBanner extends StatelessWidget {
   const AdBanner(this.placement, {super.key});
@@ -22,17 +25,26 @@ class AdBanner extends StatelessWidget {
       if (!ads.isOn(placement, AdFormat.banner)) {
         return const SizedBox.shrink();
       }
+      final refresh = ads.bannerRefreshSeconds;
       return _BannerLoader(
-        key: ValueKey('$placement-${ads.unitFor(AdFormat.banner)}'),
+        key: ValueKey('$placement-${ads.unitFor(AdFormat.banner)}-$refresh'),
         unitId: ads.unitFor(AdFormat.banner),
+        refreshSeconds: refresh,
       );
     });
   }
 }
 
 class _BannerLoader extends StatefulWidget {
-  const _BannerLoader({super.key, required this.unitId});
+  const _BannerLoader({
+    super.key,
+    required this.unitId,
+    this.refreshSeconds = 0,
+  });
   final String unitId;
+
+  /// `banner_refresh`: reload every this many seconds (0 = never).
+  final int refreshSeconds;
 
   @override
   State<_BannerLoader> createState() => _BannerLoaderState();
@@ -42,35 +54,53 @@ class _BannerLoaderState extends State<_BannerLoader> {
   BannerAd? _ad;
   bool _loaded = false;
   bool _started = false;
+  Timer? _refresh;
+  int _width = 0;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (_started) return;
     _started = true;
-    _load(MediaQuery.sizeOf(context).width.truncate());
+    _width = MediaQuery.sizeOf(context).width.truncate();
+    _load();
+    final every = widget.refreshSeconds;
+    if (every > 0) {
+      _refresh = Timer.periodic(Duration(seconds: every), (_) => _load());
+    }
   }
 
-  Future<void> _load(int width) async {
-    final size = await AdSize.getLargeAnchoredAdaptiveBannerAdSize(width);
+  /// Loads a banner; a reload keeps the shown one until the new one is in.
+  Future<void> _load() async {
+    final size = await AdSize.getLargeAnchoredAdaptiveBannerAdSize(_width);
     if (!mounted || size == null) return;
-    final ad = BannerAd(
+    late final BannerAd ad;
+    ad = BannerAd(
       adUnitId: widget.unitId,
       size: size,
       request: const AdRequest(),
       listener: BannerAdListener(
         onAdLoaded: (_) {
-          if (mounted) setState(() => _loaded = true);
+          if (!mounted) {
+            ad.dispose();
+            return;
+          }
+          final old = _ad;
+          setState(() {
+            _ad = ad;
+            _loaded = true;
+          });
+          if (old != null && !identical(old, ad)) old.dispose();
         },
-        onAdFailedToLoad: (ad, _) => ad.dispose(),
+        onAdFailedToLoad: (a, _) => a.dispose(),
       ),
     );
-    _ad = ad;
     await ad.load();
   }
 
   @override
   void dispose() {
+    _refresh?.cancel();
     _ad?.dispose();
     super.dispose();
   }
@@ -95,7 +125,7 @@ class _BannerLoaderState extends State<_BannerLoader> {
           child: SizedBox(
             width: ad.size.width.toDouble(),
             height: ad.size.height.toDouble(),
-            child: AdWidget(ad: ad),
+            child: AdWidget(key: ObjectKey(ad), ad: ad),
           ),
         ),
       ),
@@ -104,7 +134,7 @@ class _BannerLoaderState extends State<_BannerLoader> {
 }
 
 /// Wraps the whole app (GetMaterialApp.builder): the bottom banner of the
-/// screen on top, switched by `banner_<screen>` (see AdScreens). Home has
+/// screen on top, switched by `<screen>_banner` (see AdScreens). Home has
 /// its own banners above its navigation bar; splash, legal pages, sheets
 /// and dialogs never get one. With no ads service (tests) it is the app
 /// unchanged.
@@ -119,7 +149,7 @@ class ScreenBannerHost extends StatelessWidget {
     return Obx(() {
       ads.revision;
       final screen = AdScreens.forRoute(AdsRouteObserver.current.value);
-      final key = screen == null ? null : 'banner_$screen';
+      final key = screen == null ? null : '${screen}_banner';
       final on = key != null && ads.isOn(key, AdFormat.banner);
       if (!on) return child;
       final mq = MediaQuery.of(context);
@@ -302,5 +332,109 @@ class AdPrivacyTile extends StatelessWidget {
         );
       },
     );
+  }
+}
+
+/// v1.6: back on Home asks "Exit app?" (`exit_inter`), with a native ad
+/// when `native` is on (AdMob does not allow an interstitial on app exit).
+/// With `exit_inter` = 0 (or no ads) back leaves the app as before.
+class ExitPrompt {
+  ExitPrompt._();
+
+  static bool get enabled => adsService()?.exitDialogOn ?? false;
+
+  /// Shows the dialog; leaves the app when the user confirms.
+  static Future<void> show() async {
+    final exit = await Get.dialog<bool>(const ExitAppDialog());
+    if (exit == true) await SystemNavigator.pop();
+  }
+}
+
+class ExitAppDialog extends StatelessWidget {
+  const ExitAppDialog({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      key: const Key('exit-dialog'),
+      title: Text('Exit app?'.tr),
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text('Do you want to close the app?'.tr),
+            const AdNativeCard(RcKeys.exitInter),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Get.back(result: false),
+          child: Text('Stay'.tr),
+        ),
+        FilledButton(
+          key: const Key('exit-confirm'),
+          onPressed: () => Get.back(result: true),
+          child: Text('Exit'.tr),
+        ),
+      ],
+    );
+  }
+}
+
+/// v1.6: "Support us by watching an ad" (`rewarded_support`): a rewarded ad
+/// only when the user taps it; thanks them afterwards. Hidden when
+/// rewarded / all / allads is 0.
+class RewardedSupportButton extends StatelessWidget {
+  const RewardedSupportButton({super.key, this.tile = false});
+
+  /// A Settings list tile instead of a button.
+  final bool tile;
+
+  static Future<void> _watch() async {
+    final ads = adsService();
+    if (ads == null) return;
+    final earned = await ads.showRewardedSupport();
+    Get.snackbar(
+      earned ? 'JazakAllah'.tr : 'Support us by watching an ad'.tr,
+      earned
+          ? 'Thank you for supporting the app.'.tr
+          : 'No ad is available right now. Please try again later.'.tr,
+      snackPosition: SnackPosition.BOTTOM,
+      margin: const EdgeInsets.all(12),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final ads = adsService();
+    if (ads == null) return const SizedBox.shrink();
+    return Obx(() {
+      ads.revision;
+      if (!ads.rewardedOn) return const SizedBox.shrink();
+      if (tile) {
+        return ListTile(
+          key: const Key('rewarded-support'),
+          leading: const Icon(
+            Icons.ondemand_video_rounded,
+            color: AppColors.accent,
+          ),
+          title: Text('Support us by watching an ad'.tr),
+          subtitle: Text('A short video ad helps keep the app free.'.tr),
+          trailing: const Icon(Icons.chevron_right_rounded),
+          onTap: _watch,
+        );
+      }
+      return Padding(
+        padding: const EdgeInsets.only(top: 8),
+        child: OutlinedButton.icon(
+          key: const Key('rewarded-support'),
+          icon: const Icon(Icons.ondemand_video_rounded),
+          label: Text('Support us by watching an ad'.tr),
+          onPressed: _watch,
+        ),
+      );
+    });
   }
 }

@@ -6,6 +6,7 @@ import '../constants/app_info.dart';
 import '../services/ads_service.dart';
 import '../services/remote_config_service.dart';
 import '../theme/app_colors.dart';
+import 'ad_slots.dart';
 
 /// v1.6 "Donate now": no payment in the app. The button opens the user's
 /// e-mail app with a message to the developer, who replies with the ways
@@ -145,6 +146,8 @@ class DonateCard extends StatelessWidget {
                 label: Text('Donate now'.tr),
                 onPressed: Donate.writeEmail,
               ),
+              // v1.6: or support by watching a rewarded ad (rewarded_support).
+              const RewardedSupportButton(),
             ],
           ),
         ),

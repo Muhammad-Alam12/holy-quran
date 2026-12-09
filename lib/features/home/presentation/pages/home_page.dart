@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../../app/routes/app_routes.dart';
+import '../../../../core/services/ads_service.dart';
 import '../../../../core/services/remote_config_service.dart';
 import '../../../../core/services/settings_service.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -54,10 +55,26 @@ class _HomePageState extends State<HomePage> {
       const PrayerTimesPage(),
       const TasbeehPage(),
     ];
+    // v1.6: on Home, back asks "Exit app?" (with a native ad) when
+    // `exit_inter` is on; otherwise it leaves the app as before.
+    final ads = adsService();
+    if (ads == null) return _scope(pages, false);
+    return Obx(() {
+      ads.revision; // follow Remote Config changes
+      return _scope(pages, ExitPrompt.enabled);
+    });
+  }
+
+  Widget _scope(List<Widget> pages, bool exitPrompt) {
     return PopScope(
-      canPop: index == 0,
+      canPop: index == 0 && !exitPrompt,
       onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) _go(0);
+        if (didPop) return;
+        if (index != 0) {
+          _go(0);
+        } else if (exitPrompt) {
+          ExitPrompt.show();
+        }
       },
       child: Scaffold(
         body: IndexedStack(
@@ -72,8 +89,8 @@ class _HomePageState extends State<HomePage> {
           mainAxisSize: MainAxisSize.min,
           children: [
             // v1.6: one banner per tab, each with its own Firebase switch
-            // (banner_home, banner_quran, banner_duas, banner_prayer,
-            // banner_tasbeeh). A small gap keeps it clear of the buttons.
+            // (home_banner, quran_banner, duas_banner, prayer_banner,
+            // tasbeeh_banner). A small gap keeps it clear of the buttons.
             if (_bannerFor(index) case final slot?) ...[
               AdBanner(slot, key: ValueKey(slot)),
             ],
@@ -85,11 +102,11 @@ class _HomePageState extends State<HomePage> {
   }
 
   static String? _bannerFor(int tab) => switch (tab) {
-    0 => RcKeys.bannerHome,
-    1 => RcKeys.bannerQuran,
-    2 => RcKeys.bannerDuas,
-    3 => 'banner_prayer',
-    4 => 'banner_tasbeeh',
+    0 => RcKeys.homeBanner,
+    1 => RcKeys.quranBanner,
+    2 => RcKeys.duasBanner,
+    3 => RcKeys.prayerBanner,
+    4 => RcKeys.tasbeehBanner,
     _ => null,
   };
 
@@ -340,7 +357,7 @@ class HomeDashboard extends GetView<HomeController> {
                   ),
                 ),
                 // v1.6: one inline native ad, labelled Sponsored.
-                const AdNativeCard(RcKeys.nativeHome),
+                const AdNativeCard(RcKeys.homeNative),
                 SectionTitle(
                   'A\'maal by month'.tr,
                   icon: Icons.nightlight_round,

@@ -59,7 +59,7 @@ class _SplashPageState extends State<SplashPage>
 
   bool _leaving = false;
 
-  /// v1.6: the `app_open_splash` ad (when switched on and loaded in time)
+  /// v1.6: the `splash_app_open` ad (when switched on and loaded in time)
   /// shows as the splash ends; the app moves on once it is closed.
   Future<void> _go() async {
     if (!mounted || _leaving) return;

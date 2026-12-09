@@ -10,11 +10,25 @@ Installs over 1.5.0 (same package and signing key, versionCode 18).
   native cards on Home and Duas; an interstitial when leaving a screen
   (one shared frequency cap). Google UMP consent where required, with "Ad
   privacy options" in Settings.
-- **Firebase switches**: one Remote Config parameter `app_config` (JSON).
-  Every placement is its own key, 1 = on, 0 = off (`app_open_splash`,
-  `banner_onboarding`, `inter_onboarding`, `banner_<screen>`,
-  `inter_<screen>`, ...), and `all_ads` turns every ad off at once. See
-  firebase/README.md. Works with no Firebase at all (defaults).
+- **Firebase switches**: one Remote Config JSON parameter `ads`
+  (firebase/ads.json) with the global keys `all`, `allads` (master),
+  `banner`, `interstitial`, `native`, `app_open`, `rewarded` (formats),
+  `interstitial_interval` (an interstitial on every Nth screen close, 3),
+  `app_open_interval` (seconds between app open ads, 30), `banner_refresh`
+  (seconds between banner reloads, min 30, 0 = none, 60) and `test_mode`
+  (Google test units even in the store build), then every placement by
+  screen as `<place>_<format>`: `splash_app_open` (alias `splash_inter`),
+  `resume_app_open`, `onboarding_banner`, `onboarding_inter`,
+  `home_banner`, `home_native`, `exit_inter`, `<screen>_banner`,
+  `duas_native`, `<screen>_inter` for all 28 screens, `rewarded_support`.
+  A placement shows only when all, allads, its format and its own key are
+  1. Old names (`all_ads`, `banner_<screen>`, `inter_onboarding`, ...) are
+  read as aliases. Ad unit IDs and Donate stay in `app_config`. See
+  firebase/README.md. Works with no Firebase at all (defaults = ads.json).
+- **Exit dialog**: back on Home asks "Exit app?" with a native ad
+  (`exit_inter`; AdMob does not allow an interstitial on exit).
+- **Rewarded**: "Support us by watching an ad" in Settings and on the
+  Donate card shows a rewarded ad only when tapped, then thanks the user.
 - **Donate now**: a card on Home and an entry in Settings that open an
   e-mail to the developer (no payment in the app). Hidden unless
   `donate_enabled` is 1.
@@ -37,10 +51,12 @@ Installs over 1.5.0 (same package and signing key, versionCode 18).
   months and the 14 Masumeen pages. A visible sparkle "Ask AI" button
   next to it opens the AI chat about that text. Long-press on a line still
   opens the line's listen sheet.
-- Tests: emulator tests for every placement and its key, all_ads, the
+- Tests: emulator tests for every placement and its key, all / allads, the
   interstitial cap, the splash / resume app open ads, the introduction ads
   and the donate card; unit tests for the pure-voice plan (Arabic, Urdu,
-  English) and the whole-text listen items.
+  English), the whole-text listen items, and the `ads` JSON (parsing,
+  master switches, aliases, intervals, test_mode, banner_refresh clamp,
+  ads.json = in-app defaults).
 
 ## 1.5.0+17 — Muqatta'at read correctly, natural Urdu/Arabic voice, modern UI (December 2026)
 

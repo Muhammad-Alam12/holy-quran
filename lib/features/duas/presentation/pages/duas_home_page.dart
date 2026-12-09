@@ -218,7 +218,7 @@ class DuasHomePage extends GetView<DuasController> {
                         anim(_CollectionCard(collection: c, urdu: urdu)),
                     ],
                   // v1.6: one inline native ad, labelled Sponsored.
-                  const AdNativeCard(RcKeys.nativeDuas),
+                  const AdNativeCard(RcKeys.duasNative),
                   // The complete library, exactly as in v0.2.8.
                   SectionTitle('Library sections'.tr),
                   Padding(

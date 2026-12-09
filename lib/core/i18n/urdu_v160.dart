@@ -36,7 +36,21 @@ const Map<String, String> urduStringsV160 = {
   'Listen in English': 'انگریزی میں سنیں',
   'Explain @item of Nahj al-Balagha in simple words: its meaning, context and lessons.': 'نہج البلاغہ کے @item کی آسان الفاظ میں وضاحت کریں: اس کا مطلب، پس منظر اور اسباق۔',
   'Explain the hadith of the Al-Kafi chapter "@name" in simple words: their meaning and lessons.': 'الکافی کے باب «@name» کی احادیث کی آسان الفاظ میں وضاحت کریں: ان کا مطلب اور اسباق۔',
-  'Explain this hadith (@ref) in simple words: its meaning and lessons.': 'اس حدیث (@ref) کی آسان الفاظ میں وضاحت کریں: اس کا مطلب اور اسباق۔',
-  'Tell me about the a\'mal "@name": what to do, when, and its virtues.': 'اعمال «@name» کے بارے میں بتائیں: کیا کرنا ہے، کب، اور اس کے فضائل۔',
-  'Tell me about @name: their life, teachings and virtues.': '@name کے بارے میں بتائیں: ان کی زندگی، تعلیمات اور فضائل۔',
+  'Explain this hadith (@ref) in simple words: its meaning and lessons.':
+      'اس حدیث (@ref) کی آسان الفاظ میں وضاحت کریں: اس کا مطلب اور اسباق۔',
+  'Tell me about the a\'mal "@name": what to do, when, and its virtues.':
+      'اعمال «@name» کے بارے میں بتائیں: کیا کرنا ہے، کب، اور اس کے فضائل۔',
+  'Tell me about @name: their life, teachings and virtues.':
+      '@name کے بارے میں بتائیں: ان کی زندگی، تعلیمات اور فضائل۔',
+  // ---- Exit dialog and rewarded support (v1.6.0)
+  'Exit app?': 'ایپ بند کریں؟',
+  'Do you want to close the app?': 'کیا آپ ایپ بند کرنا چاہتے ہیں؟',
+  'Stay': 'رہیں',
+  'Exit': 'بند کریں',
+  'Support us by watching an ad': 'ایک اشتہار دیکھ کر ہماری معاونت کریں',
+  'A short video ad helps keep the app free.':
+      'ایک مختصر ویڈیو اشتہار ایپ کو مفت رکھنے میں مدد دیتا ہے۔',
+  'Thank you for supporting the app.': 'ایپ کی معاونت کا شکریہ۔',
+  'No ad is available right now. Please try again later.':
+      'اس وقت کوئی اشتہار دستیاب نہیں۔ براہِ کرم بعد میں دوبارہ کوشش کریں۔',
 };

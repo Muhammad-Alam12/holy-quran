@@ -9,59 +9,94 @@ import 'package:get/get.dart';
 import '../constants/app_info.dart';
 
 /// v1.6: switches the developer controls from the Firebase console
-/// (Remote Config): every ad slot on its own, one master switch for all
-/// ads, the ad unit IDs, the interstitial frequency cap and the
-/// "Donate now" card.
+/// (Remote Config).
 ///
 /// The app keeps working with no Firebase at all (no google-services.json,
-/// offline, a failed fetch): every value then falls back to [defaults],
-/// and with no ad unit ID in a release build no ad is ever requested.
+/// offline, a failed fetch): every value then falls back to the defaults
+/// below, and with no ad unit ID in a release build no ad is ever
+/// requested.
 ///
-/// Everything lives in ONE Remote Config parameter, `app_config`, whose
-/// value is a JSON object. Every ad placement is its own key, 1 (on) or
-/// 0 (off), named format_screen:
+/// Two Remote Config parameters, each a JSON object:
 ///
-///   all_ads            master switch: 0 turns every ad off at once
-///   app_open_splash    app open ad as the splash screen ends
-///   app_open_resume    app open ad when the user comes back to the app
-///   banner_onboarding  banner under the introduction
-///   inter_onboarding   interstitial as the introduction finishes
-///   banner_<screen>    banner at the bottom of that screen
-///   native_<screen>    native ad card inside that screen
-///   inter_<screen>     interstitial when the user leaves that screen
+/// * `ads` — every ad switch (firebase/ads.json). The global keys first,
+///   exactly as the developer named them:
 ///
-/// firebase/app_config.json in the repo is the full object, ready to
-/// paste. A key left out keeps its default below.
+///     all, allads           master switches: ads show only if neither is 0
+///     banner, interstitial, native, app_open, rewarded
+///                           per-format switches
+///     interstitial_interval an interstitial on every Nth eligible screen
+///                           close (default 3)
+///     app_open_interval     minimum SECONDS between app open ads (30)
+///     banner_refresh        seconds between banner reloads (min 30,
+///                           0 = no reload by the app)
+///     test_mode             1 = Google's test ad units, even in the store
+///                           build
+///
+///   then every placement, by screen, named `<place>_<format>`:
+///   splash_app_open (alias splash_inter), resume_app_open,
+///   onboarding_banner, onboarding_inter, home_banner, home_native,
+///   exit_inter, `<screen>_banner`, `<screen>_native` (duas),
+///   `<screen>_inter`, rewarded_support. A placement shows only when all,
+///   allads, its format switch and its own key are all 1. The old names
+///   (all_ads, banner_home, inter_onboarding, app_open_splash, …) are still
+///   read as aliases: an alias set to 0 also turns its placement off.
+///
+/// * `app_config` — everything else: ad unit IDs, the interstitial time
+///   gap, the splash wait, and "Donate now".
 class RcKeys {
   RcKeys._();
 
-  /// The single Remote Config parameter holding the JSON.
+  /// The Remote Config parameter holding the ad switches (JSON).
+  static const ads = 'ads';
+
+  /// The Remote Config parameter holding the other settings (JSON).
   static const appConfig = 'app_config';
 
-  // ---- Ads.
-  static const allAds = 'all_ads';
-  static const appOpenSplash = 'app_open_splash';
-  static const appOpenResume = 'app_open_resume';
-  static const bannerOnboarding = 'banner_onboarding';
-  static const interOnboarding = 'inter_onboarding';
-  static const bannerHome = 'banner_home';
-  static const bannerQuran = 'banner_quran';
-  static const bannerDuas = 'banner_duas';
-  static const nativeHome = 'native_home';
-  static const nativeDuas = 'native_duas';
+  // ---- Ads: global switches and numbers (the `ads` JSON).
+  static const all = 'all';
+  static const allAds = 'allads';
+  static const banner = 'banner';
+  static const interstitial = 'interstitial';
+  static const native = 'native';
+  static const appOpen = 'app_open';
+  static const rewarded = 'rewarded';
+  static const interstitialInterval = 'interstitial_interval';
+  static const appOpenInterval = 'app_open_interval';
+  static const bannerRefresh = 'banner_refresh';
+  static const testMode = 'test_mode';
 
-  // ---- Ad unit IDs (AdMob › Apps › Ad units).
+  // ---- Ads: placements outside the per-screen list.
+  static const splashAppOpen = 'splash_app_open';
+
+  /// Older name of [splashAppOpen] (the developer's first JSON).
+  static const splashInter = 'splash_inter';
+  static const resumeAppOpen = 'resume_app_open';
+  static const onboardingBanner = 'onboarding_banner';
+  static const onboardingInter = 'onboarding_inter';
+  static const homeBanner = 'home_banner';
+  static const homeNative = 'home_native';
+
+  /// The "Exit app?" dialog on Home (with a native ad when `native` is on;
+  /// AdMob does not allow an interstitial on app exit).
+  static const exitInter = 'exit_inter';
+  static const quranBanner = 'quran_banner';
+  static const duasBanner = 'duas_banner';
+  static const duasNative = 'duas_native';
+  static const prayerBanner = 'prayer_banner';
+  static const tasbeehBanner = 'tasbeeh_banner';
+
+  /// The "Support us by watching an ad" button (rewarded ad).
+  static const rewardedSupport = 'rewarded_support';
+
+  // ---- Ad unit IDs (AdMob › Apps › Ad units), in `app_config`.
   static const unitBanner = 'ad_unit_banner';
   static const unitNative = 'ad_unit_native';
   static const unitInterstitial = 'ad_unit_inter';
   static const unitAppOpen = 'ad_unit_app_open';
+  static const unitRewarded = 'ad_unit_rewarded';
 
-  // ---- Interstitial frequency cap (all inter_<screen> share it; the
-  // onboarding one is shown once and is not counted).
-  /// Show an interstitial at most once per this many screen exits.
-  static const interEveryN = 'inter_every_n';
-
-  /// …and never sooner than this many seconds after the last full-screen ad.
+  /// Never an interstitial sooner than this many seconds after the last
+  /// full-screen ad (in `app_config`; min 30).
   static const interGapSeconds = 'inter_gap_seconds';
 
   /// Longest the splash waits for its app open ad (seconds).
@@ -73,8 +108,8 @@ class RcKeys {
   static const donateMessage = 'donate_message';
 }
 
-/// The screens other than Home's tabs, by route: `banner_<name>` and
-/// `inter_<name>` switch their ads. Pages opened with Get.to() are named
+/// The screens other than Home's tabs, by route: `<name>_banner` and
+/// `<name>_inter` switch their ads. Pages opened with Get.to() are named
 /// after their class by GetX.
 class AdScreens {
   AdScreens._();
@@ -111,6 +146,9 @@ class AdScreens {
     '/SettingsPage': 'settings',
   };
 
+  /// Screens with a native ad card (Home's own is home_native).
+  static const nativeScreens = {'duas'};
+
   /// Screen name for a route, or null for screens that never show ads
   /// (splash, Home itself, legal pages, sheets and dialogs).
   static String? forRoute(String? route) {
@@ -119,52 +157,95 @@ class AdScreens {
     return byRoute[path];
   }
 
-  /// Banner off by default on screens where people read or count, so the
-  /// text keeps the whole screen until the developer decides otherwise.
-  static const _noBannerByDefault = {
-    'surah_reader',
-    'dua_reader',
-    'nahj_reader',
-    'kafi_reader',
-    'tasbeeh',
-    'alarm_edit',
-    'ai_chat',
+  /// Every screen name, in order, without repeats.
+  static List<String> get names => byRoute.values.toSet().toList();
+}
+
+/// The in-app defaults of the `ads` JSON — the same object as
+/// firebase/ads.json: the developer's global keys first, then every
+/// placement by screen, all on (test_mode off).
+class AdsDefaults {
+  AdsDefaults._();
+
+  static final Map<String, Object> values = {
+    RcKeys.all: 1,
+    RcKeys.allAds: 1,
+    RcKeys.banner: 1,
+    RcKeys.interstitial: 1,
+    RcKeys.native: 1,
+    RcKeys.appOpen: 1,
+    RcKeys.rewarded: 1,
+    RcKeys.interstitialInterval: 3,
+    RcKeys.appOpenInterval: 30,
+    RcKeys.bannerRefresh: 60,
+    RcKeys.testMode: 0,
+    RcKeys.splashAppOpen: 1,
+    RcKeys.splashInter: 1,
+    RcKeys.resumeAppOpen: 1,
+    RcKeys.onboardingBanner: 1,
+    RcKeys.onboardingInter: 1,
+    RcKeys.homeBanner: 1,
+    RcKeys.homeNative: 1,
+    RcKeys.exitInter: 1,
+    for (final n in AdScreens.names)
+      if (n != 'onboarding') ...{
+        '${n}_banner': 1,
+        if (AdScreens.nativeScreens.contains(n)) '${n}_native': 1,
+        '${n}_inter': 1,
+      },
+    RcKeys.rewardedSupport: 1,
   };
 
-  static Map<String, Object> get defaults => {
-    for (final name in byRoute.values.toSet()) ...{
-      'banner_$name': _noBannerByDefault.contains(name) ? 0 : 1,
-      'inter_$name': 1,
-    },
-  };
+  /// Old key names still read for [key] (a 0 there turns it off too).
+  static List<String> aliases(String key) {
+    switch (key) {
+      case RcKeys.all:
+        return const ['all_ads'];
+      case RcKeys.splashAppOpen:
+        return const [RcKeys.splashInter, 'app_open_splash'];
+      case RcKeys.resumeAppOpen:
+        return const ['app_open_resume'];
+      case RcKeys.interstitialInterval:
+        return const ['inter_every_n'];
+    }
+    for (final (suffix, old) in const [
+      ('_banner', 'banner_'),
+      ('_native', 'native_'),
+      ('_inter', 'inter_'),
+    ]) {
+      if (key.endsWith(suffix) && key.length > suffix.length) {
+        return ['$old${key.substring(0, key.length - suffix.length)}'];
+      }
+    }
+    return const [];
+  }
+
+  /// Seconds between banner reloads: 0 (or less) = the app never reloads
+  /// a banner itself; otherwise at least 30 (AdMob's minimum).
+  static int bannerRefreshSeconds(int v) => v <= 0 ? 0 : (v < 30 ? 30 : v);
 }
 
 class RemoteConfigService extends GetxService {
-  /// Values used until (or unless) Firebase answers. Ads are on but need
+  /// `app_config` values used until (or unless) Firebase answers. Ads need
   /// unit IDs; donate is off so a store review never sees it unless the
   /// developer turns it on.
-  static final Map<String, Object> defaults = {
-    ...AdScreens.defaults,
-    RcKeys.allAds: 1,
-    RcKeys.appOpenSplash: 1,
-    RcKeys.appOpenResume: 1,
-    RcKeys.bannerOnboarding: 1,
-    RcKeys.interOnboarding: 1,
-    RcKeys.bannerHome: 1,
-    RcKeys.bannerQuran: 1,
-    RcKeys.bannerDuas: 1,
-    RcKeys.nativeHome: 1,
-    RcKeys.nativeDuas: 1,
+  static final Map<String, Object> appDefaults = {
     RcKeys.unitBanner: '',
     RcKeys.unitNative: '',
     RcKeys.unitInterstitial: '',
     RcKeys.unitAppOpen: '',
-    RcKeys.interEveryN: 3,
+    RcKeys.unitRewarded: '',
     RcKeys.interGapSeconds: 180,
     RcKeys.splashAdWaitSeconds: 5,
     RcKeys.donateEnabled: 0,
     RcKeys.donateEmail: AppInfo.contactEmail,
     RcKeys.donateMessage: '',
+  };
+
+  /// Every default (`ads` and `app_config`).
+  static Map<String, Object> get defaults => {
+    ...AdsDefaults.values,
+    ...appDefaults,
   };
 
   /// Bumped every time new values are activated, so Obx widgets rebuild.
@@ -205,7 +286,10 @@ class RemoteConfigService extends GetxService {
               : const Duration(hours: 1),
         ),
       );
-      await rc.setDefaults({RcKeys.appConfig: jsonEncode(defaults)});
+      await rc.setDefaults({
+        RcKeys.ads: jsonEncode(AdsDefaults.values),
+        RcKeys.appConfig: jsonEncode(appDefaults),
+      });
       _rc = rc;
       _parse();
       firebaseReady = true;
@@ -234,31 +318,53 @@ class RemoteConfigService extends GetxService {
     }
   }
 
-  /// The parsed `app_config` JSON (empty until Firebase answers).
+  /// The parsed `ads` and `app_config` JSON (empty until Firebase answers).
+  Map<String, dynamic> _ads = const {};
   Map<String, dynamic> _config = const {};
 
   void _parse() {
-    final raw = _rc?.getString(RcKeys.appConfig).trim() ?? '';
-    if (raw.isEmpty) {
-      _config = const {};
-      return;
-    }
+    _ads = parseJson(_rc?.getString(RcKeys.ads) ?? '', RcKeys.ads);
+    _config = parseJson(
+      _rc?.getString(RcKeys.appConfig) ?? '',
+      RcKeys.appConfig,
+    );
+  }
+
+  /// A JSON object from the console; empty (defaults) when it is missing
+  /// or has a typo, so a mistake never breaks the app.
+  static Map<String, dynamic> parseJson(String raw, [String name = 'json']) {
+    final t = raw.trim();
+    if (t.isEmpty) return const {};
     try {
-      final v = jsonDecode(raw);
-      _config = v is Map<String, dynamic> ? v : const {};
+      final v = jsonDecode(t);
+      return v is Map<String, dynamic> ? v : const {};
     } catch (e) {
-      // A typo in the console must never break the app: keep defaults.
-      debugPrint('app_config is not valid JSON, using defaults: $e');
-      _config = const {};
+      debugPrint('$name is not valid JSON, using defaults: $e');
+      return const {};
     }
   }
 
-  Object? _value(String key) =>
-      debugOverrides[key] ?? _config[key] ?? defaults[key];
+  /// Tests: the console values without Firebase.
+  @visibleForTesting
+  void debugSetJson({String? ads, String? appConfig}) {
+    if (ads != null) _ads = parseJson(ads, RcKeys.ads);
+    if (appConfig != null) _config = parseJson(appConfig, RcKeys.appConfig);
+    revision.value++;
+  }
 
-  /// 1 / 0, true / false, "1" / "0", "on" / "off" all work.
-  bool getBool(String key) {
-    final v = _value(key);
+  Object? _find(String key) => debugOverrides[key] ?? _ads[key] ?? _config[key];
+
+  Object? _value(String key) {
+    final v = _find(key);
+    if (v != null) return v;
+    for (final a in AdsDefaults.aliases(key)) {
+      final old = _find(a);
+      if (old != null) return old;
+    }
+    return defaults[key];
+  }
+
+  static bool _truthy(Object? v) {
     if (v is bool) return v;
     if (v is num) return v != 0;
     if (v is String) {
@@ -266,6 +372,47 @@ class RemoteConfigService extends GetxService {
     }
     return false;
   }
+
+  /// 1 / 0, true / false, "1" / "0", "on" / "off" all work.
+  bool getBool(String key) => _truthy(_value(key));
+
+  /// An ad switch: on only when its key AND every old alias that is set
+  /// are on (a test override of the key itself wins).
+  bool switchOn(String key) {
+    if (debugOverrides.containsKey(key)) return _truthy(debugOverrides[key]);
+    final found = [
+      for (final k in [key, ...AdsDefaults.aliases(key)]) ?_find(k),
+    ];
+    if (found.isEmpty) return _truthy(defaults[key] ?? 1);
+    return found.every(_truthy);
+  }
+
+  /// Ads at all: `all` and `allads` both on.
+  bool get adsMasterOn => switchOn(RcKeys.all) && switchOn(RcKeys.allAds);
+
+  /// A placement shows only when all & allads & its format switch & its
+  /// own key are on.
+  bool placementOn(String key, String formatKey) =>
+      adsMasterOn && switchOn(formatKey) && switchOn(key);
+
+  /// An interstitial on every Nth eligible screen close (1–100).
+  int get interstitialInterval {
+    final v = getInt(RcKeys.interstitialInterval);
+    return v < 1 ? 1 : (v > 100 ? 100 : v);
+  }
+
+  /// Minimum time between app open ads.
+  Duration get appOpenInterval {
+    final v = getInt(RcKeys.appOpenInterval);
+    return Duration(seconds: v < 0 ? 0 : (v > 86400 ? 86400 : v));
+  }
+
+  /// Seconds between banner reloads (0 = no reload by the app, else ≥ 30).
+  int get bannerRefreshSeconds =>
+      AdsDefaults.bannerRefreshSeconds(getInt(RcKeys.bannerRefresh));
+
+  /// Google's test ad units, even in the store build.
+  bool get testMode => getBool(RcKeys.testMode);
 
   int getInt(String key) {
     final v = _value(key);

@@ -51,6 +51,7 @@ class SettingsPage extends StatelessWidget {
           const AboutLinks(),
           // v1.6: both hide themselves when not needed / switched off.
           const DonateTile(),
+          const RewardedSupportButton(tile: true),
           const AdPrivacyTile(),
           const SizedBox(height: 16),
           Text(

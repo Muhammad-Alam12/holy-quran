@@ -9,20 +9,20 @@ import 'package:shia_companion/main.dart' as app;
 
 import 'ads_support.dart';
 
-/// v1.6: banner_onboarding under the introduction (and off with its key),
-/// then inter_onboarding as the introduction finishes. Ends with the ad on
+/// v1.6: onboarding_banner under the introduction (and off with its key),
+/// then onboarding_inter as the introduction finishes. Ends with the ad on
 /// screen.
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
   testWidgets(
-    'banner_onboarding + inter_onboarding',
+    'onboarding_banner + onboarding_inter',
     timeout: const Timeout(Duration(minutes: 6)),
     (t) async {
       RemoteConfigService.debugStartupOverrides = {
         ...fullScreenOff(),
-        RcKeys.bannerOnboarding: 1,
-        RcKeys.interOnboarding: 1,
+        RcKeys.onboardingBanner: 1,
+        RcKeys.onboardingInter: 1,
       };
       app.main();
       await wait(t, 6000);
@@ -33,21 +33,21 @@ void main() {
       expect(
         await waitFor(t, () => adWidgets.evaluate().isNotEmpty),
         isTrue,
-        reason: 'banner_onboarding shows',
+        reason: 'onboarding_banner shows',
       );
       final rc = Get.find<RemoteConfigService>();
-      rc.debugSet(RcKeys.bannerOnboarding, 0);
+      rc.debugSet(RcKeys.onboardingBanner, 0);
       expect(
         await waitFor(t, () => adWidgets.evaluate().isEmpty, seconds: 10),
         isTrue,
-        reason: 'banner_onboarding = 0 hides it',
+        reason: 'onboarding_banner = 0 hides it',
       );
       expect(await waitFor(t, () => ads.interstitialLoaded), isTrue);
       await finishOnboarding(t);
       expect(
         await waitFor(t, () => ads.interstitialsShown == 1, seconds: 15),
         isTrue,
-        reason: 'inter_onboarding shown',
+        reason: 'onboarding_inter shown',
       );
     },
   );

@@ -32,10 +32,10 @@ Future<bool> waitFor(
 /// Every full-screen placement off, so a test only sees the ad it turns
 /// on (a full-screen ad cannot be closed from Flutter).
 Map<String, Object> fullScreenOff() => {
-  RcKeys.appOpenSplash: 0,
-  RcKeys.appOpenResume: 0,
-  RcKeys.interOnboarding: 0,
-  for (final n in AdScreens.byRoute.values) 'inter_$n': 0,
+  RcKeys.splashAppOpen: 0,
+  RcKeys.resumeAppOpen: 0,
+  RcKeys.onboardingInter: 0,
+  for (final n in AdScreens.names) '${n}_inter': 0,
 };
 
 /// Walks through the introduction (when it shows) and taps Get started.
