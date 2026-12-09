@@ -2,7 +2,7 @@ name: Build APK
 
 on:
   push:
-    branches: [main, v1.3.1-final, v1.4.0-ai-search-qibla]
+    branches: [main, v1.3.1-final, v1.4.0-ai-search-qibla, v1.5.0-tts-ui]
   workflow_dispatch:
 
 concurrency:

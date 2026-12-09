@@ -141,51 +141,79 @@ class _SpeakSheet extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 16),
-              Row(
-                children: [
-                  Container(
-                    width: 44,
-                    height: 44,
-                    decoration: const BoxDecoration(
-                      gradient: AppColors.headerGradient,
-                      shape: BoxShape.circle,
-                    ),
-                    child: const Icon(
-                      Icons.record_voice_over_rounded,
-                      color: Colors.white,
-                      size: 22,
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'Listen & learn'.tr,
-                          style: theme.textTheme.titleMedium?.copyWith(
-                            fontWeight: FontWeight.w800,
+              // v1.5.0: gradient "now playing" header.
+              Container(
+                padding: const EdgeInsets.fromLTRB(14, 14, 10, 14),
+                decoration: BoxDecoration(
+                  gradient: theme.brightness == Brightness.dark
+                      ? AppColors.headerGradientDark
+                      : AppColors.headerGradient,
+                  borderRadius: BorderRadius.circular(22),
+                  boxShadow: AppShadows.raised(context),
+                ),
+                child: Row(
+                  children: [
+                    Obx(
+                      () => AnimatedContainer(
+                        duration: const Duration(milliseconds: 300),
+                        width: 48,
+                        height: 48,
+                        decoration: BoxDecoration(
+                          color: Colors.white.withValues(
+                            alpha: tts.speaking.value ? 0.26 : 0.14,
+                          ),
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            color: AppColors.goldLight.withValues(alpha: 0.7),
                           ),
                         ),
-                        Text(
-                          title,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: theme.textTheme.bodySmall,
+                        child: Icon(
+                          tts.speaking.value
+                              ? Icons.graphic_eq_rounded
+                              : Icons.record_voice_over_rounded,
+                          color: Colors.white,
+                          size: 24,
                         ),
-                      ],
+                      ),
                     ),
-                  ),
-                  Obx(
-                    () => tts.speaking.value
-                        ? IconButton.filledTonal(
-                            tooltip: 'Stop'.tr,
-                            onPressed: tts.stop,
-                            icon: const Icon(Icons.stop_rounded),
-                          )
-                        : const SizedBox.shrink(),
-                  ),
-                ],
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Listen & learn'.tr,
+                            style: theme.textTheme.titleMedium?.copyWith(
+                              fontWeight: FontWeight.w800,
+                              color: Colors.white,
+                            ),
+                          ),
+                          Text(
+                            title,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: AppColors.goldLight,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Obx(
+                      () => tts.speaking.value
+                          ? IconButton.filled(
+                              tooltip: 'Stop'.tr,
+                              style: IconButton.styleFrom(
+                                backgroundColor: Colors.white,
+                                foregroundColor: AppColors.secondary,
+                              ),
+                              onPressed: tts.stop,
+                              icon: const Icon(Icons.stop_rounded),
+                            )
+                          : const SizedBox.shrink(),
+                    ),
+                  ],
+                ),
               ),
               SizedBox(height: 16),
               Text('Speed'.tr, style: theme.textTheme.labelLarge),
@@ -213,8 +241,17 @@ class _SpeakSheet extends StatelessWidget {
                             item.text.replaceAll(RegExp(r'\s+'), ' ').trim();
                     return FilledButton.tonalIcon(
                       style: FilledButton.styleFrom(
-                        alignment: Alignment.centerLeft,
-                        minimumSize: const Size.fromHeight(52),
+                        alignment: AlignmentDirectional.centerStart,
+                        minimumSize: const Size.fromHeight(56),
+                        backgroundColor: active
+                            ? theme.colorScheme.primary
+                            : theme.colorScheme.primary.withValues(alpha: 0.08),
+                        foregroundColor: active
+                            ? theme.colorScheme.onPrimary
+                            : theme.colorScheme.primary,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(18),
+                        ),
                       ),
                       onPressed: () => active
                           ? tts.stop()

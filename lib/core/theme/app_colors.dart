@@ -103,10 +103,19 @@ class AppShadows {
     return [
       BoxShadow(
         color: (dark ? Colors.black : AppColors.secondary).withValues(
-          alpha: dark ? 0.28 : 0.06,
+          alpha: dark ? 0.30 : 0.07,
         ),
-        blurRadius: 14,
-        offset: const Offset(0, 4),
+        // v1.5.0: wider, softer, more diffuse (modern "floating" cards).
+        blurRadius: 24,
+        spreadRadius: -6,
+        offset: const Offset(0, 8),
+      ),
+      BoxShadow(
+        color: (dark ? Colors.black : AppColors.secondary).withValues(
+          alpha: dark ? 0.18 : 0.03,
+        ),
+        blurRadius: 3,
+        offset: const Offset(0, 1),
       ),
     ];
   }

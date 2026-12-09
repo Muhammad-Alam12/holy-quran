@@ -2,6 +2,7 @@ import 'package:flutter_tts/flutter_tts.dart';
 import 'package:get/get.dart';
 
 import '../utils/arabic_tts.dart';
+import '../utils/urdu_tts.dart';
 
 /// Device text-to-speech for learners: reads Arabic, Urdu or English aloud.
 /// Uses the voices installed on the phone (Google Speech Services on most
@@ -17,8 +18,16 @@ class TtsService extends GetxService {
   /// Text currently being read (used to highlight the active button).
   final RxString current = ''.obs;
 
-  /// 1.0 normal, 0.7 slow, 0.45 very slow (learner mode).
-  final RxDouble speed = 0.7.obs;
+  /// 1.0 normal, 0.7 slow, 0.45 very slow (learner mode). Normal is the
+  /// default: it is the engine's natural, human pace.
+  final RxDouble speed = 1.0.obs;
+
+  /// Quran / dua Arabic is read a little slower than speech (tarteel).
+  static const double arabicPace = 0.85;
+
+  /// Language → voice already chosen for it.
+  final Map<String, Map<String, String>?> _voices = {};
+  List<Map<String, String>>? _allVoices;
 
   bool _stopRequested = false;
 
@@ -36,7 +45,7 @@ class TtsService extends GetxService {
     return _tts = n;
   }
 
-  static final _urduOnly = RegExp('[ٹڈڑںےۓہھپچژگ]');
+  static final _urduOnly = RegExp('[ٹڈڑںےۓہھپچژگیکۂۃ]');
   static final _arabicScript = RegExp('[\u0600-\u06FF\u0750-\u077F]');
 
   /// Picks a voice language from the script of [text].
@@ -62,6 +71,29 @@ class TtsService extends GetxService {
     return out;
   }
 
+  /// Pieces to speak, each with the voice it needs. Arabic is split per
+  /// ayah / phrase (pausal form, Muqatta'at spelled out); Urdu has its
+  /// Arabic words read with the Arabic voice and honorifics read in full.
+  static List<SpeechPart> plan(String text, String lang) {
+    if (lang.startsWith('ar')) {
+      return [for (final s in ArabicTts.segments(text)) SpeechPart(lang, s)];
+    }
+    final clean = text.replaceAll(RegExp(r'\s+'), ' ').trim();
+    if (lang.startsWith('ur')) {
+      final out = <SpeechPart>[];
+      for (final p in UrduTts.parts(clean, urdu: lang)) {
+        if (p.language.startsWith('ar')) {
+          final ar = ArabicTts.prepare(p.text);
+          if (ar.isNotEmpty) out.add(SpeechPart(p.language, ar));
+        } else {
+          out.add(p);
+        }
+      }
+      return out;
+    }
+    return [SpeechPart(lang, clean)];
+  }
+
   /// Reads [text] aloud. Returns an error message for the user, or null.
   Future<String?> speak(String text, {String? language, double? rate}) async {
     final clean = text.replaceAll(RegExp(r'\s+'), ' ').trim();
@@ -71,34 +103,40 @@ class TtsService extends GetxService {
     final lang = language ?? detectLanguage(clean);
     try {
       final e = _engine;
-      final ok = await e.isLanguageAvailable(lang);
-      if (ok == false || ok == 0) {
-        // Fall back to the base language (e.g. 'ar') before giving up.
-        final base = lang.split('-').first;
-        final ok2 = await e.isLanguageAvailable(base);
-        if (ok2 == false || ok2 == 0) {
-          return _missingVoice(lang);
-        }
-        await e.setLanguage(base);
-      } else {
-        await e.setLanguage(lang);
-      }
-      // Android engine: 0.5 is normal speed.
-      await e.setSpeechRate(0.5 * (rate ?? speed.value));
-      await e.setPitch(1.0);
+      final parts = plan(text, lang);
+      if (parts.isEmpty) return null;
       current.value = clean;
       speaking.value = true;
-      // Arabic (Quran / dua): no markers, pausal form (waqf) on the last
-      // word of each ayah or phrase, and a short silence between them.
-      final parts = lang.startsWith('ar') ? ArabicTts.segments(text) : [clean];
+      String? activeLang;
       for (var p = 0; p < parts.length; p++) {
-        for (final part in chunks(parts[p])) {
+        final part = parts[p];
+        if (part.language != activeLang) {
+          var err = await _useLanguage(e, part.language);
+          // No Arabic voice for an Arabic word inside Urdu: use the Urdu
+          // voice for it rather than stopping.
+          if (err != null && part.language != lang) {
+            err = await _useLanguage(e, lang);
+          }
+          if (err != null) return err;
+          activeLang = part.language;
+          final base = rate ?? speed.value;
+          final pace = part.language.startsWith('ar') ? arabicPace : 1.0;
+          // Android engine: 0.5 is the natural speaking rate.
+          await e.setSpeechRate((0.5 * base * pace).clamp(0.15, 1.0));
+          await e.setPitch(1.0);
+        }
+        for (final chunk in chunks(part.text)) {
           if (_stopRequested) break;
-          await e.speak(part);
+          await e.speak(chunk);
         }
         if (_stopRequested) break;
         if (p < parts.length - 1) {
-          await Future<void>.delayed(const Duration(milliseconds: 650));
+          // A breath between ayat / phrases; a shorter one when the voice
+          // only switches language inside a sentence.
+          final switchesVoice = parts[p + 1].language != part.language;
+          await Future<void>.delayed(
+            Duration(milliseconds: switchesVoice ? 120 : 550),
+          );
         }
       }
       return null;
@@ -108,6 +146,85 @@ class TtsService extends GetxService {
       speaking.value = false;
       current.value = '';
     }
+  }
+
+  /// Sets the engine to [lang] with its most natural installed voice.
+  /// Returns an error message when no voice exists for it.
+  Future<String?> _useLanguage(FlutterTts e, String lang) async {
+    final ok = await e.isLanguageAvailable(lang);
+    if (ok == false || ok == 0) {
+      final base = lang.split('-').first;
+      final ok2 = await e.isLanguageAvailable(base);
+      if (ok2 == false || ok2 == 0) return _missingVoice(lang);
+      await e.setLanguage(base);
+    } else {
+      await e.setLanguage(lang);
+    }
+    final voice = _voices.containsKey(lang)
+        ? _voices[lang]
+        : _voices[lang] = await _bestVoice(e, lang);
+    if (voice != null) {
+      try {
+        await e.setVoice(voice);
+      } catch (_) {}
+    }
+    return null;
+  }
+
+  /// Picks the most human-sounding voice installed for [lang]: highest
+  /// quality (Google's neural voices report "very high"), installed on the
+  /// phone so it works offline, matching the region when possible.
+  Future<Map<String, String>?> _bestVoice(FlutterTts e, String lang) async {
+    try {
+      if (_allVoices == null) {
+        final raw = await e.getVoices;
+        _allVoices = [
+          if (raw is List)
+            for (final v in raw)
+              if (v is Map)
+                {for (final en in v.entries) '${en.key}': '${en.value}'},
+        ];
+      }
+      return pickVoice(_allVoices!, lang);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Best voice for [lang] from the engine's voice list (testable).
+  static Map<String, String>? pickVoice(
+    List<Map<String, String>> voices,
+    String lang,
+  ) {
+    final want = lang.toLowerCase().replaceAll('_', '-');
+    final prefix = want.split('-').first;
+    Map<String, String>? best;
+    var bestScore = -1 << 30;
+    for (final v in voices) {
+      final locale = (v['locale'] ?? '').toLowerCase().replaceAll('_', '-');
+      if (locale.split('-').first != prefix) continue;
+      final features = (v['features'] ?? '').toLowerCase();
+      if (features.contains('notinstalled')) continue;
+      final name = (v['name'] ?? '').toLowerCase();
+      var score = switch ((v['quality'] ?? '').toLowerCase()) {
+        'very high' => 500,
+        'high' => 400,
+        'normal' => 300,
+        'low' => 200,
+        _ => 100,
+      };
+      if (locale == want) score += 60;
+      if (v['network_required'] == '1' || name.contains('network')) {
+        score -= 150; // needs internet; may fall silent offline
+      }
+      if (name.contains('local')) score += 20;
+      if (score > bestScore) {
+        bestScore = score;
+        best = v;
+      }
+    }
+    if (best == null) return null;
+    return {'name': best['name'] ?? '', 'locale': best['locale'] ?? ''};
   }
 
   String _missingVoice(String lang) {

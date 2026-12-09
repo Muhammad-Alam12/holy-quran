@@ -17,11 +17,12 @@ class AppTheme {
   AppTheme._();
 
   /// Corner radii used across the app.
-  static const double radiusXs = 8;
-  static const double radiusSm = 12;
-  static const double radiusMd = 16;
-  static const double radiusLg = 20;
-  static const double radiusXl = 28;
+  /// v1.5.0: softer, rounder corners for a modern look.
+  static const double radiusXs = 10;
+  static const double radiusSm = 14;
+  static const double radiusMd = 18;
+  static const double radiusLg = 24;
+  static const double radiusXl = 32;
 
   static ThemeData light({bool urdu = false, AppTypography? typography}) {
     const scheme = ColorScheme(
@@ -159,7 +160,8 @@ class AppTheme {
         surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(radiusLg),
-          side: BorderSide(color: divider),
+          // v1.5.0: a lighter hairline; the soft shadow carries the card.
+          side: BorderSide(color: divider.withValues(alpha: dark ? 0.7 : 0.55)),
         ),
       ),
       appBarTheme: AppBarTheme(
@@ -173,8 +175,8 @@ class AppTheme {
         iconTheme: IconThemeData(color: scheme.onSurface),
         actionsIconTheme: IconThemeData(color: scheme.primary),
         titleTextStyle: text.titleLarge?.copyWith(
-          fontWeight: FontWeight.w700,
-          letterSpacing: 0.2,
+          fontWeight: FontWeight.w800,
+          letterSpacing: 0.1,
           color: scheme.onSurface,
         ),
       ),
@@ -182,12 +184,11 @@ class AppTheme {
         backgroundColor: card,
         surfaceTintColor: Colors.transparent,
         // Gold-tinted pill behind the selected destination.
-        indicatorColor: dark
-            ? AppColors.accent.withValues(alpha: 0.18)
-            : AppColors.goldSoft,
+        // v1.5.0: emerald-tinted pill behind the selected destination.
+        indicatorColor: scheme.primary.withValues(alpha: dark ? 0.22 : 0.12),
         indicatorShape: const StadiumBorder(),
-        elevation: 0,
-        height: 70,
+        elevation: 3,
+        height: 72,
         shadowColor: Colors.black26,
         iconTheme: WidgetStateProperty.resolveWith(
           (states) => IconThemeData(
@@ -222,7 +223,7 @@ class AppTheme {
         unselectedLabelStyle: text.titleSmall,
       ),
       chipTheme: ChipThemeData(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+        shape: const StadiumBorder(),
         backgroundColor: card,
         selectedColor: scheme.primary.withValues(alpha: dark ? 0.30 : 0.14),
         side: WidgetStateBorderSide.resolveWith(
@@ -237,7 +238,7 @@ class AppTheme {
       ),
       segmentedButtonTheme: SegmentedButtonThemeData(
         style: ButtonStyle(
-          shape: WidgetStatePropertyAll(shape),
+          shape: const WidgetStatePropertyAll(StadiumBorder()),
           side: WidgetStatePropertyAll(
             BorderSide(color: scheme.primary.withValues(alpha: 0.35)),
           ),
@@ -258,10 +259,9 @@ class AppTheme {
         style: FilledButton.styleFrom(
           backgroundColor: scheme.primary,
           foregroundColor: scheme.onPrimary,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(radiusMd),
-          ),
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+          // v1.5.0: pill buttons.
+          shape: const StadiumBorder(),
+          padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 14),
           textStyle: text.labelLarge?.copyWith(fontWeight: FontWeight.w700),
         ),
       ),
@@ -270,19 +270,15 @@ class AppTheme {
           elevation: 0,
           backgroundColor: scheme.primary,
           foregroundColor: scheme.onPrimary,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(radiusMd),
-          ),
+          shape: const StadiumBorder(),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           foregroundColor: scheme.primary,
           side: BorderSide(color: scheme.primary.withValues(alpha: 0.45)),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(radiusMd),
-          ),
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          shape: const StadiumBorder(),
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
         ),
       ),
       textButtonTheme: TextButtonThemeData(
@@ -358,15 +354,16 @@ class AppTheme {
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: card,
+        // v1.5.0: soft tonal fields with no heavy outline.
+        fillColor: dark ? scheme.surfaceContainer : card,
         prefixIconColor: scheme.onSurfaceVariant,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(radiusMd),
-          borderSide: BorderSide(color: divider),
+          borderSide: BorderSide(color: divider.withValues(alpha: 0.6)),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(radiusMd),
-          borderSide: BorderSide(color: divider),
+          borderSide: BorderSide(color: divider.withValues(alpha: 0.6)),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(radiusMd),
