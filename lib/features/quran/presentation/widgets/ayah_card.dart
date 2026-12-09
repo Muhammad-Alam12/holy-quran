@@ -56,7 +56,7 @@ class AyahCard extends StatelessWidget {
           'Listen to the translation'.tr,
           ayah.translation!,
           icon: Icons.translate_rounded,
-          language: translationIsRtl ? 'ur-PK' : null,
+          language: translationIsRtl ? 'ur-PK' : 'en-US',
         ),
       if (ayah.transliteration?.isNotEmpty ?? false)
         SpeakItem(

@@ -23,9 +23,24 @@ Installs over 1.5.0 (same package and signing key, versionCode 18).
 - **Home**: four large gradient shortcuts (Quran, Duas & Ziyarat, Qibla,
   14 Masumeen) under the search bar.
 - Privacy policy declares AdMob and Firebase Remote Config.
+- **Pure voice per language**: Arabic is read only with the Arabic voice,
+  Urdu only with the Urdu voice (Arabic words inside an Urdu translation
+  are no longer switched to the Arabic voice; honorifics and Muqatta'at
+  are still read in full in Urdu) and English only with the English voice.
+  If a voice is missing the app says how to install it instead of using
+  another language's voice. Every listen button passes the language of its
+  field (Arabic text, Urdu or English translation) instead of guessing.
+- **Listen and Ask AI in every reader**: a headphones "Listen" button in
+  the top bar plays the whole text in Arabic / Urdu / English (only the
+  languages it has), with stop, in the dua & ziyarat reader, Nahj
+  al-Balagha, Al-Kafi chapters (and on each hadith), the a'mal of the
+  months and the 14 Masumeen pages. A visible sparkle "Ask AI" button
+  next to it opens the AI chat about that text. Long-press on a line still
+  opens the line's listen sheet.
 - Tests: emulator tests for every placement and its key, all_ads, the
   interstitial cap, the splash / resume app open ads, the introduction ads
-  and the donate card.
+  and the donate card; unit tests for the pure-voice plan (Arabic, Urdu,
+  English) and the whole-text listen items.
 
 ## 1.5.0+17 — Muqatta'at read correctly, natural Urdu/Arabic voice, modern UI (December 2026)
 

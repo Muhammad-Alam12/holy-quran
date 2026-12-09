@@ -71,25 +71,25 @@ class TtsService extends GetxService {
     return out;
   }
 
-  /// Pieces to speak, each with the voice it needs. Arabic is split per
-  /// ayah / phrase (pausal form, Muqatta'at spelled out); Urdu has its
-  /// Arabic words read with the Arabic voice and honorifics read in full.
+  /// Pieces to speak. v1.6.0: every piece uses the voice of [lang] only
+  /// (pure Arabic for Arabic, pure Urdu for Urdu, pure English for
+  /// English). Arabic is split per ayah / phrase (pausal form, Muqatta'at
+  /// spelled out); Urdu has honorifics read in full and Muqatta'at spelled
+  /// with Urdu letter names.
   static List<SpeechPart> plan(String text, String lang) {
     if (lang.startsWith('ar')) {
-      return [for (final s in ArabicTts.segments(text)) SpeechPart(lang, s)];
+      return [
+        for (final s in ArabicTts.segments(text))
+          if (s.trim().isNotEmpty) SpeechPart(lang, s),
+      ];
     }
     final clean = text.replaceAll(RegExp(r'\s+'), ' ').trim();
+    if (clean.isEmpty) return const [];
     if (lang.startsWith('ur')) {
-      final out = <SpeechPart>[];
-      for (final p in UrduTts.parts(clean, urdu: lang)) {
-        if (p.language.startsWith('ar')) {
-          final ar = ArabicTts.prepare(p.text);
-          if (ar.isNotEmpty) out.add(SpeechPart(p.language, ar));
-        } else {
-          out.add(p);
-        }
-      }
-      return out;
+      return [
+        for (final p in UrduTts.parts(clean, urdu: lang))
+          SpeechPart(lang, p.text),
+      ];
     }
     return [SpeechPart(lang, clean)];
   }
@@ -111,12 +111,9 @@ class TtsService extends GetxService {
       for (var p = 0; p < parts.length; p++) {
         final part = parts[p];
         if (part.language != activeLang) {
-          var err = await _useLanguage(e, part.language);
-          // No Arabic voice for an Arabic word inside Urdu: use the Urdu
-          // voice for it rather than stopping.
-          if (err != null && part.language != lang) {
-            err = await _useLanguage(e, lang);
-          }
+          // Pure voice: no fallback to another language's voice. When the
+          // voice is missing the user is told how to install it.
+          final err = await _useLanguage(e, part.language);
           if (err != null) return err;
           activeLang = part.language;
           final base = rate ?? speed.value;
@@ -131,12 +128,8 @@ class TtsService extends GetxService {
         }
         if (_stopRequested) break;
         if (p < parts.length - 1) {
-          // A breath between ayat / phrases; a shorter one when the voice
-          // only switches language inside a sentence.
-          final switchesVoice = parts[p + 1].language != part.language;
-          await Future<void>.delayed(
-            Duration(milliseconds: switchesVoice ? 120 : 550),
-          );
+          // A breath between ayat / phrases.
+          await Future<void>.delayed(const Duration(milliseconds: 550));
         }
       }
       return null;

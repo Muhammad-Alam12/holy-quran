@@ -29,4 +29,14 @@ const Map<String, String> urduStringsV160 = {
   "Where the law requires it, the app asks for your consent before any ad is requested, and you can change your choice at any time from Settings › Ad privacy options. You can reset or delete your advertising ID in your phone's settings.": 'جہاں قانون کا تقاضا ہو، ایپ کوئی بھی اشتہار منگوانے سے پہلے آپ کی رضامندی لیتی ہے، اور آپ کسی بھی وقت ترتیبات › اشتہارات کی رازداری کے اختیارات سے اپنا انتخاب بدل سکتے ہیں۔ آپ اپنے فون کی ترتیبات میں اپنی ایڈورٹائزنگ آئی ڈی ری سیٹ یا حذف کر سکتے ہیں۔',
   'Firebase Remote Config': 'فائر بیس ریموٹ کنفگ',
   'The app downloads its settings (for example which ads are on, and the donate option) from Firebase Remote Config, a Google service. For this, Firebase receives an app instance ID and basic device information (such as the app version and language), not your reading data.': 'ایپ اپنی ترتیبات (مثلاً کون سے اشتہارات فعال ہیں اور عطیہ کا اختیار) فائر بیس ریموٹ کنفگ سے حاصل کرتی ہے، جو گوگل کی ایک سروس ہے۔ اس کے لیے فائر بیس کو ایپ انسٹینس آئی ڈی اور آلے کی بنیادی معلومات (جیسے ایپ کا ورژن اور زبان) ملتی ہیں، آپ کے پڑھنے کا ڈیٹا نہیں۔',
+  // ---- Listen & Ask AI in every reader (v1.6.0)
+  'Ask AI': 'اے آئی سے پوچھیں',
+  'Listen in Arabic': 'عربی میں سنیں',
+  'Listen in Urdu': 'اردو میں سنیں',
+  'Listen in English': 'انگریزی میں سنیں',
+  'Explain @item of Nahj al-Balagha in simple words: its meaning, context and lessons.': 'نہج البلاغہ کے @item کی آسان الفاظ میں وضاحت کریں: اس کا مطلب، پس منظر اور اسباق۔',
+  'Explain the hadith of the Al-Kafi chapter "@name" in simple words: their meaning and lessons.': 'الکافی کے باب «@name» کی احادیث کی آسان الفاظ میں وضاحت کریں: ان کا مطلب اور اسباق۔',
+  'Explain this hadith (@ref) in simple words: its meaning and lessons.': 'اس حدیث (@ref) کی آسان الفاظ میں وضاحت کریں: اس کا مطلب اور اسباق۔',
+  'Tell me about the a\'mal "@name": what to do, when, and its virtues.': 'اعمال «@name» کے بارے میں بتائیں: کیا کرنا ہے، کب، اور اس کے فضائل۔',
+  'Tell me about @name: their life, teachings and virtues.': '@name کے بارے میں بتائیں: ان کی زندگی، تعلیمات اور فضائل۔',
 };

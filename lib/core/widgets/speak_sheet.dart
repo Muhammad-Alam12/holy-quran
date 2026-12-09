@@ -34,6 +34,18 @@ Future<void> speakText(String text, {String? language, double? rate}) async {
 Widget speakSelectionMenu(
   BuildContext context,
   EditableTextState editableTextState,
+) => _speakSelectionMenu(context, editableTextState, null);
+
+/// v1.6.0: the selection menu for a field in a known language (Arabic text
+/// → 'ar-SA', Urdu translation → 'ur-PK', English → 'en-US'), so the pure
+/// voice of that field is used instead of guessing from the script.
+EditableTextContextMenuBuilder speakSelectionMenuFor(String language) =>
+    (context, state) => _speakSelectionMenu(context, state, language);
+
+Widget _speakSelectionMenu(
+  BuildContext context,
+  EditableTextState editableTextState,
+  String? language,
 ) {
   final value = editableTextState.textEditingValue;
   final selected = value.selection.isValid
@@ -45,14 +57,14 @@ Widget speakSelectionMenu(
         label: 'Speak'.tr,
         onPressed: () {
           ContextMenuController.removeAny();
-          speakText(selected);
+          speakText(selected, language: language);
         },
       ),
       ContextMenuButtonItem(
         label: 'Slow'.tr,
         onPressed: () {
           ContextMenuController.removeAny();
-          speakText(selected, rate: 0.45);
+          speakText(selected, language: language, rate: 0.45);
         },
       ),
     ],
@@ -280,7 +292,8 @@ class _SpeakSheet extends StatelessWidget {
                     children: [
                       for (final word in w)
                         ActionChip(
-                          onPressed: () => speakText(word, rate: 0.6),
+                          onPressed: () =>
+                              speakText(word, language: 'ar-SA', rate: 0.6),
                           label: Text(
                             word,
                             style: const TextStyle(

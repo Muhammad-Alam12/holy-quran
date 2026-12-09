@@ -4,12 +4,11 @@ import 'package:get/get.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 import 'package:share_plus/share_plus.dart';
 
-import '../../../../app/routes/app_routes.dart';
-
 import '../../../../core/i18n/l10n.dart';
 import '../../../../core/services/settings_service.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_fonts.dart';
+import '../../../../core/widgets/reader_actions.dart';
 import '../../../../core/widgets/ui_kit.dart';
 import '../../data/dua_models.dart';
 import '../controllers/dua_reader_controller.dart';
@@ -68,6 +67,28 @@ class DuaReaderPage extends GetView<DuaReaderController> {
               onPressed: () => lib.toggleFavourite(controller.duaId),
             );
           }),
+          // v1.6.0: visible Listen (whole text, pure voice per language)
+          // and Ask AI buttons.
+          ListenAction(
+            title: info?.title ?? 'Dua'.tr,
+            text: () {
+              final t = controller.text.value;
+              if (t == null) return null;
+              return WholeText.join(
+                arabic: t.lines.map((l) => l.arabic),
+                urdu: t.lines.map((l) => l.urdu),
+                english: t.lines.map((l) => l.english),
+              );
+            },
+          ),
+          AskAiAction(
+            prompt: () {
+              final name = info?.name ?? controller.text.value?.name;
+              if (name == null) return null;
+              return 'Tell me about "@name": its meaning, when it is recited and its virtues.'
+                  .trParams({'name': name});
+            },
+          ),
           PopupMenuButton<String>(
             onSelected: (v) async {
               final t = controller.text.value;
@@ -83,14 +104,6 @@ class DuaReaderPage extends GetView<DuaReaderController> {
                 await SharePlus.instance.share(
                   ShareParams(text: _plain(t, info)),
                 );
-              } else if (v == 'ai') {
-                Get.toNamed(
-                  AppRoutes.aiChat,
-                  arguments: {
-                    'prompt': 'Tell me about "@name": its meaning, when it is recited and its virtues.'
-                        .trParams({'name': info?.name ?? t.name}),
-                  },
-                );
               }
             },
             itemBuilder: (_) => [
@@ -99,7 +112,6 @@ class DuaReaderPage extends GetView<DuaReaderController> {
                 value: 'share',
                 child: Text('Share with source'.tr),
               ),
-              PopupMenuItem(value: 'ai', child: Text('Ask AI about this'.tr)),
             ],
           ),
           IconButton(

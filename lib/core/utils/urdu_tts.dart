@@ -24,10 +24,9 @@ class SpeechPart {
 ///  * the Muqatta'at at the start of a translation (الف لام میم، ح م،
 ///    ک، ہ، ی، ع، ص، طٰہٰ، یٰس، ق، ن) are spelled with full letter names
 ///    (کاف ہا یا عین صاد), so they are not read as one word ("alam");
-///  * Arabic words or phrases inside the Urdu (Quranic words such as
-///    رَاعِنَا, ٱللَّهِ, a quoted dua) are split out and read with the Arabic
-///    voice, with Arabic pronunciation, while the Urdu is read with the
-///    Urdu voice.
+///  * v1.6.0: the whole Urdu text is read with the Urdu voice only (a
+///    pure Urdu voice): Arabic words quoted inside it are no longer
+///    switched to the Arabic voice.
 class UrduTts {
   UrduTts._();
 
@@ -156,7 +155,9 @@ class UrduTts {
     return [...out, ...tokens.sublist(i)].join(' ');
   }
 
-  /// Splits [text] into Urdu and Arabic parts, each ready for its voice.
+  /// Urdu text ready for the Urdu voice (honorifics read in full,
+  /// Muqatta'at spelled). v1.6.0: one pure Urdu part — Arabic words inside
+  /// the Urdu stay with the Urdu voice instead of switching voices.
   static List<SpeechPart> parts(String text, {String urdu = 'ur-PK'}) {
     final t = expandMuqattaat(expandHonorifics(text))
         .replaceAll('\u0640', '')
@@ -164,25 +165,6 @@ class UrduTts {
         .replaceAll(_space, ' ')
         .trim();
     if (t.isEmpty) return const [];
-    final out = <SpeechPart>[];
-    final buf = StringBuffer();
-    var bufArabic = false;
-    void flush() {
-      final s = buf.toString().trim();
-      if (s.isNotEmpty) {
-        out.add(SpeechPart(bufArabic ? 'ar-SA' : urdu, s));
-      }
-      buf.clear();
-    }
-
-    for (final w in t.split(' ')) {
-      final arabic = isArabicWord(w);
-      if (buf.isNotEmpty && arabic != bufArabic) flush();
-      bufArabic = arabic;
-      if (buf.isNotEmpty) buf.write(' ');
-      buf.write(w);
-    }
-    flush();
-    return out;
+    return [SpeechPart(urdu, t)];
   }
 }

@@ -216,7 +216,7 @@ class DuaLineView extends StatelessWidget {
                   Expanded(
                     child: SelectableText(
                       line.arabic!,
-                      contextMenuBuilder: speakSelectionMenu,
+                      contextMenuBuilder: speakSelectionMenuFor('ar-SA'),
                       textDirection: TextDirection.rtl,
                       textAlign: TextAlign.right,
                       style: TextStyle(

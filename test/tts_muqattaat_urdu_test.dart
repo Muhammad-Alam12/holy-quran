@@ -80,10 +80,10 @@ void main() {
       expect(UrduTts.expandHonorifics('زکریاؑ پر'), 'زکریا علیہ السلام پر');
     });
 
-    test('Arabic words inside Urdu use the Arabic voice', () {
+    test('Arabic words inside Urdu stay with the Urdu voice (pure)', () {
       final parts = UrduTts.parts('اے ایمان والو، رَاعِنَا نہ کہا کرو');
-      expect(parts.map((p) => p.language), ['ur-PK', 'ar-SA', 'ur-PK']);
-      expect(parts[1].text, 'رَاعِنَا');
+      expect(parts.map((p) => p.language), ['ur-PK']);
+      expect(parts.single.text, contains('رَاعِنَا'));
       expect(UrduTts.parts('یہ اللہ کی کتاب ہے').single.language, 'ur-PK');
     });
 

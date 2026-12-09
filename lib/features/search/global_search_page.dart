@@ -399,8 +399,14 @@ class _ResultCard extends StatelessWidget {
           arabicForWords: arabic,
           copyText: [arabic, subtitle].whereType<String>().join('\n\n'),
           items: [
-            if (arabic != null) SpeakItem('Listen to the Arabic'.tr, arabic!),
-            if (subtitle != null) SpeakItem('Listen to the text'.tr, subtitle!),
+            if (arabic != null)
+              SpeakItem('Listen to the Arabic'.tr, arabic!, language: 'ar-SA'),
+            if (subtitle != null)
+              SpeakItem(
+                'Listen to the text'.tr,
+                subtitle!,
+                language: subRtl ? 'ur-PK' : 'en-US',
+              ),
           ],
         ),
         child: Padding(

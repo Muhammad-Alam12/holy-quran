@@ -7,6 +7,7 @@ import '../../core/services/settings_service.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_fonts.dart';
 import '../../core/utils/hijri_utils.dart';
+import '../../core/widgets/reader_actions.dart';
 import '../../core/widgets/ui_kit.dart';
 import '../quran/presentation/controllers/quran_controller.dart';
 import '../duas/presentation/controllers/duas_controller.dart';
@@ -236,7 +237,32 @@ class AmalEntryPage extends StatelessWidget {
           : null;
       final steps = e.steps;
       return Scaffold(
-        appBar: AppBar(title: Text(e.title)),
+        appBar: AppBar(
+          title: Text(e.title),
+          actions: [
+            // v1.6.0: listen to the whole a'mal (recited Arabic with the
+            // Arabic voice, the Urdu instructions and translation with the
+            // Urdu voice) and ask AI about it.
+            ListenAction(
+              title: e.title,
+              text: () => WholeText.join(
+                arabic: [
+                  for (final st in steps)
+                    if (st.isRecited) st.line.arabic,
+                ],
+                urdu: [
+                  for (final st in steps)
+                    st.isRecited ? st.line.urdu : st.instructionUr,
+                ],
+                english: [if (!L10n.isUrdu) e.summaryEn],
+              ),
+            ),
+            AskAiAction(
+              prompt: () => 'Tell me about the a\'mal "@name": what to do, when, and its virtues.'
+                  .trParams({'name': e.titleEn}),
+            ),
+          ],
+        ),
         body: ListView.builder(
           padding: const EdgeInsets.only(bottom: 32),
           itemCount: steps.length + 1,

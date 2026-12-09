@@ -51,7 +51,22 @@ android {
     // Fixed sideload key so every CI build has the same signature and a new
     // APK installs as an update over the previous one. Not a Play Store key:
     // replace with a private upload key (kept out of git) before publishing.
+    // v1.6 (Play): when android/key.properties exists (never in git) the
+    // release build is signed with that private upload key, ready for the
+    // Play Console; otherwise with the sideload key below.
+    val keyProps = java.util.Properties().apply {
+        val f = rootProject.file("key.properties")
+        if (f.exists()) f.inputStream().use { load(it) }
+    }
     signingConfigs {
+        if (keyProps.getProperty("storeFile") != null) {
+            create("upload") {
+                storeFile = rootProject.file(keyProps.getProperty("storeFile"))
+                storePassword = keyProps.getProperty("storePassword")
+                keyAlias = keyProps.getProperty("keyAlias")
+                keyPassword = keyProps.getProperty("keyPassword")
+            }
+        }
         create("sideload") {
             storeFile = file("sideload.keystore")
             storeType = "pkcs12"
@@ -65,7 +80,8 @@ android {
 
     buildTypes {
         release {
-            signingConfig = signingConfigs.getByName("sideload")
+            signingConfig = signingConfigs.findByName("upload")
+                ?: signingConfigs.getByName("sideload")
             // v1.3.1: R8 code shrinking and resource shrinking. Flutter
             // already turns both on for release builds; they are stated
             // here so a template change cannot silently drop them. Keep
