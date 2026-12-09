@@ -76,7 +76,8 @@ void main() {
         t['parameters']['app_config']['defaultValue']['value'] as String,
       );
       expect(cfg['donate_enabled'], 0);
-      expect((cfg as Map).keys.any((k) => '$k'.endsWith('_banner')), isFalse);
+      // No ad switch is left in app_config (unit IDs only).
+      expect((cfg as Map).keys.where(AdsDefaults.values.containsKey), isEmpty);
     });
   });
 
