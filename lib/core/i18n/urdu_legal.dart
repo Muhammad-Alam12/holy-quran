@@ -29,8 +29,7 @@ const Map<String, String> urduLegalStrings = {
   'Para': 'پارہ',
   'Para @number': 'پارہ @number',
   'Para @number · @title': 'پارہ @number · @title',
-  '@startSurah @startKey – @endSurah @endKey':
-      '@startSurah @startKey – @endSurah @endKey',
+  '@startSurah @startKey – @endSurah @endKey': '@startSurah @startKey – @endSurah @endKey',
   'Para @number · @from – @to': 'پارہ @number · @from – @to',
   'Previous para': 'پچھلا پارہ',
   'Next para': 'اگلا پارہ',

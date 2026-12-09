@@ -10,9 +10,13 @@ import 'package:flutter_test/flutter_test.dart';
 /// insertions are documented findings, not applied: their records keep
 /// their row count.
 void main() {
-  final spec = jsonDecode(
-    File('test/fixtures/content_corrections_v131.json').readAsStringSync(),
-  ) as Map<String, dynamic>;
+  final spec =
+      jsonDecode(
+            File(
+              'test/fixtures/content_corrections_v131.json',
+            ).readAsStringSync(),
+          )
+          as Map<String, dynamic>;
   final items = (spec['corrections'] as List).cast<Map<String, dynamic>>();
   final replacements = items
       .where((c) => c['operation'] == 'replace_substring')
@@ -29,8 +33,9 @@ void main() {
   for (var n = 0; n < replacements.length; n++) {
     final c = replacements[n];
     test('correction #$n ${c['dua_name']} ${c['json_path']}', () {
-      final m = RegExp(r'^\$\.rows\[(\d+)\]\.(\w+)$')
-          .firstMatch(c['json_path'] as String)!;
+      final m = RegExp(
+        r'^\$\.rows\[(\d+)\]\.(\w+)$',
+      ).firstMatch(c['json_path'] as String)!;
       final rows =
           (jsonDecode(File(c['file'] as String).readAsStringSync())['rows']
                   as List)
@@ -40,9 +45,7 @@ void main() {
       expect(text.contains(c['old_text'] as String), isFalse);
       // Rows with a single correction equal the audited line exactly.
       final sameRow = replacements
-          .where(
-            (o) => o['file'] == c['file'] && o['json_path'] == c['json_path'],
-          )
+          .where((o) => o['file'] == c['file'] && o['json_path'] == c['json_path'])
           .length;
       if (sameRow == 1) expect(text, c['new_full_line']);
     });

@@ -38,16 +38,9 @@ Future<void> _loadFonts() async {
     await loader.load();
   }
   // Material Icons ship with the Flutter SDK.
-  final root =
-      Platform.environment['FLUTTER_ROOT'] ??
-      File(Platform.resolvedExecutable)
-          .parent
-          .parent
-          .parent
-          .parent
-          .parent
-          .parent
-          .path;
+  final root = Platform.environment['FLUTTER_ROOT'] ??
+      File(Platform.resolvedExecutable).parent.parent.parent.parent.parent
+          .parent.path;
   final icons = File(
     '$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
   );

@@ -160,12 +160,7 @@ class OnboardingArtPainter extends CustomPainter {
       ..moveTo(c.dx - 10 * u, ground)
       ..lineTo(c.dx - 10 * u, c.dy + 22 * u)
       ..quadraticBezierTo(c.dx - 10 * u, c.dy + 10 * u, c.dx, c.dy + 6 * u)
-      ..quadraticBezierTo(
-        c.dx + 10 * u,
-        c.dy + 10 * u,
-        c.dx + 10 * u,
-        c.dy + 22 * u,
-      )
+      ..quadraticBezierTo(c.dx + 10 * u, c.dy + 10 * u, c.dx + 10 * u, c.dy + 22 * u)
       ..lineTo(c.dx + 10 * u, ground);
     canvas.drawPath(door, _fill(_ink.withValues(alpha: 0.85)));
     // Minarets.
@@ -233,9 +228,8 @@ class OnboardingArtPainter extends CustomPainter {
     final moon = Path.combine(
       PathOperation.difference,
       Path()..addOval(Rect.fromCircle(center: m, radius: 16 * u)),
-      Path()..addOval(
-        Rect.fromCircle(center: m.translate(7 * u, -5 * u), radius: 14 * u),
-      ),
+      Path()
+        ..addOval(Rect.fromCircle(center: m.translate(7 * u, -5 * u), radius: 14 * u)),
     );
     canvas.drawPath(moon, _fill(_gold));
     _star(canvas, c.translate(-36 * u, -48 * u), 5 * u, _gold);
@@ -253,12 +247,7 @@ class OnboardingArtPainter extends CustomPainter {
       ..close();
     canvas.drawPath(tower, _fill(_paper));
     canvas.drawPath(tower, _stroke(_ink, 2.2 * u));
-    final balcony = Rect.fromLTRB(
-      x - 14 * u,
-      c.dy - 26 * u,
-      x + 14 * u,
-      c.dy - 20 * u,
-    );
+    final balcony = Rect.fromLTRB(x - 14 * u, c.dy - 26 * u, x + 14 * u, c.dy - 20 * u);
     canvas.drawRect(balcony, _fill(_gold));
     final top = Path()
       ..moveTo(x - 8 * u, c.dy - 26 * u)
@@ -269,10 +258,7 @@ class OnboardingArtPainter extends CustomPainter {
     // Sound waves.
     for (var i = 1; i <= 3; i++) {
       canvas.drawArc(
-        Rect.fromCircle(
-          center: Offset(x, c.dy - 34 * u),
-          radius: (10 + i * 9) * u,
-        ),
+        Rect.fromCircle(center: Offset(x, c.dy - 34 * u), radius: (10 + i * 9) * u),
         -math.pi / 3.2,
         math.pi / 1.6,
         false,
@@ -300,11 +286,7 @@ class OnboardingArtPainter extends CustomPainter {
     final k = c.translate(-8 * u, -6 * u);
     canvas.drawCircle(k, 46 * u, _fill(_paper));
     canvas.drawCircle(k, 46 * u, _stroke(_ink, 2.4 * u));
-    canvas.drawCircle(
-      k,
-      38 * u,
-      _stroke(_gold.withValues(alpha: 0.6), 1.2 * u),
-    );
+    canvas.drawCircle(k, 38 * u, _stroke(_gold.withValues(alpha: 0.6), 1.2 * u));
     final dir = -math.pi / 4; // north-east.
     final tip = k + Offset(math.cos(dir), math.sin(dir)) * 34 * u;
     final back = k - Offset(math.cos(dir), math.sin(dir)) * 26 * u;
@@ -349,12 +331,7 @@ class OnboardingArtPainter extends CustomPainter {
     final b = c.translate(0, -12 * u);
     final bell = Path()
       ..moveTo(b.dx - 34 * u, b.dy + 26 * u)
-      ..quadraticBezierTo(
-        b.dx - 26 * u,
-        b.dy + 16 * u,
-        b.dx - 26 * u,
-        b.dy - 4 * u,
-      )
+      ..quadraticBezierTo(b.dx - 26 * u, b.dy + 16 * u, b.dx - 26 * u, b.dy - 4 * u)
       ..cubicTo(
         b.dx - 26 * u,
         b.dy - 30 * u,
@@ -363,12 +340,7 @@ class OnboardingArtPainter extends CustomPainter {
         b.dx + 26 * u,
         b.dy - 4 * u,
       )
-      ..quadraticBezierTo(
-        b.dx + 26 * u,
-        b.dy + 16 * u,
-        b.dx + 34 * u,
-        b.dy + 26 * u,
-      )
+      ..quadraticBezierTo(b.dx + 26 * u, b.dy + 16 * u, b.dx + 34 * u, b.dy + 26 * u)
       ..close();
     canvas.drawPath(bell, _fill(_gold));
     canvas.drawPath(bell, _stroke(_deep, 2.2 * u));

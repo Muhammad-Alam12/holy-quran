@@ -63,12 +63,9 @@ void main() {
     // objective corrections of the content audit (asserted one by one in
     // test/content_corrections_v131_test.dart). Their new hashes replace
     // the baseline ones; field counts stay the same.
-    final changed =
-        (jsonDecode(
-              File('test/fixtures/arabic_hashes_v131_changes.json')
-                  .readAsStringSync(),
-            ) as Map<String, dynamic>)['files']
-            as Map<String, dynamic>;
+    final changed = (jsonDecode(
+      File('test/fixtures/arabic_hashes_v131_changes.json').readAsStringSync(),
+    ) as Map<String, dynamic>)['files'] as Map<String, dynamic>;
     expect(changed.keys.every(want.containsKey), isTrue);
     for (final e in changed.entries) {
       expect(want[e.key]['sha256'], e.value['baseline_sha256'], reason: e.key);

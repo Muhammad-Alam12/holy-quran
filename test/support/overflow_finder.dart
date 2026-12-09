@@ -18,14 +18,13 @@ List<String> findOverflows(WidgetTester t) {
     final avail = horiz ? r.size.width : r.size.height;
     if (total - avail > 0.5) {
       final texts = <String>[];
-      e.visitChildElements((c) => c.visitChildElements((_) {}));
-      for (final x
-          in find
-              .descendant(
-                of: find.byElementPredicate((el) => el == e),
-                matching: find.byType(RichText),
-              )
-              .evaluate()) {
+      e.visitChildElements(
+        (c) => c.visitChildElements((_) {}),
+      );
+      for (final x in find
+          .descendant(of: find.byElementPredicate((el) => el == e),
+              matching: find.byType(RichText))
+          .evaluate()) {
         texts.add((x.widget as RichText).text.toPlainText());
       }
       final chain = <String>[];
