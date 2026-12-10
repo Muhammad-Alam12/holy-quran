@@ -138,7 +138,19 @@ class _QuickTile extends StatelessWidget {
                         ),
                         child: Icon(item.icon, color: Colors.white, size: 21),
                       ),
-                      const Spacer(),
+                      // v1.6.1: the texts shrink to fit with large system
+                      // font sizes instead of overflowing the tile.
+                      Expanded(
+                        child: LayoutBuilder(
+                          builder: (context, c) => FittedBox(
+                            fit: BoxFit.scaleDown,
+                            alignment: AlignmentDirectional.bottomStart,
+                            child: SizedBox(
+                              width: c.maxWidth,
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
                       FittedBox(
                         fit: BoxFit.scaleDown,
                         alignment: AlignmentDirectional.centerStart,
@@ -159,6 +171,12 @@ class _QuickTile extends StatelessWidget {
                         style: TextStyle(
                           color: Colors.white.withValues(alpha: 0.78),
                           fontSize: 12,
+                        ),
+                      ),
+                                ],
+                              ),
+                            ),
+                          ),
                         ),
                       ),
                     ],
