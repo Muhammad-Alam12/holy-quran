@@ -35,4 +35,7 @@ for apk in apks/*.apk; do
     fi
   done
 done
+# Firebase: did the app fetch Remote Config from the real project?
+grep -h "TAWALLA_RC\|Remote Config" "$OUT"/*-logcat.txt | sort -u | tee "$OUT/firebase.txt"
+grep -q "TAWALLA_RC status=success" "$OUT/firebase.txt" && echo "Firebase fetch: OK" | tee -a "$OUT/summary.md" || echo "Firebase fetch: NOT CONFIRMED" | tee -a "$OUT/summary.md"
 exit $R

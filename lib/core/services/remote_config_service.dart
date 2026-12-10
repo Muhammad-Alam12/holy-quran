@@ -324,6 +324,18 @@ class RemoteConfigService extends GetxService {
       await _rc?.fetchAndActivate();
       _parse();
       revision.value++;
+      // One logcat line so a device test can see what Firebase sent.
+      final rc = _rc;
+      if (rc != null) {
+        final remote = rc.getAll().entries
+            .where((e) => e.value.source == ValueSource.valueRemote)
+            .map((e) => e.key)
+            .toList();
+        // ignore: avoid_print
+        print('TAWALLA_RC status=${rc.lastFetchStatus.name} '
+            'remote=${remote.join("|")} ads_keys=${_ads.length} '
+            'all=${getString(RcKeys.all)} allads=${getString(RcKeys.allAds)}');
+      }
     } catch (e) {
       debugPrint('Remote Config fetch failed: $e');
     }
