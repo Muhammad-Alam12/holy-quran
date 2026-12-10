@@ -211,7 +211,18 @@ class AdsDefaults {
   static List<String> aliases(String key) {
     switch (key) {
       case RcKeys.all:
-        return const ['all_ads'];
+        return const ['all_ads', 'ads_enabled'];
+      // v1.6.1: unit-ID parameters already in the developer's console.
+      case RcKeys.unitBanner:
+        return const ['admob_banner_unit_id'];
+      case RcKeys.unitNative:
+        return const ['admob_native_unit_id'];
+      case RcKeys.unitInterstitial:
+        return const ['admob_interstitial_unit_id'];
+      case RcKeys.unitAppOpen:
+        return const ['admob_app_open_unit_id'];
+      case RcKeys.unitRewarded:
+        return const ['admob_rewarded_unit_id'];
       case RcKeys.splashAppOpen:
         return const ['app_open_splash'];
       case RcKeys.resumeAppOpen:
@@ -413,13 +424,14 @@ class RemoteConfigService extends GetxService {
   Object? _find(String key) => debugOverrides[key] ?? _ads[key] ?? _config[key];
 
   Object? _value(String key) {
+    bool empty(Object? x) => x == null || (x is String && x.trim().isEmpty);
     final v = _find(key);
-    if (v != null) return v;
+    if (!empty(v)) return v;
     for (final a in AdsDefaults.aliases(key)) {
       final old = _find(a);
-      if (old != null) return old;
+      if (!empty(old)) return old;
     }
-    return defaults[key];
+    return v ?? defaults[key];
   }
 
   static bool _truthy(Object? v) {

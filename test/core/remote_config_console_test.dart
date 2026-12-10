@@ -35,4 +35,14 @@ void main() {
     s.debugSetConsole({'allads': '0'});
     expect(s.adsMasterOn, isFalse);
   });
+
+  test('existing console parameters are read', () {
+    final s = RemoteConfigService()
+      ..debugSetConsole({
+        'admob_interstitial_unit_id': 'ca-app-pub-1/2',
+        'ads_enabled': '0',
+      });
+    expect(s.getString('ad_unit_inter'), 'ca-app-pub-1/2');
+    expect(s.adsMasterOn, isFalse);
+  });
 }
