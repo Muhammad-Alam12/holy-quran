@@ -94,50 +94,96 @@ class TtsService extends GetxService {
     return [SpeechPart(lang, clean)];
   }
 
+  /// v1.7.0: each speak() is a new session; an older one still looping
+  /// stops at its next piece, so two texts never play over each other.
+  int _session = 0;
+
+  /// True while reading is paused (resume() continues where it stopped).
+  final RxBool paused = false.obs;
+
+  /// Where a paused reading continues.
+  _Resume? _resume;
+
   /// Reads [text] aloud. Returns an error message for the user, or null.
   Future<String?> speak(String text, {String? language, double? rate}) async {
     final clean = text.replaceAll(RegExp(r'\s+'), ' ').trim();
     if (clean.isEmpty) return null;
     await stop();
-    _stopRequested = false;
     final lang = language ?? detectLanguage(clean);
+    final parts = plan(text, lang);
+    if (parts.isEmpty) return null;
+    return _run(++_session, _Resume(clean, parts, 0, 0, rate));
+  }
+
+  /// Pauses the reading (the engine stops; resume() continues from the
+  /// sentence that was playing).
+  Future<void> pause() async {
+    if (!speaking.value || _resume == null) return;
+    _session++; // ends the running loop
+    paused.value = true;
+    try {
+      await _tts?.stop();
+    } catch (_) {}
+    speaking.value = false;
+  }
+
+  /// Continues a paused reading.
+  Future<String?> resume() async {
+    final r = _resume;
+    if (!paused.value || r == null) return null;
+    paused.value = false;
+    return _run(++_session, r);
+  }
+
+  Future<String?> _run(int session, _Resume r) async {
+    _stopRequested = false;
+    _resume = r;
+    bool over() => _stopRequested || session != _session;
     try {
       final e = _engine;
-      final parts = plan(text, lang);
-      if (parts.isEmpty) return null;
-      current.value = clean;
+      current.value = r.text;
       speaking.value = true;
+      paused.value = false;
       String? activeLang;
-      for (var p = 0; p < parts.length; p++) {
-        final part = parts[p];
+      for (var p = r.part; p < r.parts.length; p++) {
+        final part = r.parts[p];
         if (part.language != activeLang) {
           // Pure voice: no fallback to another language's voice. When the
           // voice is missing the user is told how to install it.
           final err = await _useLanguage(e, part.language);
           if (err != null) return err;
+          if (over()) return null;
           activeLang = part.language;
-          final base = rate ?? speed.value;
+          final base = r.rate ?? speed.value;
           final pace = part.language.startsWith('ar') ? arabicPace : 1.0;
           // Android engine: 0.5 is the natural speaking rate.
           await e.setSpeechRate((0.5 * base * pace).clamp(0.15, 1.0));
           await e.setPitch(1.0);
         }
-        for (final chunk in chunks(part.text)) {
-          if (_stopRequested) break;
-          await e.speak(chunk);
+        final pieces = chunks(part.text);
+        for (var c = p == r.part ? r.chunk : 0; c < pieces.length; c++) {
+          if (over()) return null;
+          r.part = p;
+          r.chunk = c;
+          await e.speak(pieces[c]);
         }
-        if (_stopRequested) break;
-        if (p < parts.length - 1) {
+        if (over()) return null;
+        if (p < r.parts.length - 1) {
           // A breath between ayat / phrases.
           await Future<void>.delayed(const Duration(milliseconds: 550));
         }
       }
+      if (session == _session) _resume = null;
       return null;
     } catch (_) {
+      if (session == _session) _resume = null;
       return 'Text-to-speech is not available on this device.'.tr;
     } finally {
-      speaking.value = false;
-      current.value = '';
+      // Only the newest session owns the state (a pause keeps the text).
+      if (session == _session) {
+        speaking.value = false;
+        if (!paused.value) current.value = '';
+      }
     }
   }
 
@@ -232,6 +278,9 @@ class TtsService extends GetxService {
 
   Future<void> stop() async {
     _stopRequested = true;
+    _session++;
+    _resume = null;
+    paused.value = false;
     try {
       await _tts?.stop();
     } catch (_) {}
@@ -244,4 +293,14 @@ class TtsService extends GetxService {
     stop();
     super.onClose();
   }
+}
+
+/// A reading in progress: its pieces and the piece / chunk playing.
+class _Resume {
+  _Resume(this.text, this.parts, this.part, this.chunk, this.rate);
+  final String text;
+  final List<SpeechPart> parts;
+  int part;
+  int chunk;
+  final double? rate;
 }

@@ -211,19 +211,54 @@ class _SpeakSheet extends StatelessWidget {
                         ],
                       ),
                     ),
-                    Obx(
-                      () => tts.speaking.value
-                          ? IconButton.filled(
-                              tooltip: 'Stop'.tr,
-                              style: IconButton.styleFrom(
-                                backgroundColor: Colors.white,
-                                foregroundColor: AppColors.secondary,
-                              ),
-                              onPressed: tts.stop,
-                              icon: const Icon(Icons.stop_rounded),
-                            )
-                          : const SizedBox.shrink(),
-                    ),
+                    // v1.7.0: pause / resume and stop while reading.
+                    Obx(() {
+                      if (!tts.speaking.value && !tts.paused.value) {
+                        return const SizedBox.shrink();
+                      }
+                      final style = IconButton.styleFrom(
+                        backgroundColor: Colors.white,
+                        foregroundColor: AppColors.secondary,
+                      );
+                      return Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          tts.paused.value
+                              ? IconButton.filled(
+                                  key: const Key('tts-resume'),
+                                  tooltip: 'Resume'.tr,
+                                  style: style,
+                                  onPressed: () async {
+                                    final err = await tts.resume();
+                                    if (err != null) {
+                                      Get.snackbar(
+                                        'Listen'.tr,
+                                        err,
+                                        snackPosition: SnackPosition.BOTTOM,
+                                        margin: const EdgeInsets.all(12),
+                                      );
+                                    }
+                                  },
+                                  icon: const Icon(Icons.play_arrow_rounded),
+                                )
+                              : IconButton.filled(
+                                  key: const Key('tts-pause'),
+                                  tooltip: 'Pause'.tr,
+                                  style: style,
+                                  onPressed: tts.pause,
+                                  icon: const Icon(Icons.pause_rounded),
+                                ),
+                          const SizedBox(width: 4),
+                          IconButton.filled(
+                            key: const Key('tts-stop'),
+                            tooltip: 'Stop'.tr,
+                            style: style,
+                            onPressed: tts.stop,
+                            icon: const Icon(Icons.stop_rounded),
+                          ),
+                        ],
+                      );
+                    }),
                   ],
                 ),
               ),
@@ -248,7 +283,7 @@ class _SpeakSheet extends StatelessWidget {
                   padding: const EdgeInsets.only(bottom: 10),
                   child: Obx(() {
                     final active =
-                        tts.speaking.value &&
+                        (tts.speaking.value || tts.paused.value) &&
                         tts.current.value ==
                             item.text.replaceAll(RegExp(r'\s+'), ' ').trim();
                     return FilledButton.tonalIcon(

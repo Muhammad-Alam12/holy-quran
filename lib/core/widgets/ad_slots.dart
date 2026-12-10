@@ -50,12 +50,68 @@ class _BannerLoader extends StatefulWidget {
   State<_BannerLoader> createState() => _BannerLoaderState();
 }
 
+/// v1.7.0: at most one banner in the whole app at any moment. Every
+/// mounted banner registers here; only the newest one loads, refreshes and
+/// shows. When it goes away (its screen closed) the one below takes over.
+@visibleForTesting
+class BannerRegistry {
+  BannerRegistry._();
+
+  static final List<Object> _stack = [];
+
+  /// Bumped on every change so the banners re-check who is on top.
+  static final ValueNotifier<int> version = ValueNotifier(0);
+
+  static void add(Object o) {
+    _stack.remove(o);
+    _stack.add(o);
+    version.value++;
+  }
+
+  static void remove(Object o) {
+    if (_stack.remove(o)) version.value++;
+  }
+
+  static bool isTop(Object o) => _stack.isNotEmpty && identical(_stack.last, o);
+
+  /// How many banners are mounted (tests).
+  static int get mounted => _stack.length;
+}
+
 class _BannerLoaderState extends State<_BannerLoader> {
   BannerAd? _ad;
   bool _loaded = false;
   bool _started = false;
   Timer? _refresh;
   int _width = 0;
+  bool _top = false;
+
+  @override
+  void initState() {
+    super.initState();
+    BannerRegistry.add(this);
+    BannerRegistry.version.addListener(_onRegistry);
+  }
+
+  /// Another banner appeared or went away: start or pause this one.
+  void _onRegistry() {
+    if (!mounted || !_started) return;
+    final top = BannerRegistry.isTop(this);
+    if (top == _top) return;
+    _top = top;
+    if (top) {
+      _startLoading();
+    } else {
+      // Not on top: no reload timer, no request, nothing drawn, and its
+      // ad is released (a fresh one loads if it is on top again).
+      _refresh?.cancel();
+      _refresh = null;
+      _ad?.dispose();
+      _ad = null;
+      _loaded = false;
+    }
+    setState(() {});
+  }
 
   @override
   void didChangeDependencies() {
@@ -63,17 +119,25 @@ class _BannerLoaderState extends State<_BannerLoader> {
     if (_started) return;
     _started = true;
     _width = MediaQuery.sizeOf(context).width.truncate();
-    _load();
+    _top = BannerRegistry.isTop(this);
+    if (_top) _startLoading();
+  }
+
+  void _startLoading() {
+    if (_ad == null) _load();
+    _refresh?.cancel();
     final every = widget.refreshSeconds;
     if (every > 0) {
-      _refresh = Timer.periodic(Duration(seconds: every), (_) => _load());
+      _refresh = Timer.periodic(Duration(seconds: every), (_) {
+        if (BannerRegistry.isTop(this)) _load();
+      });
     }
   }
 
   /// Loads a banner; a reload keeps the shown one until the new one is in.
   Future<void> _load() async {
     final size = await AdSize.getLargeAnchoredAdaptiveBannerAdSize(_width);
-    if (!mounted || size == null) return;
+    if (!mounted || size == null || !BannerRegistry.isTop(this)) return;
     late final BannerAd ad;
     ad = BannerAd(
       adUnitId: widget.unitId,
@@ -100,15 +164,19 @@ class _BannerLoaderState extends State<_BannerLoader> {
 
   @override
   void dispose() {
+    BannerRegistry.version.removeListener(_onRegistry);
+    BannerRegistry.remove(this);
     _refresh?.cancel();
+    _refresh = null;
     _ad?.dispose();
+    _ad = null;
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     final ad = _ad;
-    if (!_loaded || ad == null) return const SizedBox.shrink();
+    if (!_loaded || ad == null || !_top) return const SizedBox.shrink();
     final theme = Theme.of(context);
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -148,9 +216,16 @@ class ScreenBannerHost extends StatelessWidget {
     if (ads == null) return child;
     return Obx(() {
       ads.revision;
-      final screen = AdScreens.forRoute(AdsRouteObserver.current.value);
+      final route = AdsRouteObserver.current.value;
+      final screen = AdScreens.forRoute(route);
       final key = screen == null ? null : '${screen}_banner';
-      final on = key != null && ads.isOn(key, AdFormat.banner);
+      // v1.7.0: reading screens, an active AI chat and
+      // `ads_excluded_routes` win over `<screen>_banner`.
+      AdsService.aiChatActive.value;
+      final on =
+          key != null &&
+          ads.screenAllowsAds(screen, route: route) &&
+          ads.isOn(key, AdFormat.banner);
       if (!on) return child;
       final mq = MediaQuery.of(context);
       return Column(

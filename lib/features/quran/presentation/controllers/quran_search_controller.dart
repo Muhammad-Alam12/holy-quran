@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import '../../../../core/services/settings_service.dart';
 import '../../domain/entities/ayah_search_result.dart';
 import '../../domain/repositories/quran_repository.dart';
+import '../../../../core/services/ads_service.dart';
 
 class QuranSearchController extends GetxController {
   final QuranRepository _repo = Get.find<QuranRepository>();
@@ -23,6 +24,15 @@ class QuranSearchController extends GetxController {
     query.value = value;
     _debounce?.cancel();
     _debounce = Timer(const Duration(milliseconds: 400), _run);
+  }
+
+  /// v1.7.0: the keyboard's search button: searches now, then (once per
+  /// submit) the configured interstitial may follow.
+  Future<void> submit(String value) async {
+    query.value = value;
+    _debounce?.cancel();
+    await _run();
+    if (hasSearched.value) adsService()?.onAction(AdActions.searchAyahs);
   }
 
   Future<void> _run() async {

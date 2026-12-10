@@ -22,7 +22,16 @@ void main() {
       await wait(t, 3000);
       expect(ads.appOpensShown, 0, reason: 'resume_app_open = 0');
 
+      // v1.7.0: app_open_skip_first_launch (default 1) keeps resume ads
+      // out of the very first session after install.
       rc.debugSet(RcKeys.resumeAppOpen, 1);
+      if (ads.firstLaunch) {
+        expect(await waitFor(t, () => ads.appOpenLoaded), isTrue);
+        ads.debugOnAppForeground();
+        await wait(t, 3000);
+        expect(ads.appOpensShown, 0, reason: 'first launch: no resume ad');
+      }
+      rc.debugSet(RcKeys.appOpenSkipFirstLaunch, 0);
       expect(await waitFor(t, () => ads.appOpenLoaded), isTrue);
       ads.suppressAppOpen();
       ads.debugOnAppForeground();

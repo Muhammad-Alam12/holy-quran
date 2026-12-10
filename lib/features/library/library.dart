@@ -16,6 +16,7 @@ import '../../core/widgets/speak_sheet.dart';
 import '../duas/presentation/controllers/duas_controller.dart';
 import '../../core/widgets/ui_kit.dart';
 import '../duas/presentation/widgets/dua_settings_sheet.dart';
+import '../../core/services/ads_service.dart';
 
 // ---------------------------------------------------------------- models --
 
@@ -142,11 +143,14 @@ class LibraryService extends GetxService {
   bool isBookmarked(String key) => bookmarks.contains(key);
 
   Future<void> toggleBookmark(String key) async {
-    bookmarks.contains(key) ? bookmarks.remove(key) : bookmarks.insert(0, key);
+    final added = !bookmarks.contains(key);
+    added ? bookmarks.insert(0, key) : bookmarks.remove(key);
     await Get.find<SettingsService>().prefs.setStringList(
       _bmKey,
       bookmarks.toList(),
     );
+    // v1.7.0: after it is saved (counted only on a reading page).
+    if (added) adsService()?.onAction(AdActions.libraryBookmark);
   }
 
   Future<Map<String, List<NahjItem>>> nahj() async {

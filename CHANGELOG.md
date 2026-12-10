@@ -1,5 +1,40 @@
 # Changelog
 
+## 1.7.0+19 — Fixes only: Dua reader style, AI language, TTS, action ads, one banner, no ads while reading (December 2026)
+
+Installs over 1.6.0 (same package and signing key, versionCode 19). No data,
+database or content change.
+
+- Dua / Ziyarat reader lines use the Quran reader's card style (number pill,
+  listen button, gold rule, translation panel, same Arabic size and line
+  height, RTL). Text, bookmarks, favourites and navigation unchanged. The
+  Quran reader itself is untouched.
+- Ask Noor al-Guide answers in the selected language: the language is sent
+  to Groq with every request (Urdu → whole answer in Urdu; English →
+  English); Arabic source text is kept as is.
+- Text to speech: pause / resume / stop, no overlapping playback (each
+  reading is a session), long texts split, missing voices reported.
+- Interstitials after actions (when the screen's `<screen>_inter` switch is
+  on and pacing allows, after the action is done): Search ayahs, Bookmark,
+  Add to favourites, Prayer times → My alarms, Add alarm, Save alarm, Create
+  / Save tasbeeh. Counted once per tap; an action that also closes its
+  screen counts once.
+- One banner in the whole app at a time (Home's tab banner only while Home
+  is on top; a global banner registry pauses and releases hidden banners).
+- No ads while reading the Quran or a dua / ziyarat, or in an active AI chat
+  (these win over Remote Config). `ads_excluded_routes` adds more screens.
+- Home: the four large shortcut cards (Holy Quran, Duas & Ziyarat, Qibla,
+  14 Masumeen) removed; 14 Masumeen gets its own icon in Knowledge.
+- Onboarding banner: the ads SDK now starts alongside (not after) location
+  and alarm scheduling, so the introduction's banner can appear.
+- One centralized Remote Config JSON (`firebase/remote_config.json`, into
+  the `ads` parameter) with `ads_enabled`, `interstitial_enabled`,
+  `app_open_*`, `interstitial_min_seconds`, `ads_max_content_rating`, AI and
+  link keys. `all`, `allads` and `ads_enabled` must all be 1 for any ad.
+- No Groq key in the source any more: build-time CI secret, Remote Config,
+  or (recommended) a backend proxy URL in `groq_api_url`.
+- CI: `.github/workflows/v170-shia.yml`.
+
 ## 1.6.0+18 — Ads with Firebase switches, Donate now, new Home shortcuts (December 2026)
 
 Installs over 1.5.0 (same package and signing key, versionCode 18).

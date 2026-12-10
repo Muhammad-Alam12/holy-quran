@@ -6,7 +6,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_fonts.dart';
 import '../../core/widgets/speak_sheet.dart';
 import 'ai_chat_controller.dart';
-import 'groq_service.dart';
+import 'groq_service.dart' show ChatMessage;
 
 class AiChatPage extends StatelessWidget {
   const AiChatPage({super.key});
@@ -43,11 +43,6 @@ class AiChatPage extends StatelessWidget {
                     icon: const Icon(Icons.add_comment_rounded),
                     onPressed: () => _confirmClear(c),
                   ),
-          ),
-          IconButton(
-            tooltip: 'AI settings'.tr,
-            icon: const Icon(Icons.key_rounded),
-            onPressed: () => showAiSettings(onSaved: c.refreshKey),
           ),
         ],
       ),
@@ -96,12 +91,6 @@ class AiChatPage extends StatelessWidget {
                             ),
                           ),
                         ),
-                        if (!c.hasKey.value)
-                          TextButton(
-                            onPressed: () =>
-                                showAiSettings(onSaved: c.refreshKey),
-                            child: Text('Add key'.tr),
-                          ),
                       ],
                     ),
                   ),
@@ -227,29 +216,21 @@ class _Welcome extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Row(
+                          key: const ValueKey('ai-unavailable'),
                           children: [
                             const Icon(
-                              Icons.key_rounded,
+                              Icons.cloud_off_rounded,
                               color: AppColors.accent,
                             ),
                             const SizedBox(width: 8),
-                            Text(
-                              'One-time setup'.tr,
-                              style: theme.textTheme.titleMedium,
+                            Expanded(
+                              child: Text(
+                                'Ask Noor is not available in this version yet.'
+                                    .tr,
+                                style: theme.textTheme.titleSmall,
+                              ),
                             ),
                           ],
-                        ),
-                        const SizedBox(height: 8),
-                        Text(
-                          'The chat uses Groq\'s free AI. Create a free key at console.groq.com/keys and paste it here once.'
-                              .tr,
-                        ),
-                        const SizedBox(height: 12),
-                        FilledButton.icon(
-                          onPressed: () =>
-                              showAiSettings(onSaved: c.refreshKey),
-                          icon: const Icon(Icons.add_rounded),
-                          label: Text('Add Groq API key'.tr),
                         ),
                       ],
                     ),
@@ -675,150 +656,4 @@ class _InputBar extends StatelessWidget {
       ),
     );
   }
-}
-
-/// Bottom sheet to paste the Groq API key and pick a model.
-Future<void> showAiSettings({VoidCallback? onSaved}) {
-  final g = GroqService.to;
-  final keyC = TextEditingController(
-    text: g.usingBuildKey ? '' : (g.hasKey ? g.apiKey : ''),
-  );
-  var model = g.model;
-  var obscure = true;
-  String? status;
-  var testing = false;
-  return Get.bottomSheet(
-    StatefulBuilder(
-      builder: (context, set) {
-        final theme = Theme.of(context);
-        return Container(
-          decoration: BoxDecoration(
-            color: theme.colorScheme.surface,
-            borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
-          ),
-          padding: EdgeInsets.fromLTRB(
-            20,
-            20,
-            20,
-            20 + MediaQuery.of(context).viewInsets.bottom,
-          ),
-          child: SafeArea(
-            top: false,
-            child: SingleChildScrollView(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text('AI settings'.tr, style: theme.textTheme.titleLarge),
-                  const SizedBox(height: 6),
-                  Text(
-                    'Noor uses Groq\'s free API. Sign in at console.groq.com, open API Keys, create a key and paste it below. It is stored only on this phone.'
-                        .tr,
-                    style: theme.textTheme.bodySmall,
-                  ),
-                  if (g.usingBuildKey) ...[
-                    const SizedBox(height: 8),
-                    Text(
-                      'A built-in key is active. Paste your own to replace it.'
-                          .tr,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: theme.colorScheme.primary,
-                      ),
-                    ),
-                  ],
-                  const SizedBox(height: 14),
-                  TextField(
-                    controller: keyC,
-                    obscureText: obscure,
-                    autocorrect: false,
-                    enableSuggestions: false,
-                    decoration: InputDecoration(
-                      labelText: 'Groq API key'.tr,
-                      hintText: GroqService.keyHint,
-                      prefixIcon: const Icon(Icons.key_rounded),
-                      suffixIcon: IconButton(
-                        icon: Icon(
-                          obscure
-                              ? Icons.visibility_rounded
-                              : Icons.visibility_off_rounded,
-                        ),
-                        onPressed: () => set(() => obscure = !obscure),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  DropdownButtonFormField<String>(
-                    initialValue: model,
-                    isExpanded: true,
-                    decoration: InputDecoration(
-                      labelText: 'Model'.tr,
-                      prefixIcon: Icon(Icons.memory_rounded),
-                    ),
-                    items: [
-                      for (final e in GroqService.models.entries)
-                        DropdownMenuItem(value: e.key, child: Text(e.value)),
-                    ],
-                    onChanged: (v) => set(() => model = v ?? model),
-                  ),
-                  if (status != null) ...[
-                    const SizedBox(height: 10),
-                    Text(
-                      status!,
-                      style: TextStyle(
-                        color: status!.startsWith('✓')
-                            ? theme.colorScheme.primary
-                            : theme.colorScheme.error,
-                      ),
-                    ),
-                  ],
-                  const SizedBox(height: 16),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: OutlinedButton(
-                          onPressed: testing
-                              ? null
-                              : () async {
-                                  await g.saveKey(keyC.text);
-                                  await g.saveModel(model);
-                                  set(() {
-                                    testing = true;
-                                    status = 'Testing…'.tr;
-                                  });
-                                  final err = await g.testKey();
-                                  set(() {
-                                    testing = false;
-                                    status =
-                                        err ??
-                                        '✓ Key works. You can start chatting.'
-                                            .tr;
-                                  });
-                                  onSaved?.call();
-                                },
-                          child: Text('Test key'.tr),
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: FilledButton(
-                          onPressed: () async {
-                            await g.saveKey(keyC.text);
-                            await g.saveModel(model);
-                            onSaved?.call();
-                            Get.back();
-                          },
-                          child: Text('Save'.tr),
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-          ),
-        );
-      },
-    ),
-    isScrollControlled: true,
-  );
 }

@@ -22,7 +22,7 @@ class Donate {
 
   static String get email {
     final e = remoteConfig()?.getString(RcKeys.donateEmail) ?? '';
-    return e.contains('@') ? e : AppInfo.contactEmail;
+    return e.contains('@') ? e : AppLinks.contactEmail;
   }
 
   /// Optional text from Firebase shown on the card; the built-in line

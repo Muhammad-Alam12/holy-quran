@@ -4,6 +4,7 @@ import '../../../../core/i18n/urdu_content.dart';
 import '../../../../core/utils/arabic_utils.dart';
 import '../../data/dua_models.dart';
 import '../../data/dua_repository.dart';
+import '../../../../core/services/ads_service.dart';
 
 /// Library-wide state: index, search, favourites, recently opened.
 class DuasController extends GetxController {
@@ -110,8 +111,11 @@ class DuasController extends GetxController {
   bool isFavourite(int id) => favourites.contains(id);
 
   Future<void> toggleFavourite(int id) async {
-    if (!favourites.remove(id)) favourites.add(id);
+    final added = !favourites.remove(id);
+    if (added) favourites.add(id);
     await repo.saveFavourites(favourites.toSet());
+    // v1.7.0: after the favourite is saved (never in the dua reader).
+    if (added) adsService()?.onAction(AdActions.favourite);
   }
 
   Future<void> markOpened(int id) async {

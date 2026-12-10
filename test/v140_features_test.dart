@@ -84,7 +84,7 @@ void main() {
     );
   });
 
-  testWidgets('AI chat opens ready to use with the built-in key', (t) async {
+  testWidgets('AI chat opens with no key entry form', (t) async {
     await t.runAsync(() async {
       Get.reset();
       Get.testMode = true;

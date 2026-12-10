@@ -106,6 +106,37 @@ class RcKeys {
   static const donateEnabled = 'donate_enabled';
   static const donateEmail = 'donate_email';
   static const donateMessage = 'donate_message';
+
+  // v1.7.0: the developer's centralized Remote Config keys (one JSON).
+  /// Third master switch: `all`, `allads` and `ads_enabled` must all be on.
+  static const adsEnabled = 'ads_enabled';
+
+  /// Route names (e.g. "/qibla") or screen names (e.g. "qibla") that never
+  /// show any ad, on top of the reading screens that never do.
+  static const adsExcludedRoutes = 'ads_excluded_routes';
+
+  /// Max ad content rating: G, PG, T or MA ("" = AdMob default).
+  static const adsMaxContentRating = 'ads_max_content_rating';
+
+  /// Seconds the app must stay in the background before a resume app
+  /// open ad may show.
+  static const appOpenMinBackgroundSeconds = 'app_open_min_background_seconds';
+
+  /// 1 = no resume app open ad during the very first session after
+  /// install.
+  static const appOpenSkipFirstLaunch = 'app_open_skip_first_launch';
+
+  /// Minimum seconds between interstitials (primary; `inter_gap_seconds`
+  /// is the older name and is used when this one is missing).
+  static const interstitialMinSeconds = 'interstitial_min_seconds';
+
+  // AI and legal (all optional; empty = the app's built-in value).
+  static const contactEmail = 'contact_email';
+  static const groqApiKey = 'groq_api_key';
+  static const groqApiUrl = 'groq_api_url';
+  static const groqModel = 'groq_model';
+  static const privacyPolicyUrl = 'privacy_policy_url';
+  static const termsUrl = 'terms_url';
 }
 
 /// The screens other than Home's tabs, by route: `<name>_banner` and
@@ -211,7 +242,13 @@ class AdsDefaults {
   static List<String> aliases(String key) {
     switch (key) {
       case RcKeys.all:
-        return const ['all_ads', 'ads_enabled'];
+        return const ['all_ads', RcKeys.adsEnabled];
+      // v1.7.0: the developer's centralized-JSON names.
+      case RcKeys.interstitial:
+        return const ['interstitial_enabled'];
+      case RcKeys.appOpen:
+        return const ['app_open_enabled'];
+
       // v1.6.1: unit-ID parameters already in the developer's console.
       case RcKeys.unitBanner:
         return const ['admob_banner_unit_id'];
@@ -224,11 +261,13 @@ class AdsDefaults {
       case RcKeys.unitRewarded:
         return const ['admob_rewarded_unit_id'];
       case RcKeys.splashAppOpen:
-        return const ['app_open_splash'];
+        return const ['app_open_splash', 'app_open_splash_enabled'];
       case RcKeys.resumeAppOpen:
-        return const ['app_open_resume'];
+        return const ['app_open_resume', 'app_open_resume_enabled'];
       case RcKeys.interstitialInterval:
-        return const ['inter_every_n'];
+        return const ['inter_every_n', 'interstitial_every_n_taps'];
+      case RcKeys.appOpenInterval:
+        return const ['app_open_resume_cooldown_seconds'];
     }
     for (final (suffix, old) in const [
       ('_banner', 'banner_'),
@@ -262,6 +301,16 @@ class RemoteConfigService extends GetxService {
     RcKeys.donateEnabled: 0,
     RcKeys.donateEmail: AppInfo.contactEmail,
     RcKeys.donateMessage: '',
+    // v1.7.0 centralized keys.
+    RcKeys.adsEnabled: 1,
+    RcKeys.adsMaxContentRating: '',
+    RcKeys.appOpenMinBackgroundSeconds: 30,
+    RcKeys.appOpenSkipFirstLaunch: 1,
+    RcKeys.contactEmail: '',
+    RcKeys.groqApiUrl: '',
+    RcKeys.groqModel: '',
+    RcKeys.privacyPolicyUrl: '',
+    RcKeys.termsUrl: '',
   };
 
   /// Every default (`ads` and `app_config`).
@@ -338,14 +387,18 @@ class RemoteConfigService extends GetxService {
       // One logcat line so a device test can see what Firebase sent.
       final rc = _rc;
       if (rc != null) {
-        final remote = rc.getAll().entries
+        final remote = rc
+            .getAll()
+            .entries
             .where((e) => e.value.source == ValueSource.valueRemote)
             .map((e) => e.key)
             .toList();
         // ignore: avoid_print
-        print('TAWALLA_RC status=${rc.lastFetchStatus.name} '
-            'remote=${remote.join("|")} ads_keys=${_ads.length} '
-            'all=${getString(RcKeys.all)} allads=${getString(RcKeys.allAds)}');
+        print(
+          'TAWALLA_RC status=${rc.lastFetchStatus.name} '
+          'remote=${remote.join("|")} ads_keys=${_ads.length} '
+          'all=${getString(RcKeys.all)} allads=${getString(RcKeys.allAds)}',
+        );
       }
     } catch (e) {
       debugPrint('Remote Config fetch failed: $e');
@@ -457,8 +510,51 @@ class RemoteConfigService extends GetxService {
     return found.every(_truthy);
   }
 
-  /// Ads at all: `all` and `allads` both on.
-  bool get adsMasterOn => switchOn(RcKeys.all) && switchOn(RcKeys.allAds);
+  /// Ads at all: `all`, `allads` and `ads_enabled` all on. Any one of
+  /// them at 0 turns every ad in the app off (banner, native,
+  /// interstitial, app open, rewarded and the exit dialog's ad).
+  bool get adsMasterOn =>
+      switchOn(RcKeys.all) &&
+      switchOn(RcKeys.allAds) &&
+      switchOn(RcKeys.adsEnabled);
+
+  /// Minimum time between two interstitials: `interstitial_min_seconds`,
+  /// else the older `inter_gap_seconds` (at least 30 s, at most a day).
+  Duration get interstitialMinGap {
+    final primary = _find(RcKeys.interstitialMinSeconds);
+    final v = primary != null && '$primary'.trim().isNotEmpty
+        ? getInt(RcKeys.interstitialMinSeconds)
+        : getInt(RcKeys.interGapSeconds);
+    return Duration(seconds: v.clamp(30, 86400));
+  }
+
+  /// `ads_excluded_routes`: a JSON list, or a comma separated string, of
+  /// route or screen names that never show an ad.
+  Set<String> get excludedRoutes {
+    final v = _value(RcKeys.adsExcludedRoutes);
+    Iterable<Object?> items;
+    if (v is List) {
+      items = v;
+    } else if (v is String) {
+      final t = v.trim();
+      if (t.startsWith('[')) {
+        try {
+          final d = jsonDecode(t);
+          items = d is List ? d : const [];
+        } catch (_) {
+          items = const [];
+        }
+      } else {
+        items = t.split(',');
+      }
+    } else {
+      items = const [];
+    }
+    return {
+      for (final e in items)
+        if (e != null && '$e'.trim().isNotEmpty) '$e'.trim(),
+    };
+  }
 
   /// A placement shows only when all & allads & its format switch & its
   /// own key are on.
@@ -500,6 +596,29 @@ class RemoteConfigService extends GetxService {
   void onClose() {
     _sub?.cancel();
     super.onClose();
+  }
+}
+
+/// v1.7.0: app links that the developer can change from the centralized
+/// Remote Config JSON (`contact_email`, `privacy_policy_url`, `terms_url`).
+/// Empty or invalid values fall back to the built-in ones.
+class AppLinks {
+  AppLinks._();
+
+  static String get contactEmail {
+    final e = remoteConfig()?.getString(RcKeys.contactEmail) ?? '';
+    return e.contains('@') ? e : AppInfo.contactEmail;
+  }
+
+  /// Hosted privacy policy, or null (the in-app policy page is used).
+  static String? get privacyPolicyUrl => _https(RcKeys.privacyPolicyUrl);
+
+  /// Hosted terms of use, or null (the in-app terms page is used).
+  static String? get termsUrl => _https(RcKeys.termsUrl);
+
+  static String? _https(String key) {
+    final u = remoteConfig()?.getString(key) ?? '';
+    return u.startsWith('https://') ? u : null;
   }
 }
 

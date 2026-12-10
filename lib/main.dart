@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -65,7 +67,8 @@ Future<void> main() async {
     ),
     permanent: true,
   );
-  Get.put<AdsService>(AdsService(rc), permanent: true);
+  Get.put<AdsService>(AdsService(rc), permanent: true).firstLaunch =
+      !Get.find<OnboardingService>().completed.value;
   await orientation;
 
   runApp(const ShiaCompanionApp());
@@ -74,10 +77,12 @@ Future<void> main() async {
   // so the app opens immediately.
   WidgetsBinding.instance.addPostFrameCallback((_) {
     Future<void>.delayed(const Duration(milliseconds: 600), () async {
+      // v1.6: consent (where required), then the Mobile Ads SDK. v1.7.0:
+      // started alongside (not after) location and alarm scheduling, so a
+      // slow location fix never keeps the introduction's banner away.
+      unawaited(Get.find<AdsService>().start());
       await Get.find<PrayerService>().start();
       await Get.find<CustomAlarmService>().start();
-      // v1.6: consent (where required), then the Mobile Ads SDK.
-      await Get.find<AdsService>().start();
     });
   });
 }

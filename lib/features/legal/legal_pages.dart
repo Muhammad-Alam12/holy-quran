@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+
+import '../../core/services/remote_config_service.dart';
+
 import 'package:share_plus/share_plus.dart';
 
 import '../../core/constants/app_info.dart';
@@ -73,7 +76,7 @@ class PrivacyPolicyPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final email = AppInfo.contactEmail;
+    final email = AppLinks.contactEmail;
     return InfoPage(
       title: 'Privacy Policy'.tr,
       intro: _updated(),
@@ -115,7 +118,7 @@ class PrivacyPolicyPage extends StatelessWidget {
               .tr,
         ]),
         InfoSection('AI chat (optional)'.tr, [
-          'If you use Ask Noor, the question you type, the recent messages of that chat and short matching texts from the app (for example the ayah you asked about) are sent to Groq (groq.com) to produce the answer, using the Groq API key you enter. Groq\'s privacy policy applies to that request. Your key and your chat history are stored only on your phone, and you can clear the chat at any time.'
+          'If you use Ask Noor, the question you type, the recent messages of that chat and short matching texts from the app (for example the ayah you asked about) are sent to Groq (groq.com) to produce the answer. Groq\'s privacy policy applies to that request. Your chat history is stored only on your phone, and you can clear the chat at any time.'
               .tr,
         ]),
         InfoSection('Sharing and contact'.tr, [
@@ -216,10 +219,10 @@ class ContactPage extends StatelessWidget {
   static const _intents = MethodChannel('shia_companion/intents');
 
   static Future<void> copyEmail() async {
-    await Clipboard.setData(const ClipboardData(text: AppInfo.contactEmail));
+    await Clipboard.setData(ClipboardData(text: AppLinks.contactEmail));
     Get.snackbar(
       'Copied'.tr,
-      AppInfo.contactEmail,
+      AppLinks.contactEmail,
       snackPosition: SnackPosition.BOTTOM,
       duration: const Duration(seconds: 2),
     );
@@ -232,7 +235,7 @@ class ContactPage extends StatelessWidget {
     try {
       ok =
           await _intents.invokeMethod<bool>('email', {
-            'to': AppInfo.contactEmail,
+            'to': AppLinks.contactEmail,
             'subject': '@app @version'.trParams({
               'app': AppInfo.name,
               'version': AppInfo.version,
@@ -271,7 +274,7 @@ class ContactPage extends StatelessWidget {
                 const SizedBox(width: 12),
                 Expanded(
                   child: SelectableText(
-                    AppInfo.contactEmail,
+                    AppLinks.contactEmail,
                     key: const Key('contact-email'),
                     textDirection: TextDirection.ltr,
                     style: theme.textTheme.titleSmall,

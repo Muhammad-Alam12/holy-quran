@@ -26,7 +26,6 @@ import '../widgets/continue_reading_card.dart';
 import '../widgets/daily_ayah_card.dart';
 import '../widgets/date_header.dart';
 import '../widgets/home_extras.dart';
-import '../widgets/quick_access.dart';
 import '../../../../core/i18n/l10n.dart';
 
 /// Root of the app: bottom navigation between the main sections.
@@ -91,9 +90,17 @@ class _HomePageState extends State<HomePage> {
             // v1.6: one banner per tab, each with its own Firebase switch
             // (home_banner, quran_banner, duas_banner, prayer_banner,
             // tasbeeh_banner). A small gap keeps it clear of the buttons.
-            if (_bannerFor(index) case final slot?) ...[
-              AdBanner(slot, key: ValueKey(slot)),
-            ],
+            // v1.7.0: only while Home itself is the screen on top, so a
+            // page opened over Home never shows Home's banner as well as
+            // its own (one banner per screen).
+            if (_bannerFor(index) case final slot?)
+              Obx(() {
+                final top = AdsRouteObserver.current.value;
+                final homeOnTop = top == null || top == AppRoutes.home;
+                return homeOnTop
+                    ? AdBanner(slot, key: ValueKey(slot))
+                    : const SizedBox.shrink();
+              }),
             _navBar(context),
           ],
         ),
@@ -252,47 +259,9 @@ class HomeDashboard extends GetView<HomeController> {
                       : Get.toNamed(AppRoutes.prayerTimes),
                 ),
                 const HomeSearchPill(),
-                // v1.6: four big shortcuts, all the same size.
-                QuickAccessGrid(
-                  items: [
-                    QuickAccessItem(
-                      title: 'Holy Quran'.tr,
-                      subtitle: 'Read, listen & search'.tr,
-                      arabic: 'القرآن',
-                      icon: Icons.menu_book_rounded,
-                      colors: QuickPalette.emerald,
-                      onTap: () => onTab != null
-                          ? onTab!(1)
-                          : Get.toNamed(AppRoutes.surahList),
-                    ),
-                    QuickAccessItem(
-                      title: 'Duas & Ziyarat'.tr,
-                      subtitle: 'Mafatih al-Jinan'.tr,
-                      arabic: 'الدعاء',
-                      icon: Icons.volunteer_activism_rounded,
-                      colors: QuickPalette.teal,
-                      onTap: () => onTab != null
-                          ? onTab!(2)
-                          : Get.toNamed(AppRoutes.duas),
-                    ),
-                    QuickAccessItem(
-                      title: 'Qibla'.tr,
-                      subtitle: 'Find the direction'.tr,
-                      arabic: 'القبلة',
-                      icon: Icons.explore_rounded,
-                      colors: QuickPalette.gold,
-                      onTap: () => Get.toNamed(AppRoutes.qibla),
-                    ),
-                    QuickAccessItem(
-                      title: '14 Masumeen'.tr,
-                      subtitle: 'Lives of the Fourteen Infallibles'.tr,
-                      arabic: 'المعصومين',
-                      icon: Icons.auto_awesome_rounded,
-                      colors: QuickPalette.maroon,
-                      onTap: () => Get.toNamed(AppRoutes.masumeen),
-                    ),
-                  ],
-                ),
+                // v1.7.0: the four big shortcut cards (Holy Quran, Duas &
+                // Ziyarat, Qibla, 14 Masumeen) were removed; each is still in
+                // its section below and in the navigation bar.
                 const SetupCard(),
                 SectionTitle('Today'.tr, icon: Icons.today_rounded),
                 PrayerDashboardCard(onOpen: () => onTab?.call(3)),
@@ -424,7 +393,7 @@ class HomeDashboard extends GetView<HomeController> {
                   items: [
                     _Item(
                       '14 Masumeen'.tr,
-                      Icons.star_rounded,
+                      Icons.auto_awesome_rounded,
                       () => Get.toNamed(AppRoutes.masumeen),
                     ),
                     _Item(

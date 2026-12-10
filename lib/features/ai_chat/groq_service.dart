@@ -4,8 +4,9 @@ import 'dart:convert';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 
+import '../../core/i18n/l10n.dart';
+import '../../core/services/remote_config_service.dart';
 import '../../core/services/settings_service.dart';
-import 'groq_default_key.dart';
 
 class ChatMessage {
   ChatMessage(this.role, this.content, {DateTime? at})
@@ -69,16 +70,32 @@ class GroqService extends GetxService {
       ? (_s.prefs.getString(keyPref)?.trim() ?? '')
       : '';
 
-  /// The user's own key wins; otherwise the key built into this APK
-  /// (--dart-define=GROQ_API_KEY=..., never committed to the repo).
+  /// v1.7.0: Remote Config `groq_api_url`. Empty = Groq itself. Set it to
+  /// the developer's own backend proxy (recommended for production): the
+  /// proxy holds the Groq key on the server, so no key ships in the APK.
+  String get url {
+    final u = remoteConfig()?.getString(RcKeys.groqApiUrl) ?? '';
+    return u.startsWith('https://') ? u : endpoint;
+  }
+
+  /// True when requests go to the developer's proxy instead of Groq.
+  bool get viaProxy => url != endpoint;
+
+  /// Remote Config `groq_api_key` (optional; a proxy is safer).
+  String get remoteKey => remoteConfig()?.getString(RcKeys.groqApiKey) ?? '';
+
+  /// The user's own key wins; then the key passed at build time
+  /// (--dart-define=GROQ_API_KEY=..., a CI secret, never committed), then
+  /// Remote Config. v1.7.0: no key is written in the source any more.
   String get apiKey => savedKey.isNotEmpty
       ? savedKey
       : buildKey.isNotEmpty
       ? buildKey
-      : GroqDefaultKey.value;
+      : remoteKey;
 
-  bool get hasKey => apiKey.isNotEmpty;
-  bool get usingBuildKey => savedKey.isEmpty && apiKey.isNotEmpty;
+  /// The chat can run: a key, or a proxy that holds the key itself.
+  bool get hasKey => apiKey.isNotEmpty || viaProxy;
+  bool get usingBuildKey => savedKey.isEmpty && hasKey;
 
   Future<void> saveKey(String key) => _s.prefs.setString(keyPref, key.trim());
 
@@ -86,7 +103,9 @@ class GroqService extends GetxService {
     final m = Get.isRegistered<SettingsService>()
         ? _s.prefs.getString(modelPref)
         : null;
-    return m != null && models.containsKey(m) ? m : models.keys.first;
+    if (m != null && models.containsKey(m)) return m;
+    final remote = remoteConfig()?.getString(RcKeys.groqModel) ?? '';
+    return remote.isNotEmpty ? remote : models.keys.first;
   }
 
   Future<void> saveModel(String m) => _s.prefs.setString(modelPref, m);
@@ -96,24 +115,43 @@ You are "Noor", the AI guide inside the Tawalla (تولّا) app for Shia Muslim
 - Answer questions about the Holy Quran (meaning, tafsir, context of revelation, words, recitation and tajweed), duas, ziyarat, hadith, history of the Ahlul Bayt (a), and Islamic practice, following the Shia Ithna-Ashari (Ja'fari) tradition while being respectful to all Muslims.
 - Quote Quranic verses with their reference (Surah name, surah:ayah). Give the Arabic when helpful, then a translation. Never invent verses, hadith, or references; if you are not sure, say so clearly.
 - For a fiqh ruling (halal/haram, wajib acts, khums, etc.) give the general position and advise the user to follow their own marja' taqlid's risala.
-- Reply in the user's language (English, Urdu or Arabic). Use simple words for new learners. Keep answers focused: short paragraphs and bullet points, with headings only for long answers.
+- Reply in the language the app tells you (the user's selected language). Use simple words for new learners. Keep answers focused: short paragraphs and bullet points, with headings only for long answers.
 - If asked about something unrelated to Islam, you may help briefly and kindly.''';
 
-  /// Streams the assistant reply token by token.
+  /// v1.7.0: the app's selected language as a language code ('ur', 'en').
+  static String get appLanguage => L10n.isUrdu ? 'ur' : 'en';
+
+  /// v1.7.0: the instruction that makes the whole answer use the selected
+  /// language. Arabic source text (Quran, dua, ziyarat) is never
+  /// translated in place: it is quoted as is, and its explanation follows
+  /// in the selected language.
+  static String languageInstruction(String language) {
+    switch (language.split(RegExp('[-_]')).first.toLowerCase()) {
+      case 'ur':
+        return 'LANGUAGE: The user selected Urdu (اردو). Write your entire answer in natural, fluent Urdu in the Urdu script, including headings, explanations, translations of meaning and guidance, even if the question or the app\'s library text is in English. Do not answer in English or Roman Urdu. Keep any Arabic Quran, dua or ziyarat text exactly as the original Arabic (do not change or transliterate it), then explain it in Urdu. Names and references (e.g. surah:ayah) may stay as they are.';
+      case 'ar':
+        return 'LANGUAGE: The user selected Arabic. Write your entire answer in Arabic. Quote Quran, dua and ziyarat text exactly as the original.';
+      default:
+        return 'LANGUAGE: The user selected English. Write your entire answer in clear, simple English, even if the question is written in another language. Keep any Arabic Quran, dua or ziyarat text exactly as the original Arabic, then explain it in English.';
+    }
+  }
+
+  /// Streams the assistant reply token by token, in [language] (default:
+  /// the app's selected language).
   Stream<String> streamChat(
     List<ChatMessage> history, {
     String? context,
+    String? language,
   }) async* {
+    final lang = language ?? appLanguage;
     if (!hasKey) {
-      throw GroqException(
-        'Add your free Groq API key in AI settings to start chatting.'.tr,
-      );
+      throw GroqException('Ask Noor is not available in this version yet.'.tr);
     }
     final order = [model, ...models.keys.where((m) => m != model)];
     GroqException? last;
     for (final m in order) {
       try {
-        yield* _stream(m, history, context: context);
+        yield* _stream(m, history, context: context, language: lang);
         return;
       } on GroqException catch (e) {
         last = e;
@@ -131,20 +169,31 @@ You are "Noor", the AI guide inside the Tawalla (تولّا) app for Shia Muslim
     String model,
     List<ChatMessage> history, {
     String? context,
+    String? language,
   }) {
+    final recent = history.length > 16
+        ? history.sublist(history.length - 16)
+        : history;
+    final rule = {
+      'role': 'system',
+      'content': languageInstruction(language ?? 'en'),
+    };
     final msgs = <Map<String, String>>[
       {'role': 'system', 'content': systemPrompt},
+      rule,
       if (context != null && context.isNotEmpty)
         {
           'role': 'system',
           'content':
               'Text from the app\'s offline library that may help (quote it exactly if you use it):\n$context',
         },
-      for (final m
-          in history.length > 16
-              ? history.sublist(history.length - 16)
-              : history)
-        {'role': m.role, 'content': m.content},
+      for (var i = 0; i < recent.length; i++) ...[
+        // The language rule again right before the newest message, where
+        // the model weighs it most (earlier English turns, or English
+        // library text, no longer pull the answer into English).
+        if (i == recent.length - 1 && recent.length > 1) rule,
+        {'role': recent[i].role, 'content': recent[i].content},
+      ],
     ];
     final isGptOss = model.startsWith('openai/gpt-oss');
     return {
@@ -180,16 +229,20 @@ You are "Noor", the AI guide inside the Tawalla (تولّا) app for Shia Muslim
     String model,
     List<ChatMessage> history, {
     String? context,
+    String? language,
   }) async* {
     final client = clientFactory();
     try {
-      final req = http.Request('POST', Uri.parse(endpoint))
+      final key = apiKey;
+      final req = http.Request('POST', Uri.parse(url))
         ..headers.addAll({
-          'Authorization': 'Bearer $apiKey',
+          if (key.isNotEmpty) 'Authorization': 'Bearer $key',
           'Content-Type': 'application/json',
           'Accept': 'text/event-stream',
         })
-        ..body = jsonEncode(buildBody(model, history, context: context));
+        ..body = jsonEncode(
+          buildBody(model, history, context: context, language: language),
+        );
       final http.StreamedResponse res;
       try {
         res = await client.send(req).timeout(const Duration(seconds: 30));
@@ -233,7 +286,7 @@ You are "Noor", the AI guide inside the Tawalla (تولّا) app for Shia Muslim
       msg = ((jsonDecode(body) as Map)['error'] as Map?)?['message'] as String?;
     } catch (_) {}
     return switch (status) {
-      401 => 'Your Groq API key was rejected. Check it in AI settings.'.tr,
+      401 => 'Ask Noor is not available in this version yet.'.tr,
       429 =>
         'The free Groq limit was reached for now. Please wait a minute and try again.'
             .tr,

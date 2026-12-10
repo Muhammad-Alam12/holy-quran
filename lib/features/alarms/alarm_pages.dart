@@ -9,6 +9,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/widgets/ui_kit.dart';
 import 'custom_alarm.dart';
 import 'custom_alarm_service.dart';
+import '../../core/services/ads_service.dart';
 
 /// The shared alarm service (created on first use, e.g. in tests).
 CustomAlarmService customAlarms() => Get.isRegistered<CustomAlarmService>()
@@ -48,6 +49,13 @@ String _time(CustomAlarm a) =>
 class CustomAlarmsPage extends StatelessWidget {
   const CustomAlarmsPage({super.key});
 
+  /// v1.7.0: opens the new alarm first; the configured interstitial may
+  /// follow without blocking it.
+  static void _add() {
+    Get.toNamed(AppRoutes.alarmEdit);
+    adsService()?.onAction(AdActions.addAlarm);
+  }
+
   @override
   Widget build(BuildContext context) {
     final svc = customAlarms();
@@ -55,7 +63,7 @@ class CustomAlarmsPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text('My alarms'.tr)),
       floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => Get.toNamed(AppRoutes.alarmEdit),
+        onPressed: _add,
         icon: const Icon(Icons.add_alarm_rounded),
         label: Text('Add alarm'.tr),
       ),
@@ -66,7 +74,7 @@ class CustomAlarmsPage extends StatelessWidget {
             message: 'No alarms yet. Set an alarm for tahajjud, a dua or anything else. It is separate from the prayer adhan alerts.'
                 .tr,
             actionLabel: 'Add alarm'.tr,
-            onAction: () => Get.toNamed(AppRoutes.alarmEdit),
+            onAction: _add,
           );
         }
         return ListView(
@@ -202,12 +210,23 @@ class _CustomAlarmEditorPageState extends State<CustomAlarmEditorPage> {
     }
   }
 
+  bool _saving = false;
+
   Future<void> _save() async {
-    await SoundPreview.to.stop();
-    await customAlarms().save(
-      _a.copyWith(title: _title.text.trim(), clearDate: true),
-    );
+    // v1.7.0: one tap saves once, even when tapped twice.
+    if (_saving) return;
+    _saving = true;
+    try {
+      await SoundPreview.to.stop();
+      // Saved and scheduled first; an ad can never block or undo it.
+      await customAlarms().save(
+        _a.copyWith(title: _title.text.trim(), clearDate: true),
+      );
+    } finally {
+      _saving = false;
+    }
     Get.back();
+    adsService()?.onAction(AdActions.saveAlarm, closing: 'alarm_edit');
   }
 
   Future<void> _delete() async {

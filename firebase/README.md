@@ -1,3 +1,54 @@
+# Firebase setup (Tawalla 1.7.0) — one centralized JSON
+
+**v1.7.0:** everything the developer controls (every ad switch, intervals,
+AdMob unit IDs, AI and legal settings) is in **one** JSON object:
+`remote_config.json`. In the Firebase console create (or edit) the JSON
+parameter **`ads`** and paste the whole file as its value, then Publish.
+The app reads every key from it; `app_config` is no longer needed (it is
+still read, for old consoles). Loose per-key parameters still work too and
+win over the JSON.
+
+### Precedence (v1.7.0)
+
+* **Master switches:** ads show only when `all`, `allads` **and**
+  `ads_enabled` are all 1. Any one of them at 0 turns off **every** ad
+  (banner, native, interstitial, app open, rewarded, exit dialog ad).
+* **Formats:** `banner`, `interstitial` (+ `interstitial_enabled`),
+  `native`, `app_open` (+ `app_open_enabled`), `rewarded`: any 0 turns that
+  format off.
+* **Reading screens win over everything:** the Quran reader
+  (`surah_reader`), the dua / ziyarat reader (`dua_reader`) and an active
+  Ask Noor al-Guide conversation (`ai_chat`) never show an ad while open,
+  even if their keys are 1. `ads_excluded_routes` adds more screens (route
+  like `"/qibla"` or screen name like `"qibla"`).
+* **Interstitial pacing:** every `interstitial_interval`th eligible moment
+  (alias `interstitial_every_n_taps`, used only when the first is
+  missing), never sooner than `interstitial_min_seconds` (falls back to
+  `inter_gap_seconds`; minimum 30) after the last full-screen ad.
+* **Actions with an interstitial** (after the action is done, never
+  blocking it), each switched by its screen key: Search ayahs
+  `quran_search_inter`, Bookmark `bookmarks_inter` (library pages:
+  `library_saved_inter`), Add to favourites `dua_list_inter`, Prayer times
+  → My alarms `prayer_inter`, Add alarm `alarms_inter`, Save alarm
+  `alarm_edit_inter`, Create / Save tasbeeh `tasbeeh_inter`.
+* **App open:** `app_open_resume_cooldown_seconds` is an alias of
+  `app_open_interval`; a resume ad also needs the app to have been in the
+  background `app_open_min_background_seconds`, and
+  `app_open_skip_first_launch` = 1 skips resume ads in the first session.
+* **Unit IDs:** `ad_unit_*` or `admob_*_unit_id`; `test_mode` = 1 always
+  uses Google's test units.
+* **AI:** `groq_api_url` = your backend proxy (https) that holds the Groq
+  key server-side — recommended for production. `groq_api_key` works but
+  any value fetched by the app can be read by a user, so prefer the proxy;
+  never commit a key. `groq_model` sets the default model.
+* **Links:** `contact_email`, `privacy_policy_url`, `terms_url` (empty =
+  built-in).
+
+> Note: the file ships with `all: 0` and `test_mode: 1` as given in the
+> v1.7.0 instructions, which turns every ad off. Set `all` to 1 to show ads.
+
+---
+
 # Firebase setup (Tawalla 1.6)
 
 Everything the developer controls is in **two** Remote Config parameters,

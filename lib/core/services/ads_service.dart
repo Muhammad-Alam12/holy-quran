@@ -46,6 +46,49 @@ enum AdFormat {
   final String switchKey;
 }
 
+/// v1.7.0: the user actions that may be followed by an interstitial, each
+/// switched by the existing `<screen>_inter` key of the screen it belongs
+/// to (so the one centralized Remote Config JSON controls them).
+class AdActions {
+  AdActions._();
+
+  /// Search the Quran (submitted search).
+  static const searchAyahs = 'quran_search_inter';
+
+  /// Bookmark an ayah (counted in the reader, shown after reading).
+  static const bookmark = 'bookmarks_inter';
+
+  /// Save a library page (Nahj al-Balagha, al-Kafi).
+  static const libraryBookmark = 'library_saved_inter';
+
+  /// Add a dua / ziyarat to favourites.
+  static const favourite = 'dua_list_inter';
+
+  /// Prayer times → My alarms.
+  static const prayerToAlarm = 'prayer_inter';
+
+  /// "Add alarm" on My alarms.
+  static const addAlarm = 'alarms_inter';
+
+  /// Save an alarm (after it is saved and scheduled).
+  static const saveAlarm = 'alarm_edit_inter';
+
+  /// Create / save a tasbeeh (after it is saved).
+  static const createTasbeeh = 'tasbeeh_inter';
+  static const saveTasbeeh = 'tasbeeh_inter';
+
+  static const all = {
+    searchAyahs,
+    bookmark,
+    libraryBookmark,
+    favourite,
+    prayerToAlarm,
+    addAlarm,
+    saveAlarm,
+    createTasbeeh,
+  };
+}
+
 /// Pure pacing rules (unit tested).
 class AdPacing {
   AdPacing._();
@@ -165,7 +208,21 @@ class AdsService extends GetxService {
   int get revision => _rc.revision.value + (ready.value ? 1 : 0);
 
   bool get _platformSupported =>
-      !kIsWeb && (Platform.isAndroid || Platform.isIOS);
+      debugPlatformSupported ??
+      (!kIsWeb && (Platform.isAndroid || Platform.isIOS));
+
+  /// Tests: pretend to run on a phone (pacing and switches only).
+  @visibleForTesting
+  bool? debugPlatformSupported;
+
+  /// Tests: never call the Mobile Ads SDK (no ad is loaded or shown).
+  @visibleForTesting
+  bool debugNoSdk = false;
+
+  /// Eligible interstitial moments counted so far (screen closes and
+  /// configured actions).
+  @visibleForTesting
+  int get eligibleMoments => _screenExits;
 
   /// Master switches from Firebase (`all` and `allads`).
   bool get adsEnabled => _rc.adsMasterOn;
@@ -226,11 +283,16 @@ class AdsService extends GetxService {
     final canRequest = await _gatherConsent();
     if (!canRequest) return;
     await MobileAds.instance.initialize();
+    await _applyContentRating();
     ready.value = true;
     _preloadFullScreen();
     AppStateEventNotifier.startListening();
     _appState ??= AppStateEventNotifier.appStateStream.listen((s) {
-      if (s == AppState.foreground) _showAppOpenIfAvailable();
+      if (s == AppState.background) {
+        _backgroundAt = DateTime.now();
+      } else if (s == AppState.foreground) {
+        _showAppOpenIfAvailable();
+      }
     });
   }
 
@@ -301,6 +363,7 @@ class AdsService extends GetxService {
   // ---------------------------------------------------------------- Interstitial
 
   void _loadInterstitial() {
+    if (debugNoSdk) return;
     if (!_anyInterOn || _interstitial != null || _loadingInterstitial) {
       return;
     }
@@ -321,30 +384,107 @@ class AdsService extends GetxService {
     );
   }
 
+  /// v1.7.0: screens where no ad ever shows, whatever Remote Config says
+  /// (reading the Quran or a dua / ziyarat). This takes priority over
+  /// every `<screen>_banner` / `<screen>_inter` switch while the user is
+  /// on the screen; leaving it is not reading any more.
+  static const readingScreens = {'surah_reader', 'dua_reader'};
+
+  /// v1.7.0: true while an Ask Noor al-Guide conversation is open on
+  /// screen (set by the AI chat page).
+  static final aiChatActive = false.obs;
+
+  /// Whether [screen] (a name from [AdScreens]) may show an ad right now:
+  /// never on a reading screen, in an active AI chat, or on a screen /
+  /// route listed in `ads_excluded_routes`.
+  bool screenAllowsAds(String? screen, {String? route}) {
+    if (screen != null && readingScreens.contains(screen)) return false;
+    if (screen == 'ai_chat' && aiChatActive.value) return false;
+    final ex = _rc.excludedRoutes;
+    if (ex.isEmpty) return true;
+    if (screen != null && ex.contains(screen)) return false;
+    final path = route?.split('?').first;
+    return path == null || !ex.contains(path);
+  }
+
+  /// The screen on top right now (null on Home, splash, sheets).
+  String? get _topScreen => AdScreens.forRoute(AdsRouteObserver.current.value);
+
+  /// Pure pacing state shared by screen exits and user actions.
+  DateTime get lastFullScreen => _lastFullScreen;
+
   /// The user left [screen] (a name from [AdScreens]): shows an
   /// interstitial when `<screen>_inter` is on, on every
   /// `interstitial_interval`th eligible exit and never sooner than
-  /// `inter_gap_seconds` after the last full-screen ad.
+  /// `interstitial_min_seconds` after the last full-screen ad.
   void onScreenClosed(String screen) {
+    final skipUntil = _skipClose.remove(screen);
+    if (skipUntil != null && DateTime.now().isBefore(skipUntil)) return;
     final key = '${screen}_inter';
     if (!isOn(key, AdFormat.inter)) return;
+    if (!screenAllowsAds(null, route: AdsRouteObserver.current.value)) return;
+    if (readingScreens.contains(_topScreen)) return;
+    _countAndMaybeShow();
+  }
+
+  /// One eligible moment (a screen close or a configured action): counts
+  /// it and shows the loaded interstitial when it is due.
+  bool _countAndMaybeShow() {
     _screenExits++;
-    final minGap = Duration(
-      seconds: _rc.getInt(RcKeys.interGapSeconds).clamp(30, 86400),
-    );
     if (_interstitial == null) {
       _loadInterstitial();
-      return;
+      return false;
     }
+    if (_fullScreenShowing) return false;
     if (!AdPacing.interDue(
       exits: _screenExits,
       everyN: _rc.interstitialInterval,
       sinceLastFullScreen: DateTime.now().difference(_lastFullScreen),
-      minGap: minGap,
+      minGap: _rc.interstitialMinGap,
     )) {
-      return;
+      return false;
     }
-    _showInterstitial();
+    unawaited(_showInterstitial());
+    return true;
+  }
+
+  /// The last action and when, so one tap is counted once even when the
+  /// widget calls back twice (double tap, rebuild).
+  String? _lastActionKey;
+  final Map<String, DateTime> _skipClose = {};
+  DateTime _lastActionAt = DateTime.fromMillisecondsSinceEpoch(0);
+
+  /// v1.7.0: a user action finished (bookmark, favourite, Quran search,
+  /// prayer time → alarm, add / save alarm, create / save tasbeeh).
+  ///
+  /// [placement] is the action's `<screen>_inter` switch. The action has
+  /// already been carried out by the caller (the save never waits for an
+  /// ad); this only shows an interstitial afterwards when the switch is
+  /// on and pacing (`interstitial_interval`, `interstitial_min_seconds`)
+  /// allows. On a reading screen or in an active AI chat the action
+  /// counts but never shows an ad there. Returns true when an ad shows.
+  bool onAction(String placement, {String? closing}) {
+    if (!_platformSupported) return false;
+    // The action also closes [closing]: that close is this same moment,
+    // so it is not counted a second time.
+    if (closing != null) {
+      _skipClose[closing] = DateTime.now().add(const Duration(seconds: 2));
+    }
+    final now = DateTime.now();
+    if (placement == _lastActionKey &&
+        now.difference(_lastActionAt) < const Duration(milliseconds: 800)) {
+      return false;
+    }
+    _lastActionKey = placement;
+    _lastActionAt = now;
+    if (!isOn(placement, AdFormat.inter)) return false;
+    final route = AdsRouteObserver.current.value;
+    if (!screenAllowsAds(AdScreens.forRoute(route), route: route)) {
+      // Counted, shown later at a moment that is not reading.
+      _screenExits++;
+      return false;
+    }
+    return _countAndMaybeShow();
   }
 
   /// The introduction is finishing: shows the `onboarding_inter` ad once
@@ -400,6 +540,7 @@ class AdsService extends GetxService {
   // ---------------------------------------------------------------- App open
 
   void _loadAppOpen() {
+    if (debugNoSdk) return;
     if (!_anyAppOpenOn || _appOpen != null || _loadingAppOpen) return;
     _loadingAppOpen = true;
     AppOpenAd.load(
@@ -456,6 +597,7 @@ class AdsService extends GetxService {
     // Not while a dialog / sheet is up, and not within app_open_interval
     // seconds of the last app open (or other full-screen) ad.
     if (Get.isDialogOpen == true || Get.isBottomSheetOpen == true) return;
+    if (!resumeAllowed(DateTime.now())) return;
     if (!AdPacing.appOpenDue(
       now: DateTime.now(),
       lastAppOpen: _lastAppOpen,
@@ -465,6 +607,50 @@ class AdsService extends GetxService {
       return;
     }
     unawaited(_showAppOpen());
+  }
+
+  /// `ads_max_content_rating` (G, PG, T, MA) for every ad request.
+  Future<void> _applyContentRating() async {
+    final r = _rc.getString(RcKeys.adsMaxContentRating).toUpperCase();
+    final rating = {
+      'G': MaxAdContentRating.g,
+      'PG': MaxAdContentRating.pg,
+      'T': MaxAdContentRating.t,
+      'MA': MaxAdContentRating.ma,
+    }[r];
+    if (rating == null) return;
+    try {
+      await MobileAds.instance.updateRequestConfiguration(
+        RequestConfiguration(maxAdContentRating: rating),
+      );
+    } catch (_) {}
+  }
+
+  /// When the app last went to the background (resume app open ads need
+  /// `app_open_min_background_seconds` away from the app).
+  DateTime? _backgroundAt;
+
+  /// True during the first session after install, set by main() from the
+  /// introduction state (`app_open_skip_first_launch`).
+  bool firstLaunch = false;
+
+  @visibleForTesting
+  void debugSetBackgroundAt(DateTime? t) => _backgroundAt = t;
+
+  /// Whether a resume app open ad may show now (besides its switch).
+  @visibleForTesting
+  bool resumeAllowed(DateTime now) {
+    if (firstLaunch && _rc.getBool(RcKeys.appOpenSkipFirstLaunch)) {
+      return false;
+    }
+    final away = _backgroundAt;
+    final minAway = Duration(
+      seconds: _rc.getInt(RcKeys.appOpenMinBackgroundSeconds).clamp(0, 86400),
+    );
+    if (away != null && now.difference(away) < minAway) return false;
+    // Never over a reading screen or an active AI chat.
+    final route = AdsRouteObserver.current.value;
+    return screenAllowsAds(AdScreens.forRoute(route), route: route);
   }
 
   Future<void> _showAppOpen() async {
@@ -514,6 +700,7 @@ class AdsService extends GetxService {
   bool get rewardedOn => isOn(RcKeys.rewardedSupport, AdFormat.rewarded);
 
   void _loadRewarded() {
+    if (debugNoSdk) return;
     if (!rewardedOn || _rewarded != null || _loadingRewarded) return;
     _loadingRewarded = true;
     RewardedAd.load(

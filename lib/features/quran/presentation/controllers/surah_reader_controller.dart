@@ -12,6 +12,7 @@ import '../../domain/entities/juz.dart';
 import '../../domain/entities/surah.dart';
 import '../../domain/repositories/quran_repository.dart';
 import 'quran_controller.dart';
+import '../../../../core/services/ads_service.dart';
 
 /// Reader state for one surah at a time. Next/previous surah reloads in place.
 class SurahReaderController extends GetxController {
@@ -211,6 +212,9 @@ class SurahReaderController extends GetxController {
 
   Future<void> toggleBookmark(Ayah ayah) async {
     final added = await quran.toggleBookmark(ayah.surahId, ayah.number);
+    // v1.7.0: saved first; in the reader the action is only counted (no ad
+    // interrupts reading).
+    if (added) adsService()?.onAction(AdActions.bookmark);
     Get.snackbar(
       added ? 'Bookmarked'.tr : 'Bookmark removed'.tr,
       'Ayah @key'.trParams({'key': ayah.key}),

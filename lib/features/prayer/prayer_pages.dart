@@ -13,6 +13,7 @@ import '../alarms/alarm_pages.dart';
 import 'cities.dart';
 import 'location_service.dart';
 import 'prayer_service.dart';
+import '../../core/services/ads_service.dart';
 
 export 'qibla_page.dart';
 
@@ -1160,7 +1161,12 @@ class CustomAlarmsLink extends StatelessWidget {
                     }),
             ),
             trailing: const Icon(Icons.chevron_right_rounded),
-            onTap: () => Get.toNamed(AppRoutes.alarms),
+            // v1.7.0: opens My alarms first; the configured interstitial
+            // may follow (it never blocks the navigation).
+            onTap: () {
+              Get.toNamed(AppRoutes.alarms);
+              adsService()?.onAction(AdActions.prayerToAlarm);
+            },
           ),
         ),
       ],

@@ -1,0 +1,149 @@
+name: v1.7.0-shia — clean, analyze, test, release APK, emulator
+
+on:
+  push:
+    branches: [v1.7.0-shia]
+  pull_request:
+    branches: [v1.7.0-shia]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter --version
+      - run: flutter clean
+      - run: flutter pub get
+      - run: flutter analyze
+      - name: Unit and widget tests (no test is skipped except the live Groq call without a key)
+        run: |
+          mkdir -p evidence
+          set -o pipefail
+          flutter test --reporter expanded 2>&1 | tee evidence/flutter-test.log | tail -5
+      - name: Live Groq test (only when the GROQ_API_KEY secret exists)
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: |
+          if [ -n "$GROQ_API_KEY" ]; then
+            set -o pipefail
+            flutter test test/groq_live_test.dart --dart-define=GROQ_LIVE=true --dart-define=GROQ_API_KEY="$GROQ_API_KEY" 2>&1 | tee evidence/groq-live.log | tail -5
+          else
+            echo "GROQ_API_KEY secret not set: live Groq test not run" | tee evidence/groq-live.log
+          fi
+      - name: Build release APKs
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: |
+          # The Groq key (if any) comes only from the CI secret; it is never
+          # committed. For production, set groq_api_url in Remote Config to a
+          # backend proxy instead.
+          mkdir -p out
+          # Test APK: Google test ads in every slot (safe to tap).
+          flutter build apk --release --dart-define=ADS_TEST=true --dart-define=GROQ_API_KEY="$GROQ_API_KEY"
+          cp build/app/outputs/flutter-apk/app-release.apk out/QuranAlheybat-1.7.0-TEST-ADS.apk
+          # Store APK: ad units and switches from Firebase Remote Config.
+          flutter build apk --release --dart-define=GROQ_API_KEY="$GROQ_API_KEY"
+          cp build/app/outputs/flutter-apk/app-release.apk out/QuranAlheybat-1.7.0.apk
+          ls -la out
+          sha256sum out/*.apk | tee out/SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quran-alheybat-v1.7.0-apks
+          path: out/
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: unit-test-log
+          path: evidence/
+
+  device-test:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Integration tests (every feature + every ad slot) on Android 14
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          OUT: device-evidence
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          ram-size: 4096M
+          disk-size: 8G
+          emulator-options: -no-window -gpu swiftshader_indirect -feature -Vulkan -noaudio -no-boot-anim -camera-back none -no-snapshot
+          disable-animations: true
+          script: bash tool/ci/run_ads_device_ci.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: device-evidence
+          path: device-evidence/
+
+  release-smoke:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [29, 34] # Android 10 and Android 14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: quran-alheybat-v1.7.0-apks
+          path: apks
+      - run: rm -f apks/SHA256SUMS.txt
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Install release APKs and cold-start them (crash check)
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          OUT: smoke
+        with:
+          api-level: ${{ matrix.api }}
+          arch: x86_64
+          target: google_apis
+          ram-size: 4096M
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -no-snapshot
+          disable-animations: true
+          script: bash tool/ci/release_smoke.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-smoke-${{ matrix.api }}
+          path: smoke/

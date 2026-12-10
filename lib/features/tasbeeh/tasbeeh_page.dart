@@ -7,6 +7,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_fonts.dart';
 import '../../core/widgets/ui_kit.dart';
 import 'tasbeeh_controller.dart';
+import '../../core/services/ads_service.dart';
 
 TasbeehController _controller() => Get.isRegistered<TasbeehController>()
     ? Get.find<TasbeehController>()
@@ -278,6 +279,13 @@ class TasbeehPage extends StatelessWidget {
     final name = TextEditingController();
     final arabic = TextEditingController();
     final target = 100.obs;
+    var saving = false;
+    // v1.7.0: the dialog opens first; the configured interstitial (create
+    // tasbeeh) may follow without blocking it.
+    Future<void>.delayed(
+      const Duration(milliseconds: 300),
+      () => adsService()?.onAction(AdActions.createTasbeeh),
+    );
     Get.dialog(
       AlertDialog(
         title: Text('Create custom tasbeeh'.tr),
@@ -318,16 +326,21 @@ class TasbeehPage extends StatelessWidget {
         actions: [
           TextButton(onPressed: Get.back, child: Text('Cancel'.tr)),
           FilledButton(
-            onPressed: () {
+            onPressed: () async {
               if (name.text.trim().isEmpty && arabic.text.trim().isEmpty) {
                 return;
               }
-              c.addCustom(
+              // v1.7.0: saved once (double taps ignored), then the dialog
+              // closes; the configured interstitial may follow the save.
+              if (saving) return;
+              saving = true;
+              await c.addCustom(
                 name.text.trim().isEmpty ? arabic.text : name.text,
                 arabic.text,
                 target.value,
               );
               Get.back();
+              adsService()?.onAction(AdActions.saveTasbeeh);
             },
             child: Text('Save'.tr),
           ),

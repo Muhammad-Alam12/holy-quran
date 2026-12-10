@@ -26,6 +26,7 @@ class QuranSearchPage extends GetView<QuranSearchController> {
             child: TextField(
               autofocus: true,
               onChanged: controller.onQueryChanged,
+              onSubmitted: controller.submit,
               textInputAction: TextInputAction.search,
               decoration: InputDecoration(
                 hintText: 'Arabic, @lang, transliteration or 2:255'.trParams({
