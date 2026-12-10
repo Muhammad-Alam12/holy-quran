@@ -334,11 +334,40 @@ class RemoteConfigService extends GetxService {
   Map<String, dynamic> _config = const {};
 
   void _parse() {
-    _ads = parseJson(_rc?.getString(RcKeys.ads) ?? '', RcKeys.ads);
-    _config = parseJson(
-      _rc?.getString(RcKeys.appConfig) ?? '',
-      RcKeys.appConfig,
-    );
+    final rc = _rc;
+    if (rc == null) return;
+    _config = parseJson(rc.getString(RcKeys.appConfig), RcKeys.appConfig);
+    final console = <String, String>{};
+    try {
+      rc.getAll().forEach((k, v) {
+        if (v.source == ValueSource.valueRemote) console[k] = v.asString();
+      });
+    } catch (_) {}
+    _ads = mergeConsole(rc.getString(RcKeys.ads), console);
+  }
+
+  /// v1.6.1: the ads JSON is read however it was entered in the console:
+  /// as the `ads` JSON parameter, as a JSON parameter with any other name,
+  /// or as one parameter per key (all = 1, home_banner = 0, …).
+  @visibleForTesting
+  static Map<String, dynamic> mergeConsole(
+    String adsJson,
+    Map<String, String> console,
+  ) {
+    final out = <String, dynamic>{...parseJson(adsJson, RcKeys.ads)};
+    console.forEach((k, v) {
+      if (k == RcKeys.ads || k == RcKeys.appConfig) return;
+      final t = v.trim();
+      if (t.startsWith('{')) {
+        out.addAll(parseJson(t, k));
+      } else {
+        out[k] = t;
+      }
+    });
+    // A remote `ads` parameter wins over loose copies of the same keys.
+    final remoteAds = console[RcKeys.ads];
+    if (remoteAds != null) out.addAll(parseJson(remoteAds, RcKeys.ads));
+    return out;
   }
 
   /// A JSON object from the console; empty (defaults) when it is missing
@@ -356,6 +385,12 @@ class RemoteConfigService extends GetxService {
   }
 
   /// Tests: the console values without Firebase.
+  @visibleForTesting
+  void debugSetConsole(Map<String, String> console) {
+    _ads = mergeConsole(jsonEncode(AdsDefaults.values), console);
+    revision.value++;
+  }
+
   @visibleForTesting
   void debugSetJson({String? ads, String? appConfig}) {
     if (ads != null) _ads = parseJson(ads, RcKeys.ads);
