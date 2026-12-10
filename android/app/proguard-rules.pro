@@ -27,3 +27,17 @@
 
 # Flutter's deferred components (Play Core) are not used.
 -dontwarn com.google.android.play.core.**
+
+# v1.6.1 crash fix: release APK crashed on launch with
+# "Failed to create an instance of androidx.work.impl.WorkDatabase".
+# WorkManager (pulled in by Google Mobile Ads / Firebase) builds its Room
+# database by reflection (WorkDatabase_Impl), which R8 stripped. Keep
+# WorkManager, Room's generated *_Impl classes and the startup initializers.
+-keep class androidx.work.** { *; }
+-keep class * extends androidx.room.RoomDatabase { <init>(); *; }
+-keep class **_Impl { *; }
+-keep class androidx.room.** { *; }
+-keep class androidx.startup.** { *; }
+-keep class * implements androidx.startup.Initializer { <init>(); }
+-dontwarn androidx.work.**
+-dontwarn androidx.room.**
