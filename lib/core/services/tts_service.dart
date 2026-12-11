@@ -190,6 +190,7 @@ class TtsService extends GetxService {
   /// Sets the engine to [lang] with its most natural installed voice.
   /// Returns an error message when no voice exists for it.
   Future<String?> _useLanguage(FlutterTts e, String lang) async {
+    await _pickEngine(e);
     final ok = await e.isLanguageAvailable(lang);
     if (ok == false || ok == 0) {
       final base = lang.split('-').first;
@@ -209,6 +210,37 @@ class TtsService extends GetxService {
     }
     return null;
   }
+
+  bool _enginePicked = false;
+
+  /// Google's engine (Speech Services by Google) has the neural Arabic
+  /// voices. Some phones default to another engine (Samsung, Pico, eSpeak)
+  /// whose Arabic is robotic and ignores harakat, so Google's engine is used
+  /// whenever it is installed; otherwise the phone's default stays.
+  Future<void> _pickEngine(FlutterTts e) async {
+    if (_enginePicked) return;
+    _enginePicked = true;
+    try {
+      final raw = await e.getEngines;
+      final engines = [
+        if (raw is List)
+          for (final x in raw) '$x',
+      ];
+      final engine = pickEngine(engines);
+      if (engine != null) {
+        await e.setEngine(engine);
+        _allVoices = null;
+        _voices.clear();
+      }
+    } catch (_) {}
+  }
+
+  /// Google's TTS engine package.
+  static const googleEngine = 'com.google.android.tts';
+
+  /// Engine to use from the installed [engines] (testable).
+  static String? pickEngine(List<String> engines) =>
+      engines.contains(googleEngine) ? googleEngine : null;
 
   /// Picks the most human-sounding voice installed for [lang]: highest
   /// quality (Google's neural voices report "very high"), installed on the
