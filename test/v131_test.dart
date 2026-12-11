@@ -51,9 +51,14 @@ Future<void> _loadFonts() async {
   }
   final root =
       Platform.environment['FLUTTER_ROOT'] ??
-      File(
-        Platform.resolvedExecutable,
-      ).parent.parent.parent.parent.parent.parent.path;
+      File(Platform.resolvedExecutable)
+          .parent
+          .parent
+          .parent
+          .parent
+          .parent
+          .parent
+          .path;
   final icons = File(
     '$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
   );
@@ -128,32 +133,34 @@ Future<void> _teardown(WidgetTester t) async {
 void main() {
   group('Name', () {
     test('one constant: Tawalla / تولّا', () {
-      expect(AppInfo.name, 'Tawalla');
+      expect(AppInfo.name, 'Shia Quran & Duas');
       expect(AppInfo.nameArabic, 'تولّا');
       expect(AppInfo.nameMeaning, contains('Ahl al-Bayt'));
     });
 
     test('launcher labels use the same name; no old name left', () {
-      final manifest = File(
-        'android/app/src/main/AndroidManifest.xml',
-      ).readAsStringSync();
+      final manifest = File('android/app/src/main/AndroidManifest.xml')
+          .readAsStringSync();
       expect(manifest, contains('android:label="@string/app_name"'));
       expect(
         File('android/app/src/main/res/values/strings.xml').readAsStringSync(),
-        contains('<string name="app_name">${AppInfo.name}</string>'),
+        contains(
+          '<string name="app_name">${AppInfo.name.replaceAll('&', '&amp;')}</string>',
+        ),
       );
       for (final l in ['ur', 'ar']) {
         expect(
-          File(
-            'android/app/src/main/res/values-$l/strings.xml',
-          ).readAsStringSync(),
+          File('android/app/src/main/res/values-$l/strings.xml')
+              .readAsStringSync(),
           contains('<string name="app_name">${AppInfo.nameArabic}</string>'),
         );
       }
       final plist = File('ios/Runner/Info.plist').readAsStringSync();
       expect(
         plist,
-        matches(RegExp('CFBundleDisplayName</key>\\s*<string>Tawalla<')),
+        matches(
+          RegExp('CFBundleDisplayName</key>\\s*<string>Shia Quran &amp; Duas<'),
+        ),
       );
       final old = RegExp(r'Shia (Islamic )?Companion');
       for (final f in Directory('lib').listSync(recursive: true)) {
@@ -173,8 +180,8 @@ void main() {
       await _boot(t, lang: 'en');
       await t.pumpWidget(_app(initialRoute: AppRoutes.home));
       await settleFor(t);
-      expect(L10n.appName, 'Tawalla');
-      expect(find.text('Tawalla'), findsWidgets); // Home app bar.
+      expect(L10n.appName, 'Shia Quran & Duas');
+      expect(find.text('Shia Quran & Duas'), findsWidgets); // Home app bar.
       final s = Get.find<SettingsService>();
       final f = s.setLanguage('ur');
       await settleFor(t);
@@ -277,7 +284,11 @@ void main() {
     testWidgets('upgrade from v1.3.0 (saved settings) → Home', (t) async {
       final o = await _boot(
         t,
-        prefs: {'theme_mode': 1, 'app_language': 'en', 'prayer_method': 'jafari'},
+        prefs: {
+          'theme_mode': 1,
+          'app_language': 'en',
+          'prayer_method': 'jafari',
+        },
       );
       expect(o.completed.value, isTrue);
       await t.pumpWidget(_app());
@@ -309,7 +320,7 @@ void main() {
       final total = OnboardingPage.slides.length;
       expect(total, 7);
       expect(activeDot(0), findsOneWidget);
-      expect(find.text('Welcome to Tawalla'), findsOneWidget);
+      expect(find.text('Welcome to Shia Quran & Duas'), findsOneWidget);
       for (var i = 1; i < total; i++) {
         await t.tap(find.byKey(const Key('onboarding-next')));
         await settleFor(t, frames: 10);
@@ -415,9 +426,8 @@ void main() {
     });
 
     test('asks for no permission', () {
-      final src = File(
-        'lib/features/onboarding/onboarding_page.dart',
-      ).readAsStringSync();
+      final src = File('lib/features/onboarding/onboarding_page.dart')
+          .readAsStringSync();
       for (final call in [
         'requestNotificationPermission',
         'requestExactAlarmPermission',
@@ -443,7 +453,8 @@ void main() {
     // name -> (route, page index or -1 for none)
     final shots = <String, (String, int)>{
       'splash': (AppRoutes.splash, -1),
-      for (var i = 0; i < 7; i++) 'onboarding-${i + 1}': (AppRoutes.onboarding, i),
+      for (var i = 0; i < 7; i++)
+        'onboarding-${i + 1}': (AppRoutes.onboarding, i),
       'home': (AppRoutes.home, -1),
     };
 
@@ -454,9 +465,12 @@ void main() {
         for (final e in shots.entries) {
           // The second size covers the start, the last page and Home.
           if (size != sizes.first &&
-              !{'splash', 'onboarding-1', 'onboarding-7', 'home'}.contains(
-                e.key,
-              )) {
+              !{
+                'splash',
+                'onboarding-1',
+                'onboarding-7',
+                'home',
+              }.contains(e.key)) {
             continue;
           }
           testWidgets('v1.3.1 render $variant: ${e.key}', (t) async {

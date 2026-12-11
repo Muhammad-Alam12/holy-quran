@@ -8,8 +8,10 @@
 class AppInfo {
   AppInfo._();
 
-  /// Display name (Latin script), used with the English UI.
-  static const String name = 'Tawalla';
+  /// Display name (Latin script), used with the English UI. v1.7.1:
+  /// renamed for the store (search: Shia, Quran, Duas); the Tawalla mark
+  /// and the Arabic-script name stay.
+  static const String name = 'Shia Quran & Duas';
 
   /// Display name in Arabic script (also used with the Urdu UI).
   static const String nameArabic = 'تولّا';

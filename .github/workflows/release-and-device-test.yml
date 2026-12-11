@@ -68,7 +68,7 @@ jobs:
             "$BT/aapt" dump permissions "$f" | tee -a evidence/apk-verify.txt
             # The privacy policy relies on there being no INTERNET permission.
             ! "$BT/aapt" dump permissions "$f" | grep -q "android.permission.INTERNET"
-            "$BT/aapt" dump badging "$f" | grep -q "application-label:'Tawalla'"
+            "$BT/aapt" dump badging "$f" | grep -q "application-label:'Shia Quran & Duas'"
             "$BT/aapt" dump badging "$f" | grep -q "package: name='com.shiacompanion.shia_companion'"
             # Notification icon and adhan sounds survive resource shrinking.
             "$BT/aapt" dump resources "$f" | grep -E "raw/adhan_sobhdel|drawable/ic_stat_notify" | tee -a evidence/apk-verify.txt
