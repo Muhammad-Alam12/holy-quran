@@ -5,6 +5,8 @@ name: Play Store AAB (v1.7.0-shia)
 # re-signed with the private upload key outside CI (the key never enters
 # git or GitHub).
 on:
+  push:
+    branches: [v1.7.0-shia]
   workflow_dispatch:
 
 jobs:
