@@ -784,17 +784,22 @@ class AdsRouteObserver extends NavigatorObserver {
   void _top(Route<dynamic>? r) {
     if (r is! PageRoute) return;
     final name = r.settings.name;
-    // The navigator reports routes while it is building (first route,
-    // state restoration); updating the banner host then would mark it
-    // dirty mid-build. Defer to after the frame in that case.
-    final phase = SchedulerBinding.instance.schedulerPhase;
-    if (phase == SchedulerPhase.idle ||
-        phase == SchedulerPhase.postFrameCallbacks) {
-      current.value = name;
-    } else {
-      SchedulerBinding.instance.addPostFrameCallback(
-        (_) => current.value = name,
-      );
+    // The navigator reports routes while the widget tree is building: the
+    // first route and state restoration on launch or hot restart, while
+    // the scheduler is still idle. Setting the Rx there marks the banner
+    // host's Obx dirty mid-build ("setState() or markNeedsBuild() called
+    // during build"). So never set it synchronously: in an idle phase the
+    // microtask runs right after the current (synchronous) build; during
+    // a frame it waits for the end of that frame.
+    final binding = SchedulerBinding.instance;
+    switch (binding.schedulerPhase) {
+      case SchedulerPhase.idle:
+        scheduleMicrotask(() => current.value = name);
+      case SchedulerPhase.postFrameCallbacks:
+        current.value = name;
+      default:
+        binding.addPostFrameCallback((_) => current.value = name);
+        binding.ensureVisualUpdate();
     }
   }
 

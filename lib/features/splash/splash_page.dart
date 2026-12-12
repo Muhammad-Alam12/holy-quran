@@ -6,7 +6,6 @@ import 'package:get/get.dart';
 import '../../app/routes/app_routes.dart';
 import '../../core/constants/app_info.dart';
 import '../../core/services/ads_service.dart';
-import '../../core/services/onboarding_service.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/brand_mark.dart';
 import '../../core/widgets/islamic_pattern.dart';
@@ -23,13 +22,9 @@ class SplashPage extends StatefulWidget {
   static const Duration animation = Duration(milliseconds: 520);
   static const Duration total = Duration(milliseconds: 750);
 
-  /// Where the app goes after the splash.
-  static String nextRoute() {
-    final done =
-        !Get.isRegistered<OnboardingService>() ||
-        Get.find<OnboardingService>().completed.value;
-    return done ? AppRoutes.home : AppRoutes.onboarding;
-  }
+  /// Where the app goes after the splash: v1.7.2, the introduction on
+  /// every launch; finishing or skipping it opens Home.
+  static String nextRoute() => AppRoutes.onboarding;
 
   @override
   State<SplashPage> createState() => _SplashPageState();

@@ -1,4 +1,4 @@
-name: v1.7.1 (v1.7.0-shia branch) — clean, analyze, test, release APK, emulator
+name: v1.7.2 (v1.7.0-shia branch) — clean, analyze, test, release APK, emulator
 
 on:
   push:
@@ -54,15 +54,15 @@ jobs:
           mkdir -p out
           # Test APK: Google test ads in every slot (safe to tap).
           flutter build apk --release --dart-define=ADS_TEST=true --dart-define=GROQ_API_KEY="$GROQ_API_KEY"
-          cp build/app/outputs/flutter-apk/app-release.apk out/ShiaQuranDuas-1.7.1-TEST-ADS.apk
+          cp build/app/outputs/flutter-apk/app-release.apk out/ShiaQuranDuas-1.7.2-TEST-ADS.apk
           # Store APK: ad units and switches from Firebase Remote Config.
           flutter build apk --release --dart-define=GROQ_API_KEY="$GROQ_API_KEY"
-          cp build/app/outputs/flutter-apk/app-release.apk out/ShiaQuranDuas-1.7.1.apk
+          cp build/app/outputs/flutter-apk/app-release.apk out/ShiaQuranDuas-1.7.2.apk
           ls -la out
           sha256sum out/*.apk | tee out/SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: shia-quran-duas-v1.7.1-apks
+          name: shia-quran-duas-v1.7.2-apks
           path: out/
           retention-days: 30
       - uses: actions/upload-artifact@v4
@@ -122,7 +122,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          name: shia-quran-duas-v1.7.1-apks
+          name: shia-quran-duas-v1.7.2-apks
           path: apks
       - run: rm -f apks/SHA256SUMS.txt
       - name: Enable KVM

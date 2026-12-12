@@ -272,16 +272,16 @@ void main() {
       await _teardown(t);
     });
 
-    testWidgets('introduction finished → Home', (t) async {
+    testWidgets('introduction finished → introduction again (v1.7.2)', (t) async {
       await _boot(t, prefs: {StorageKeys.onboardingCompleted: true});
       await t.pumpWidget(_app());
       await _pastSplash(t);
-      expect(find.byType(HomePage), findsOneWidget);
-      expect(find.byKey(const Key('onboarding')), findsNothing);
+      expect(find.byKey(const Key('onboarding')), findsOneWidget);
+      expect(find.byType(HomePage), findsNothing);
       await _teardown(t);
     });
 
-    testWidgets('upgrade from v1.3.0 (saved settings) → Home', (t) async {
+    testWidgets('upgrade from v1.3.0 (saved settings) → introduction', (t) async {
       final o = await _boot(
         t,
         prefs: {
@@ -293,7 +293,7 @@ void main() {
       expect(o.completed.value, isTrue);
       await t.pumpWidget(_app());
       await _pastSplash(t);
-      expect(find.byType(HomePage), findsOneWidget);
+      expect(find.byKey(const Key('onboarding')), findsOneWidget);
       expect(
         Get.find<SettingsService>().prefs.getString('prayer_method'),
         'jafari',
@@ -301,11 +301,11 @@ void main() {
       await _teardown(t);
     });
 
-    testWidgets('upgrade from v1.3.0 (database only) → Home', (t) async {
+    testWidgets('upgrade from v1.3.0 (database only) → introduction', (t) async {
       await _boot(t, prefs: {}, existingDatabase: true);
       await t.pumpWidget(_app());
       await _pastSplash(t);
-      expect(find.byType(HomePage), findsOneWidget);
+      expect(find.byKey(const Key('onboarding')), findsOneWidget);
       await _teardown(t);
     });
   });
