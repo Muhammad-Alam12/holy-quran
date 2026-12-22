@@ -51,7 +51,7 @@ void main() {
     test('Idgham of tanween (ر): غَفُورٌ رَّحِيمٌ → ghafoorur-raheem', () {
       expect(
         ArabicTts.prepare('إِنَّ ٱللَّهَ غَفُورٌ رَّحِيمٌ'),
-        'إِنَّ اللَّهَ غَفُورُرَّحِيمْ',
+        'إِنَّلَّهَ غَفُورُرَّحِيمْ',
       );
     });
     test('Idgham of fatha tanween drops its alif seat (هُدًى لِّلۡ)', () {
@@ -69,7 +69,7 @@ void main() {
     test('Iqlab on tanween: سَمِيعُۢ بَصِيرٌ → samee\'um baseer', () {
       expect(
         ArabicTts.prepare('إِنَّ ٱللَّهَ سَمِيعُۢ بَصِيرٌ'),
-        'إِنَّ اللَّهَ سَمِيعُمْ بَصِيرْ',
+        'إِنَّلَّهَ سَمِيعُمْ بَصِيرْ',
       );
     });
     test('Izhar keeps the noon (noon with sukun is never merged)', () {
@@ -110,7 +110,7 @@ void main() {
 
   group('Uthmani letters and marks', () {
     test('Small yaa ۧ is read as a long ee (ٱلنَّبِيِّـۧنَ)', () {
-      expect(ArabicTts.prepare('ٱلنَّبِيِّـۧنَ'), 'النَّبِيِّينْ');
+      expect(ArabicTts.prepare('ٱلنَّبِيِّـۧنَ'), 'أَلنَّبِيِّينْ');
     });
     test('Small noon ۨ is read (نُـۨجِي → nunjee)', () {
       expect(ArabicTts.tajweed('نُـۨجِي'), contains('ن'));
@@ -128,8 +128,11 @@ void main() {
     });
     test('Shadda, sukun, maddah, hamza and dagger alif are kept', () {
       final s = ArabicTts.prepare('ٱلۡحَمۡدُ لِلَّهِ رَبِّ ٱلۡعَٰلَمِينَ');
-      expect(s, 'الْحَمْدُ لِلَّهِ رَبِّ الْعَٰلَمِينْ');
-      expect(ArabicTts.prepare('وَلَا ٱلضَّآلِّينَ'), 'وَلَا الضَّآلِّينْ');
+      expect(s, 'أَلْحَمْدُ لِلَّهِ رَبِّلْعَالَمِينْ');
+      expect(
+        norm(ArabicTts.prepare('وَلَا ٱلضَّآلِّينَ')),
+        norm('وَلَضَّآلِّينْ'),
+      );
       expect(ArabicTts.prepare('ءَامَنُوا'), contains('ء'));
     });
   });
@@ -142,7 +145,7 @@ void main() {
       );
       expect(
         ArabicTts.prepare('وَٱللَّهُ عَلِيمٌۚ وَهُوَ ٱلۡحَكِيمُ'),
-        'وَاللَّهُ عَلِيمْ، وَهُوَ الْحَكِيمْ',
+        'وَلَّهُ عَلِيمْ، وَهُوَلْحَكِيمْ',
       );
     });
     test('Continues over ۖ (wasl preferred)', () {
@@ -169,7 +172,7 @@ void main() {
     test('Al-Fatiha 1:1', () {
       expect(
         norm(ArabicTts.prepare(ayah(1, 1))),
-        norm('بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمْ'),
+        norm('بِسْمِلَّهِرَّحْمَانِرَّحِيمْ'),
       );
     });
     test(
@@ -177,7 +180,7 @@ void main() {
       () {
         final s = norm(ArabicTts.prepare(ayah(2, 5)));
         expect(s, contains(norm('هُدَمِّرَّبِّهِمْ')));
-        expect(s, endsWith(norm('الْمُفْلِحُونْ')));
+        expect(s, endsWith(norm('هُمُلْمُفْلِحُونْ')));
       },
     );
     test('Al-Ikhlas 112:4: yakul-lahoo, and no iqlab at the final stop', () {

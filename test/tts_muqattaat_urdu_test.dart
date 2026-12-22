@@ -25,7 +25,7 @@ void main() {
     test('opening letters followed by the ayah', () {
       expect(
         ArabicTts.prepare('الٓرۚ تِلۡكَ ءَايَٰتُ ٱلۡكِتَٰبِ ٱلۡحَكِيمِ'),
-        'أَلِفْ لَامْ رَا تِلْكَ ءَايَٰتُ الْكِتَٰبِ الْحَكِيمْ',
+        'أَلِفْ لَامْ رَا تِلْكَ ءَايَاتُلْكِتَابِلْحَكِيمْ',
       );
       expect(
         ArabicTts.prepare('قٓۚ وَٱلۡقُرۡءَانِ ٱلۡمَجِيدِ'),
@@ -40,7 +40,7 @@ void main() {
 
     test('ordinary vowelled words are not spelled', () {
       expect(ArabicTts.prepare('أَلَمۡ تَرَ'), 'أَلَمْ تَرْ');
-      expect(ArabicTts.prepare('وَٱلۡقَلَمِ'), 'وَالْقَلَمْ');
+      expect(ArabicTts.prepare('وَٱلۡقَلَمِ'), 'وَلْقَلَمْ');
     });
 
     test('small waw / yaa become long vowels', () {

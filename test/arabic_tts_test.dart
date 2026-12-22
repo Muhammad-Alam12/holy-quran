@@ -6,12 +6,12 @@ void main() {
   group('Pausal form (waqf) of the final word', () {
     test('kasra / fatha / damma become sukun', () {
       // Bundled Uthmani text of al-Fatiha.
-      expect(ArabicTts.prepare('ٱلرَّحِيمِ'), 'الرَّحِيمْ'); // ar-raheem
+      expect(ArabicTts.prepare('ٱلرَّحِيمِ'), 'أَلرَّحِيمْ'); // ar-raheem
       expect(
         ArabicTts.prepare('ٱلۡعَٰلَمِينَ'),
-        'الْعَٰلَمِينْ',
+        'أَلْعَالَمِينْ',
       ); // al-aalameen
-      expect(ArabicTts.prepare('ٱلدِّينِ'), 'الدِّينْ');
+      expect(ArabicTts.prepare('ٱلدِّينِ'), 'أَلدِّينْ');
       expect(ArabicTts.prepare('نَسۡتَعِينُ'), 'نَسْتَعِينْ');
     });
 
@@ -46,7 +46,7 @@ void main() {
     test('only the last word changes', () {
       expect(
         ArabicTts.prepare('بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ'),
-        'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمْ',
+        'بِسْمِلَّهِرَّحْمَانِرَّحِيمْ',
       );
     });
   });
@@ -67,8 +67,8 @@ void main() {
         'ٱلۡحَمۡدُ لِلَّهِ رَبِّ ٱلۡعَٰلَمِينَ ۝٢ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ ۝٣',
       );
       expect(parts, [
-        'الْحَمْدُ لِلَّهِ رَبِّ الْعَٰلَمِينْ',
-        'الرَّحْمَٰنِ الرَّحِيمْ',
+        'أَلْحَمْدُ لِلَّهِ رَبِّلْعَالَمِينْ',
+        'أَلرَّحْمَانِرَّحِيمْ',
       ]);
     });
   });

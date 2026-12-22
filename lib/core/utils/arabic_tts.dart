@@ -119,10 +119,29 @@ class ArabicTts {
         .replaceAll('\u08F0', _fathatan)
         .replaceAll('\u08F1', _dammatan)
         .replaceAll('\u08F2', _kasratan)
+        // v1.7.3: silent alif after the plural waw (قَالُواْ) is not read.
+        .replaceAll('\u0648\u0627\u0652', '\u0648')
+        .replaceAll('\u0648\u0627\u06DF', '\u0648')
         .replaceAll('\u06E1', _sukun) // Quranic sukun → standard sukun
+        // v1.7.3: the dagger (superscript) alif is a long "aa" that most
+        // engines skip (ٱلرَّحۡمَٰنِ was read "rahmn"). Write it as a real
+        // alif: عَلَىٰ → عَلَى, ٱلصَّلَوٰةَ → الصَّلَاةَ, ذَٰلِكَ → ذَالِكَ.
+        .replaceAll('\u0649\u0670', '\u0649')
+        .replaceAll('$_fatha\u0648\u0670', '$_fatha$_alif')
+        .replaceAll(RegExp('\u0640?\u0670'), _alif)
         .replaceAll('\u0671', _alif) // alif wasla
         .replaceAll(_signs, '')
         .replaceAll(_numbers, ' ')
+        // v1.7.3: hamza written on a tatweel (يَـُٔودُهُۥ) is a yaa-seat
+        // hamza; without this the hamza was lost when the tatweel went.
+        .replaceAllMapped(
+          RegExp('\u0640([\u064E\u064F\u0650]?)\u0654'),
+          (m) => '\u0626${m[1]}',
+        )
+        .replaceAllMapped(
+          RegExp('\u0640\u0654([\u064E\u064F\u0650]?)'),
+          (m) => '\u0626${m[1]}',
+        )
         .replaceAll('\u0640', ''); // tatweel
     // Brackets/ornaments left around removed numbers.
     t = t.replaceAll(RegExp('[\uFD3E\uFD3F()\\[\\]]'), ' ');
@@ -212,7 +231,7 @@ class ArabicTts {
     for (final ayah in ayat) {
       final phrases = expandMuqattaat(ayah)
           .split(_stopSigns)
-          .map((p) => pausalLastWord(assimilate(clean(tajweed(p)))))
+          .map((p) => pausalLastWord(assimilate(clean(wasl(tajweed(p))))))
           .where((p) => p.isNotEmpty)
           .toList();
       if (phrases.isNotEmpty) parts.add(phrases.join('، '));
@@ -259,6 +278,129 @@ class ArabicTts {
       }
     }
     return words.join(' ');
+  }
+
+  static final _shortEnd = RegExp('[\u064E\u064F\u0650]\u0651?\$');
+
+  /// v1.7.3: hamzat al-wasl, the Arabic reading rule the engine cannot see.
+  ///  * Starting a phrase (ibtida) it is read with a vowel: "a" for the
+  ///    article (ٱلۡحَمۡدُ, ٱللَّهُ → أَ), "u" when the third letter has
+  ///    damma (ٱدۡعُوا → أُدْعُوا), else "i" (ٱهۡدِنَا → إِهْدِنَا).
+  ///  * Inside a phrase (wasl) it is silent and the word joins the one
+  ///    before it, so the engine reads one flow as a reciter does:
+  ///    بِسۡمِ ٱللَّهِ → بِسْمِلَّهِ "bismillahi", رَبِّ ٱلۡعَٰلَمِينَ →
+  ///    "rabbil-'aalameen", the lam of the article is silent before a sun
+  ///    letter (ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ → "ar-rahmanir-raheem"), a long vowel
+  ///    before it is shortened (فِي ٱلۡأَرۡضِ → "fil-ard", عَلَى ٱلنَّاسِ →
+  ///    "'alan-naas") and tanween takes a kasra noon (نُوحًا ٱبۡنَهُ →
+  ///    "noohanibnahu"). Works on one phrase, before [clean].
+  static String wasl(String phrase) {
+    final words = phrase.trim().split(_space);
+    if (words.isEmpty || words.first.isEmpty) return phrase.trim();
+    final out = <String>[];
+    for (var i = 0; i < words.length; i++) {
+      final w = _innerWasl(words[i]);
+      final article = _isWaslArticle(w);
+      if (!w.startsWith('\u0671') && !article) {
+        out.add(w);
+        continue;
+      }
+      if (out.isEmpty) {
+        out.add(article ? w : _ibtida(w));
+        continue;
+      }
+      final joined = _joinWasl(out.last, w.substring(1));
+      if (joined == null) {
+        out.add(w);
+      } else {
+        out[out.length - 1] = joined;
+      }
+    }
+    return out.join(' ');
+  }
+
+  /// A wasla after a prefix inside one word (وَٱلۡأَرۡضِ, بِٱلۡغَيۡبِ,
+  /// وَٱتَّقُوا) is silent too: وَلْأَرْضِ, بِلْغَيْبِ, وَتَّقُوا.
+  static String _innerWasl(String w) {
+    final i = w.indexOf('\u0671');
+    if (i <= 0 || !_shortEnd.hasMatch(w.substring(0, i))) return w;
+    return '${w.substring(0, i)}${_sunLam(w.substring(i + 1))}';
+  }
+
+  /// Drops the article's lam before a sun letter (it carries shadda).
+  static String _sunLam(String r) {
+    if (r.length > 2 &&
+        r[0] == '\u0644' &&
+        !_isMark(r[1]) &&
+        r.substring(2).startsWith('\u0651')) {
+      return r.substring(1);
+    }
+    if (r.length > 3 &&
+        r[0] == '\u0644' &&
+        !_isMark(r[1]) &&
+        _isMark(r[2]) &&
+        r[3] == '\u0651') {
+      return r.substring(1);
+    }
+    return r;
+  }
+
+  /// A plain-alif article (ال with no mark on the alif), as in dua texts.
+  static bool _isWaslArticle(String w) =>
+      w.length > 2 && w[0] == _alif && w[1] == '\u0644';
+
+  static String _ibtida(String w) {
+    final rest = w.substring(1);
+    if (rest.startsWith('\u0644')) return '\u0623$_fatha$rest';
+    // Third letter of the word = second letter after the wasla.
+    final letters = RegExp('[\u0621-\u064A]').allMatches(rest).toList();
+    if (letters.length >= 2) {
+      final l = letters[1];
+      final after = rest.substring(l.end);
+      if (after.startsWith(_damma) || after.startsWith('\u0651$_damma')) {
+        return '\u0623$_damma$rest';
+      }
+    }
+    return '\u0625$_kasra$rest';
+  }
+
+  /// [prev] + the word after its silent wasla ([rest]), or null when the
+  /// two cannot join (a stop sign, sukun or no vowel at the end of [prev]).
+  static String? _joinWasl(String prev, String rest) {
+    if (rest.isEmpty) return null;
+    final r = _sunLam(rest);
+    // Short vowel at the end: join directly.
+    if (_shortEnd.hasMatch(prev)) return '$prev$r';
+    // Tanween: noon with kasra (نُوحًا ٱبۡنَهُ → نُوحَنِبْنَهُ).
+    final tan = RegExp(
+      '([\u064B\u064C\u064D])([\u0651\u0653\u0654]*)([\u0627\u0649]?)\$',
+    ).firstMatch(prev);
+    if (tan != null) {
+      final vowel = switch (tan[1]) {
+        '\u064B' => _fatha,
+        '\u064C' => _damma,
+        _ => _kasra,
+      };
+      return '${prev.substring(0, tan.start)}$vowel${tan[2]}\u0646$_kasra$r';
+    }
+    // ...وا / ...واْ (silent alif after the plural waw) → ...ُ.
+    final fariqa = RegExp('\u064F\u0648\u0627[\u0652\u06E1\u06DF]?\$')
+        .firstMatch(prev);
+    if (fariqa != null) return '${prev.substring(0, fariqa.start)}$_damma$r';
+    // Long vowel at the end is shortened: فِي → فِ, عَلَى → عَلَ, ...وا → ...و.
+    final long = RegExp(
+      '([\u064E\u064F\u0650])([\u0627\u0648\u064A\u0649])[\u0670\u06E1\u0652]?\$',
+    ).firstMatch(prev);
+    if (long != null) {
+      final v = long[1]!;
+      final l = long[2]!;
+      final fits =
+          (v == _fatha && (l == _alif || l == '\u0649')) ||
+          (v == _damma && l == '\u0648') ||
+          (v == _kasra && l == '\u064A');
+      if (fits) return '${prev.substring(0, long.start)}$v$r';
+    }
+    return null;
   }
 
   static const _idghamLetters = 'يرملون';
